@@ -9,7 +9,7 @@ Length: 5,000+ words | Speaking time: about 40 to 45 minutes
 
 PART 1 - WELCOME: GIVING COMPUTERS THE GIFT OF LANGUAGE
 
-Good morning, everyone, and welcome to AI 105, Natural Language Processing. Language is the most human thing we have. We use it to teach, to trade, to argue, to joke, to pray, and to love. Language is how you took notes this morning, how you greeted your friend, and how you understand me right now.
+Good morning, everyone, and welcome to AI 105, Natural Language Processing. Language is the most human thing we have. We use it to teach, to trade, to argue, to joke, to sing, and to love. Language is how you took notes this morning, how you greeted your friend, and how you understand me right now.
 
 Natural language is the language people speak and write every day: English, Yoruba, Hausa, Igbo, French, Arabic, Pidgin, and thousands more. It is different from computer languages like Python, which are strict and formal. Natural language is messy, flexible, poetic, and full of traps, and that is exactly why teaching computers to work with it is one of the greatest challenges in artificial intelligence.
 

@@ -11,7 +11,7 @@ PART 1 - WELCOME: ROBOTS THAT ROAM THE WORLD
 
 Good morning, everyone, and welcome to AI 207, Mobile Robotics. So far in your program, you have studied robots that mostly stay in place: robot arms in factories, robotic hands, and fixed installations. Today we free the robots. Mobile robotics is the science of machines that move through the world: wheeled rovers, legged walkers, flying drones, rolling delivery robots, and swimming explorers.
 
-Movement changes everything. A robot that moves must answer three eternal questions: where am I, where am I going, and how do I get there safely? These three questions map to localization, mapping, and navigation, the holy trinity of mobile robotics. Along the way, the robot must manage power, handle rough ground, avoid obstacles, and often work among people.
+Movement changes everything. A robot that moves must answer three eternal questions: where am I, where am I going, and how do I get there safely? These three questions map to localization, mapping, and navigation, the three pillars of mobile robotics. Along the way, the robot must manage power, handle rough ground, avoid obstacles, and often work among people.
 
 Why does mobile robotics matter for your degree? Because most of the world's useful work happens far from a fixed position. Deliveries must travel. Farms must be surveyed. Warehouses span hectares. Disaster zones need exploration. Homes need service. The robots that will change daily life in Nigeria and around the world are mobile robots: delivery bots on campus, agricultural rovers on farms, inspection robots in pipelines, and logistics fleets in warehouses.
 

@@ -195,7 +195,7 @@ Final exercises to complete your capstone preparation. Exercise one: write a com
 
 PART 19 - FAREWELL AND FORWARD
 
-A final farewell as you complete this programme. It has been a privilege to teach you through these courses, from introduction to capstone. You now carry the knowledge and capability of robotics and artificial intelligence education: theory grounded in practice, skills sharpened by projects, and character shaped by discipline and ethics. Go forward into your careers and further studies with confidence and humility: confidence in what you can do, and humility about what remains to learn. Keep solving problems that matter, keep collaborating generously, and keep faith with the people your work serves. Nigeria and Africa rise on the efforts of engineers like you. The future of intelligent machines needs your hands, your minds, and your values.
+A final farewell as you complete this programme. It has been a privilege to teach you through these courses, from introduction to capstone. You now carry the knowledge and capability of robotics and artificial intelligence education: theory grounded in practice, skills sharpened by projects, and character shaped by discipline and ethics. Go forward into your careers and further studies with confidence and humility: confidence in what you can do, and humility about what remains to learn. Keep solving problems that matter, keep collaborating generously, and stay true to the people your work serves. Nigeria and Africa rise on the efforts of engineers like you. The future of intelligent machines needs your hands, your minds, and your values.
 
 PART 20 - LAST WORDS OF COUNSEL ON EXECUTION
 
