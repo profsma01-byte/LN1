@@ -16,7 +16,8 @@ lectures/
 ```
 
 Each file is one complete lecture course of **at least 8,000 spoken words**
-(the first two run to about 14,000 words each, roughly 10 hours of narration).
+(core courses run to 14,000–16,000 words each, roughly 10 hours of narration;
+electives are written leaner).
 
 ## Format of every course file
 
@@ -35,8 +36,8 @@ Each file is one complete lecture course of **at least 8,000 spoken words**
 |------|--------------|------|-------|--------|
 | EMI 901 | Advanced Signal Processing | 1 | 15,292 | complete |
 | EMI 902 | Digital Signal Processing Techniques | 1 | 14,019 | complete |
-| EMI 903 | Sensor Technology and Applications | 1 | — | pending |
-| EMI 904 | Instrumentation Systems Design | 1 | — | pending |
+| EMI 903 | Sensor Technology and Applications | 1 | 16,160 | complete |
+| EMI 904 | Instrumentation Systems Design | 1 | 15,527 | complete |
 | EMI 905 | Measurement Theory and Techniques | 1 | — | pending |
 | EMI 906 | Advanced Control Systems | 1 | — | pending |
 | EMI 907 | Wireless Sensor Networks | 1 | — | pending |

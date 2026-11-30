@@ -1,0 +1,574 @@
+EMI 903 — SENSOR TECHNOLOGY AND APPLICATIONS
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Sensor Technology and Applications. This course is about the first link in every measurement chain, and it is the link that decides how much truth you will ever have. Everything downstream, every amplifier, every filter, every clever algorithm we studied in EMI 901 and EMI 902, can only work with what the sensor gives it. A brilliant analyser fed by a badly chosen sensor produces a beautifully processed lie.
+
+I want to say this in the strongest terms at the start, because it is the most common weakness I see in graduate research. A student will spend six months writing software to extract a feature from data, and never once ask whether the transducer could even respond at the frequency where the feature lives. The information was never captured. The algorithm is polishing a vacuum. In this course we will build the habit of questioning the sensor first: what does it actually respond to, how faithfully, over what range, under what conditions, and for how long before it drifts?
+
+A sensor, or transducer, is a device that converts a physical quantity into a signal that can be measured electrically. Notice the two halves of that sentence. Conversion is physics. Being measurable is engineering. A phenomenon that changes colour when it is strained is a curiosity; a device that turns strain into millivolts you can digitise is a sensor. Half of this course is therefore about physical effects, and half is about the practical business of turning those effects into a dependable electrical signal.
+
+Let me also say what the course is not. It is not a catalogue of devices to be memorised. You will meet many devices, but the aim is that you should be able to walk into a plant, look at a measurement problem you have never seen before, and reason your way to a defensible sensor choice: which physical effect to use, which specification matters, how to mount it, how to wire it, and how it will fail. That reasoning ability is what a PhD-level engineer brings, and it is what this course builds.
+
+How to use these lectures. Ten modules. Each one teaches a family of sensors through a physical principle, then shows a real application, then gives you a hands-on activity, then a self-check. The activities are chosen so that they can be done with cheap or borrowed equipment. Do them. A person who has built a Wheatstone bridge and watched it drift with temperature will never again read a strain gauge datasheet carelessly.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims of the course are to give you a firm grasp of the physical principles underlying the main families of sensors; the ability to read, interpret and criticise a sensor specification; competence in the circuits that condition common sensor outputs, especially bridges, charge amplifiers and four-wire resistance measurement; understanding of the environmental and installation factors that dominate field accuracy; and the judgement to select, integrate and validate a sensor system for a research or industrial measurement problem.
+
+By the end of the course you should be able to explain the transduction mechanism of resistive, capacitive, inductive, piezoelectric, thermoelectric, photonic, magnetic and electrochemical sensors; interpret and compare datasheets critically, distinguishing resolution from accuracy and sensitivity from stability; design and analyse bridge circuits, including their non-linearity and temperature behaviour; specify three-wire and four-wire connections for resistance thermometry and explain why two wires are usually wrong; explain charge amplification and its cable-related pitfalls; account for loading, mounting, resonance and thermal effects in an error budget; describe the main causes of sensor drift, poisoning and failure, and design a calibration and replacement strategy; and produce a written sensor selection justification for a stated measurement task, with alternatives considered and rejected.
+
+====================================================================
+MODULE ONE: THE FUNDAMENTALS OF SENSING
+====================================================================
+
+Let us begin with the physics of conversion. Nature offers a limited menu of effects that couple a physical quantity to an electrical one, and every sensor in the world is a variation on this menu. Learn the menu and the catalogue becomes logical rather than arbitrary.
+
+Resistive transduction uses the fact that resistance changes with the quantity of interest. Stretch a metal wire and it becomes longer and thinner, so its resistance rises. Heat a platinum wire and its resistance rises in a very predictable way. Compress a semiconductor and its resistance changes strongly. Expose a hygroscopic polymer to moisture and its resistance falls. Resistive sensors are simple, cheap, robust and easy to read, and they dominate temperature and strain measurement.
+
+Capacitive transduction uses the fact that the capacitance between two plates depends on their area, their separation and the material between them. Move the plates closer and capacitance rises. Change the dielectric, for example by letting humidity into a polymer layer, and capacitance changes. Capacitive sensors excel at very small displacements and at proximity, and they are the basis of most touch screens and many precision position sensors.
+
+Inductive transduction uses the fact that a changing magnetic field induces a voltage, and that the inductance of a coil depends on the presence of nearby conductive or magnetic material. Move a magnet through a coil and you generate a voltage proportional to velocity. Bring a metal target near a coil and eddy currents change its impedance, which is how a proximity switch detects a passing gear tooth. Inductive sensors are rugged, contactless and immune to dirt, which is why they are ubiquitous in factories.
+
+Piezoelectric transduction uses the fact that certain crystals and ceramics generate charge when mechanically stressed. Squeeze quartz and you get charge; squeeze it faster and you get more current. This makes piezoelectric devices naturally suited to dynamic measurement, such as vibration, pressure pulses and ultrasound, and naturally unsuited to steady measurement, because the charge leaks away. A piezoelectric accelerometer cannot tell you the constant acceleration due to gravity; it can only tell you changes.
+
+Thermoelectric transduction uses the Seebeck effect: two dissimilar metals joined at a point produce a voltage that depends on the temperature of the junction relative to the other junctions in the circuit. This is the thermocouple, the most widely used temperature sensor in industry, and its apparent simplicity hides a trap we will examine in Module Five.
+
+Photoelectric transduction uses the fact that photons can liberate charge carriers. A photodiode converts light into current with excellent linearity. A photomultiplier or avalanche diode multiplies that current for extremely weak light. Photoelectric sensors underlie optical encoders, fibre optic sensing, spectroscopy and imaging.
+
+Electrochemical transduction uses chemical reactions that produce a current or a voltage proportional to the concentration of a species. This is how oxygen sensors in car exhausts work, how blood glucose strips work, and how pH electrodes work. These sensors are chemically selective and often chemically fragile, and they drift as their electrodes age or are poisoned.
+
+Magnetic transduction uses the Hall effect, in which a current-carrying conductor in a magnetic field develops a transverse voltage, or magnetoresistance, in which the resistance of a thin film changes with field. These give contactless measurement of current, position and rotation.
+
+Resonant transduction measures a shift in the resonant frequency of a structure. A vibrating wire, a quartz crystal or a micro-machined beam changes its resonant frequency when strained or loaded, and because frequency can be measured with extraordinary precision, resonant sensors achieve remarkable resolution. They are used in digital pressure sensors, in quartz thermometers and in micro-machined accelerometers.
+
+There are hybrid and modern additions to the menu, such as fibre Bragg gratings, in which strain changes the wavelength of light reflected by a periodic structure written into an optical fibre; surface acoustic wave devices, in which a wave travelling across a crystal is perturbed by mass loading; and a vast family of micro-electromechanical devices, which we treat separately in EMI 908.
+
+Now, whatever the mechanism, every sensor can be drawn as a two-port device. On the input side, it receives the quantity of interest, called the measurand, and it also unavoidably receives everything else in the environment: temperature, vibration, humidity, electromagnetic fields, and the load it places on the system it is measuring. On the output side, it delivers an electrical signal: a voltage, a current, a resistance, a capacitance, a frequency, or a digital word. Between the two ports sits the transfer function, and everything we learnt about transfer functions in EMI 901 applies. A sensor is a filter. It has a gain, a bandwidth, a phase response, a noise floor and a drift.
+
+That is the single most useful mental model in this module: the sensor is a filter. It passes some of the truth and blocks some of it, and it adds its own noise and its own drift. Your job is to know its pass band and its noise floor well enough to say what you could and could not have measured.
+
+Now let us build the vocabulary of specification, because a datasheet is a legal document and you must read it the way a lawyer reads a contract.
+
+Sensitivity is the change in output for a unit change in input: millivolts per volt of excitation per microstrain, or microvolts per degree Celsius, or picofarads per micrometre. High sensitivity is good for resolving small changes, but it is worthless if it drifts.
+
+Offset, or bias, is the output when the input is zero. It is usually inconvenient rather than wrong, because you can subtract it, but an offset that drifts is a serious problem.
+
+Span, or full scale, is the range over which the sensor is specified. Outside the span, the sensor may still respond, and may be permanently damaged.
+
+Linearity describes how far the output departs from a straight line over the span. It is usually quoted as a percentage of full scale, and the way the straight line is chosen matters, so you must check whether the manufacturer means best-fit straight line, terminal-based, or least squares. These can differ by a factor of two.
+
+Hysteresis is the difference in output when you approach the same input from above and from below. It comes from friction, magnetic remanence, plastic deformation, or mechanical backlash. It cannot be corrected by calibration, because you cannot know which direction you came from. This is an important point: offset and gain errors can be calibrated out; hysteresis and drift cannot.
+
+Repeatability is the closeness of agreement between repeated measurements of the same input under identical conditions, approached the same way. It bounds what you can achieve by averaging.
+
+Resolution is the smallest change the sensor can distinguish. It is not the same as accuracy. A sensor can resolve a millionth of a unit and be wrong by a whole unit.
+
+Accuracy is the closeness of the indicated value to the true value, and in modern practice it is expressed as an uncertainty with a stated confidence. Precision is closeness of repeated readings to each other. A clock that is consistently five minutes fast is precise but not accurate. A student who tells me their sensor is accurate to one per cent without saying over what range, at what temperature, and for how long, has told me nothing.
+
+Dynamic specifications describe the response to change. The time constant is the time to reach sixty-three per cent of a step change for a first-order sensor. The response time is often quoted as the time to reach ninety per cent or ninety-five. The bandwidth is the frequency at which the response falls by three decibels, and as we learnt in EMI 901, it is inversely related to the time constant. The damping ratio tells you whether the sensor rings, and the resonant frequency tells you the upper limit of usable bandwidth. A good rule for accelerometers and similar second-order devices is to keep the measured band below one fifth of the mounted resonance, so that amplitude error and phase error stay small.
+
+Environmental specifications decide whether the sensor survives. The temperature coefficient of sensitivity tells you how much the reading changes per degree, and it is often the dominant error in field measurement. Zero drift tells you how the offset wanders with time. Long-term stability is usually quoted per year, and it is the number that determines your calibration interval. Then come ingress protection, chemical compatibility, shock and vibration limits, and electromagnetic susceptibility.
+
+Electrical specifications complete the picture. Output impedance matters because it forms a divider with your input impedance; a sensor with ten kilo-ohms of output resistance connected to an amplifier with ten kilo-ohms of input impedance loses half its signal, and loses it in a way that changes with temperature. Excitation requirements matter for bridges, which need a stable supply. Isolation matters where the sensor sits at a high potential, such as on a motor winding.
+
+REAL-LIFE PRACTICAL: TWO PRESSURE SENSORS, ONE JOB
+
+Suppose you must measure the pressure in a borehole pump discharge line, from zero to ten bar, with an accuracy of one per cent of reading, outdoors, in a tropical climate, for five years, without maintenance access.
+
+The first candidate is a low-cost piezoresistive sensor with a stainless diaphragm, quoted as one per cent full scale accuracy, with a temperature coefficient of zero point zero five per cent per degree Celsius and a long-term stability of zero point five per cent per year. On paper it meets the requirement at twenty-five degrees. But the enclosure will reach fifty degrees in the afternoon sun, a change of twenty-five degrees from calibration, which contributes one point two five per cent of full scale from temperature alone, plus half a per cent per year of drift. By year two it is out of specification, and you cannot recalibrate it because you cannot reach it.
+
+The second candidate is a piezoresistive sensor with on-board temperature compensation and digital output, quoted as zero point two five per cent of span over the compensated range of minus ten to sixty degrees, with long-term stability of zero point one per cent per year. It costs four times as much. It meets the requirement for five years with margin.
+
+The engineering decision is obvious once the numbers are laid out. Notice what made it obvious: not the accuracy headline, but the temperature coefficient and the long-term stability, multiplied by the conditions the instrument will actually experience. Write that multiplication down for every measurement you design. It is the difference between a specification and a wish.
+
+HANDS-ON ACTIVITY: CHARACTERISE A CHEAP SENSOR
+
+Buy the cheapest thermistor you can find, or salvage one from a discarded appliance. Measure its resistance with a multimeter at three temperatures: in a glass of iced water, at room temperature, and in a glass of hot water whose temperature you measure with any reliable thermometer. Plot the three points on graph paper and fit an exponential curve. Then, using the same thermistor, take ten readings in a row at room temperature without touching it, and compute the spread. Finally, hold it between your fingers for ten seconds and watch the reading move, noting how long it takes to settle. In your logbook record the sensitivity in ohms per degree near room temperature, the repeatability, and the response time. You have just produced a datasheet, and you will now read other people's datasheets with far more suspicion.
+
+SELF-CHECK FOR MODULE ONE
+
+A sensor is specified as accurate to zero point one per cent of full scale over a range of zero to one hundred kilopascals, with a temperature coefficient of zero point zero two per cent per degree and a stability of zero point two per cent per year. What is the realistic uncertainty after three years at an average temperature fifteen degrees above the calibration temperature? Answer: the temperature term contributes zero point three per cent and the drift term zero point six per cent; combined by root-sum-square with the base accuracy, the total is about zero point six eight per cent of full scale. Notice that the headline accuracy was not the dominant term at all.
+
+====================================================================
+MODULE TWO: RESISTIVE SENSORS AND THE WHEATSTONE BRIDGE
+====================================================================
+
+Resistance is the easiest electrical quantity to measure accurately, which is why so many sensors are designed to change their resistance. This module covers the main resistive sensors and then the circuit that everyone in measurement must know by heart: the Wheatstone bridge.
+
+Start with the potentiometer, the simplest position sensor. A wiper slides along a resistive track, and the output is a fraction of the excitation voltage. Its attractions are simplicity and a large output. Its problems are equally simple: the track wears, the wiper bounces on vibration, and the resolution is limited by the granularity of the track, which for a wire-wound type is one turn of wire. There is also a loading error that catches students: if the measuring circuit draws current from the wiper, the output is not simply proportional to position, because the wiper divides the track into two resistances that load each other. The error is largest at mid-travel and is zero at the ends, so it produces a characteristic bow in the calibration curve. The remedy is a high input impedance buffer, and the lesson is general: any sensor with a finite output impedance is affected by what you connect to it.
+
+Now the strain gauge, the most important resistive sensor in mechanical measurement. A metal foil gauge is bonded to a structure. When the structure strains, the foil stretches or compresses, and its resistance changes. The fractional change in resistance is proportional to strain, and the constant of proportionality is the gauge factor. For metal foil gauges the gauge factor is about two. For semiconductor gauges it is fifty to two hundred, because the piezoresistive effect is much stronger, but semiconductor gauges are far more temperature sensitive and far less linear.
+
+Here is the number you must remember: a strain of one thousand microstrain, which is a change in length of one part in a thousand and is close to the yield point of mild steel, produces a fractional resistance change of about zero point two per cent for a metal gauge. That is two parts in a thousand. Such a tiny fractional change cannot be measured by simply putting an ohmmeter across the gauge, because the ohmmeter's own accuracy and lead resistance would swamp it. This is exactly why the Wheatstone bridge exists.
+
+The bridge is four resistances in a diamond. Excitation is applied across one diagonal and the output is measured across the other. When the four resistances are in the ratio of the two arms to the two arms, the output is zero, and the bridge is said to be balanced. Now change one resistance slightly. The output voltage becomes the excitation voltage times one quarter of the fractional change in that resistance, to a very good approximation for small changes. Change two opposite resistances in the same direction and you get half. Change all four, with opposite arms changing in opposite directions, and you get the full fractional change. This is why full-bridge strain gauge configurations are preferred: their output is four times larger than a quarter bridge for the same strain, and, crucially, their output is exactly linear, whereas the quarter bridge has a small non-linearity of order one per cent of reading at full strain.
+
+But the greatest virtue of the bridge is not sensitivity. It is rejection of common effects. If all four arms are in the same environment, a temperature change alters all four resistances by the same fraction, and the bridge stays balanced. The temperature effect cancels. This is a profound design principle that recurs throughout instrumentation: arrange the measurement so that the unwanted effect appears equally on both sides of a comparison, and then compare. Bridges, differential amplifiers, ratiometric measurements and chopper-stabilised amplifiers are all expressions of this one idea.
+
+Now let us apply the bridge to temperature, where it is used in two very different ways.
+
+The resistance temperature detector, or RTD, is a metal whose resistance rises with temperature in a nearly linear way. Platinum is the standard, because it is chemically stable, has a wide range and is reproducible. A Pt100 sensor has one hundred ohms at zero degrees Celsius and about one hundred and thirty-eight point five ohms at one hundred degrees, which is a sensitivity of about zero point three nine ohms per degree. Its virtues are stability, linearity and interchangeability. Its vice is that its resistance is low, so the resistance of the connecting leads becomes part of the measurement.
+
+Consider the arithmetic. A two-wire connection with, say, two hundred milliohms of lead resistance in each leg adds zero point four ohms, which is about one degree of error. If the leads run through a hot cable tray, that error changes with ambient temperature, so it drifts. This is why serious RTD measurement uses three wires, which allows the lead resistance to be cancelled by assuming the leads are matched, or four wires, which cancels it exactly by driving current through one pair and sensing voltage across the other pair with a high impedance meter that draws no current. The four-wire, or Kelvin, connection is the gold standard, and it applies to any low-resistance measurement: shunt resistors, contact resistance, and the internal resistance of cells.
+
+The thermistor, by contrast, is a semiconductor whose resistance falls steeply with temperature. A ten-kilo-ohm thermistor may fall by four per cent per degree near room temperature, which is a hundred times more sensitive than a Pt100. This makes thermistors superb for detecting small temperature changes, and hopeless for measuring absolute temperature over a wide range, because they are highly non-linear, poorly interchangeable and prone to drift. The engineering rule is memorable: use thermistors for resolution and RTDs for accuracy, and use thermocouples where you need range and ruggedness.
+
+REAL-LIFE PRACTICAL: THE PASTEURISER THAT READ TWO DEGREES HIGH
+
+A dairy pasteuriser must hold milk at seventy-two degrees Celsius for fifteen seconds. The controller used a Pt100 in a two-wire connection, with the cable running through a warm service duct for thirty metres. In winter the plant passed inspection; in summer it failed, because the reported temperature rose by two degrees as the duct warmed, so the milk was actually under-pasteurised while the display said it was correct. The fix was a four-wire transmitter mounted at the sensor, converting the resistance to a current loop before the long cable run. Notice the three separate lessons. First, lead resistance matters. Second, the error appeared only under a particular condition, so testing at the wrong time of year gave false confidence. Third, the best place to solve a problem is often at the sensor, converting to a robust signal immediately, rather than trying to preserve a fragile one over a long distance.
+
+HANDS-ON ACTIVITY: BUILD AND BALANCE A BRIDGE
+
+Build a Wheatstone bridge from four resistors of nominally equal value, one of which is a thermistor or a strain gauge, and use a stable five-volt supply. Measure the bridge output with a digital multimeter on its most sensitive range. First balance the bridge at room temperature using a small trim potentiometer in one arm, and record the residual offset. Then warm one arm with your fingers and record the output. Then warm all four arms equally, by putting the whole circuit in a warm place, and observe that the output barely moves, which demonstrates common-mode rejection. Finally, replace the thermistor with a fixed resistor equal to its room-temperature value and repeat, to confirm your understanding of which arm does what. Write the numbers in your logbook, and state in one sentence why the four-arm test is the most important of the three.
+
+SELF-CHECK FOR MODULE TWO
+
+A quarter-bridge strain gauge with a gauge factor of two, an excitation of five volts, and a strain of five hundred microstrain: what is the output? Answer: the fractional resistance change is two times five hundred microstrain, which is one thousand microstrain, or zero point one per cent. A quarter bridge gives one quarter of that times the excitation, so the output is one point two five millivolts. Now explain why a two-wire connection would corrupt this measurement, and by how much if the lead resistance were one ohm: the gauge is one hundred and twenty ohms, so one ohm of lead is a fractional change of zero point eight three per cent, which is more than eight times the signal.
+
+====================================================================
+MODULE THREE: CAPACITIVE, INDUCTIVE AND MAGNETIC SENSORS
+====================================================================
+
+Capacitive sensing is elegant. Capacitance between two plates is proportional to area, inversely proportional to gap, and proportional to the permittivity of whatever lies between. Each of those three dependencies gives a sensor family. Change the gap and you have a displacement or pressure sensor. Change the area overlap and you have a linear position or an angular sensor. Change the dielectric and you have a humidity, level or material sensor.
+
+The gap-dependent type is the most sensitive and the least linear, because capacitance goes as one over gap: halving the gap doubles the capacitance, which is a strong response but a curved one. The area-dependent type is linear but gives a smaller change. Clever electrode geometries, such as the differential or the three-plate design, linearise the response and double the sensitivity by comparing two capacitances that move in opposite directions. This is the bridge principle again, in a different physical form.
+
+Capacitive sensors have two practical difficulties. The first is that capacitances are small, often a picofarad or less, so stray capacitance from cables and circuit boards is comparable to the signal and moves with handling. The solution is to place the electronics close to the electrodes, to drive the cable shield at the same potential as the signal, which is called guarding, and to use a synchronous demodulator so that only the component in phase with the excitation is measured. The second difficulty is that the sensing field extends beyond the plates, so nearby objects, including the operator's hand, change the reading. Good design controls the field with a guard ring.
+
+Inductive sensing avoids some of these problems because the fields are stronger and the coils are robust. The linear variable differential transformer, or LVDT, is the classic precision displacement sensor. A primary coil is excited with an alternating current, and two secondary coils are arranged symmetrically with a movable magnetic core between them. When the core is centred, the two secondaries produce equal and opposite voltages and the output is zero. Move the core and one secondary grows while the other shrinks. The difference, taken by connecting the secondaries in opposition, is proportional to displacement over a useful range, and the phase of the output tells you the direction. An LVDT is contactless, so it has no wear, no friction and excellent repeatability. It is used in machine tools, in aeronautical test rigs and in any application where a displacement must be measured millions of times without degradation.
+
+Eddy current sensing is the industrial workhorse for proximity. A coil is driven at high frequency, and when a conductive target approaches, eddy currents are induced in it, which change the coil's impedance. The change is detected as an amplitude or a phase shift. Eddy current sensors measure gaps of a fraction of a millimetre to a few millimetres, they tolerate oil, dust and water, and they are fast, so they are used to measure shaft vibration in turbines and to detect the passing teeth of a gear. Their limitation is that they need a conductive target, and the reading depends on the target material and on temperature, so they must be calibrated against the actual target.
+
+Variable reluctance sensors are the simplest of all: a coil wound around a magnet, placed near a toothed wheel. As each tooth passes, the magnetic flux changes, inducing a pulse. The output is a train of pulses whose frequency is proportional to speed. There is no excitation needed, no electronics in the sensor, and it works from minus forty to two hundred degrees. It is used in every car for engine and wheel speed. Its limitation is that the output amplitude falls at low speed, so it cannot measure zero speed. This is a general lesson: a passive sensor that relies on a changing flux cannot measure a static condition, just as a piezoelectric sensor cannot measure static strain.
+
+Hall effect sensors solve that problem. A Hall element produces a voltage proportional to the magnetic field even when the field is constant, because the excitation current provides the change. Hall sensors therefore measure static fields, and they are the basis of contactless current measurement: the current in a conductor produces a field, and a Hall sensor in a magnetic circuit around the conductor measures it. Clamp meters, electric vehicle battery monitors and motor drives all use this principle. The accuracy is limited by the magnetic circuit, by temperature drift of the Hall element, and by external fields, which is why good current sensors use a closed magnetic loop or a differential pair of elements.
+
+Angle measurement deserves a note because it appears in almost every machine. Optical and magnetic encoders give digital outputs: incremental encoders provide two square waves in quadrature, whose phase relationship tells the direction and whose pulse count tells the angle; absolute encoders provide a coded word, so the position is known immediately at power-up. Resolvers are transformer-like devices that give two sinusoidal outputs in quadrature, from which the angle is computed by the same arctangent operation used in many signal processing chains. Compare the options: incremental encoders are cheap and precise but lose position on power failure; absolute encoders survive power failure but cost more; resolvers are extremely rugged and immune to dirt but need more electronics. There is no universal best, only a best for a stated environment.
+
+REAL-LIFE PRACTICAL: THE WATER LEVEL IN A TANK
+
+A community water tank needs a level measurement. A float switch is cheap but gives only one point. An ultrasonic sensor pointing down from the top is attractive and non-contact, but in a steamy environment the sound is attenuated and the reading becomes erratic; and foam on the surface absorbs the pulse. A capacitive probe dipped into the water works if the water's conductivity is stable, but in a tank fed from different sources it is not. A pressure sensor at the bottom measures the head of water directly and is unaffected by foam or steam, but it must be sealed and its reading depends on the density of the water, which changes slightly with temperature and greatly with salinity. A submersible pressure transmitter with a vented cable, referenced to atmosphere, will do the job for years if its diaphragm does not foul.
+
+Now look at what you did just now. You did not choose a sensor; you eliminated three. That is how real sensor selection works. The written justification for a design should list the alternatives considered and the reason each was rejected. An examiner or a client will trust the choice far more when they can see the rejections written down.
+
+HANDS-ON ACTIVITY: MEASURE A HAND WITHOUT TOUCHING IT
+
+Build or borrow a simple capacitive proximity circuit, or use a microcontroller with a built-in capacitive touch input. Measure the detection distance for your hand, then for a metal plate of similar size, then through a three-millimetre sheet of plastic, then through a sheet of paper. Record all four distances. Then bring a second person's hand nearby while the first is present, and observe the change. Finally, wet your hand and repeat. Write in your logbook a short paragraph explaining which physical parameter changed in each case: gap, area, or permittivity. This exercise makes the capacitive sensing field tangible, which no diagram can do.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does an LVDT give zero output at the centre of its travel, and what does this imply about the electronics? Answer: at the centre the two secondary voltages are equal and cancel when connected in opposition; the output is therefore a null, so the electronics must resolve small signals in the presence of a large excitation, must determine the phase to know the direction of displacement, and must be stable, because the null point defines the zero of the measurement.
+====================================================================
+MODULE FOUR: PIEZOELECTRIC, PYROELECTRIC AND ACOUSTIC SENSORS
+====================================================================
+
+Piezoelectricity is the property of certain materials, notably quartz and poled ceramics such as lead zirconate titanate, of producing electric charge when mechanically stressed. The charge is proportional to the applied force, and the proportionality constant is called the charge sensitivity, usually quoted in picocoulombs per newton. The reciprocal effect, in which an applied voltage produces a dimensional change, gives us actuators, ultrasonic transmitters, inkjet printers and nanopositioners. Both directions are heavily used in instrumentation.
+
+The essential behaviour to grasp is that a piezoelectric element is a charge source with a capacitance, not a voltage source with a resistance. That distinction changes the circuit completely. The charge sits on the element's own capacitance, so the open-circuit voltage is charge divided by capacitance, which is a large number: a crystal with five picocoulombs per newton and one nanofarad produces five millivolts per newton. But that voltage cannot be read with an ordinary voltmeter, because any finite input resistance drains the charge and because the cable capacitance adds to the element capacitance and reduces the voltage still further.
+
+The answer is the charge amplifier. This is an operational amplifier with a capacitor in the feedback path, and it works like this. The inverting input is a virtual earth, so the cable capacitance is driven by the element's charge into a point held at zero volts. Because the input is a virtual earth, the cable capacitance does not affect the transfer function at all: the output voltage is minus the charge divided by the feedback capacitance, whatever the cable capacitance is. This is one of the most elegant results in analogue instrumentation, and it explains why piezoelectric accelerometers with built-in charge amplifiers, called IEPE or integrated electronics piezoelectric sensors, became the industry standard.
+
+There are traps, and they are famous ones. The first is cable movement. Because the element produces charge from any mechanical stress, a cable that is flexed or that vibrates generates charge by the triboelectric effect and by capacitance changes, and this appears as noise. Charge amplifiers are sometimes called "charge amplifier with cable noise amplifier" as a joke, and every vibration engineer has spent a day chasing a signal that turned out to be a wobbly cable. The cure is to glue or clamp cables, to use low-noise cable, and to keep cable runs short.
+
+The second trap is that piezoelectric sensors cannot measure static quantities. The charge always leaks away through the element's own resistance and the amplifier's input resistance, with a time constant that is usually seconds to minutes. So an accelerometer attitude measurement cannot be made by integrating an accelerometer output over minutes; the integration drifts. This is exactly the argument we met in EMI 901 for why drift is not noise and why averaging does not fix it. The remedy is either a different sensor for the static part, such as an inclinometer, or sensor fusion, which we will mention in Module Ten.
+
+The third trap is the resonance. A piezoelectric accelerometer is a mass on a piezoelectric spring, so it is a second-order system with a sharp mounted resonance, typically twenty to fifty kilohertz. Below one fifth of the resonance, the response is flat and phase is nearly linear. Near the resonance, the sensitivity rises dramatically and the phase changes rapidly, so any measurement near it is meaningless. Worse, the resonance shifts when the sensor is mounted, so a sensor specified with a thirty-kilohertz resonance on a stud may resonate at ten kilohertz when glued with a soft adhesive, and at five kilohertz when held with a magnet. Mounting is part of the sensor. Never forget it.
+
+Pyroelectricity is the thermal cousin: certain polar materials generate charge when their temperature changes. A pyroelectric detector responds to changing infrared flux and is used in motion detectors, flame detectors, gas analysers and infrared thermometers. Like piezoelectric devices, it responds only to change, so a pyroelectric detector needs a chopper if you want to measure a steady source. In gas analysis, the chopper turns a steady absorption into a modulated signal, which the detector can see and the processing chain can extract with a lock-in amplifier. That is a beautiful example of co-designing the sensor, the optics and the signal processing to solve a physical problem.
+
+Acoustic sensing runs the full range from infrasound to ultrasound. Microphones convert pressure to voltage by capacitive or piezoelectric means. Ultrasonic transducers, usually piezoelectric, transmit and receive bursts of pressure and measure the time of flight, which gives distance, level, flow and material thickness. Their virtues are non-contact operation and low cost. Their problems are well known: sound speed varies with temperature and humidity, which changes the apparent distance by about zero point one seven per cent per degree; the beam spreads, so small targets are missed; and echoes from nearby structures create false readings. The professional response is temperature compensation, a narrow beam, and echo processing that looks for the first significant return rather than the largest.
+
+Ultrasonic flow measurement deserves a special mention because it is a fine example of measurement by timing. A pair of transducers is arranged diagonally across a pipe, one upstream and one downstream. A pulse travelling with the flow is faster than a pulse travelling against it, and the difference in transit time is proportional to the flow velocity. The time difference is tiny, of the order of nanoseconds, so the electronics must resolve it precisely, and clamp-on designs must cope with the pipe wall and with imperfect coupling. Doppler flow meters use a different principle: they measure the frequency shift of sound scattered by particles or bubbles moving with the fluid, and so require such scatterers to be present. Two different physical principles, two different sets of installation rules, one measurement goal. Always ask which principle fits your fluid.
+
+REAL-LIFE PRACTICAL: THE PUMP BEARING THAT WHISPERED
+
+A maintenance team fitted a piezoelectric accelerometer to a pump bearing housing with a magnet mount rather than a stud, because it was quick. The spectrum showed a strong peak at four point two kilohertz, which the team interpreted as a bearing defect frequency. They replaced the bearing; the peak remained. The true cause was the magnet mount: the accelerometer's resonance had dropped from thirty kilohertz to about four kilohertz, and what they were seeing was the sensor resonating with the pump's broadband noise. They re-mounted with a stud and adhesive, and the peak moved to where it belonged, revealing a much smaller defect signal at the true bearing frequency. The lesson: in vibration measurement, the mounting is part of the transfer function, and a magnet mount is a filter you did not design.
+
+HANDS-ON ACTIVITY: TAP TEST
+
+Borrow a piezoelectric sensor, an accelerometer, a contact microphone or even a piezo buzzer used as a sensor. Connect it to an oscilloscope. Tap it gently with a pencil and capture the response. You will see a decaying oscillation. Measure the period of that oscillation and compute its frequency; that is the sensor's dominant resonance. Now repeat with the sensor held in your hand, then pressed against a table, then glued or taped to the table, and record the resonant frequency in each case. Then, using the relationship between resonance and damping, estimate how far below the resonance you would trust a measurement. Write the four frequencies in your logbook and one sentence explaining why the same sensor gave four different answers.
+
+SELF-CHECK FOR MODULE Four
+
+Why does a charge amplifier make the cable capacitance irrelevant, and why is that important? Answer: because its inverting input is a virtual earth, the charge from the sensor flows into the feedback capacitor regardless of the cable capacitance, so the output depends only on charge and feedback capacitance; this means long cables do not reduce sensitivity, which is essential for vibration measurements on large machines.
+
+====================================================================
+MODULE FIVE: TEMPERATURE AND FLOW SENSORS
+====================================================================
+
+Temperature is the most frequently measured physical quantity in the world, and it is also the one where students most often produce a number that is wrong by several degrees without knowing it. Let us sort the family properly.
+
+The thermocouple is two dissimilar metals joined at a measuring junction, with the other ends connected to the measuring instrument. The Seebeck effect produces a voltage that depends on the temperature difference between the measuring junction and the reference junctions at the instrument terminals. This is the crucial point that is so often missed: a thermocouple measures a difference, not an absolute temperature. If you connect a type K thermocouple to a meter whose terminals are at twenty-five degrees, and the meter assumes zero degrees, your reading will be low by twenty-five degrees. This is why every thermocouple instrument has cold junction compensation: a second sensor at the terminals measures the local temperature and adds it back.
+
+Thermocouples have enormous advantages: wide range, from cryogenic to over a thousand degrees; small size, so fast response; ruggedness; low cost. Their disadvantages are low sensitivity, about forty microvolts per degree for type K; modest accuracy, of order one to two degrees unless individually calibrated; and the requirement for specialised extension wire of the same alloy pair all the way to the instrument. Using ordinary copper wire in the middle of a thermocouple circuit creates two new junctions, and they do not cancel unless both are at the same temperature. Every laboratory has a story about this.
+
+The resistance temperature detector is the accuracy standard for industrial temperature measurement. Platinum is used because of its chemical inertness and the reproducibility of its resistance-temperature relationship, which is described by a standard polynomial. A Pt100 has about three hundred and ninety milliohms per degree of sensitivity, excellent linearity, and stability measured in millikelvin per year. Its weakness is its low resistance, which we discussed in Module Two, and its relatively slow response because of its protected construction. Where high accuracy is needed, RTDs are calibrated and used with four-wire connections in a temperature-controlled current source.
+
+The thermistor is the sensitivity champion, as we discussed. Its strong non-linearity is tamed by the Steinhart-Hart equation, a three-parameter fit, or by a simple beta model over a narrow range. Thermistors are used in clinical thermometers, in battery packs, in air conditioning and in any application where a small temperature change must be resolved cheaply.
+
+There are also non-contact methods, which matter when contact would disturb the object or when the object is moving or hot. Infrared thermometry measures the radiation emitted by a surface, which follows the Stefan-Boltzmann law and depends on emissivity. This dependence is the whole difficulty: a shiny metal surface has low emissivity and reflects its surroundings, so an infrared thermometer aimed at it reads the reflected temperature, not its own. The professional practice is to measure emissivity or to apply a high-emissivity patch. Non-contact thermometry is indispensable for rotating machinery, molten metal, and electrical joints, and it is also widely misused, particularly in fever screening, where the measurement is of skin surface temperature, not core temperature.
+
+Now flow, which is the second most common process measurement. Flow measurements exist in a family of principles, and each has a different installation requirement, which is often what actually decides the choice.
+
+Differential pressure flow measurement places an orifice plate, a nozzle or a venturi in the pipe and measures the pressure drop across it. The relationship between flow and pressure difference is a square root, which is why the transmitter usually applies a square-root extraction; and because the relationship is square-law, accuracy is poor at low flow, typically below twenty-five per cent of full scale. Orifice plates are cheap, well understood and standardised, and they cost permanent pressure loss. Venturi tubes and nozzles recover more pressure and cost more.
+
+Turbine and positive displacement meters measure volume directly with a rotating element. They are accurate and simple and have moving parts that wear.
+
+Electromagnetic flow meters apply Faraday's law to a conductive fluid: a magnetic field across the pipe, electrodes in the wall, and the induced voltage is proportional to velocity and to the field. They are unobstructed, accurate, and work for any conductive liquid, which is why they dominate water and slurry measurement. They do not work for pure hydrocarbons or for gases, because the conductivity is too low.
+
+Ultrasonic meters use transit time or Doppler, as described, and are increasingly used because they are non-intrusive and have no moving parts.
+
+Coriolis meters measure mass flow directly by vibrating a tube and detecting the phase difference between the two ends caused by the Coriolis force. They are the most accurate and the most expensive, and they also give density. In custody transfer of fuel, they are the standard.
+
+Thermal mass flow meters heat the fluid and measure the temperature rise or the heat loss from a heated element, which depends on mass flow. They are superb for gases at low flow rates, which is why they are used in gas chromatography, in medical ventilators and in semiconductor process gas control. They are sensitive to gas composition, because the heat capacity and thermal conductivity of the gas enter the calibration.
+
+Notice the pattern: every flow meter's calibration depends on fluid properties. Density, viscosity, conductivity, heat capacity, temperature and pressure all enter. A flow measurement without a statement of the fluid conditions is not a measurement, it is a number.
+
+REAL-LIFE PRACTICAL: THE THERMOCOUPLE THAT READ SIXTY DEGREES LOW
+
+A student measured the temperature of a furnace with a type K thermocouple, using a data logger with a type K input. The reading was two hundred and eighty degrees, while the furnace controller's own thermocouple said three hundred and forty. Both were in the same furnace. The investigation found that the student's thermocouple was made from type K wire but connected to the logger with ordinary copper extension wire through a junction block. The block sat near a window and was warm on one side and cool on the other, so the two junction pairs were at different temperatures and did not cancel, producing a large offset. The fix was proper type K extension wire with a matched connector, and a check against a known reference at a single point. The broader lesson: thermocouples are simple devices but their wiring is not simple, and the second junction is always present even when you did not intend to create it.
+
+HANDS-ON ACTIVITY: CALIBRATE THREE THERMOMETERS
+
+You need three temperature sensors: any digital thermometer, a thermistor, and a thermocouple if you can borrow one. Compare all three in the same stirred water bath at four temperatures: iced water, tap water, warm water and near-boiling water. Use the digital thermometer as a reference and record the difference for the other two at each point. Plot the differences against temperature. You will see that error is not a single number but a function of temperature, which is why a single-point check is not a calibration. Then place the thermocouple's connector in the refrigerator while the junction stays in the bath, and watch the reading change, which demonstrates cold junction errors directly. Record everything.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is the accuracy of an orifice plate flow measurement poor at low flow rates, and what flow rate would you regard as the practical lower limit? Answer: because the differential pressure varies as the square of flow, the sensitivity of pressure difference to flow also falls with flow, so a fixed pressure-measurement uncertainty becomes a large flow uncertainty; the practical limit is around twenty to twenty-five per cent of full scale for a specified reading accuracy.
+
+====================================================================
+MODULE SIX: OPTICAL AND PHOTONIC SENSORS
+====================================================================
+
+Optical sensing has two enormous advantages: it is non-contact, and it is immune to electrical interference, because the information travels as light. This is why optical methods dominate in high-voltage environments, in explosive atmospheres, in rotating machinery and in medical imaging.
+
+Begin with the photodiode, the simplest and most linear of light sensors. Light creates electron-hole pairs, and the resulting current is almost exactly proportional to optical power over many decades, with excellent linearity and fast response. Photodiodes are operated in two modes: photovoltaic, with zero bias, which gives the lowest noise but slower response; and photoconductive, with reverse bias, which gives speed at the cost of dark current and noise. The transimpedance amplifier, in which the photodiode feeds an operational amplifier with a feedback resistor, is the standard front end, and its design is a classic trade-off between gain, bandwidth and noise, using exactly the noise theory we will meet in EMI 904.
+
+Phototransistors and photomultipliers trade linearity and speed for sensitivity. The photomultiplier multiplies the photoelectron current by a chain of dynodes, achieving gains of a million, which is how single photons can be counted. Avalanche photodiodes achieve similar gains at lower voltages with more noise. For imaging, charge-coupled devices and complementary metal-oxide-semiconductor arrays convert a two-dimensional light pattern into an electrical one, and the readout is itself a signal processing problem, with correlated double sampling used to remove reset noise.
+
+Now the optical encoder, which is everywhere in motion control. A disc with alternating transparent and opaque sectors interrupts a light beam, and a photodetector produces a square wave. Two detectors placed a quarter of a sector apart produce two square waves in quadrature, which is to say ninety degrees apart. The sign of the phase difference tells the direction, and the number of edges tells the distance. Add one more detector with a single slit per revolution and you have an index pulse, which lets the system find an absolute reference. Resolution is set by the number of sectors and by the interpolation electronics; ten thousand counts per revolution is routine, and a million is achievable. The engineering problems are contamination, which blocks the light; shaft run-out, which changes the gap; and the interpolation electronics, which must be fast enough to keep up at maximum speed.
+
+Fibre optic sensing deserves special attention because it solves a problem that electrical sensors cannot: measuring in places where electronics cannot go. A fibre Bragg grating is a periodic variation of refractive index written into the core of an optical fibre. It reflects a narrow band of wavelengths centred on a wavelength that depends on the grating period, and when the fibre is strained or heated, the period changes and the reflected wavelength shifts. Because wavelength can be measured with great precision, a shift of a picometre can be resolved, corresponding to about one microstrain. The fibre is passive, immune to electromagnetic interference, small, and can be multiplexed: many gratings with different nominal wavelengths can share one fibre, so a single cable can carry hundreds of measurement points along a bridge, a pipeline or an aircraft wing. This is the technology behind structural health monitoring systems, and it is a superb example of the sensor and the interrogator electronics being designed together.
+
+Distributed fibre sensing goes further. In optical time domain reflectometry, a short pulse is launched into the fibre and the backscattered light is measured as a function of time, so each time slot corresponds to a position. Using Raman or Brillouin scattering, the spectrum of the backscattered light carries temperature or strain information, so a single fibre can measure temperature at every metre along ten kilometres. This is used for pipeline leak detection, for tunnel fire detection and for power cable monitoring. No other technology measures ten thousand points with one cable.
+
+Non-contact temperature measurement by radiation we have already discussed, but let us add the two other optical measurement methods you will meet constantly in instrumentation: interferometry and triangulation. Interferometry compares the phase of light in two paths and converts distance to a count of wavelengths. Because the wavelength of light is about half a micrometre, the resolution is extraordinary, and the technique is used in displacement measurement, in surface profiling and in gravitational wave detection. Its difficulty is that it measures modulo the wavelength, so absolute distance needs additional means, and that it is acutely sensitive to vibration and air currents. Triangulation, used in laser displacement sensors and in structured light scanners, projects a spot or a pattern and detects its position on a detector array at a known angle; geometry then gives distance. It is robust, cheap and fast, and limited in range and by surface reflectivity.
+
+REAL-LIFE PRACTICAL: THE ENCODER THAT MISCOUNTED AT SPEED
+
+A servo system on a packaging machine lost position once per shift, always at maximum line speed. The encoder was incremental with a quadrature output, and the counter was in the drive's firmware. Investigation showed that at the highest speed, the encoder's output frequency exceeded the input filter's bandwidth, so a fraction of edges were lost. The fix was to reduce the input filter's time constant, which had been set generously to reject noise from a nearby welding set. This is the classic trade-off: filtering for noise immunity costs bandwidth, and bandwidth is what you need at speed. The right answer was a combination, a shielded cable and a modest filter, rather than relying on the filter alone.
+
+HANDS-ON ACTIVITY: MEASURE LIGHT THREE WAYS
+
+Use a photodiode with a transimpedance amplifier, or failing that, a photoresistor and a multimeter. Measure the output for a torch at ten centimetres, fifty centimetres and one metre. You should find that the photoresistor's response is far from linear, while the photodiode's is close to linear with distance squared, which is the inverse square law. Then place a sheet of paper, a sheet of clear plastic and a glass of water in the beam and measure the attenuation of each, computing the transmission percentage. Finally, modulate the torch by waving your hand in front of it rhythmically and observe the photodiode's output on an oscilloscope; you will see the modulation, which is the principle of a chopper. Record the numbers and the inverse-square check.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a fibre Bragg grating attractive for monitoring a bridge, and what practical difficulty must be solved? Answer: it is passive and immune to electromagnetic interference, it can be multiplexed so many points share one fibre, and it survives harsh environments; the difficulty is decoding the small wavelength shifts precisely, which requires a stable and accurate interrogator, and temperature and strain both shift the wavelength, so they must be separated.
+====================================================================
+MODULE SEVEN: CHEMICAL, GAS, HUMIDITY AND BIOSENSORS
+====================================================================
+
+Chemical sensing is different in kind from the physical sensing we have discussed, and the difference matters for how you design instruments. A physical sensor usually responds to one quantity with a known, stable transfer function. A chemical sensor responds to its target species, but often also to interfering species, and its transfer function changes as the sensing material ages, becomes poisoned, or is consumed. Chemical sensors therefore live with drift, cross-sensitivity and finite life, and a good instrument design accepts this and builds around it with calibration, compensation and replacement.
+
+Let us begin with humidity, because it is extremely common in tropical climates and in air conditioning, drying and storage. The capacitive humidity sensor uses a polymer layer whose permittivity changes as water vapour is absorbed. The capacitance change is measured by an AC bridge or a switched-capacitor circuit, and modern devices include on-chip signal conditioning so that the output is a digital word. Their accuracy is typically two to three per cent relative humidity, their drift is about one per cent per year, and they must not be exposed to condensation or to chemical vapours that alter the polymer. The resistive humidity sensor uses a conductive polymer or a ceramic whose resistance falls with humidity; it is cheaper, less accurate and more drift-prone. The chilled mirror hygrometer measures the dew point fundamentally, by cooling a mirror until condensation forms and detecting it optically; it is the accuracy reference, and it is expensive and slow. The choice again follows the requirement: a two per cent device for a building management system, a fundamental instrument for a calibration laboratory.
+
+Gas sensing has several important families. The electrochemical cell, used for oxygen, carbon monoxide and many toxic gases, consists of electrodes in an electrolyte, with the target gas reacting at one electrode to produce a current proportional to concentration. These cells are small, sensitive and selective, and they are consumable: the electrolyte depletes and the cell must be replaced every one to three years. Their output also depends on temperature and on the presence of other gases.
+
+The catalytic bead, or pellistor, used for combustible gases, heats a catalytic bead and measures the temperature rise when gas burns on it. A second, non-catalytic bead compensates for ambient changes. Pellistors are robust and inexpensive and are the heart of industrial explosive-gas detectors. Their weakness is poisoning by silicones and by sulphur compounds, which permanently reduce the catalyst's activity, and the need for oxygen to burn the gas, which means they do not work in inert atmospheres.
+
+The metal oxide semiconductor sensor heats a tin dioxide layer whose resistance falls in the presence of reducing gases. It is cheap and sensitive but poorly selective, which is why it is used for alarms rather than for measurement, and why it needs long warm-up and periodic recalibration.
+
+The non-dispersive infrared sensor measures absorption of infrared light at a wavelength where the target gas absorbs, using a broadband source, a narrow-band filter and a detector. Because the absorption is a fundamental molecular property, selectivity is good and the sensor does not consume anything, so lifetime is long. It is the standard for carbon dioxide measurement, and it is why indoor air quality monitors improved so much in cost and reliability. The photoacoustic variant puts the gas in a sealed cell with a microphone, modulates the light, and detects the pressure wave produced by absorption; this gives high sensitivity in a very small package.
+
+The paramagnetic oxygen analyser exploits the fact that oxygen is strongly paramagnetic; it is the reference method for oxygen in flue gas.
+
+Now biosensors, which are growing fast and matter for EMI 915 as well. A biosensor combines a biological recognition element, such as an enzyme, an antibody or a strand of DNA, with a transducer that converts the recognition event into a signal. The glucose test strip is the classic: glucose oxidase oxidises glucose and produces hydrogen peroxide, which is detected electrochemically. The current is proportional to glucose concentration, but the response depends on temperature, on haematocrit, and on the strip's age, so the instrument carries a calibration code and the strip carries an expiry date. This is the general pattern of biosensors: an excellent specific recognition combined with a fragile transducer that needs calibration and careful handling.
+
+The ion-sensitive field effect transistor measures pH or ion concentration by the effect of surface charge on the channel of a transistor. It is small, fast and integrable, and it is used in DNA sequencing chips, where millions of ISFETs measure the protons released by synthesis. The glass pH electrode remains the standard, with its high impedance output, requiring a high input impedance amplifier and careful handling of the reference junction. Note that here the sensor has an enormous output impedance: a glass electrode can be a hundred megohms, so even a small leakage current causes a large error, and cable movement generates charge. The electronics must be designed with this in mind, which is why good pH meters are expensive and cheap ones are unreliable.
+
+Across all chemical sensing, three engineering practices are essential. First, calibrate with a standard of known concentration at the conditions of use, and record the slope and offset. Second, account for cross-sensitivity explicitly: if a carbon dioxide sensor is also sensitive to humidity, the instrument must measure humidity too and compensate, rather than pretending the cross-sensitivity does not exist. Third, plan for replacement: a sensor with a two-year life in a ten-year instrument is a maintenance item, and the instrument should tell the user when to replace it rather than waiting for the reading to become wrong.
+
+REAL-LIFE PRACTICAL: THE CARBON MONOXIDE ALARM THAT FAILED QUIETLY
+
+A generator room had a carbon monoxide alarm with an electrochemical cell. After four years the alarm had never sounded, and the staff assumed the room was safe. A check with a calibrated instrument found carbon monoxide at a dangerous concentration during generator operation. The alarm's cell had depleted, its sensitivity had fallen below the alarm threshold, and nothing in the device indicated the loss of sensitivity. Modern alarms include an end-of-life signal and a self-test that checks the cell's response, but the older unit had neither. Two lessons follow. A sensor that cannot report its own health is a liability. And any safety function must be tested with a known stimulus periodically, not merely watched.
+
+HANDS-ON ACTIVITY: MEASURE HUMIDITY TWO WAYS
+
+Borrow two humidity sensors of different types if possible, or use one sensor and one method based on the wet and dry bulb principle, which needs only two thermometers and a piece of cloth. Measure relative humidity in a closed room, then in a bathroom after a shower, then outdoors in the early morning, then in an air-conditioned room. Compute the wet bulb result with the standard psychrometric formula. Compare the two methods and record the differences. Then place the electronic sensor in a sealed bag with a wet cloth, and observe the reading climb and then saturate, which demonstrates both its range and its condensation limit. Write down the conditions where each method is most reliable.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is an electrochemical gas sensor considered a consumable, and what does that imply for instrument design? Answer: the electrolyte is slowly depleted and the electrodes age, so sensitivity falls with time until the cell is exhausted, typically in one to three years; the instrument must therefore include a means of tracking life, of testing response, and of warning the user to replace the cell, and the replacement must be part of the maintenance plan rather than an afterthought.
+
+====================================================================
+MODULE EIGHT: CHOOSING, MOUNTING AND INSTALLING SENSORS
+====================================================================
+
+We now move from the device to the application, and this module is, in my experience, where most of the marks are lost in real projects and most of the money is lost in industry. A perfect sensor badly installed produces a bad measurement. A modest sensor well installed produces a good one.
+
+Let us begin with selection. The correct method is not to look for the best sensor, but to write down the requirement and then eliminate candidates. Write the requirement as a sentence with numbers: quantity, range, resolution, accuracy with a confidence, bandwidth or response time, environmental conditions including temperature range and ingress, service life, calibration interval, power available, output interface, and cost ceiling. Then for each candidate, tabulate the specification against the requirement and mark pass, marginal or fail. The marginal entries are where the engineering happens: they tell you what you must do to make the sensor work, and whether that work is cheaper than a better sensor.
+
+A powerful discipline is to allocate an error budget before choosing. Suppose the overall measurement must be accurate to one per cent. Allocate perhaps zero point three per cent to the sensor, zero point three per cent to the conditioning electronics, zero point two per cent to the converter, and zero point two per cent to installation effects. Now each element has a target, and you can see immediately when a candidate sensor at one per cent accuracy cannot fit, no matter how good the electronics are. This allocation is a design decision and should be written down and justified. Without it, every component is chosen to be "as good as possible", which is expensive, slow and ultimately unjustifiable.
+
+Now mounting and installation, the heart of the module. Consider four physical effects that installation introduces.
+
+The first is loading. A sensor always draws something from the system it measures. A temperature sensor draws heat along its stem, so it reads a temperature between the fluid and the wall. A pressure sensor with a long impulse line reads a damped, delayed pressure. A voltmeter with finite input resistance draws current and changes the voltage it measures. An accelerometer's mass loads a light structure and changes its vibration. In every case, the measurement is changed by the act of measuring, and the only question is whether the change is acceptable. Ask, for every sensor: what does this device take from the system, and how much does that matter?
+
+The second is the dynamic path. Between the physical quantity and the sensing element there are mechanical, thermal or acoustic paths that filter the signal. A thermocouple in a heavy sheath has a response time of seconds. A pressure sensor behind a long narrow tube has a resonance and a lag. An accelerometer on a magnet mount has a lowered resonance. A surface temperature sensor has an air gap. In every case the installed sensor has a transfer function different from the one in the datasheet, and the only honest way to know it is to test the installed system, which is why we do step-response tests in the field.
+
+The third is interference. Cables pick up electric fields capacitively and magnetic fields inductively. The remedies are the familiar ones and they still need saying: twisted pairs for magnetic pickup, shielding grounded at one end for electric fields, separation from power cables, avoiding earth loops, and using current-loop transmission for long runs because a current loop is immune to series voltage drops and to induced voltages that affect both wires equally. The four to twenty milliampere loop deserves a moment of respect: it is a hundred-year-old standard that solves the long-distance problem elegantly, carries its own live-zero diagnostics because zero current means a broken wire, and interfaces to simple resistors. When you have a sensor a hundred metres from its instrument, think current loop first.
+
+The fourth is the environment. Dust, water, steam, vibration, corrosive atmospheres, biological growth and ultraviolet light all attack sensors. The ingress protection rating tells you about dust and water, but not about steam, which penetrates many seals by condensation and pressure cycling. It does not tell you about chemical attack on a diaphragm or a cable jacket. It does not tell you about the harmattan dust that blocks an optical window or a fan. In our region, practical experience matters more than the rating: sealing compounds, desiccant, sunshades, drainage loops in cables so water cannot run into an enclosure, and regular cleaning are part of the measurement system.
+
+Calibration intervals follow from the specification. If the long-term stability is zero point one per cent per year and your requirement is zero point five per cent, then calibration every two to three years is defensible, with the interval chosen so that drift cannot consume the whole budget. If the sensor is in a critical safety function, the interval is shorter and the test must be functional, not merely a zero check. And every calibration must be recorded with the standards used, their traceability, and the as-found and as-left readings, because as-found data is how you learn the real drift rate of your installed devices rather than the manufacturer's guess.
+
+Redundancy and diversity are the last tools. Redundancy means two sensors measuring the same thing. Diversity means two sensors using different physical principles. Diverse redundancy protects against a common cause, such as a design flaw in one sensor type, and it is the basis of safety instrumented systems, where two-out-of-three voting is standard. Even in research, installing a second sensor of a different type is one of the cheapest ways to find a systematic error, because agreement between two different principles is far more convincing than agreement between two identical devices.
+
+REAL-LIFE PRACTICAL: THE FLOW METER INSTALLED TOO CLOSE TO A BEND
+
+A water utility installed an electromagnetic flow meter to measure abstraction from a borehole. The readings were consistently about eight per cent low compared with the volume derived from tank filling tests. The meter had been installed one pipe diameter downstream of a ninety-degree bend, which produces a swirling, asymmetric velocity profile. Electromagnetic meters assume a fully developed, axisymmetric profile, and the manufacturer's requirement of five diameters upstream and three downstream had been ignored because the pipe run was short. The fix was a flow straightener and a relocation. The meter was accurate; the installation was not. The general principle: any flow meter that infers total flow from velocity at a point depends on the velocity profile, and the profile depends on the upstream geometry. Read the installation section of the manual, and treat it as part of the specification.
+
+HANDS-ON ACTIVITY: AN ERROR BUDGET FOR A REAL INSTALLATION
+
+Choose a measurement you can actually make: the temperature of a water tank, the current of a solar panel, the vibration of a pump. Write the requirement. Identify at least five contributors to the uncertainty: sensor accuracy, conditioning electronics, converter resolution, installation effect, and calibration uncertainty. Assign each a numerical contribution, combine them by root-sum-square, and compare the total with the requirement. If the total exceeds the requirement, identify the dominant term and propose a fix, then recalculate. Put the table in your logbook. This exercise is the core of professional instrument design, and doing it once will change how you read every datasheet.
+
+SELF-CHECK FOR MODULE EIGHT
+
+A four to twenty milliampere transmitter is used over a two-hundred-metre cable. Why is this preferable to a zero to five volt output, and what does a reading of zero milliamperes indicate? Answer: a current signal is unaffected by series resistance and by induced voltages that appear equally on both conductors, so it survives long cable runs and earth potential differences, whereas a voltage signal would be attenuated and corrupted; zero milliamperes indicates a broken wire or a failed transmitter, which is why the live zero begins at four milliamperes.
+====================================================================
+MODULE NINE: DIGITAL, SMART AND NETWORKED SENSORS
+====================================================================
+
+A generation ago, every sensor produced a voltage or a current, and every instrument had a rack of conditioning cards. Today, most sensors contain their own signal conditioning, their own converter and their own microprocessor, and they speak a digital protocol. This shift has changed the design problem, and it has changed what an instrumentation engineer must know.
+
+The advantages of digital output are substantial. The signal is immune to cable resistance and to induced voltages, because the information is in the bit pattern, not the amplitude. The sensor can carry its own calibration coefficients, so replacing a sensor does not require recalibration of the instrument. The sensor can report its own temperature and health, which allows compensation and predictive maintenance. The instrument gains resolution without any analogue design effort. And multiple sensors can share a bus, which reduces cabling.
+
+The disadvantages are equally real. Digital interfaces have timing constraints: a bus has a maximum length and a maximum capacitance, and beyond them, signals ring and data corrupt. Most simple buses are not isolated, so a ground potential difference between sensor and instrument can destroy a transceiver. Digital sensors introduce latency, both in conversion and in communication, and the latency may be variable, which matters for synchronised multichannel measurement. And a digital sensor is a small computer, which means it can have firmware defects, and its response can change between production batches.
+
+Let me set out the main interfaces by their physical situation, because that is how you should choose.
+
+For a single sensor on a short distance inside an instrument, inter-integrated circuit and serial peripheral interface are the common choices. Inter-integrated circuit uses two wires, clock and data, with addressing, and works over tens of centimetres. Serial peripheral interface uses four wires, is faster, has no addressing and needs one chip-select per device. Both are excellent within a board, both are unsuitable for cables that leave the enclosure, and neither is robust in an industrial environment without protection.
+
+For a sensor a hundred metres away in a plant, the four to twenty milliampere current loop remains the workhorse, and the HART protocol superimposes a small frequency-shift-keyed digital signal on the analogue current, giving configuration and diagnostics without losing the analogue signal. This is a very good engineering compromise, and it is why HART has survived for decades.
+
+For a network of sensors, RS-485 with Modbus is extremely common, because it is simple, robust, differential and can run a kilometre with a hundred and twenty ohm termination. It is slow by modern standards and has weak security, but it is reliable and universally supported. Controller area network dominates vehicles and mobile machinery, with excellent arbitration and error detection, and CANopen or J1939 on top. Ethernet and its industrial variants bring high bandwidth and internet protocol, at the cost of complexity and power.
+
+Below the protocol sits a compatibility idea worth knowing by name. TEDS, the transducer electronic data sheet, defined in the IEEE 1451 family of standards, stores in the sensor a small memory describing its identity, its calibration, its sensitivity and its date of last calibration. Plug the sensor into a compatible instrument, and the instrument reads the sheet and configures itself. This eliminates a whole class of errors in laboratories where dozens of sensors are swapped between channels, and it is the reason modern vibration analysers can be trusted after a hurried sensor change. When you specify a measurement system, ask whether the sensors carry their calibration with them; the answer tells you a great deal about the maturity of the supplier.
+
+Self-diagnostics deserve more attention than they usually get. A well-designed smart sensor can measure its own supply voltage, its internal temperature, the integrity of its sensing element, the plausibility of its reading and the drift of its reference, and can report a status word alongside each measurement. For a research instrument, this is a luxury. For a safety instrument, it is the difference between a device that fails safe and one that fails silent. Design your systems so that a sensor's absence is detected, not assumed to be a zero reading. And test the diagnostics: deliberately disconnect a sensor, short its input, and confirm the instrument reports a fault rather than a plausible number.
+
+Finally, sensor fusion, which we will meet again in EMI 917. When several sensors observe the same underlying state with different error characteristics, their readings can be combined to give a better estimate than any one alone. The classic example is a gyroscope, which is accurate over short times but drifts, combined with an accelerometer, which is noisy over short times but does not drift, and a magnetometer for heading. A fusion algorithm, usually a Kalman filter, produces an estimate that is better than any of the three. The essential requirement is that the sensors' errors be complementary, not identical. If all your sensors have the same bias, fusion cannot remove it, and the agreement between them is falsely comforting. This is why we value diverse measurement principles.
+
+REAL-LIFE PRACTICAL: THE BUS THAT WORKED ON THE BENCH
+
+A team built a monitoring system with eight digital temperature sensors on a single inter-integrated circuit bus, and it worked perfectly in the laboratory. In the plant, readings intermittently came back as maximum value or as zero. The cause was the cable capacitance: the bus had been extended with five metres of unshielded cable to reach the sensors inside an enclosure, and the pull-up resistors were the standard values intended for a board. The rise time of the bus exceeded the specification, and communication failed intermittently. The fix was to reduce the pull-up resistance, lower the bus speed, and split the bus into shorter segments with a buffer. The lesson is that a digital signal is still an analogue signal: it has rise times, reflections, capacitance and noise margins, and it needs to be engineered. This is the subject of EMI 926, Signal Integrity, and you should treat these two courses as partners.
+
+HANDS-ON ACTIVITY: INTERROGATE A SMART SENSOR
+
+Take any digital sensor you can access, ideally one with a documented register map, such as a temperature or pressure sensor on a microcontroller board. Read its identity register, its configuration register and its data register. Then change the configuration, for example the resolution or the conversion rate, and observe both the data and the conversion time in your code. Deliberately introduce a fault: disconnect one wire, then connect the data line to ground, and record what the sensor reports and how your code detects it. Finally, write ten lines of code that read the sensor and report a status: good, disconnected or implausible. This last step is what separates a student project from an instrument.
+
+SELF-CHECK FOR MODULE NINE
+
+Why can sensor fusion not correct a common systematic error shared by all the sensors? Answer: because fusion weights the sensors by their reliability and their errors, and if the same error appears in every sensor, the combined estimate inherits it with no contradiction to expose it; only a sensor with a different physical principle and a different error mechanism can reveal it.
+
+====================================================================
+MODULE TEN: CASE STUDY — A MONITORING PACKAGE FOR A SOLAR BOREHOLE
+
+Let us now do what engineers actually do. We will design a sensor system for a real and locally important application: monitoring a solar-powered borehole that supplies a rural community, to detect pump failure early, to measure water delivered, and to warn of water quality problems. This case brings together almost everything in the course.
+
+The requirement, written as a sentence with numbers. Measure pumped volume with an accuracy of three per cent, static and dynamic water level over zero to sixty metres with an accuracy of ten centimetres, discharge pressure from zero to ten bar with one per cent accuracy, turbidity from zero to one thousand nephelometric units with five per cent accuracy, pump current from zero to twenty amperes with two per cent accuracy, and panel irradiance as a reference, all recorded every ten minutes, powered from the solar system itself, with a five-year service interval and operation from five to fifty degrees Celsius.
+
+Now the sensor choices, with reasons and rejections.
+
+For flow, three candidates. A turbine meter is cheap and accurate but has a bearing that wears, and in a borehole with fine sand it will wear quickly; rejected for life. An electromagnetic meter is accurate, unobstructed and handles sand, but costs more and needs a conductive fluid, which water is; accepted, with a battery-powered variant that samples intermittently. An ultrasonic clamp-on meter is non-intrusive and attractive for retrofit, but coupling on a buried pipe and in a hot pump house is delicate, and readings degrade with air bubbles; rejected as the primary but noted as a possible verification instrument, which is a good practice: keep a different-technology instrument for periodic checks.
+
+For level, candidates. A submersible pressure transmitter measures hydrostatic head with excellent accuracy and no moving parts; accepted, suspended on a vented cable with the vent connected to atmosphere and a desiccant tube, because a blocked vent produces a slowly growing error that is easy to miss. A float switch was rejected for measurement but retained as an independent high-level safety interlock, which is exactly the right use of a cheap, reliable discrete device. An ultrasonic level sensor was rejected because of condensation and foam.
+
+For pressure, a piezoresistive transmitter with stainless diaphragm and temperature compensation, four to twenty milliampere output, mounted on a short impulse line with a small isolation valve and a bleed, which allows zero checking without dismantling.
+
+For turbidity, an optical sensor measuring scattered light at ninety degrees. This is a fine example of a sensor whose calibration depends on the particles: turbidity is not a physical quantity but a convention defined by a reference suspension, so the instrument must be calibrated with a standard formazin suspension, and readings from different sensors are not necessarily comparable. This is a point worth dwelling on: some measurements are defined operationally, and the procedure is part of the definition.
+
+For pump current, a Hall effect current sensor or a current transformer with a burden resistor. Since the pump is alternating current, a current transformer is simple and robust and needs no supply; a Hall sensor gives direct current too, so it can measure the direct current from the panels as well. We choose the Hall sensor for versatility, and accept its temperature drift by compensating with the enclosure temperature sensor we already have.
+
+For irradiance, a calibrated photodiode with a diffuser, or a small reference solar cell. Its purpose is diagnostic: comparing pump output with available sunlight distinguishes a failing pump from a cloudy day. This is an example of a sensor added not to measure the primary quantity but to make the primary measurement interpretable, which is a hallmark of good system design.
+
+Now the error budget for flow, which is the most demanding requirement. The meter contributes one per cent. Installation, meaning the upstream straight length and profile, contributes one per cent if installed correctly. The converter and the sampling contribute zero point three per cent. Calibration uncertainty of the reference used to verify contributes zero point five per cent. Combined by root-sum-square, about one point six per cent, comfortably inside the three per cent requirement. Note that the requirement could not have been met if the installation error had been three per cent, which is why the straight-length requirement is written into the installation specification and checked on site.
+
+Now the electrical and environmental design. All sensors are powered from a battery charged by the panels, so the quiescent current matters: the system wakes every ten minutes, powers the sensors, takes a burst of readings, averages them and sleeps. The average current is a few milliamperes, which is comfortable. The enclosure is rated for dust and water jets, mounted in shade, with a sunshade and a drainage loop in every cable entry. Surge protection is fitted on the current and pressure lines, because a pump house attracts lightning, and a single induced surge can destroy every sensor at once. The cable screens are grounded at the enclosure only.
+
+Calibration and maintenance plan. Flow is verified annually against a volumetric check, filling a known tank. Level is checked by lowering a tape measure, which is the reference method for water level and requires no electronics. Pressure is checked with a deadweight tester or a comparison gauge every two years. Turbidity is calibrated with a standard suspension every six months at first, and the drift determines the interval thereafter. Every sensor carries its last calibration date in the logger's memory, and the logger reports "calibration due" rather than silently drifting.
+
+Verification, before deployment. Each sensor is checked against a reference in the workshop; the whole system is run for a week on a test rig with a pump; the logger's clock is checked against a reference and its drift measured; and the data path is tested by intentionally interrupting the network to confirm that data are buffered and not lost. On site, a commissioning record is made with photographs of every installation.
+
+Finally, what could go wrong, and how we would know. The vent tube on the level sensor could block, producing a slowly growing error, detected by comparing the level reading with the flow-derived volume balance. The turbidity sensor window could foul, detected by a slow decline in reading with no corresponding change elsewhere and by a cleaning schedule. The flow meter could be installed downstream of a bend during a repair, detected by a change in the ratio of flow to pump current. This kind of failure-mode reasoning, written down in advance, is the difference between a monitoring system that is trusted and one that is ignored after the first false alarm.
+
+REAL-LIFE PRACTICAL: THE CALIBRATION THAT WENT MISSING
+
+Two years after commissioning, the community reported that the system said the tank was full while the tap ran dry. The level sensor was working correctly; its vent tube had been disconnected during a repair and the enclosure's desiccant had been saturated for a year, so the internal reference had drifted, and the reading had slowly risen relative to truth, unnoticed because nobody compared it with the tank. The fix was trivial, a new desiccant and a reconnection, but the deeper fix was procedural: the annual volumetric verification would have caught it in the first year. Instruments do not fail dramatically; they drift, and drift is only visible against an independent check.
+
+HANDS-ON ACTIVITY: WRITE THE SENSOR SELECTION REPORT
+
+Using the case study as a model, write a four-page sensor selection report for a measurement problem from your own research or environment: an irrigation scheme, a generator set, a cold store, a water treatment works, a laboratory rig. Include the requirement sentence, a candidate table with pass, marginal or fail against each specification, an error budget, an installation specification, a calibration plan and a failure-mode table. Bring it to the next session and defend it. This report is exactly the document that a design review panel will ask for, and writing it now will save you months later.
+
+SELF-CHECK FOR MODULE TEN
+
+Why does a turbidity measurement require a standard suspension for calibration rather than a physical constant? Answer: because turbidity is an operationally defined quantity: it describes the light-scattering effect of suspended particles relative to a specified reference suspension under specified optical geometry, so the calibration standard and the measurement geometry are part of the definition, and different instruments are comparable only when both are matched.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us gather the course together. We began with the menu of transduction principles and the model of a sensor as a two-port filter, and we built the vocabulary of specification, insisting throughout on the distinction between resolution, accuracy and stability. We studied resistive sensors and the Wheatstone bridge, learning that the bridge's greatest gift is rejection of common effects, and we applied it to strain, to platinum resistance thermometry with three and four wires, and to thermistors. We studied capacitive, inductive, eddy current and magnetic sensing, and saw the recurring theme that arranging a comparison is more powerful than making a single measurement. We studied piezoelectric and pyroelectric devices, with the charge amplifier that makes cable capacitance irrelevant and the resonance that makes mounting part of the sensor. We sorted the temperature and flow families, learning that a thermocouple measures a difference and a flow meter measures a fluid property as much as a velocity. We studied optical sensing, from the photodiode to the fibre Bragg grating, and saw how optical methods escape electrical interference. We studied chemical and biosensors, where drift, cross-sensitivity and finite life are normal. We learnt to select, mount, install, budget errors for and recalibrate sensors, and finally we studied digital and smart sensors and worked a complete system case.
+
+If you remember one sentence from this course, make it this: the sensor is the only part of the chain that touches the physical world, so its imperfections cannot be corrected downstream, only budgeted for, compensated for, or designed out.
+
+For the examination, expect three question types. Descriptive questions: explain the principle and limitations of a named sensor family, such as piezoelectric accelerometers or thermocouples. Numerical questions: compute a bridge output, an RTD lead error, a column height from a pressure reading, a thermocouple cold junction correction, an error budget combination. Design questions: given a measurement situation, select sensors with justifications and rejections, specify installation, and state calibration and verification. In design answers, structure wins marks: requirement sentence, candidates, error budget, installation, calibration, failure modes.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Accuracy: closeness of the indicated value to the true value.
+
+Active sensor: a sensor requiring an external energy source, such as excitation, to produce an output.
+
+Bridge (Wheatstone): a four-arm resistive network whose output is zero when balanced, used to measure small resistance changes and to reject common effects.
+
+Calibration: comparison of an instrument's indication with a reference of known value, with adjustment and recording.
+
+Charge amplifier: an operational amplifier circuit converting sensor charge to a voltage independent of cable capacitance.
+
+Cold junction compensation: correction for the temperature of a thermocouple's reference junctions at the instrument terminals.
+
+Common-mode rejection: the ability of a measurement circuit to ignore a signal present equally on both inputs.
+
+Cross-sensitivity: unwanted response of a sensor to a quantity other than its target.
+
+Drift: slow change of a sensor's output or sensitivity with time, independent of the measurand.
+
+Eddy current sensor: a non-contact proximity sensor detecting changes in coil impedance caused by a conductive target.
+
+Error budget: an allocation of permitted uncertainty among the elements of a measurement system.
+
+Gauge factor: the fractional change in resistance per unit strain in a strain gauge.
+
+Hysteresis: the difference in output between increasing and decreasing approaches to the same input.
+
+Ingress protection: a rating of resistance to dust and water entry.
+
+LVDT: linear variable differential transformer, a contactless displacement sensor with a null at centre.
+
+Loading effect: the change in a measured quantity caused by the measuring device drawing energy from the system.
+
+Null: the condition of zero output at balance, as in a bridge or LVDT.
+
+Offset: the output of a sensor at zero input.
+
+Pellistor: a catalytic bead sensor for combustible gas.
+
+Piezoelectric effect: generation of charge by mechanical stress, and the reciprocal dimensional change under voltage.
+
+Pyroelectric effect: generation of charge by a change in temperature.
+
+Repeatability: closeness of agreement of repeated measurements under identical conditions.
+
+Resolution: the smallest change an instrument can distinguish.
+
+RTD: resistance temperature detector, typically platinum, used for accurate temperature measurement.
+
+Seebeck effect: generation of a voltage in a circuit of dissimilar metals with junctions at different temperatures.
+
+Sensitivity: the change in output per unit change in input.
+
+Sensor: a device converting a physical quantity into a measurable signal.
+
+Span: the specified range of a sensor, from minimum to maximum.
+
+Stability: the constancy of a sensor's characteristics over time.
+
+Strain gauge: a resistive element bonded to a structure, changing resistance when strained.
+
+Thermistor: a semiconductor temperature sensor with a large, non-linear resistance change.
+
+Thermocouple: a temperature sensor using the Seebeck effect, measuring a temperature difference.
+
+Transducer: a device converting one form of energy into another; used interchangeably with sensor in practice.
+
+Transimpedance amplifier: a current-to-voltage converter used with photodiodes and other current sources.
+
+Turbidity: an operationally defined measure of light scattering by suspended particles.
+
+Two-wire, three-wire, four-wire connection: resistance measurement arrangements differing in how lead resistance is cancelled.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish accuracy, precision and resolution, with an example of an instrument that has one but not the others.
+
+Model answer. Accuracy is closeness to truth, precision is closeness of repeated readings to each other, and resolution is the smallest discernible change. A digital thermometer with excellent resolution of zero point zero one degree that reads two degrees high is precise and high-resolution but inaccurate. A clock five minutes fast is precise but not accurate.
+
+Question two. A quarter-bridge strain gauge with a gauge factor of two point one, one hundred and twenty ohms nominal, excitation five volts, measures a strain of eight hundred microstrain. Compute the output, and the error if one ohm of lead resistance is included in the gauge arm.
+
+Model answer. The fractional resistance change is two point one times eight hundred microstrain, which is one thousand six hundred and eighty microstrain, or zero point one six eight per cent, giving a resistance change of zero point two ohms. Quarter-bridge output is one quarter of zero point one six eight per cent of five volts, which is two point one millivolts. One ohm of lead is a fractional change of one in one hundred and twenty, zero point eight three per cent, which is five times the signal, so the measurement is destroyed; hence three-wire or four-wire connection.
+
+Question three. Why must a four-wire connection be used for a Pt100 sensor over a long cable run?
+
+Model answer. A Pt100 has a sensitivity of about zero point three nine ohms per degree and a nominal resistance of one hundred ohms, so a lead resistance of a few tenths of an ohm produces an error of about a degree, and the lead resistance changes with cable temperature. A four-wire connection drives current through one pair and senses voltage across the other with a high impedance input, so no current flows in the sensing leads and their resistance is irrelevant.
+
+Question four. Explain why a piezoelectric accelerometer cannot measure a constant acceleration, and what to use instead.
+
+Model answer. The charge produced by a constant stress leaks away through the element and amplifier resistances with a time constant of seconds, so a steady input decays to zero output. A constant acceleration is better measured by a device with a direct-current response, such as a servo accelerometer, a micro-machined capacitive accelerometer with direct-current response, or an inclinometer for the gravity component.
+
+Question five. A type K thermocouple reads three hundred degrees with the instrument terminals at thirty-five degrees. How is the reading corrected, and why is ordinary copper extension wire unacceptable?
+
+Model answer. The thermocouple output corresponds to the difference between the measuring junction and the terminals, so the instrument adds the terminal temperature, thirty-five degrees, to obtain three hundred and thirty-five degrees as the junction temperature, assuming the instrument's own reference is compensated to zero. Copper extension wire creates new dissimilar-metal junctions at the transition, and unless those junctions are at the same temperature, a spurious voltage is added.
+
+Question six. Why is a magnet-mounted accelerometer unreliable for high-frequency vibration measurement?
+
+Model answer. The compliant magnetic mount lowers the mounted resonance substantially, often from thirty kilohertz to a few kilohertz, so high-frequency content is amplified or phase-shifted by the mount rather than measured, and the mount can also rock, introducing additional resonances.
+
+Question seven. Describe how an electromagnetic flow meter works and state two conditions for its correct use.
+
+Model answer. A magnetic field is applied across a conductive fluid in a pipe, and the induced voltage between electrodes is proportional to velocity, by Faraday's law. The fluid must be sufficiently conductive and must fill the pipe, and the installation must provide adequate straight pipe upstream and downstream so that the velocity profile is fully developed and axisymmetric.
+
+Question eight. Why does a capacitive humidity sensor drift, and how should an instrument account for it?
+
+Model answer. The polymer absorbs water and contaminants, changing its permittivity and its response, and the drift is typically one per cent per year, with greater drift in the presence of solvents or condensation. The instrument should store the last calibration date and coefficient, warn when recalibration is due, and be recalibrated against a standard salt solution or a reference hygrometer at a defined interval.
+
+Question nine. Why is a live zero of four milliamperes used in process instrumentation?
+
+Model answer. Starting the signal at four milliamperes leaves a margin below the live range, so that a broken wire or a dead transmitter, which produces zero current, is distinguishable from a genuine zero reading; it also allows the transmitter to be powered from the loop.
+
+Question ten. A design review asks why a pH electrode needs a very high input impedance amplifier. Explain, and state the consequence of ignoring this.
+
+Model answer. A glass pH electrode has an internal resistance of tens to hundreds of megohms, so any input bias current or finite input resistance causes a voltage error by forming a divider, and any leakage path introduces drift; the amplifier must therefore have an input impedance orders of magnitude higher, with guarding and a short, well-insulated cable. Ignoring it produces unstable readings that drift when the cable moves or the connector is touched.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Measurement requirement, with units, range and tolerance.
+Sensor selected, with model, serial number and datasheet revision.
+Alternatives considered and reason for rejection.
+Mounting and installation description, with a sketch and photographs.
+Cable type, route, screening and grounding.
+Excitation and signal conditioning details.
+Ambient conditions at the time of measurement.
+Reference instrument used for verification, and its calibration status.
+Calibration data: as-found and as-left readings, with the standards used.
+Error budget table with each contribution and the combined value.
+Observed anomalies, with the action taken.
+One paragraph: what would cause this sensor to drift, and how would I detect it?
+Signature and witness.
+
+End of EMI 903.

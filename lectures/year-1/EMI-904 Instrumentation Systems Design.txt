@@ -1,0 +1,538 @@
+EMI 904 — INSTRUMENTATION SYSTEMS DESIGN
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Instrumentation Systems Design. This is the course where the pieces become a system. In EMI 901 we learnt what processing does to a signal, in EMI 902 how to compute it, and in EMI 903 where the signal comes from. Now we ask the question that a paying customer asks: will the whole thing work, everywhere it must, for as long as it must, and can you prove it?
+
+Let me tell you the difference between an engineer and a designer with a story. An engineer can build a circuit that works on a bench with a laboratory power supply, at twenty-five degrees, with a short cable, while being watched by the person who built it. A designer can build a circuit that works in a factory at forty-five degrees with a switching power supply, a thirty-metre cable, an operator wearing gloves, an electric motor starting nearby, and no one available to reset it when it locks up. This course is about the second kind of work. It is less glamorous than inventing algorithms and far more valuable.
+
+I want to name the central idea of the course at the outset, because everything else hangs from it. Instrumentation design is the management of margins. Every decision you make either consumes margin or creates it. You choose a sensor with more accuracy than you need, and you have created margin. You mount it badly, and you have consumed margin. You add a filter to remove interference, and you have created margin in one place while consuming it in another, because the filter has a delay and a settling time. A design review is, at bottom, a negotiation about margins: where do we have too much, where are we living dangerously, and what will happen on the worst day?
+
+A second idea, almost as important. An instrument is a system, not a circuit. The sensor, the cable, the connector, the amplifier, the converter, the processor, the firmware, the enclosure, the display, the operator, the calibration procedure and the maintenance schedule all contribute to whether the reported number is right. Designers who think only about the circuit produce instruments that fail for reasons that have nothing to do with the circuit: a connector that corrodes, a firmware bug that appears after a power dip, a calibration procedure that no one follows. In this course we will insist on seeing the whole system, including the human parts.
+
+How to use the lectures. Ten modules. The first establishes the design process and the discipline of requirements. The second builds architecture and error budgets. The third and fourth tackle noise and the analogue front end, which is where most accuracy is won or lost. The fifth covers references, supplies and isolation. The sixth covers data conversion and the printed circuit board. The seventh covers packaging and the environment. The eighth covers reliability, testability and cost. The ninth covers verification, validation, standards and documentation. The tenth is a full case study of a multi-channel data logger from requirement to production test. Each module has a practical, and I expect you to do them, because design is learnt by designing.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims of the course are to give you a disciplined method for turning a measurement need into a specified, architected, verified instrument; to develop your quantitative judgement about noise, error budgets and margins; to make you fluent in the practical electronics of instrumentation, including instrumentation amplifiers, references, isolation and converter interfacing; to teach you the packaging, environmental and reliability considerations that decide field survival; and to prepare you to write the design documentation and test evidence that a client, a regulator or an examiner will require.
+
+By the end of the course you should be able to write a verifiable requirements specification for an instrument; derive a block architecture and allocate an error budget across it; calculate the noise performance of a signal chain from component data and compare it with a requirement; design an analogue front end with appropriate common-mode rejection, protection, filtering and guarding; select and lay out a data conversion subsystem including grounding and mixed-signal partitioning; specify an enclosure, connector and cable strategy appropriate to the environment; perform a failure modes and effects analysis and design for testability and maintainability; plan a verification and validation programme including type testing against relevant standards; and produce a complete design dossier with traceability from requirement to test evidence.
+
+====================================================================
+MODULE ONE: THE DESIGN PROCESS AND THE DISCIPLINE OF REQUIREMENTS
+====================================================================
+
+Everything begins with a requirement. A requirement is a statement of what the instrument must do, expressed in terms that can be tested. If you cannot devise a test for a statement, it is not a requirement; it is a wish, an aspiration, or a marketing phrase.
+
+Compare these two statements. The first: "the instrument should measure temperature accurately and reliably in the plant." The second: "the instrument shall measure water temperature from five to ninety-five degrees Celsius with an expanded uncertainty not exceeding zero point two kelvin, at a confidence of ninety-five per cent, at ambient temperatures from zero to fifty degrees, with no maintenance intervention for twelve months, and shall be verifiable against a calibrated reference at installation and annually thereafter." The first statement will generate endless argument. The second generates a design, a test plan and a price.
+
+Good requirements have a recognisable anatomy. They name the quantity and its unit. They give the range. They give the uncertainty, with a confidence level and a coverage statement, since an uncertainty without a confidence is meaningless. They state the environmental conditions under which that uncertainty holds. They state the time period, because accuracy today and accuracy next year are different requirements. They state the interfaces: power, output, communication. They state physical constraints: size, mass, ingress protection, mounting. And they state the lifecycle requirements: calibration interval, service life, maintainability, and sometimes a cost of ownership.
+
+There are also requirements that are not about accuracy at all, and they are often the ones that decide whether the product succeeds. Time to first reading. Time to recover from a power interruption. Behaviour when a sensor is disconnected. Whether the reading is latched or live. Whether the instrument logs data locally or streams it. Whether the operator can read it in sunlight, with wet hands, wearing glasses, through a dirty window. Whether it alarms audibly in a noisy room. These are human interface requirements, and they are as binding as any electrical specification.
+
+The design process itself is best described by the V model, and although the name sounds like management jargon, the idea behind it is rigorous and worth internalising. On the left side of the V, you decompose: requirements, then system architecture, then subsystem specifications, then detailed design, then implementation down at the bottom of the V. On the right side, you integrate and verify, climbing back up: unit tests, subsystem integration tests, system verification, and finally validation against the original requirements. The crucial feature of the V is that each level on the left has a matching level on the right. The test plan for a subsystem is written at the same time as its specification, not at the end. If you write the test before you build, you discover ambiguities in the requirement while it is still cheap to fix them.
+
+Design reviews are the quality gate in this process. A preliminary design review asks: is the architecture right, are the requirements complete, is the error budget feasible? A critical design review asks: are the detailed designs correct, have the components been derated, has the worst case been analysed, is the test plan adequate? A production readiness review asks: can we build this repeatably, is the test equipment ready, is the documentation complete? In a PhD context you will not have a panel of twelve engineers, but you should still hold a review with two or three colleagues and a supervisor, and you should write down the questions asked and the answers given. That record is evidence of engineering discipline and will strengthen your thesis considerably.
+
+Traceability is the thread that runs through the whole process. Every requirement has an identifier. Every design element cites the requirement it satisfies. Every test cites the requirement it verifies. At the end, you can produce a matrix with requirements down one side and tests across the other, and any requirement without a test is a gap you can see. Any test without a requirement is effort you may not need. In regulated industries this matrix is mandatory; in research it is simply good practice, and it is the fastest way to make sure your dissertation's claims are actually supported.
+
+Finally, a word about change control. Requirements will change. A sensor will become unavailable, a client will ask for another channel, a standard will be revised. The failure mode is silent change: someone alters the design to solve a local problem, and no one updates the requirement or the test. Six months later the instrument no longer meets its original specification and nobody knows when it stopped. Keep a change log, however informal. Date, what changed, why, who approved, and what test was repeated. In a thesis, this log is also a useful record of your own decisions and their justifications.
+
+REAL-LIFE PRACTICAL: THE TWO INSTRUMENTS THAT BOTH MET THE SPECIFICATION
+
+A water utility tendered for level loggers. Two suppliers both quoted an accuracy of zero point five per cent of span. On test, supplier A met the specification in the laboratory but failed in the field, because its stated accuracy held only between fifteen and thirty degrees, and the manholes reached forty-five. Supplier B was slower to read, used more power, and was more expensive, but its accuracy held across the full temperature range and it recovered correctly from power interruptions. Supplier B won on the strength of the requirement document, which had specified environmental conditions and power behaviour. The lesson is not subtle: the quality of the instrument you receive is determined by the quality of the requirement you write. A vague specification buys you the cheapest device that can be argued to comply.
+
+HANDS-ON ACTIVITY: WRITE A SPECIFICATION AND TEST IT
+
+Take a measurement you need in your research. Write a one-page requirement specification with at least twelve numbered, testable requirements covering quantity, range, uncertainty with confidence, environment, power, interface, physical constraints, calibration interval and human factors. Then, for each requirement, write the test that would verify it: the reference instrument, the procedure, the acceptance criterion, and the record to be kept. Where you cannot write a test, rewrite the requirement until you can. Bring the document to a colleague and ask them to attack it. The questions they raise are the design work you have not yet done.
+
+SELF-CHECK FOR MODULE ONE
+
+Why must an uncertainty statement include a confidence level and a coverage factor? Answer: because an uncertainty is a statement about a distribution of possible values, and without a confidence level it is not possible to compare it with a tolerance or with another instrument's uncertainty; a coverage factor of two corresponds approximately to ninety-five per cent confidence for a normal distribution, which is the common convention.
+
+====================================================================
+MODULE TWO: ARCHITECTURE AND THE ERROR BUDGET
+====================================================================
+
+Once you have requirements, you design an architecture. Architecture is the decomposition of the instrument into blocks and the definition of the interfaces between them. Good architecture makes each block independently testable and confines the consequences of error. Bad architecture spreads a problem across the whole system, so that nothing can be fixed without disturbing everything else.
+
+The standard instrumentation architecture is a chain, and you should be able to draw it from memory: transducer, protection, conditioning and gain, filtering, conversion, processing, and output, with power, references, timing and communications as supporting services. Around the chain sit the enclosure, the connectors, and the human interface. The chain is not merely a drawing; each block has an input range, an output range, an impedance, a bandwidth and an error contribution, and the architecture is complete only when all of these are specified.
+
+A powerful architectural principle is to divide the chain into a part that must be accurate and a part that must merely be clean. The accurate part is the front end: the amplifier, the reference and the converter. The clean part is the digital and communications section. These two have opposite requirements. The accurate part wants quiet, linear, low-drift circuitry with a stable supply. The clean part wants speed, and generates switching noise. Keeping them apart, physically and electrically, is the essence of mixed-signal design, and we will return to it in Module Six.
+
+Another principle is to convert to a robust signal as early as possible. A thermocouple's microvolt signal should be amplified and digitised at the sensor, not carried on a long cable. A bridge's balance should be converted to a current loop at the transmitter. A photodiode's current should become a voltage within centimetres. Every centimetre of cable before conversion is an opportunity for interference to enter, and the cost of moving the electronics closer is almost always less than the cost of the interference it prevents.
+
+Now the error budget, which is the analytical heart of architecture. The idea is to allocate the total permitted uncertainty among the contributors, so that each element has a target it must meet. Without allocation, every element is designed as well as possible, which means expensively and slowly, and the total may still exceed the requirement because one contributor dominates and was never identified.
+
+The allocation usually starts from the measurement uncertainty requirement and reserves some margin for the unknown. Suppose the requirement is one per cent of reading. Prudent practice allocates perhaps seventy per cent of that to the design, keeping thirty per cent for effects not yet identified, for ageing, and for the uncertainty of the calibration reference. So the design target is zero point seven per cent. Then distribute: sensor zero point three, analogue front end zero point two five, converter zero point one five, processing and rounding zero point one, installation zero point three five, calibration reference zero point three. Note that these allocations need not be equal, and should not be: they should reflect what is achievable at reasonable cost.
+
+When combining contributions, you must choose between worst case and root-sum-square. Worst-case addition assumes every error is simultaneously at its extreme in the same direction. It is conservative, sometimes absurdly so, and it is appropriate when the errors are systematic and correlated, or when safety demands a guaranteed bound. Root-sum-square addition assumes the errors are independent and approximately normally distributed, and it gives a much smaller total, equal to the square root of the sum of the squares. It is appropriate for independent random effects, and it is the usual engineering practice for combining independent uncertainty contributions. The professional approach is to do both: report the root-sum-square value as the realistic estimate and check the worst case against the absolute limit.
+
+Let me put numbers on the difference, because students are often surprised. Suppose five independent contributions each of one per cent. Worst case gives five per cent, which would fail a two per cent requirement. Root-sum-square gives the square root of five, which is two point two four per cent, still marginal. Now suppose you improve the largest single contribution from one per cent to zero point five: the root-sum-square becomes the square root of four times one plus zero point two five, which is two point zero six. This shows the value of attacking the dominant term, and it also shows that reducing many small terms is inefficient compared with attacking one large one.
+
+That is the most important practical lesson of error budgets: find the dominant term and attack it. Engineers who distribute effort evenly across a system spend money without improving accuracy. A Pareto chart of contributions tells you where to work. In most instrumentation designs, the dominant terms are the sensor, the installation, and the temperature behaviour of the reference, in that order. It is rarely the converter.
+
+A related idea is margin against the extreme case. Do not design the amplifier so that its maximum output just reaches the converter's full scale; leave twenty or thirty per cent headroom, and provide protection against the occasional larger signal. Do not design the power supply so that it exactly meets the average current; allow for inrush, for the display backlight, and for the radio transmitter. Do not design the enclosure so that the internal temperature is exactly at the component limit; calculate the rise and add margin. Margins are cheap at the design stage and expensive in the field.
+
+REAL-LIFE PRACTICAL: THE LOGGER THAT WAS ONE PER CENT SHORT
+
+A team designed a sixteen-channel strain logger. Each channel met its individual specification of zero point two per cent. In system tests, the reported strain differed from the reference by two per cent. The error budget had never been written down. When it was, the cause appeared immediately: the channels shared a single voltage reference, and that reference's temperature coefficient had been counted once, not sixteen times, in the assumption that it was a common error which would cancel in a comparison. It does cancel in a ratio measurement, but the team was reporting absolute strain, so the reference error appeared in every channel identically. They had a systematic error of one point two per cent, invisible in every individual channel test because the reference was the same for the reference instrument too. The fix was a better reference, and the lesson was that common errors are the hardest to detect, because they hide behind agreement.
+
+HANDS-ON ACTIVITY: BUILD AN ERROR BUDGET SPREADSHEET
+
+Create a spreadsheet with columns for contributor, type (systematic or random), value, distribution, and combined effect. Enter at least eight contributors for a measurement you know: sensor accuracy, sensor temperature coefficient times expected range, amplifier offset drift, amplifier gain error, reference drift, converter resolution, converter non-linearity, installation effect, calibration uncertainty. Compute both the worst-case sum and the root-sum-square. Then produce a Pareto chart of contributions sorted from largest to smallest. Write in your logbook which single change would most improve the total, and what it would cost. Bring the spreadsheet to your next supervision meeting.
+
+SELF-CHECK FOR MODULE TWO
+
+Five contributions of zero point four, zero point three, zero point three, zero point two and zero point one per cent. Compute the worst-case and root-sum-square totals, and state which you would report and why. Answer: worst case is one point three per cent; root-sum-square is the square root of zero point one six plus zero point zero nine plus zero point zero nine plus zero point zero four plus zero point zero one, which is the square root of zero point three nine, about zero point six two per cent. Report the root-sum-square value as the realistic uncertainty and the worst case as a bound, stating the assumption of independence.
+
+====================================================================
+MODULE THREE: NOISE IN INSTRUMENTATION
+====================================================================
+
+Noise sets the floor of what you can measure. You can calibrate out an offset and you can correct a gain error, but you cannot subtract noise you cannot predict. This module is therefore about knowing the floor before you build.
+
+Noise in instrumentation comes from a small number of physical sources, and each has a characteristic signature. Learn the signatures and you can often diagnose a noise problem from a spectrum alone.
+
+Thermal noise, also called Johnson noise, arises from the random motion of charge carriers in any resistance. It is unavoidable and universal. Its power spectral density is four times Boltzmann's constant times temperature times resistance, which means the root-mean-square noise voltage in a bandwidth B is the square root of four k T R B. Put in practical numbers: a ten-kilo-ohm resistor at room temperature produces about twelve point seven nanovolts per root hertz, so in a ten-kilohertz bandwidth it produces about one point two seven microvolts. This is why high-impedance sensors and high-value resistors are noisy, and why the first design rule of low-noise front ends is to keep resistances as low as the source allows. Thermal noise is white, meaning its density is constant with frequency, so on a spectrum it appears as a flat floor.
+
+Shot noise arises wherever charge crosses a potential barrier as discrete particles. Its density is proportional to the current, specifically twice the electronic charge times the current. It is white, and it dominates in photodiodes at low light, in vacuum devices, and in any sensor whose signal is a small current. It is the reason a photodiode amplifier's noise performance changes with the photocurrent.
+
+Flicker noise, or one-over-f noise, has a density that rises as frequency falls. It is ubiquitous: it appears in resistors, in transistors, in electrodes and in almost every physical process. Its practical consequences are enormous in instrumentation because we often measure slowly, in the very region where flicker noise is largest. One-over-f noise is the reason direct-current precision drifts, and it is the reason we use modulation: by chopping or alternating the signal at a frequency above the flicker corner, we move the measurement to a region where the noise is white, and then demodulate. Chopper-stabilised and auto-zeroing amplifiers do exactly this internally, which is why they achieve microvolt offsets.
+
+Burst noise, or popcorn noise, appears as random steps rather than a continuous hiss. It comes from defects in semiconductor junctions and from imperfect contacts. It cannot be averaged away, because it is not random in the useful sense; it is a sequence of discrete jumps. When you see a signal that steps between two levels and stays there, suspect a bad connection or a defective device, not fundamental noise.
+
+Interference is not noise, and the distinction is worth making firmly. Noise is generated inside the measurement system and is fundamentally random. Interference is an external signal coupled in from outside, and it is often periodic, which means it can be removed by filtering, by averaging synchronised to it, or by better shielding. Mains hum at fifty hertz and its harmonics is interference. Switching spikes from a motor drive are interference. Radio frequency pickup from a transmitter is interference. A noise floor is something you live with; interference is something you defeat.
+
+Now let us talk about the amplifier, because the amplifier's noise is usually what limits a well-designed front end. An operational amplifier's input noise is specified as a voltage noise density in nanovolts per root hertz, and a current noise density in picoamperes per root hertz. The voltage noise appears in series with the input, so its effect is independent of source resistance. The current noise flows in the source and feedback resistances, so its effect grows with resistance. This gives the fundamental design trade-off. For a low source resistance, voltage noise dominates and you choose a low voltage-noise amplifier. For a high source resistance, current noise dominates and you choose a low current-noise amplifier, usually a field-effect or complementary metal-oxide-semiconductor input device. There is always an optimum source resistance at which total noise is minimised, and it is different for every amplifier.
+
+The noise of the whole chain adds in quadrature, because the sources are independent: the total input-referred noise is the square root of the sum of the squares of the contributions, each referred to the input. The dominant contribution is the one that is largest, and the rule of thumb is that any contribution less than about one third of the largest can be ignored. This is how you simplify a noise analysis to what matters.
+
+Signal-to-noise ratio, in decibels, is twenty times the logarithm to base ten of the ratio of signal root-mean-square to noise root-mean-square. A measurement with a signal-to-noise ratio of sixty decibels can resolve about one part in a thousand in a single reading, and better with averaging. But remember the square-root law from EMI 901: averaging N independent samples improves the signal-to-noise ratio by the square root of N, which is why a signal-to-noise ratio of twenty decibels can become sixty decibels with ten thousand averages, given time.
+
+Grounding and shielding belong in this module because they determine whether interference reaches your amplifier at all. The principles are few and often misunderstood.
+
+Grounding. Current must return to its source, and any impedance in the return path develops a voltage that appears as an error. Therefore, separate the currents: high-current return paths, such as relay drivers and switching supplies, must not share a conductor with low-level signal returns. Use a single-point ground for low-frequency precision circuits, so that no circulating currents exist in signal returns. For high-frequency circuits, use a ground plane, because at high frequency the inductance of a single wire is too large and current follows the path of least impedance, which is a broad plane. Star grounds and ground planes appear contradictory because they serve different frequency regimes; good mixed-signal layout uses a plane with careful partitioning and a single connection point between analogue and digital regions.
+
+Shielding. An electric field couples capacitively into a conductor; a magnetic field couples inductively into a loop. Electrostatic shielding surrounds the sensitive conductor with a grounded conductor, which intercepts the field. The shield must be grounded, and at low frequency it should be grounded at one end only to avoid circulating currents in the shield that create magnetic pickup. At radio frequencies, grounding at both ends is preferable because it forms a transmission line structure that shunts the interference. The choice depends on frequency, and this is the sort of detail that separates a working design from a frustrating one.
+
+Guarding. When you must measure an extremely small current, such as from a photodiode or a pH electrode, leakage currents on the circuit board become significant. Guarding surrounds the sensitive node with a conductor driven to the same potential, so that no leakage current can flow from the node because there is no voltage difference. This technique can improve leakage performance by orders of magnitude and is standard in electrometer design.
+
+Twisted pairs. Magnetic interference induces a voltage proportional to the area of the loop it encloses. Twisting two conductors together makes many small loops of alternating orientation, so the induced voltages cancel. This is why twisted pairs are standard for low-level signals and for communication cables, and why a twisted pair is dramatically better than two parallel wires.
+
+REAL-LIFE PRACTICAL: THE SPECTRUM THAT TOLD THE WHOLE STORY
+
+A graduate student's strain measurement was noisy: about two hundred microstrain of jitter, when ten was needed. Instead of adding filtering, she computed the spectrum of the noise with the strain held constant. The spectrum showed a flat floor, a strong peak at fifty hertz with harmonics, a broad bump at about nine hundred hertz, and a rise at very low frequency. The flat floor was the amplifier, and it was within specification. The fifty-hertz family was mains interference, which told her the shielding was inadequate. The nine-hundred-hertz bump was the resonance of the cantilever test rig, excited by building vibration. The low-frequency rise was thermal drift of the bridge. Each feature had a different cure: better shielding and a driven guard for the mains, a mechanical isolation mount for the rig resonance, and a shorter averaging time with a temperature measurement for the drift. The spectrum converted one vague complaint into four separate, tractable tasks. This is the most valuable diagnostic habit in instrumentation.
+
+HANDS-ON ACTIVITY: MEASURE YOUR OWN NOISE FLOOR
+
+Build the quietest amplifier you can with an operational amplifier of known noise specification, configured for a gain of one thousand, with the input shorted to ground through a resistor of your choosing. Connect the output to an oscilloscope or a data logger with sufficient resolution. Record ten seconds of data at the highest sampling rate available. Compute the root-mean-square noise in microvolts, referred to the input by dividing by the gain. Compare with the datasheet expectation, which is the noise density in nanovolts per root hertz multiplied by the square root of the measurement bandwidth. Then compute the noise spectrum and look for the one-over-f rise at low frequency and for any fifty-hertz peaks. Record both the number and the spectrum shape, and explain any discrepancy.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a high-impedance sensor require a different amplifier from a low-impedance one? Answer: because the amplifier's current noise flows through the source impedance and produces a voltage that grows with that impedance, so a high-impedance source requires an amplifier with very low current noise, typically a field-effect input, while a low-impedance source allows a low voltage-noise bipolar amplifier whose current noise is less important.
+====================================================================
+MODULE FOUR: THE ANALOGUE FRONT END
+====================================================================
+
+The analogue front end is the part of the instrument between the sensor and the converter, and it is where accuracy is won or lost. Its jobs are to protect the converter, to match the sensor's impedance and range to the converter's, to reject common-mode interference, to limit bandwidth, and to add as little noise and drift as possible.
+
+Start with protection, because it is the least glamorous and most valuable. Every input that leaves the enclosure will eventually see something it should not: a misconnection to a higher voltage, an electrostatic discharge from a fingertip, a surge induced by lightning, a reversed supply, a short circuit. Protection has three elements. First, limit the current with a series resistor; the resistor must be small enough not to add significant noise or to impair bandwidth. Second, clamp the voltage with diodes to the supply rails, or with a transient voltage suppressor that can absorb more energy. Third, provide a controlled discharge path for electrostatic events, and make sure that any energy that enters finds a route to ground that does not pass through the sensitive amplifier. A well-protected input survives being connected to the wrong thing; an unprotected one fails in the field and is blamed on the user.
+
+Be aware of the price of protection. Series resistance adds thermal noise and, combined with input capacitance, creates a pole that limits bandwidth. Clamp diodes leak; a diode with a nanoampere of leakage in a high-impedance circuit is a significant error. Transient suppressors have capacitance, which matters at high frequency. So protection is a design trade-off, and for very high impedance sensors we use guarded inputs, electrometer amplifiers and sometimes isolation instead of clamping.
+
+Now the instrumentation amplifier, the single most important circuit in instrumentation. A standard operational amplifier difference circuit has a fatal weakness: its input impedances are finite and unequal, so it loads the sensor and converts common-mode voltage into differential error. The instrumentation amplifier solves this with a three-op-amp topology: two input buffers, each with very high input impedance, feeding a difference stage. The gain is set by a single resistor, and because the input buffers are balanced, the common-mode rejection can be excellent, often a hundred decibels at low frequency.
+
+Common-mode rejection is the figure that matters, and you must understand why. A bridge, a thermocouple in a noisy environment, or a sensor with a long cable will present a large common-mode voltage alongside a small differential signal. The amplifier must amplify the difference and ignore the common part. An amplifier with eighty decibels of rejection reduces a one-volt common-mode to the equivalent of zero point one millivolts at the input. With a differential signal of one microvolt, that rejection is completely inadequate and will be the dominant error.
+
+Common-mode rejection degrades with frequency, and it degrades catastrophically if the source impedances are unbalanced. This is the practical reason for three-wire and four-wire connections on resistive sensors, for matched cable lengths, and for careful shielding. It is also the reason a good instrumentation amplifier's datasheet quotes rejection against frequency, not just one number at direct current.
+
+The next element is the filter. You need a low-pass filter after the amplifier for two reasons: to remove out-of-band noise and interference before the converter, and to serve as part of the anti-alias filtering if the converter's own filter is insufficient. Its cut-off is set by the highest frequency you need to measure, with margin, and its order is set by how much interference must be removed. As we learnt, an analogue filter is essential before sampling, and there is no substitute for doing it in the analogue domain.
+
+There is a subtlety about the settling time of the filter, which matters when the instrument multiplexes many channels into one amplifier. If the amplifier and filter are shared, then after switching from one channel to the next, the circuit must settle before the converter reads. The settling time of the filter determines how fast you can scan. This is a common architectural decision: one amplifier per channel is expensive but fast and crosstalk-free; a shared amplifier is cheap but slow and can produce crosstalk if the settling is inadequate. When you see a multichannel logger whose readings depend on the order in which channels are scanned, the cause is almost always inadequate settling.
+
+Isolation deserves a place in this module because many sensors sit at a potential far from your instrument's ground. A thermocouple welded to a pipe that is at a hundred volts, a shunt resistor on the high side of a battery, a medical electrode on a patient: in all these cases, connecting the sensor directly to your amplifier creates a path that can destroy the amplifier, corrupt the measurement, and injure a person. Isolation breaks that path while allowing the signal to pass.
+
+Isolation methods differ in their properties. Optocouplers use light, giving excellent isolation but with non-linearity that must be corrected and with limited speed and lifetime. Capacitive digital isolators use modulated high-frequency carriers across a thin barrier, giving good speed and reliability, but they radiate and need careful layout. Transformer isolation suits alternating-current signals and power transfer, and is used in isolated supplies and in some sensor interfaces. Magnetic isolation via a transformer with modulation is used in precision isolated amplifiers, where the signal is chopped, transmitted, and demodulated, giving good linearity and isolation in one package.
+
+Whatever the method, isolation introduces its own error sources: offset drift, gain error, and common-mode transient immunity limits. A good isolated amplifier quotes a transient immunity in kilovolts per microsecond, and a poor one will produce spurious readings when the common-mode voltage moves quickly, which is exactly what happens in motor drives.
+
+One more front-end topic: excitation. Bridges need a stable excitation, and the classic error is to use the supply voltage as the excitation. Since the bridge output is proportional to excitation, any change in the supply appears directly as a change in reading. The elegant solution is ratiometric measurement: use the same voltage as the excitation and as the converter's reference. Then a change in the excitation changes both signal and reference in the same proportion, and the ratio, which is what the converter measures, is unchanged. This is the bridge principle again, expressed in the reference connection. Ratiometric measurement is one of the most useful tricks in instrumentation, and once you understand it you will see it everywhere.
+
+REAL-LIFE PRACTICAL: THE WEIGHBRIDGE THAT CHANGED WITH THE TEMPERATURE OF THE DAY
+
+A vehicle weighbridge used four load cells in a bridge circuit, excited from the instrument's own regulated supply of ten volts. The readings were correct in the morning and read high in the afternoon. The cause was that the regulated supply's output fell slightly as its internal temperature rose, so the excitation fell, so the bridge output fell, but the amplifier gain stayed the same; the two effects did not cancel, and the calibration had been done at a different temperature. The fix was to change to ratiometric operation, exciting the bridge from the same reference the converter used, so that the temperature dependence of the reference cancelled exactly. Interestingly, the initial design had a highly stable reference in the instrument which was intended for the converter, and the designers had simply never connected the bridge to it. The best components do nothing if the architecture does not use their properties.
+
+HANDS-ON ACTIVITY: MEASURE COMMON-MODE REJECTION
+
+Using an instrumentation amplifier of known specification, apply a differential input of one millivolt and measure the output. Then add a common-mode voltage of one volt, then two, then five, keeping the differential signal the same, and record the output at each point. Compute the common-mode rejection in decibels from the change in output referred to the input. Then deliberately unbalance the source by adding one kilo-ohm in series with one input and repeat. Record how much the rejection degrades. Explain in your logbook why the second test matters for real sensors with long cables.
+
+SELF-CHECK FOR MODULE FOUR
+
+An instrumentation amplifier has a common-mode rejection of eighty decibels at fifty hertz, and the cable picks up two volts of common-mode hum. What is the equivalent input error, and could you measure a one-microvolt signal? Answer: eighty decibels is a factor of ten thousand, so two volts becomes two hundred microvolts referred to the input, which is two hundred times larger than a one-microvolt signal, so the measurement is impossible without better shielding, a driven guard, or a different topology such as a current-excited bridge.
+
+====================================================================
+MODULE FIVE: REFERENCES, POWER SUPPLIES AND ISOLATION
+====================================================================
+
+Every analogue measurement is a comparison, and the thing it is compared against is the reference. The reference is therefore as important as the sensor, and in many designs it is the limiting element. This module gives it the attention it deserves.
+
+A voltage reference is specified by its initial accuracy, its temperature coefficient in parts per million per degree, its long-term drift in parts per million per thousand hours or per year, its noise density, its load regulation and its thermal hysteresis. The temperature coefficient dominates in most applications. Consider a reference with a coefficient of five parts per million per degree in an instrument that must operate over a forty-degree ambient range: the output changes by two hundred parts per million, which is zero point zero two per cent. That is acceptable for a measurement requiring zero point one per cent, and marginal for one requiring zero point zero two per cent. But if the reference sits near a power regulator and is five degrees warmer than the ambient sensor, the error appears even at constant room temperature, and it appears as a constant offset that your calibration may have captured on a different day.
+
+Good practice: keep the reference away from heat sources, thermally bond it to the enclosure if the enclosure is stable, choose a reference with a specified thermal hysteresis if offset stability matters, and measure the reference against a better standard at calibration. Also, filter the reference output and buffer it, because the reference's own output impedance interacts with the switched-capacitor input of a converter.
+
+Now power supplies. Instruments almost always need more than one rail, and they almost always need quiet rails for the analogue section. There are two families of supply and each has a place.
+
+Linear regulators, including low-dropout types, are quiet: their output noise is microvolts, and they reject input ripple to some degree at low frequency. They dissipate power in proportion to the voltage dropped and the current, so they are inefficient, but for a few tens of milliamperes of analogue current they are the right choice. Their weakness is poor rejection at high frequency, so a linear regulator downstream of a switching supply does not remove switching spikes unless it is followed by a filter.
+
+Switching regulators are efficient and can step up, step down or invert, but they are noisy by nature, generating ripple at the switching frequency and its harmonics, and they radiate. Their place is where efficiency is essential: battery-powered instruments, high-current rails, and the pre-regulation ahead of a linear stage. The pattern that works is a switching pre-regulator followed by a linear post-regulator and a filter, with careful layout so that the switching currents circulate in a small loop away from the analogue section.
+
+Decoupling is the third element and is often done badly. Every integrated circuit needs a local capacitor between its supply and ground, placed as close as possible to the pins, with the shortest possible return path. A capacitor one centimetre away is not the same as one at the pin. For high-frequency circuits, use several values in parallel because each has a self-resonance; a ferrite bead in series can add high-frequency damping. On a mixed-signal board, the analogue supply should be separated from the digital supply by a ferrite bead or a small resistor, with local decoupling on each side, and the analogue and digital grounds joined at a single point, usually beneath the converter.
+
+Grounding deserves restatement here because it is the most common cause of unexplained noise. The rule to memorise: current returns to its source through the path of least impedance, not the path you drew. At direct current, that is the path of least resistance. At high frequency, it is the path of least inductance, which means a plane. A ground plane is therefore not optional for a mixed-signal board. Within the plane, partition the layout so that digital return currents do not flow under the analogue section. And never route a signal across a split in the ground plane, because the return current will be forced to detour, creating a large loop that radiates and picks up interference.
+
+Isolation we met in the previous module; here we meet the practical requirements. Isolation is specified by its voltage rating, its working voltage, its transient immunity, and its barrier capacitance. The last one matters: a barrier capacitance of a few picofarads allows high-frequency currents to cross, which defeats isolation for fast transients. In medical applications, the requirements are set by standards and include limits on patient leakage current, and isolation is not optional but mandatory. In industrial applications, isolation protects equipment and prevents ground loops; a ground loop occurs when two grounds are at different potentials, and the resulting current can be large enough to damage equipment and is almost always enough to corrupt a measurement.
+
+A practical pattern that solves many problems at once: isolate at the digital boundary. Put the sensitive analogue circuitry, the converter and the reference on an isolated island with its own isolated supply, and pass the digital data across an isolator. Then the analogue island can float to the sensor's potential, no ground loop exists, and the noisy digital ground stays on the other side. This architecture is used in every good multichannel data acquisition system and is worth learning as a standard pattern.
+
+Batteries and energy harvesting have their own characteristics. A battery's voltage falls with discharge and with temperature, and its internal resistance rises when cold. If your instrument's accuracy depends on the supply, as it does with a non-ratiometric bridge, the reading will drift as the battery discharges. The cure is either a stable regulator and reference, or ratiometric measurement, or continuous monitoring of the supply with compensation. For solar-powered instruments, the input can vary from below the battery's nominal voltage to well above, so the supply chain must handle both, and the instrument must survive reverse connection and overvoltage.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT WORKED ONLY WITH THE CHARGER CONNECTED
+
+A student's instrument was accurate when powered from a bench supply and noisy when powered from its own switching adapter. The spectrum of the noise showed a comb of peaks at about sixty-five kilohertz and its harmonics, with sidebands. The cause was the switching supply's ripple coupling into the analogue section through a shared ground return and through the unshielded cable that ran beside the supply lead. Two fixes were needed: a linear post-regulator with proper decoupling for the analogue section, and rerouting the signal cable away from the supply. The lesson is that the power supply is part of the measurement, and that a design validated only on a bench supply has not been validated.
+
+HANDS-ON ACTIVITY: MEASURE A REFERENCE AND A SUPPLY
+
+Using a good digital multimeter, measure a voltage reference's output at room temperature, then after placing it near a warm component for ten minutes, then after cooling. Compute the temperature coefficient in parts per million per degree from your measurements, assuming the component's temperature follows the environment. Then measure your instrument's supply rail with an oscilloscope on alternating-current coupling at full bandwidth, and record the peak-to-peak ripple in millivolts, with a spectrum if your scope provides one. Note the switching frequency. Finally, add a ferrite bead and a capacitor and repeat the measurement, recording the improvement. Put both numbers in your logbook.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is ratiometric measurement so effective at removing supply variation? Answer: because the converter measures the ratio of its input to its reference, so if the excitation and the reference come from the same source, any change in that source scales both the signal and the reference identically and cancels in the ratio, leaving only the sensor's own ratiometric response.
+
+====================================================================
+MODULE SIX: DATA CONVERSION AND THE PRINTED CIRCUIT BOARD
+====================================================================
+
+We have met conversion in EMI 902; here we are concerned with the system consequences: choosing the converter, driving it correctly, and laying out a board that preserves the accuracy you have worked so hard to obtain.
+
+Choosing a converter begins with five questions. What resolution do I need, in effective bits, not headline bits? What sampling rate, allowing for the number of channels and for multiplexing? What input range and what input structure, single-ended or differential? What interface, and does it allow the channel count and rate I need? And what is the power budget? Only then do you compare devices.
+
+Two families dominate instrumentation. Successive approximation converters offer moderate resolution, typically twelve to eighteen bits, at rates from kilohertz to megahertz, with low latency and low power. They are the general-purpose choice. Sigma-delta converters offer high resolution, typically sixteen to twenty-four bits, by oversampling and noise shaping, at rates from a few samples per second to hundreds of kilohertz, with the trade-off that resolution falls as rate rises. They also include digital filters that provide anti-aliasing, which is a considerable advantage, and they are the standard for precision measurement of slowly varying quantities such as temperature, strain and pressure.
+
+The concept of effective number of bits is central. A converter specified as twenty-four bits may deliver nineteen noise-free bits at a given rate and gain, because of noise, distortion and reference quality. The datasheet gives the effective number of bits or the noise-free resolution in a table against output rate and gain, and that table, not the headline, is what you design with. A useful habit is to compute the number of effective bits from the noise specification and compare with the requirement before reading anything else.
+
+Driving a converter correctly is a matter of understanding its input. A switched-capacitor input, common in sigma-delta and successive approximation converters, presents a small capacitance that is charged briefly during sampling. The source must supply that charge quickly, so the driving amplifier must have low output impedance at the sampling frequency, and a series resistor with a capacitor to ground is often used to form an anti-alias and charge reservoir. If the driver is too slow or the resistor too large, the sample is incomplete and the reading is wrong in a way that depends on the previous channel's voltage. That is the settling problem again, and it is why converter datasheets devote pages to driving circuits.
+
+Differential inputs are preferable for instrumentation because they reject common-mode noise and double the available range for a given supply. If your converter has a programmable gain amplifier, use it to bring the signal to near full scale, as we discussed in EMI 902, but be aware that the gain also amplifies the offset, and that the input range may be restricted at high gain.
+
+Layout is where many designs fail. The rules are simple and must be followed without exception.
+
+Keep the analogue and digital sections physically separated, with the converter placed on the boundary. Route the digital lines away from the analogue inputs. Never route a clock or a switching signal under or beside a sensitive analogue trace; if you must cross, cross at right angles, because coupling is proportional to the parallel length. Use a continuous ground plane under the converter, and join the analogue and digital grounds beneath it. Place decoupling capacitors at the pins, on the same side of the board as the converter if possible, with vias that go directly to the ground plane. Keep the reference trace short and well decoupled, and keep it away from digital lines, because the reference is a high-impedance precision signal. Guard the high-impedance nodes with a driven guard ring if leakage matters. Use a four-layer board if you can afford it: the cost difference is small compared with the debugging time it saves.
+
+Then there is the question of the clock, which matters more than most people think. If the converter's sampling clock is derived from a processor clock by division, jitter and spurious tones may appear in the spectrum. For precision measurement, use a dedicated low-jitter oscillator, and keep it away from switching supplies. In multichannel systems where channels must be sampled simultaneously, use one converter per channel sharing a common clock, rather than multiplexing. Simultaneity is a requirement that must be stated explicitly, because a multiplexed system introduces a time skew between channels equal to the scan interval, which matters for phase-sensitive measurements and for cross-correlation.
+
+Finally, testability on the board itself. Include test points on the supply rails, the reference, the excitation, and the analogue input, brought out to a header. Include the ability to inject a known signal, either through a calibration resistor or through a digital-to-analogue converter, so that the whole chain can be verified in place without opening the enclosure. A board with no test points cannot be diagnosed, and diagnosis in the field is expensive.
+
+REAL-LIFE PRACTICAL: THE EIGHTEEN-BIT CONVERTER THAT DELIVERED TWELVE
+
+A student's design used a twenty-four-bit converter and achieved only about twelve effective bits. The investigation went in this order. First, the reference: a standard regulator, not a precision reference, with noise far exceeding the converter's own. Second, the amplifier: a general-purpose operational amplifier with input noise of forty nanovolts per root hertz, which over a one-kilohertz bandwidth is one point three microvolts, roughly twenty-four bits of range but with poor drift. Third, the layout: the converter's clock line ran parallel to the analogue input for three centimetres, injecting a digital tone directly into the measurement. Fourth, the supply: a switching regulator within two centimetres of the reference. Each of the four limited performance to roughly twelve to fourteen bits. Fixing them one at a time, measuring after each change, took the design to twenty bits, which met the requirement. The lesson is that resolution is a property of the whole chain, and the converter is rarely the limiting element.
+
+HANDS-ON ACTIVITY: AUDIT A BOARD
+
+Take any data acquisition board you can examine, ideally one you have designed or will design. Photograph it and annotate: mark the analogue section, the digital section, the converter, the reference, the supplies, the decoupling capacitors and the ground plane connections. Measure the distance between the clock trace and the analogue input. Identify every place where a high-current return path shares copper with an analogue return. List three changes you would make. Then measure the noise floor of one channel with its input shorted, in counts, and convert to effective bits. Compare with the datasheet's claim and explain the difference.
+
+SELF-CHECK FOR MODULE SIX
+
+Why should the reference trace be kept short and away from digital lines? Answer: because the reference is a precision, relatively high-impedance signal that sets the scale of every conversion, so any coupled noise or voltage drop along its trace appears directly as a measurement error; digital lines carry fast edges that couple capacitively and inductively, so physical separation and a short, well-decoupled trace are essential.
+====================================================================
+MODULE SEVEN: PACKAGING, ENVIRONMENT AND SAFETY
+====================================================================
+
+An instrument that works on a bench and fails in a manhole has not been designed, only demonstrated. This module is about the physical envelope: the enclosure, the connectors, the thermal path, the electromagnetic compatibility and the safety of the person using it.
+
+Begin with temperature, because it is the most predictable threat and the most often miscalculated. Every electronic component dissipates power, and that heat must leave the enclosure. The internal temperature rise depends on the total dissipation, the enclosure's surface area, the materials, and the airflow. For a sealed plastic enclosure in still air, a rough rule is that each watt dissipated raises the internal temperature by something like five to ten degrees above ambient, depending on size and colour; a metal enclosure with fins does much better. In our climate, with ambient reaching thirty-five to forty degrees in the shade and much more in direct sun, an enclosure that is fine in a European laboratory can exceed component ratings here. Dark enclosures in sunlight gain substantially from solar radiation, which is why instrument enclosures are often white or fitted with a sunshade, and why the internal temperature must be measured, not assumed. Put a temperature logger inside a prototype enclosure on a sunny day and record the peak; this single measurement will change your design.
+
+Component ratings must be derated. A component rated to eighty-five degrees is not intended to run at eighty-five; use it well below, typically at seventy or less, because its life and its parameters degrade with temperature. Electrolytic capacitors are the classic example: their life halves for every ten degrees of temperature rise. A sealed enclosure that runs hot will therefore fail in the capacitors first, usually within a few years, and the failure will look like a mysterious instability rather than a component failure. This is why the internal temperature record is part of the design file.
+
+Moisture is the second threat, and it is subtler than the ingress protection rating suggests. Water enters through cable glands, through imperfect gaskets, and by condensation when a sealed enclosure cools overnight. The pressure changes caused by daily heating and cooling pump moist air past seals; this is why the ingress protection rating must be combined with a breather or a desiccant, and why the enclosure should be mounted with cable entries at the bottom and with a drainage loop in each cable so that water cannot run along the cable into the gland. Conformal coating of the board protects against condensation and corrosion, but it must be applied correctly and it makes rework difficult. Corrosion is accelerated by the combination of moisture and the salts and pollutants in the air, and it is a serious issue in coastal and industrial locations.
+
+Vibration and shock attack solder joints, connectors and heavy components. The standard practices are to support heavy components mechanically, to avoid long unsupported leads, to select connectors with positive locking, and to use thread-locking compound on fasteners. A large capacitor standing on thin leads will fatigue and fail; a heavy transformer bolted to the board will crack its joints. If the instrument will be mounted on a machine, the vibration spectrum matters, and a resonance in the enclosure or in a bracket can amplify the environment by a factor of ten or more.
+
+Electromagnetic compatibility has two directions. Emissions are what your instrument sends out; immunity is what it tolerates coming in. Both matter, and both are tested by standards that we will mention in Module Nine. Design for compatibility begins with the enclosure: a metal enclosure, or a plastic one with a conductive coating, forms a shield. Every cable that enters is an antenna, so cables must be filtered at the entry point, with feed-through capacitors or filters bonded to the enclosure at the point of entry, not inside on the board. The length of an unfiltered conductor inside the enclosure determines how much interference it collects. Screened cables must have their screens bonded to the enclosure with a low-inductance connection, ideally a circumferential clamp rather than a pigtail, because a pigtail defeats the screening at high frequency. Grounding must be systematic: a single reference point for the enclosure, with all screens and filters bonded to it.
+
+Immunity is about surviving. The standards test for electrostatic discharge, radio frequency fields, fast transients, surges and conducted disturbances. In design terms, the enemy is the unprotected input and the long unshielded cable. Series resistors, clamps, transient suppressors, ferrite beads and good layout are the defences. And the defence must be tested, because a design that looks protected may have a path you did not consider, such as the gap between a connector shell and the enclosure.
+
+Now human safety, which in some applications is the most important requirement of all. Any instrument connected to mains power must comply with the relevant safety standard, which for measurement equipment is generally IEC 61010, covering insulation, creepage and clearance distances, protective earthing, temperature limits, and protection against electric shock. Instruments measuring biological signals have additional requirements, including limits on patient leakage current and, for cardiac-connected devices, strict isolation. Instruments for explosive atmospheres fall under IEC 60079, which constrains energy and temperature and requires certified construction.
+
+The design principles are consistent. Double insulation or reinforced insulation between mains and accessible parts. Creepage and clearance distances that increase with working voltage and with pollution degree. Fuses or current limiting on mains input. A protective earth connection with a low-resistance bond to all accessible metal. Component ratings that remain valid at the maximum fault condition, not only at normal operation. And an enclosure that cannot be opened without a tool if it contains hazardous voltages.
+
+You will not certify an instrument yourself in this course, but you must know when certification is required and design so that certification is achievable. A design that cannot pass is a design that cannot be sold or, in a hospital, cannot be used.
+
+REAL-LIFE PRACTICAL: THE ENCLOSURE THAT COOKED ITSELF
+
+A solar-powered monitoring unit was installed in a metal enclosure painted black, mounted on a pole in full sun. It worked in the rainy season and failed in March. The failure was traced to a voltage regulator that went into thermal shutdown, so the processor reset repeatedly and the data had gaps. Inside the enclosure, the temperature reached seventy-eight degrees. The fix was not electronic: the enclosure was repainted white, a vented sunshade was fitted, and the internal layout was changed so that the regulator was away from the battery charger. The internal peak fell to fifty-five degrees, and the instrument has run for three years. The lesson: packaging is design. A brilliant circuit with a bad thermal design is a bad instrument, and the cure is often mechanical and cheap.
+
+HANDS-ON ACTIVITY: THERMAL AND INGRESS TEST
+
+Place a small temperature logger inside any sealed enclosure you have, with a resistor dissipating one watt inside, and put it in the sun for two hours. Record the internal and external temperatures every minute. Compute the temperature rise per watt. Then repeat with the enclosure in shade and compare. Then perform a simple water test: with the enclosure closed and its cable entry fitted as it will be installed, spray it with a hose for one minute and inspect for water inside, particularly around glands and lid gaskets. Record both tests in your logbook with the numbers and a photograph. If you have designed an enclosure, this test is a mandatory part of your verification, and it takes an hour.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why must cable screens be bonded to the enclosure at the point of entry rather than connected to a board ground inside? Answer: because the length of conductor inside the enclosure acts as an antenna and couples interference onto the board; bonding the screen at the entry point shunts the interference at the boundary and prevents it from entering, whereas an internal connection allows the interference to couple before it reaches ground.
+
+====================================================================
+MODULE EIGHT: RELIABILITY, TESTABILITY AND COST
+====================================================================
+
+An instrument that measures beautifully for six months and then fails is a bad instrument. Reliability is not an afterthought; it is a design property, and it can be engineered.
+
+Begin with the idea of failure rate. For electronic components, failure rates are often quoted as failures in time, or as a mean time between failures derived from component data using a standard such as MIL-HDBK-217 or the more modern Telcordia SR-332. These predictions are crude and are increasingly inaccurate for modern components, but they are useful for comparing designs and for identifying the components that dominate the risk. A typical instrument may predict a mean time between failures of fifty to a hundred thousand hours, which sounds reassuring until you note that it is the mean, and that the distribution is not symmetric: early failures dominate in the first year if manufacturing quality is poor, and wear-out failures dominate after several years.
+
+The bathtub curve is the classic picture: a high early failure rate from manufacturing defects, a long flat middle from random failures, and a rising late rate from wear-out. Two design responses follow. To reduce early failures, use burn-in: run every unit at elevated temperature for a period before shipping, so that defective units fail in the factory rather than at the customer. To reduce wear-out failures, identify the components with finite life, such as electrolytic capacitors, relays, fans and batteries, and design so that they can be replaced, or choose alternatives with longer life.
+
+Failure modes and effects analysis is the systematic method. List every component and every function. For each, ask: how can it fail, what is the effect on the instrument, how serious is the effect, how likely is the failure, and how would it be detected? Score severity, occurrence and detection, and multiply to give a risk priority number. Then act on the highest risks. The most dangerous failures are those with high severity and low detectability: a sensor that reads plausibly but wrongly, a reference that drifts slowly, a firmware state machine that locks up only after a power dip. These are the failures that produce wrong measurements rather than no measurements, and wrong measurements are far more damaging than missing ones.
+
+This leads directly to the design principle of failing visibly. An instrument should prefer to report a fault than to report a plausible number. Techniques include plausibility checks on sensor readings, comparison between redundant sensors, monitoring of supply and reference voltages, a watchdog timer that resets the processor if it stops responding, and a self-test at start-up that exercises the signal path and reports a status. Each of these costs a little design effort and a little code, and each converts a silent failure into a visible one.
+
+Testability is the ability to determine, quickly and in place, whether the instrument is working and where it is not. Build in test points. Provide a built-in test signal: a resistor that can be switched in to simulate a sensor, or a digital-to-analogue output that can inject a known voltage. Provide a status register that the user can read. Provide an identifiable serial number and firmware version, displayed on demand. Design the enclosure so that it can be opened for service without destroying seals, and so that the components most likely to fail, such as batteries and connectors, are accessible. An instrument that cannot be tested will be tested by the customer, in the worst possible way.
+
+Maintainability follows. Choose connectors that are available locally. Use components with multiple sources rather than a single specialised part. Document the calibration procedure so that a technician who has never met you can follow it. Keep a spare parts list and a schematic inside the enclosure or, better, in a place the owner can find. In our context, where instruments are often maintained far from where they were designed, these are not luxuries; they are the difference between an instrument that serves for a decade and one that is abandoned after the first fault.
+
+Cost deserves honest treatment, because engineering is done under constraint. The cost of an instrument is not only the bill of materials. It includes design effort, tooling, test equipment, calibration, documentation, packaging, shipping, installation, training, warranty and lifetime support. A design that spends an extra twenty per cent on components to remove a difficult calibration step may be far cheaper overall. A design that uses a cheap connector that fails after two years will cost many times its saving in service visits.
+
+There is a useful heuristic: cost grows by a factor of ten as a defect moves from design to production to the field. A fault found in the design review costs an hour. The same fault found in production test costs a day. Found in the field, it costs a service visit, a lost measurement, and reputational damage that may be worse than both. This is the economic argument for the design reviews and the verification tests in this course, and it is why we insist on them even when time is short.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT LIED FOR EIGHT MONTHS
+
+A groundwater monitoring network reported falling water levels across a district over eight months. Hydrologists were preparing a drought advisory. A field check found that the pressure transmitters were all reading low by a slowly increasing amount, because their vent tubes had been fitted without desiccant and had gradually filled with condensation, changing the reference pressure. Every instrument was working within its electrical specification. Nothing said "fault". The failure was silent and plausible, and it had policy consequences. The remedy was a redesigned vent assembly with a hydrophobic filter and desiccant, a yearly cross-check with a manual dip measurement, and an automated plausibility check comparing each well's trend with its neighbours. The engineering lesson: a monitoring system must be designed to detect its own drift, because drift is the failure mode that produces confident wrong numbers.
+
+HANDS-ON ACTIVITY: FMEA AND BUILT-IN TEST FOR YOUR DESIGN
+
+Take the instrument you designed in the Module Two activity. Produce a failure modes and effects analysis with at least fifteen entries covering sensor, cable, connector, amplifier, reference, converter, processor, firmware, supply, enclosure and user error. Score each for severity, occurrence and detection from one to five, compute the risk priority number, and sort. Then design three built-in tests for the three highest risks, specifying for each what is measured, what the pass criterion is, and what the instrument reports on failure. Write the tests as pseudocode. This activity produces a document that will strengthen your thesis and impress an industrial partner.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a silent failure more dangerous than a total failure, and what three design measures reduce it? Answer: because a silent failure produces plausible but wrong measurements, which may be acted upon without question, whereas a total failure is obvious and prompts repair; the measures are plausibility checking against expected ranges and against other measurements, redundancy or diversity with comparison, and built-in self-test with explicit status reporting.
+
+====================================================================
+MODULE NINE: VERIFICATION, VALIDATION, STANDARDS AND DOCUMENTATION
+====================================================================
+
+We come to the discipline that decides whether the instrument is believed. Verification asks whether the instrument was built correctly, that is, whether it meets its specification. Validation asks whether the right instrument was built, that is, whether it does what the user actually needs. Both are necessary and they are not the same.
+
+Verification begins at unit level and climbs. Each subsystem is tested against its allocated specification. Then subsystems are integrated and the interfaces are tested, including the interfaces that were never specified, such as what happens when a sensor is disconnected during a conversion. Then the complete instrument is tested against its system specification. Then it is tested against the environmental specification, and then against the standards that apply.
+
+Environmental and type testing is where instruments are humbled. Typical tests include operation over the full temperature range, with measurements taken at the extremes after thermal soaking rather than just after switching on. Humidity testing, sometimes with condensation. Vibration and shock, in each axis. Ingress protection. Electromagnetic compatibility, both emissions and immunity, with the instrument operating and being monitored for errors during the test rather than merely surviving it. For instrumentation equipment, the relevant standard family is IEC 61326, which covers emission and immunity requirements for electrical equipment for measurement, control and laboratory use, and it references the basic standards for the individual tests. Safety falls under IEC 61010, as we discussed.
+
+You should know that immunity testing often reveals errors that no bench test finds: momentary wrong readings during a transient, a processor reset during an electrostatic discharge, a communication error during a radio-frequency field. The correct response is to monitor the instrument's output continuously during the test and to record every deviation, not merely to observe that it survived.
+
+Calibration is part of verification and must be traceable. Traceability means an unbroken chain of comparisons, each with a stated uncertainty, leading to a national or international standard. In practice, this means your reference instrument has a calibration certificate from a laboratory whose own reference is traceable, with uncertainties stated. If you calibrate against an uncalibrated meter, your measurement is traceable only to that meter, and your uncertainty statement is unsupported.
+
+The calibration procedure itself should be documented in enough detail that another person can repeat it. Which points, in which order, with what dwell time, with what readings, with what acceptance criteria, and what to do if the criteria are not met. As-found data must be recorded before any adjustment, because it is evidence of the instrument's behaviour and it feeds the drift history that sets future calibration intervals.
+
+Uncertainty statements follow the guidance in the Guide to the Expression of Uncertainty in Measurement, usually called the GUM, which we treat fully in EMI 918. For this course, you need to know the shape of the calculation: identify every source, quantify each as a standard uncertainty, combine them in quadrature, and multiply by a coverage factor, usually two, to state an expanded uncertainty at about ninety-five per cent confidence. Then report the result in the form value plus or minus uncertainty, with units and coverage.
+
+Documentation is the last deliverable and, for a thesis, often the most examined. A complete design dossier contains the requirements specification, the architecture with block diagram, the schematic and layout with revision history, the bill of materials, the error budget, the noise analysis, the thermal calculation, the failure modes analysis, the test plan and the test results, the calibration certificates, the user manual, the maintenance manual, and the change log. It sounds like a great deal, and it is. But each document exists because someone in the past was asked a question and could not answer it.
+
+For your dissertation, I suggest a pragmatic subset: requirements with identifiers, a block diagram, an error budget table, the verification test results with raw data retained, the calibration record, and a failure modes table. That subset is enough to demonstrate engineering rigour, and it is what a good examiner will look for when they ask how you know your measurements are right.
+
+REAL-LIFE PRACTICAL: THE IMMUNITY TEST THAT FOUND THE BUG
+
+An instrument passed every functional test. During electromagnetic immunity testing, with a radio-frequency field applied, the display occasionally showed a temperature reading of minus forty degrees for one sample, then returned to normal. No alarm was raised, no error was logged, and the excursion lasted a single sample. In a control system, that single sample could have triggered a heating element or a shutdown. The cause was a firmware path that did not validate the converter's data-ready flag, so an occasional spurious conversion was accepted. The fix was a two-line check and a plausibility filter that rejected single-sample excursions. Nothing in the electrical design was wrong. The lesson: verification must include the behaviour of the instrument under disturbance, at sample resolution, not just under quiet conditions with averaged readings.
+
+HANDS-ON ACTIVITY: WRITE AND EXECUTE A VERIFICATION PLAN
+
+For one subsystem of your design, write a verification plan with at least six tests. For each, state the requirement being verified, the test equipment with its calibration status, the procedure in numbered steps, the acceptance criterion, and the record to be produced. Then execute at least three of the tests and record the results, including any failures. Document the failures honestly, with the cause and the corrective action. Failures documented and fixed are worth more in a thesis than successes reported without evidence.
+
+SELF-CHECK FOR MODULE NINE
+
+Distinguish verification from validation with an example. Answer: verification confirms that the instrument meets its written specification, for example that it reads temperature within zero point two kelvin over the range; validation confirms that it satisfies the user's actual need, for example that the reading is available at the moment the operator needs it and can be trusted in the environment where it is installed. An instrument can be fully verified and still fail validation.
+
+====================================================================
+MODULE TEN: CASE STUDY — AN EIGHT-CHANNEL STRAIN AND TEMPERATURE LOGGER
+====================================================================
+
+Let us now design a complete instrument, with numbers, in the way you will actually work.
+
+The requirement. Eight channels of strain measurement using quarter-bridge strain gauges of one hundred and twenty ohms, with a range of plus or minus two thousand microstrain and an uncertainty of one per cent of reading; eight channels of thermocouple temperature measurement from zero to four hundred degrees with an uncertainty of one point five kelvin; logging every second to local memory for thirty days; operation from ten to forty-five degrees ambient; powered from twelve volts; housed in a sealed enclosure with cable entries at the bottom; with a self-test at start-up and a status record; and a calibration interval of twelve months.
+
+Architecture. The strain channels and the temperature channels are separate analogue islands, because their requirements differ sharply: strain needs excitation and a bridge amplifier, temperature needs a low-noise microvolt amplifier with cold junction compensation. Both feed a single high-resolution sigma-delta converter with a multiplexer, because the sample rate is low and the cost of one precision converter is less than sixteen individual ones. To avoid the settling and simultaneity problems, we accept a scan skew of one channel conversion time, which at twenty samples per second is fifty milliseconds, and we state this in the specification because it matters for dynamic measurements. The processor stores to flash memory and provides a universal serial bus interface for download. Power comes from a twelve-volt input through a buck converter for the digital section and a linear post-regulator for the analogue section, with a precision reference for the converter.
+
+The strain front end. Excitation of two point five volts from the reference, ratiometric, so that reference drift cancels. A quarter bridge produces an output of one quarter of the fractional resistance change times the excitation. A gauge factor of two and a strain of two thousand microstrain gives a fractional change of zero point four per cent, and a quarter bridge gives zero point one per cent of two point five volts, which is two point five millivolts at full scale. That is small, so we use an instrumentation amplifier with a gain of five hundred, giving one point two five volts at full scale, comfortably within the converter's range with headroom. The amplifier's common-mode rejection must exceed one hundred decibels, because the bridge presents one point two five volts of common mode. The amplifier's input offset drift must be below one microvolt per degree, since one microvolt referred to the input is zero point zero four per cent of full-scale strain, and over thirty-five degrees of ambient change that would be one point four per cent, which would fail our requirement. So we choose a zero-drift amplifier with automatic offset correction, and we verify the drift by measurement, not by datasheet.
+
+The temperature front end. A type K thermocouple gives about forty-one microvolts per degree, so four hundred degrees is about sixteen millivolts. A gain of one hundred and fifty gives two point four volts at full scale. Cold junction compensation uses a precision temperature sensor at the terminal block, with its own calibration and an accuracy of zero point two kelvin, which consumes a significant part of the one point five kelvin budget. The wiring must be thermocouple extension wire from the terminal to the connector, and the terminal block must be isothermal, which in practice means a solid metal block or a close grouping on a copper plane, so that the two cold junctions are at the same temperature.
+
+The error budget for strain. Contributions: sensor gauge factor tolerance zero point five per cent, bridge non-linearity zero point one, amplifier gain error zero point one, amplifier drift zero point three, reference drift zero point zero five, converter noise zero point zero five, calibration uncertainty zero point three, installation and temperature effect on the gauge zero point five. Root-sum-square total is about zero point nine per cent, just inside the one per cent requirement, with almost no margin. Since the requirement is one per cent of reading, and our budget is close, we have a choice: accept and document the risk, improve the calibration reference, or specify that individual gauges be calibrated. The honest engineering answer is to improve the calibration uncertainty and to state the assumption about gauge factor explicitly, since a gauge factor tolerance of zero point five per cent is not something the instrument can fix.
+
+The digital section. A microcontroller with a hardware multiplier, flash memory of sufficient size for eight channels times sixteen bits times one sample per second times thirty days, which is about forty-one million bytes, so we need sixty-four megabytes and compression or a lower rate. We choose a ten-second logging interval, reducing the data to four million bytes, which fits comfortably and is adequate for structural monitoring. A watchdog timer resets the processor if it stops responding. A real-time clock with a battery backup keeps time, and the clock's drift is measured and recorded, because timestamp drift is a form of measurement error that is easy to overlook.
+
+Self-test and status. At start-up, the instrument measures its reference, its supply rails, its internal temperature, and a shorted and an open input on each channel, recording the results in a status block. It verifies that each channel's noise is within expected bounds, which detects a disconnected sensor even when the reading is plausible. It records the number of resets and the reason for the last reset. Every record includes a status word, so that the analyst can exclude data taken during a fault.
+
+Verification. Each channel is checked against a precision resistor network simulating the gauge, at five points across the range, at three temperatures. Thermocouple channels are checked against a calibrated thermocouple simulator at five points. The complete instrument runs for a week in an environmental chamber cycling between ten and forty-five degrees, with a reference connected, and the drift is plotted. The enclosure is hose tested. The clock is checked against a reference over thirty days and its drift measured. The memory is filled and read back to verify integrity. The results, including failures, are recorded.
+
+What could go wrong, and how we would know. The reference could drift; detected by the start-up self-test comparing against its own history. A strain gauge could debond; detected by a sudden change in the channel's noise signature. A thermocouple could corrode at the junction; detected by comparison with neighbouring channels and by the plausibility of the reading. The clock could drift; detected because we measured its rate at commissioning. The memory could wear out; detected by the write counter and the error-detecting code on each block. Every one of these detection methods was designed before the instrument was built, which is the whole point of the exercise.
+
+REAL-LIFE PRACTICAL: THE CHANNEL THAT READ ZERO
+
+Six months into deployment, one strain channel of such a logger read exactly zero, which the analyst interpreted as no strain. In fact the gauge's lead had broken, and the amplifier's input, floating, settled at a value near zero because of its bias current. The reading was plausible, stable and wrong. The instrument had a noise-based detection function, but its threshold had been set generously because one channel was noisy, so the broken channel passed. The fix was a small bias current deliberately injected to drive a disconnected input outside the plausible range, plus a per-channel noise baseline recorded at commissioning. Both are cheap. Neither would have been thought of without the failure, which is why the failure modes analysis in Module Eight is not paperwork but foresight.
+
+HANDS-ON ACTIVITY: COMPLETE THE DESIGN DOSSIER
+
+Using the case study as a template, produce for your own instrument: the requirement sheet with identifiers, the block diagram, the error budget, the front-end calculations with numbers, the layout rules you will follow, the thermal calculation, the failure modes table, the verification plan, and the calibration procedure. Aim for ten pages. Have a colleague review it against the question "what would make this fail in the field?" and record their answers and your responses. Then build the smallest possible prototype that tests the riskiest assumption, which is usually the front-end accuracy, and measure it.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is a ratiometric bridge connection preferable to a bridge excited from a separate regulator? Answer: because the converter measures the ratio of input to reference, so sharing one source for excitation and reference makes any drift in that source cancel exactly, whereas a separate regulator introduces its own drift as a direct gain error in the measurement.
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us draw the course together, because its value lies in the connections.
+
+We began with the discipline of requirements, insisting that a requirement must be testable and that an uncertainty without a confidence level is meaningless. We built the V model, in which every specification has a matching verification written at the same time, and we established traceability as the thread from requirement to test evidence. We moved to architecture, learning that the chain must be specified block by block and that the analogue and digital sections have opposed requirements and must be separated. We built error budgets, and learnt the two additions, worst case and root-sum-square, and the Pareto principle that says attack the dominant term. We studied noise: thermal, shot, flicker and burst, distinguishing noise from interference, and we learnt grounding, shielding, guarding, twisting and the choice of amplifier for a given source impedance. We studied the analogue front end with its instrumentation amplifier, its common-mode rejection and its settling time, and we met the elegant trick of ratiometric measurement. We studied references, supplies, isolation and the standard pattern of an isolated analogue island. We studied data conversion and board layout, where resolution is decided by the whole chain rather than the converter. We studied packaging, thermal design, moisture, electromagnetic compatibility and safety. We studied reliability, the bathtub curve, failure modes analysis, testability, and the economics of finding faults early. We studied verification, validation, standards and documentation. And we designed a complete eight-channel logger, including its failures.
+
+The theme that binds all of it is margin. Every decision creates or consumes margin, and the instrument's failure is simply the moment when the margin runs out. A design review is a conversation about where the margins are thin.
+
+For the examination, expect three kinds of question. First, principled explanation: why does a shield need grounding at one end at low frequency and both ends at high frequency; why is root-sum-square more realistic than worst case for independent errors; why must the reference trace be short. Second, calculation: an error budget combined two ways, a noise calculation from a density and a bandwidth, a thermal rise from a dissipation and an enclosure, a common-mode rejection calculation, a ratio of full scale to converter resolution, a settling time from a filter. Third, design: produce an architecture, an error budget, a packaging specification and a verification plan for a stated requirement. For the design question, marks come from structure and from numbers, and from stating what would make you wrong.
+
+One piece of advice for your dissertation. The chapter that examiners scrutinise hardest is the one describing your measurement system, and the question they ask is "how do you know?" If you can answer with a requirement, an error budget, a verification test with raw data, and a calibration certificate, you will not be troubled. If your answer is that the readings looked reasonable, no amount of eloquence will save the chapter. Build the evidence as you go, because it cannot be reconstructed afterwards.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Accuracy: closeness of indication to the true value.
+
+Architecture: the decomposition of a system into blocks with defined interfaces.
+
+Burst noise: random step-like fluctuations caused by defects in devices or contacts.
+
+Common-mode rejection ratio: the ratio of differential gain to common-mode gain, expressed in decibels.
+
+Coverage factor: the multiplier applied to a combined standard uncertainty to give an expanded uncertainty.
+
+Creepage and clearance: the surface and air distances between conductors of different potential, set by safety standards.
+
+Decoupling: local energy storage and filtering at a component's supply pins.
+
+Derating: operating a component below its rated stress to improve reliability.
+
+Earth loop: a circuit formed when two grounded points are at different potentials, causing unwanted current.
+
+Effective number of bits: the resolution actually achieved, accounting for noise and distortion.
+
+Error budget: the allocation and combination of uncertainty contributions.
+
+FMEA: failure modes and effects analysis, a systematic method of identifying failure risks.
+
+Guard: a conductor driven to the same potential as a sensitive node, used to prevent leakage currents.
+
+Immunity: the ability of equipment to operate correctly in the presence of electromagnetic disturbance.
+
+Instrumentation amplifier: a differential amplifier with high input impedance and high common-mode rejection.
+
+Isolation: the separation of circuits to prevent current flow between them while allowing signal transfer.
+
+Margin: the difference between the designed capability and the requirement.
+
+Mean time between failures: a reliability measure derived from component failure rates.
+
+Noise figure: the degradation of signal-to-noise ratio introduced by a device.
+
+Population of interest: the set of items about which a measurement is intended to inform.
+
+Ratiometric measurement: measuring a ratio of signal to reference from a common source so that source drift cancels.
+
+Reference: the stable quantity against which a measurement is compared.
+
+Root-sum-square: combining independent uncertainties as the square root of the sum of squares.
+
+Ratiometric bridge: a bridge whose excitation and converter reference share a source.
+
+Settling time: the time for a circuit to reach its final value within a stated tolerance after a change.
+
+Sigma-delta converter: an oversampling converter using noise shaping, giving high resolution at low rates.
+
+Standard uncertainty: an uncertainty expressed as one standard deviation.
+
+Thermal noise: noise arising from random carrier motion in resistances, also called Johnson noise.
+
+Thermal hysteresis: a change in a component's characteristic after a temperature cycle that does not fully recover.
+
+Traceability: an unbroken chain of calibrations with stated uncertainties leading to a national standard.
+
+Validation: confirmation that the system meets the user's actual need.
+
+Verification: confirmation that the system meets its specified requirements.
+
+Watchdog timer: a timer that resets a processor if it fails to signal normal operation within a period.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. State the difference between a requirement and a wish, and give an example of each.
+
+Model answer. A requirement is testable; a wish is not. A requirement: the instrument shall measure from five to ninety-five degrees with an expanded uncertainty of zero point two kelvin at ninety-five per cent confidence, over an ambient range of zero to fifty degrees. A wish: the instrument should be accurate and reliable in the field. The first defines a test, a reference, and an acceptance criterion; the second defines nothing.
+
+Question two. Four independent uncertainty contributions are zero point five, zero point three, zero point two and zero point one per cent. Compute the combined uncertainty both ways and comment.
+
+Model answer. Worst case is one point one per cent; root-sum-square is the square root of zero point two five plus zero point zero nine plus zero point zero four plus zero point zero one, which is the square root of zero point three nine, about zero point six two per cent. The root-sum-square value is the realistic estimate assuming independence; the worst case is a bound that would only occur if all four were simultaneously at their extremes in the same direction.
+
+Question three. Explain why an instrumentation amplifier with unbalanced source impedances has poor common-mode rejection.
+
+Model answer. The input buffers have finite and frequency-dependent input impedance, and the differential stage has finite common-mode input impedance; when the source impedances are unequal, the common-mode voltage divides unequally across them, converting part of the common-mode voltage into a differential voltage that is amplified as if it were signal.
+
+Question four. Why is ratiometric measurement preferred for bridge sensors?
+
+Model answer. Because the bridge output is proportional to excitation and the converter output is proportional to the ratio of input to reference, sharing one source makes the excitation drift appear in both numerator and denominator and cancel, removing a major error source at no cost.
+
+Question five. A precision amplifier has voltage noise density of five nanovolts per root hertz and current noise of one picoampere per root hertz. What source resistance makes their contributions equal?
+
+Model answer. Voltage noise equals current noise multiplied by resistance, so the resistance is five nanovolts divided by one picoampere, which is five thousand ohms. Above this value, current noise dominates and a lower-current-noise amplifier is preferable; below it, voltage noise dominates.
+
+Question six. Why should the analogue and digital grounds be joined beneath the converter rather than at the power supply?
+
+Model answer. The converter is the interface between the two domains, and joining grounds beneath it ensures that the return currents from each domain flow in their own regions and that any potential difference between the grounds is confined to the converter, minimising the loop area and avoiding digital return currents travelling under analogue circuitry.
+
+Question seven. What is the difference between a silent failure and a total failure, and name three design measures that convert silent failures into visible ones?
+
+Model answer. A silent failure produces a plausible but wrong reading, so no one investigates; a total failure is obvious. Measures include plausibility checking against expected ranges and against redundant or diverse measurements, ongoing self-test with a status word recorded alongside every measurement, and a watchdog with reset counting.
+
+Question eight. Explain why a component rated to eighty-five degrees should not be operated at eighty-five degrees.
+
+Model answer. Ratings are absolute limits at which the device is not guaranteed to meet specifications in full, and reliability falls steeply with temperature; electrolytic capacitor life halves for every ten degrees, and semiconductor failure rates rise similarly, so derating extends life and preserves parameter accuracy.
+
+Question nine. Why must immunity tests monitor the instrument's output during the disturbance rather than only checking that it still works afterwards?
+
+Model answer. Because a transient may cause momentary wrong readings, a processor reset, or a communication error that is not apparent once the disturbance has passed, and for a measuring instrument a single wrong sample can be as damaging as a failure; monitoring the output at sample resolution reveals errors that post-test functional checks miss.
+
+Question ten. Why is an instrument that cannot be calibrated or tested in place a liability?
+
+Model answer. Because drift and silent failure are inevitable, and their only defence is periodic comparison against a reference; if the instrument cannot be tested without removing it or opening it in a way that damages seals, the test will not be done, and the instrument will accumulate undetected error until it produces a wrong result at the worst moment.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Instrument identifier, revision and firmware version.
+Requirement being verified, with its identifier from the specification.
+Test equipment used, with calibration certificate numbers and dates.
+Environmental conditions: temperature, humidity, supply voltage.
+Procedure, in numbered steps as executed, with any deviations.
+Raw data file names and locations.
+Measured results, with units, compared against the acceptance criterion.
+Pass or fail, stated explicitly.
+If fail: cause, corrective action, retest date and result.
+Error budget recalculated with measured values instead of datasheet values.
+One paragraph: what is the weakest margin in this design, and how would I know if it were exceeded in service?
+Signature and witness.
+
+End of EMI 904.
