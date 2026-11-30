@@ -1,0 +1,612 @@
+EMI 906 — ADVANCED CONTROL SYSTEMS
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Advanced Control Systems. This course is the natural continuation of our measurement sequence, and it exists because of an uncomfortable truth: almost every measurement we make is used to change something. We measure temperature so that we may heat or cool. We measure level so that we may open or close a valve. We measure speed so that we may adjust a drive. Measurement without action is observation; measurement with action is control, and control is where measurement becomes engineering consequence.
+
+Let me tell you why a measurement scientist needs this course, even if you never design a controller. Because a controller makes demands of your measurement that a display does not. A controller acts on every reading, including the wrong ones. It does not know that a sensor has drifted, that a cable is picking up interference, or that a filter has introduced a delay. It simply acts, and it acts in a loop, so its errors can grow. A noisy measurement that would merely annoy a technician will make a control loop oscillate, and an oscillating loop can destroy a pump, spoil a product or injure a person. When you specify a sensor for a control loop, you are not specifying a reporting instrument; you are specifying the eyes of a system that will move.
+
+The second reason is that many of the most interesting measurement problems only make sense inside a control context. Why does the flow meter need to be so fast? Because the loop acts on it. Why does the temperature reading need to be so stable? Because the controller has integral action and will slowly convert a small bias into a large offset of the controlled variable. Why must the level sensor have a small dead band? Because a dead band becomes a limit cycle in a closed loop. Every specification acquires meaning when you know the loop.
+
+The third reason is research. Experimental work is full of control problems: maintaining a constant temperature in a test cell, holding a specimen at constant strain in a fatigue rig, controlling humidity in a calibration chamber, regulating a pump to deliver a specified flow, keeping a laser locked to a resonance, controlling a micro-positioner to nanometre precision. If you cannot design and tune a feedback loop, your experiment will be noisy, slow and unrepeatable, and your thesis will be full of apology.
+
+How to use these lectures. Ten modules. The first establishes feedback, the vocabulary and the block diagram. The second shows how to model real processes and how they respond in time. The third covers stability and frequency-domain analysis, which is how experienced engineers judge a loop at a glance. The fourth is a full treatment of proportional, integral and derivative control, including the practical details that decide success. The fifth introduces state space methods for multiple-input systems. The sixth treats digital control, including sampling and discretisation. The seventh covers advanced structures: cascade, feedforward, dead-time compensation, gain scheduling and model predictive control. The eighth treats the nonlinear realities of valves, friction, saturation and noise. The ninth connects control back to instrumentation, covering sensor dynamics, actuator sizing and loop performance monitoring. The tenth is a complete case study, plus a laboratory exercise you can perform on a microcontroller.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a physical and mathematical understanding of feedback systems; to make you competent at modelling processes from data; to develop your ability to assess and design for stability and performance using time and frequency domain methods; to give you practical mastery of proportional, integral and derivative control and its implementation details; to introduce state space and digital control methods; and to prepare you to design, commission and diagnose a control loop on real equipment, with instrumentation you understand.
+
+By the end of the course you should be able to derive the closed-loop transfer function of a system from its block diagram and explain the role of each element; model a process as first or second order, or as first order plus dead time, from step response data; determine stability using pole locations, the Routh-Hurwitz criterion, and gain and phase margins; design and tune a controller by classical rules and explain the effect of each term on rise time, overshoot, settling time and steady-state error; implement derivative filtering, integral anti-windup, bumpless transfer and output limiting; represent a system in state space and design a state feedback controller and an observer; discretise a continuous controller and choose a sampling rate appropriate to the loop; select and apply cascade, feedforward and dead-time compensation structures where they are superior to simple feedback; diagnose common practical problems including valve stiction, actuator saturation, sensor noise and loop interaction; and commission and document a loop on real equipment with measured performance.
+
+====================================================================
+MODULE ONE: FEEDBACK, AND WHY IT WORKS
+====================================================================
+
+Let me begin with the idea that makes control possible, and it is an idea of extraordinary generality. If you can measure the thing you want to control, you can compare it with what you want, and use the difference to drive the thing that affects it, then you have created a system that corrects itself. That is negative feedback, and it appears in thermostats, in the regulation of body temperature, in the governor of a steam engine, in the phase-locked loop of a radio, in the pricing of a market, and in the way you steer a bicycle.
+
+The block diagram is the language of the subject, and you should be able to draw and read it fluently. In its basic form there is a reference or set point, which is what you want. There is a summing junction that forms the error, which is the set point minus the measurement. There is a controller, which transforms the error into a command. There is an actuator, which turns the command into a physical action. There is the process, which responds. There is a sensor, which measures the process output and feeds it back. And there is the measurement of the output, which is the controlled variable.
+
+The essential insight is what feedback buys you. Without feedback, an open-loop system's output depends on the process gain, the actuator's behaviour, the disturbances and the environment. You must know all of these precisely to get the output you want, and any change ruins your calibration. With feedback, the output depends mainly on the sensor's accuracy and the loop's gain. If the process changes, the loop corrects. If the actuator becomes weak, the loop pushes harder. If a disturbance arrives, the loop rejects it. Feedback trades knowledge for robustness: instead of knowing everything in advance, you measure and correct.
+
+There is a price, and it is worth stating plainly, because much of this course is about managing it. Feedback can be unstable. The correction arrives late, because the process takes time to respond and the sensor takes time to measure, and a correction applied late can make things worse. Think of the shower: you turn the tap, but the water takes several seconds to reach you, so you overshoot, then correct too much, then overshoot the other way, producing the familiar oscillation. The oscillation is not a failure of your intentions; it is a consequence of delay in a feedback loop. The longer the delay relative to the process's own speed, the more difficult the control and the more likely the instability.
+
+This gives us the fundamental measure of controllability of a process, which is the ratio of dead time to the dominant time constant. If the ratio is small, control is easy and a simple proportional controller with a little integral action will do splendidly. If the ratio is large, control is hard, and you may need dead-time compensation, a faster sensor, a change in the process itself, or a slower specification. I want you to compute this ratio for every process you are ever asked to control, because it predicts almost everything about the difficulty you will face.
+
+Now the vocabulary of performance. A control loop is judged by how it responds to two things: changes in the set point, called tracking, and changes in the disturbance, called regulation. In process control, regulation is usually more important, because the set point is fixed and the disturbances vary; in motion control, tracking is usually more important, because the set point is changing constantly.
+
+The standard performance measures in the time domain are these. Rise time is how quickly the output reaches near its final value. Overshoot is how far it goes beyond. Settling time is how long before it stays within some band of the final value. Steady-state error is the remaining offset after everything has settled. And the response to a disturbance has its own measures: the maximum deviation and the recovery time.
+
+There is a fundamental trade-off among these, and it is the central tension of controller design. A loop can be fast or it can be smooth, but not both. Push the gain up to reduce steady-state error and speed the response, and you increase overshoot and risk oscillation. Reduce the gain for stability and you get sluggishness and offset. Everything else in this course, from the proportional-integral-derivative structure to advanced model-based methods, is an attempt to manage this trade-off intelligently.
+
+One more concept belongs in this first module: the difference between feedback and feedforward. Feedback acts after the error has occurred. Feedforward acts before, using knowledge of the disturbance or of the set point change. If you know that opening a valve will drop the downstream pressure, you can open a compensating valve at the same moment, rather than waiting for the pressure to fall and the controller to react. Feedforward cannot correct for what it does not measure, so it needs feedback alongside it, but the combination is far better than either alone. We will treat this properly in Module Seven, and I mention it now so that you never accept the assumption that a feedback loop is the only answer.
+
+Let me end the module with a definition that will save you from a common confusion. The controlled variable is what you want to keep at the set point. The manipulated variable is what the controller moves to achieve that. The disturbance is what you do not control but which affects the controlled variable. In a heat exchanger, the controlled variable is the outlet temperature, the manipulated variable is the steam valve position, and the disturbances are the inlet temperature, the flow rate and the ambient. Get these three straight before you draw any diagram, because half of the confusion in control projects comes from designers who have not decided which is which.
+
+REAL-LIFE PRACTICAL: THE WATER TANK
+
+Consider a tank supplying water to a community, filled by a pump and drained by a tap. The controlled variable is the level. The manipulated variable is the pump speed or a valve on the inlet. The disturbance is the draw-off, which varies through the day. The sensor is a level transmitter, perhaps the submersible pressure type from EMI 903. The actuator is a pump with a variable-speed drive, or a valve.
+
+Now look at what the loop must do. In the morning, draw-off is low and the pump replenishes slowly; the loop is easy. At midday, draw-off spikes and the level falls; the loop must respond quickly, but if it responds too aggressively, the pump starts and stops repeatedly, which is called cycling and which destroys the pump. If the tank is large, the level changes slowly and a sluggish loop is fine. If the tank is small, the loop must be faster, but then the delay between pump action and level change matters more, and the risk of oscillation rises.
+
+Notice that the specification of the instrument depends on the control decision. The level transmitter must be accurate enough that the loop can hold the level within the tolerance the community needs, and its response time must be small compared with the tank's filling time. Its noise must be small enough not to make the pump hunt. And it must never fail in a way that reports a full tank when the tank is empty, because the pump would then run dry. All of these requirements came from thinking about the loop, not from reading a datasheet.
+
+HANDS-ON ACTIVITY: FIND FIVE LOOPS
+
+Find five control loops in your environment: a refrigerator, a water heater, a vehicle's cruise control if you have access, a generator's voltage regulator, a laboratory incubator, an air conditioner, or your own body's temperature regulation. For each, write down the controlled variable, the manipulated variable, the disturbances, the sensor, the actuator, and the dead time you would expect. Then classify each as principally a tracking problem or a regulation problem. This exercise builds the habit of seeing loops everywhere, which is the first sign that the subject has taken hold.
+
+SELF-CHECK FOR MODULE ONE
+
+A process has a dead time of two seconds and a dominant time constant of forty seconds. Is it easy or difficult to control, and what does that imply about the achievable performance? Answer: the ratio is zero point zero five, which is small, so the process is easy to control with a simple proportional-integral controller, and the achievable settling time will be of the order of the time constant, with tight regulation of disturbances.
+
+====================================================================
+MODULE TWO: MODELLING PROCESSES AND THEIR RESPONSE
+====================================================================
+
+To control a process well you must know something about how it responds, and the useful models in practical control are simple. This is a happy fact. A process with a hundred thousand internal variables will still, for control purposes, usually behave like a first-order lag with a delay, or like a second-order system with a resonance. Our task is to find the few numbers that describe it.
+
+Begin with the first-order model. It has two parameters: a gain and a time constant. Apply a step change to the input, and the output rises exponentially towards a new value, reaching sixty-three per cent of the change after one time constant, eighty-six per cent after two, ninety-five per cent after three, and essentially all of it after five. The gain is the ratio of the final output change to the input change, in whatever units. This model describes a stirred tank's temperature, a thermocouple's response, an electrical resistance-capacitance circuit, a first-order filter, and a great many processes that are dominated by a single storage of energy.
+
+The second-order model has three parameters: gain, natural frequency and damping ratio. A step response underdamped, with damping less than one, overshoots and rings at the damped natural frequency. Critically damped, with damping equal to one, reaches the final value as fast as possible without overshoot. Overdamped, with damping greater than one, is sluggish. The second-order model describes a mass on a spring, an electrical inductor-capacitor circuit, a valve actuator with inertia, a servo motor with load, and any process with two stores of energy that interact. Most mechanical positioning systems are second order or higher.
+
+The dead-time model is the third essential ingredient. Dead time, also called transport delay, is a period during which a change in the input has no effect on the output at all. It arises from the time for material to travel down a pipe, for a conveyor to move, for a signal to propagate through a network, for a computation to complete, or for a chemical reaction to begin. Dead time is the enemy of control because it destroys the phase margin that the loop needs, and it cannot be fixed by better tuning; it can only be reduced by changing the process, by moving the sensor, or by predicting the future with a model.
+
+Combining these gives the most useful practical model in process control: first order plus dead time. Apply a step and you see nothing for a while, then an exponential rise. Three parameters, and the model predicts the behaviour of a very large fraction of industrial processes well enough to tune a controller. The parameters are the process gain, the time constant, and the dead time. The ratio of dead time to time constant, as we said in Module One, is the controllability index.
+
+Now, how do you obtain these parameters from real data? The classical method is the step test. With the loop in manual, wait until the process is steady, then make a step change in the manipulated variable large enough to be measurable and small enough not to upset the process. Record the response. From the record you can read the gain as the steady-state change in output divided by the change in input, the dead time as the delay before the output starts to move, and the time constant from the time to reach sixty-three per cent of the change, or from the time between twenty-eight and sixty-three per cent of the change, which excludes the dead time and is therefore more accurate.
+
+Two cautions about step tests. First, the process must be linear over the step, so use a small step, perhaps five to ten per cent of the operating range, because real processes are often non-linear and a large step will give parameters that do not apply near the operating point. Second, the process must be free of disturbances during the test, or the parameters will be corrupted; doing a step test on a process whose load is varying is a waste of time. A better alternative, when you cannot interrupt the process, is to use the natural variations in the data with system identification techniques, correlating the input and output sequences to estimate the impulse response and from it the transfer function.
+
+Another approach makes tuning much easier in practice: the relay test. Instead of a step, connect a relay, which switches the manipulated variable between two values according to the sign of the error. The process then oscillates in a limit cycle at the frequency where its phase lag reaches one hundred and eighty degrees, and the amplitude and period of that oscillation give the ultimate gain and ultimate period directly. This is the basis of automatic tuning in commercial controllers, and it has the merit that the oscillation amplitude can be controlled to a small value. You will meet it again in Module Four.
+
+One more concept is essential: the notion of the operating point. Almost all real processes are non-linear to some degree, and their gain varies with load. A valve's flow depends on the square root of the pressure drop, so the same valve travel gives different flow changes at different pressure drops. A heater's effect on temperature depends on the ambient. Therefore the parameters you identify at one operating point may not apply at another, which is why the same controller settings sometimes work beautifully in summer and poorly in winter. The response is gain scheduling, which is simply to store different parameters for different operating regions, and it is one of the most cost-effective techniques in industrial control.
+
+Let me also introduce, in words rather than symbols, the transfer function. The transfer function describes the relationship between input and output in the frequency domain, and it is the ratio of two polynomials whose roots are poles and zeros. Poles determine the natural motions of the system, and their positions determine speed and stability: poles far to the left of the imaginary axis decay quickly, poles near it decay slowly, and poles to the right of it grow. Zeros shape the response and can cause the notorious inverse response, where the output initially moves the wrong way before correcting: a boiler's water level rises briefly when the steam demand increases, because the pressure drop causes bubbles to expand, even though the mass of water has fallen. Inverse response is not a fault; it is a property of the process, and it constrains how aggressively you may control it.
+
+REAL-LIFE PRACTICAL: IDENTIFYING A FURNACE
+
+A laboratory furnace must be held at eight hundred degrees for materials testing. To design the controller, the student performs a step test. With the furnace steady at eight hundred, she increases the power command from forty to fifty per cent and records the temperature for an hour. The response shows no change for seventy seconds, then a smooth rise from eight hundred to eight hundred and forty degrees, reaching sixty-three per cent of that change, about twenty-five degrees, at about eleven minutes after the initial movement.
+
+From this she reads a process gain of four degrees per per cent of power, a dead time of about seventy seconds, and a time constant of about six hundred and fifty seconds. The controllability index is seventy over six hundred and fifty, about zero point one one, which is moderate: control will be easy but not trivial, because the dead time is significant.
+
+She then checks the linearity by repeating the test from twenty to thirty per cent and from eighty to ninety per cent. The gains differ: four point five degrees per per cent at low power and three at high power, because heat losses grow as the temperature rises. This tells her that a linear controller will be sluggish at low temperature and aggressive at high temperature, and that gain scheduling, or a controller tuned at the high end with conservative settings, is the practical answer. This is the kind of knowledge that makes a controller work, and it comes from two hours of measurement, not from theory.
+
+HANDS-ON ACTIVITY: A STEP TEST OF YOUR OWN
+
+Choose a process you can safely disturb: an electric kettle with a power switch, a small DC motor, a heater with a fan, or a water tank with a tap. Measure the input and the output with any available instruments, and record the response to a small step. From the record, extract the gain, dead time and time constant. Then repeat with a different step size and compare the parameters; if they differ, you have found non-linearity. Plot both responses on the same axes with the step scaled out, and describe the difference in your logbook. Then compute the controllability index and predict how difficult the loop will be to tune.
+
+SELF-CHECK FOR MODULE TWO
+
+A process responds to a step by remaining flat for five seconds, then rising exponentially to a final change of twenty units for an input change of four units, reaching sixty-three per cent of the change at twenty-five seconds after the step. State the gain, dead time and time constant, and the controllability index. Answer: gain is five units per unit input; dead time is five seconds; the time constant is twenty seconds measured from the end of the dead time, since sixty-three per cent was reached twenty-five seconds after the step; the controllability index is zero point two five.
+
+====================================================================
+MODULE THREE: STABILITY AND THE FREQUENCY DOMAIN
+====================================================================
+
+Stability is the first requirement of any control loop, and it is worth understanding at three levels: the intuitive, the algebraic, and the graphical.
+
+Intuitively, a loop is stable if a small disturbance produces a response that dies away, marginally stable if it persists at constant amplitude, and unstable if it grows. The physical mechanism is always the same: the loop's correction returns to the process in phase with the disturbance, adding energy each cycle. When the correction arrives at the wrong time, it feeds the oscillation rather than damping it.
+
+Algebraically, stability is determined by the poles of the closed-loop transfer function. If all poles lie in the left half of the complex plane, the system is stable. If any lies in the right half, it is unstable. If any lies on the imaginary axis, it is marginally stable, which in practice means sustained oscillation, and any small disturbance or drift will decide which way it falls.
+
+The Routh-Hurwitz criterion allows you to determine the number of right-half-plane poles without solving the polynomial, using an array of coefficients. Its practical use is to find the range of a parameter, typically the controller gain, for which the loop is stable. It is worth learning to do by hand for a third-order system, because doing it once makes the idea concrete, and it appears in examinations.
+
+But the tool that experienced engineers actually use is the frequency response. Here is why. A loop is stable if, at the frequency where the loop's gain has fallen to one, the loop's phase lag has not yet reached one hundred and eighty degrees. Think about what that means physically. At the frequency where the loop gain is exactly one, a disturbance circulates with neither growth nor decay. If the phase shift at that frequency is one hundred and eighty degrees, the feedback has become positive and the circulation grows. So the margin between the actual phase and one hundred and eighty degrees at the gain crossover frequency is a direct measure of how much extra delay, or extra gain, the loop can tolerate before it oscillates. That margin is the phase margin.
+
+The gain margin is defined similarly: at the frequency where the phase lag is one hundred and eighty degrees, how much more gain could be applied before the gain reaches one. A healthy loop has a phase margin of forty-five to sixty degrees and a gain margin of six to twelve decibels. These are the numbers you will use for the rest of your career. A phase margin below thirty degrees gives an oscillatory, ringing response; above sixty degrees the loop is well damped but slow; and if the phase margin approaches zero, the loop will oscillate.
+
+The Nyquist criterion formalises this by examining how the loop's frequency response encircles the critical point at minus one on the complex plane, and it handles cases with dead time or non-minimum-phase behaviour that the simpler rules miss. You should know the idea: encirclements of minus one correspond to unstable closed-loop poles. The Bode plot, in which magnitude and phase are plotted against logarithmic frequency, is the everyday working tool, and reading one is a skill you should practise until it is automatic.
+
+Let me put the matter in practical terms, because this is what you will actually do. Draw the open-loop frequency response, which is the product of the controller and the process. Find the frequency where the magnitude crosses one, or zero decibels. Read the phase there. If it is minus one hundred and thirty-five degrees, your phase margin is forty-five degrees, which is comfortable. If it is minus one hundred and seventy degrees, your margin is ten degrees, and the loop will ring and probably oscillate when conditions change. The cure is to reduce the gain, or to add phase lead, or to reduce the delay in the loop.
+
+Contributions to phase lag come from every dynamic element in the loop, and they add. The process's time constant contributes; the sensor's time constant contributes; the filter you added to remove noise contributes; the digital sampling contributes about half a sample interval of delay; the valve's actuator contributes; and the dead time contributes proportionally to frequency. This is why a control loop is only as fast as its slowest necessary element, and why the instinct to filter the measurement heavily is dangerous: you have improved the reading and destabilised the loop.
+
+The classic illustration is the effect of adding a filter. A first-order filter with a time constant of a tenth of a second is a modest, sensible noise filter. At a frequency of one hertz, it contributes about thirty-two degrees of phase lag. If the loop's crossover frequency is one hertz, you have just consumed most of a healthy phase margin, and the loop that was well damped becomes oscillatory. This is why every signal processing choice in a measurement chain must be evaluated for its phase at the loop's crossover frequency, not merely for its attenuation at the noise frequency.
+
+There is a companion criterion in the time domain, and it is worth knowing because it connects the two views. For a second-order-dominant closed loop, the percentage overshoot is related to the damping ratio, and the damping ratio is related to the phase margin by an approximate rule: a phase margin of fifty degrees corresponds to a damping ratio of about zero point five and an overshoot of about sixteen per cent. A phase margin of sixty degrees corresponds to a damping ratio of about zero point six and an overshoot of about ten per cent. These numbers are worth memorising, because they let you translate a specification into a margin and back.
+
+REAL-LIFE PRACTICAL: THE LOOP THAT HUMMED
+
+A temperature loop on a heat exchanger oscillated continuously at about zero point four hertz. The controller had been well tuned originally. Investigation found that someone had added a filter to the temperature signal to remove noise from a nearby welding set, setting the filter time constant to two seconds. At zero point four hertz, that filter contributes nearly three hundred degrees of phase lag, far more than a hundred and eighty, so the loop was guaranteed to oscillate. The fix was not to retune the controller, which would have hidden the problem at the cost of performance, but to reduce the filter time constant, to shield the sensor cable, and to make the welding set's earthing correct. Then the original settings worked again.
+
+This is one of the most valuable lessons in the course. When a loop oscillates, do not reach for the tuning screen first. Look for what changed in the loop: a filter, a delay, a valve, a sensor, a communication link, a new piece of software. The tuning may be innocent.
+
+HANDS-ON ACTIVITY: MARGINS BY MEASUREMENT
+
+If you have access to a loop with adjustable gain, such as a motor speed loop on a bench kit or a simulated process in software, measure its phase margin by experiment. Increase the proportional gain until the loop oscillates continuously at constant amplitude; the gain at that point is the ultimate gain, and the period of the oscillation is the ultimate period. Then compute the phase margin at your working gain from the ratio of your gain to the ultimate gain. Repeat with a filter added in the measurement path, and observe how the ultimate gain falls and the period lengthens. Record the numbers and the phase margin you would choose for a process with variable load.
+
+SELF-CHECK FOR MODULE THREE
+
+A loop has a phase margin of twenty degrees. What will you observe in the step response, and what will happen if the process gain rises by thirty per cent? Answer: you will observe significant overshoot and ringing, perhaps twenty-five to forty per cent, with slow decay; a thirty per cent rise in process gain moves the gain crossover frequency up, where the phase is more negative, so the margin falls further and the loop may become unstable or limit-cycle.
+====================================================================
+MODULE FOUR: PROPORTIONAL, INTEGRAL AND DERIVATIVE CONTROL
+====================================================================
+
+The proportional-integral-derivative controller, universally called the PID controller, is the most widely used control algorithm in the world. It is in every industrial controller, most motor drives, many laboratory instruments, and a surprising number of consumer devices. It survives not because it is optimal but because it is robust, understandable, and adequate for a very large class of problems. You must know it thoroughly.
+
+Let us take the three terms one at a time and be precise about what each does.
+
+Proportional action produces an output proportional to the error. Its virtue is speed: the larger the error, the harder it pushes. Its limitations are two. First, it cannot eliminate steady-state error in the presence of a constant disturbance, because to produce a steady output the controller needs a steady error. If your process needs five per cent of output to hold temperature, and your proportional gain is two, you will hold a steady error of two point five per cent forever. Second, high proportional gain causes oscillation, because it acts strongly on a signal that is already late.
+
+Integral action produces an output proportional to the accumulated error, which is to say it keeps pushing while any error remains. Its virtue is that it eliminates steady-state error: as long as an error persists, the integral grows, until the error is driven to zero. Its cost is dynamics: integral action adds phase lag, which reduces stability margin, and it is the slowest of the three terms. Integral action is also the term that produces windup, which we will treat shortly, and the term that makes a loop slow to recover from large disturbances.
+
+Derivative action produces an output proportional to the rate of change of the error. Its virtue is anticipation: it acts on where the error is going, not merely where it is, and therefore adds phase lead, improving damping and allowing higher gain. Its cost is sensitivity to noise: differentiating a noisy signal amplifies the noise, and a loop with unfiltered derivative action will chatter. Derivative action is also useless on a process with significant dead time, because the derivative of the error before the dead time has any effect is misleading, and it is therefore often switched off in process control while being essential in motion control.
+
+The combination is usually described by its effects on the time response, and here is the practical table you should remember. Increasing proportional gain makes the response faster and reduces steady-state error, but increases overshoot and eventually causes oscillation. Increasing integral gain, which means shortening the integral time, eliminates steady-state error faster, but increases overshoot and can cause slow oscillation. Increasing derivative gain, which means lengthening the derivative time, reduces overshoot and improves settling, but amplifies noise and can cause high-frequency chatter.
+
+The parameters are written in two conventions, and you must check which one your controller uses. In the standard or parallel form, the output is the sum of gain times error, plus gain divided by integral time times the integral of error, plus gain times derivative time times the derivative of error. In the series or interacting form, which older controllers use, the parameters interact, so that changing one changes the effect of another. Because of this ambiguity, always state the convention and the units when you report settings.
+
+Now the practical details, which decide whether the controller works. There are five that matter most.
+
+The first is derivative filtering. Real derivative action must be filtered, because a pure differentiator has infinite gain at high frequency and will amplify every bit of noise. Practically, the derivative is computed over a filtered signal, with a filter time constant typically a tenth to a fifth of the derivative time, which limits the high-frequency gain to about ten. Without this, your loop will be dominated by noise, and the actuator will buzz. Many industrial controllers include this filter internally; if you are writing your own, you must add it.
+
+The second is integral anti-windup. When the controller's output is limited, by a valve that is fully open or a drive at maximum, the integral term continues to accumulate error, because the error persists and the controller does not know that its output is having no effect. When the error finally reverses, the integral has become enormous and the loop overshoots wildly, then takes a long time to recover. The cure is to stop integrating when the output is saturated, or to limit the integral term's contribution, or to use back-calculation, in which the difference between the commanded and actual output is fed back to reduce the integral. Every practical controller must have anti-windup, and its absence is one of the most common defects in student and prototype controllers.
+
+The third is bumpless transfer. When an operator switches from manual to automatic, or when the set point is changed, the controller's output must not jump. If the integral term is left in an arbitrary state, switching to automatic will produce a sudden movement, which in a plant can be dangerous. The cure is to initialise the integral term so that the controller's output matches the current manual output at the moment of transfer, and to limit the rate of set point changes, which is called set point ramping or set point filtering. Bumpless transfer is a small detail that marks a professional implementation.
+
+The fourth is the treatment of set point changes. Derivative action on the error responds violently to a step change in the set point, producing a spike in the output that is called derivative kick. The practical remedy is to apply derivative action only to the measurement rather than to the error, so that set point changes do not produce a derivative spike. This is called derivative on measurement, and it is standard practice. Similarly, some controllers apply proportional action only to the measurement when the set point changes, to avoid a sudden output jump, a technique called proportional-on-measurement or I-PD structure.
+
+The fifth is output limiting and rate limiting. Every real actuator has limits: a valve cannot open more than fully, a heater cannot exceed its rated power, a motor has a maximum torque. The controller must know these limits, and it must also limit the rate at which the output changes, because a valve that is commanded to move faster than it can will simply saturate and lag, adding phase lag that you did not account for.
+
+Now tuning. There are three families of method, and you should know one from each.
+
+The classical rules, of which Ziegler-Nichols is the most famous, give controller settings from a small number of process parameters. In the open-loop version, you perform a step test, extract the gain, time constant and dead time, and apply a table of formulas. In the closed-loop version, you increase proportional gain until the loop oscillates continuously, note the ultimate gain and period, and apply another table. The Ziegler-Nichols settings aim for a quarter-amplitude decay, which corresponds to fairly aggressive tuning with substantial overshoot; they were designed for the process industries of the nineteen forties, where speedy recovery from disturbances mattered more than smoothness. Modern practice often uses them as a starting point and detunes by thirty to fifty per cent.
+
+The model-based rules, of which the Cohen-Coon and the internal model control methods are examples, derive settings from a process model with more explicit objectives. Internal model control is particularly elegant: you choose a desired closed-loop time constant, and the controller follows from the model. Its appeal is that one tuning knob, the desired speed, sets the aggression of the loop in a transparent way.
+
+The empirical or trial methods are what most engineers actually use in the field: adjust one parameter at a time, observe, and iterate, with a clear view of the process response. This is perfectly respectable if done systematically: set integral and derivative to zero, raise proportional gain until the response is a quarter decay, then add integral to remove offset, then derivative to damp the overshoot. What is not respectable is random fiddling.
+
+There is one more method worth naming because it is the basis of automatic tuning: the relay feedback test. Replace the controller with a relay that switches the output between two levels according to the sign of the error. The process will oscillate at its ultimate frequency, and the amplitude and period give the ultimate gain and period directly, from which any tuning rule can be applied. The advantage is that the oscillation amplitude can be made small, so the test is gentle on the process, and it can be performed automatically by the instrument itself.
+
+A warning about tuning in the laboratory versus the field. A loop tuned on a bench with a steady supply, a constant load and a clean sensor will often be unstable in service, because the real process has more delay, more noise, and a gain that varies. Always tune with the real sensor, the real actuator, the real cabling and the expected load variations, and always test the response to a disturbance, not only to a set point change. And leave margin: a loop tuned to the edge of stability will find the edge in service.
+
+REAL-LIFE PRACTICAL: THE OVEN THAT OVERSHOT BY A HUNDRED DEGREES
+
+A laboratory oven was fitted with a new controller. The engineer tuned it on a cool morning, achieving a nice fast response with a small overshoot. In the afternoon, with the laboratory warmer and the oven loaded with samples, the oven overshot its set point by a hundred degrees and stayed there for twenty minutes before settling. Two effects combined. First, integral windup: during the long heat-up, the integral term accumulated for forty minutes while the heater was at full power, and when the temperature approached the set point the integral was enormous. Second, the load had increased the effective time constant, so the process was slower and the loop's tuning was too aggressive.
+
+The fixes were standard and instructive. Anti-windup was enabled so that integration stopped at saturation. The set point was ramped rather than stepped, so that the controller tracked a rise instead of chasing a jump. The derivative filter was enabled to reduce noise-driven output movement. And the tuning was repeated with the oven loaded, at the high end of the temperature range, with a detune of thirty per cent for margin. The lesson: tune at the worst case, and implement the four practical features, anti-windup, set point ramping, derivative on measurement and output limiting, before you tune at all.
+
+HANDS-ON ACTIVITY: TUNE THREE WAYS
+
+Using a simulated first-order-plus-dead-time process, or a real one such as a heater or motor, tune the loop three ways: by the Ziegler-Nichols open-loop rules from a step test, by the closed-loop ultimate gain method, and by systematic manual tuning. For each, record the rise time, overshoot, settling time, and the response to a step disturbance. Compare the three and write a paragraph explaining which you would choose for a process where overshoot is dangerous, and which for one where speed matters most. Then deliberately remove the anti-windup and repeat a large set point change, and record the overshoot. That single experiment will convince you never to omit anti-windup again.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is derivative action usually applied to the measurement rather than to the error, and what problem does this solve? Answer: because a step change in the set point produces an infinite rate of change of the error, which would cause a large momentary spike in the controller output called derivative kick; applying the derivative to the measurement avoids this while preserving the damping benefit for disturbances.
+
+====================================================================
+MODULE FIVE: STATE SPACE AND MODERN CONTROL
+====================================================================
+
+The transfer function approach describes a system by its input-output relationship, and it is excellent for single-input, single-output systems. Modern control takes a different view: it describes the internal state of the system, and from that description it can handle multiple inputs and multiple outputs, constraints, and optimisation naturally. This module introduces the ideas without drowning you in linear algebra, because the concepts matter more than the manipulation for an instrumentation engineer.
+
+The state of a system is the smallest set of variables that, together with the future inputs, completely determines the future behaviour. For a mass on a spring, the state is position and velocity. For a thermal system with two masses, the state is the two temperatures. For an electrical network, the state is the set of capacitor voltages and inductor currents. The state vector collects these variables, and the system is described by two equations: one saying how the state evolves with time given the current state and input, and one saying how the output depends on the state and input.
+
+Why is this useful? For four reasons.
+
+First, it handles multiple inputs and outputs directly. A distillation column with several product compositions, several feed rates and several reflux controls is naturally a multi-variable problem, and the transfer function approach becomes a matrix of functions that is hard to reason about. The state space form is a single pair of matrix equations.
+
+Second, it exposes the internal structure, and from that we can ask two fundamental questions. Controllability asks: can the input reach every part of the state? If a mode of the system is not reachable from the input, no controller can influence it, and no amount of tuning will help. Observability asks: can the output reveal every part of the state? If a mode is not visible in the output, no controller can correct it, because the controller cannot know it is wrong. These are not academic questions; they explain why some processes cannot be controlled with the sensors and actuators available, and they direct you to add a sensor or move an actuator.
+
+Third, it enables state feedback, in which the control law is a linear combination of all the state variables, with gains chosen to place the closed-loop poles wherever you want them. This is called pole placement, and it is powerful: you decide the speed and damping of the response directly, rather than tuning three gains and hoping. The practical obstacle is that the full state is rarely measurable, so we need an observer.
+
+Fourth, it enables optimal control, in which you specify a cost that penalises state deviations and control effort, and the mathematics finds the control law that minimises it. The linear quadratic regulator is the classic result, and the Kalman filter, which estimates the state from noisy measurements, is its dual. Together they form the linear quadratic Gaussian controller, which remains the workhorse of aerospace and high-performance applications.
+
+An observer is a model of the system that runs alongside the real one, driven by the same inputs and corrected by the difference between the predicted and actual measurements. If the model is good, the observer's state estimate converges to the true state, and it can estimate variables that are not measured at all. This is remarkable and useful: you can estimate the internal temperature of a motor from its terminal currents and a thermal model, or the velocity of a mechanism from its position encoder and a dynamic model. The Kalman filter is the optimal observer when the noise statistics are known, and we will meet it again in the machine learning and fusion contexts.
+
+For an instrumentation engineer, the practical value of state space thinking is threefold. It tells you whether your sensor set is sufficient, which is a question about observability. It tells you whether your actuator set is sufficient, which is a question about controllability. And it gives you a principled way to reconstruct unmeasured variables, which is often the difference between a measurable process and an unmeasurable one.
+
+Let me add a note of realism. State space control requires a model, and models of industrial processes are often uncertain. Pole placement with an inaccurate model can give a controller that is theoretically elegant and practically unstable, because the poles move when the real process differs from the model. Robust control theory addresses this explicitly by designing for a family of models, and it is where modern control meets engineering prudence. For your research, the lesson is to estimate the model's uncertainty and to test the controller against the range of plausible models, ideally by simulation before you touch the hardware.
+
+REAL-LIFE PRACTICAL: THE INVERTED PENDULUM
+
+An inverted pendulum on a cart is the standard demonstration of state space control, and it repays study because every concept appears at once. The state has four variables: cart position, cart velocity, pendulum angle, pendulum angular velocity. The input is the force on the cart. You cannot measure all four states with one sensor, so you measure the cart position with an encoder and the angle with a potentiometer or a second encoder, and you use an observer to estimate the velocities, or you differentiate the position signals with filtering. Controllability: yes, if the cart can move. Observability: yes, if both position and angle are measured.
+
+Now place the closed-loop poles. If you place them too far left, the required gains are large, the control effort exceeds the motor's capability, and the system saturates and fails. If you place them too close to the origin, the pendulum falls before the controller can react. The practical answer is found by simulation with a realistic actuator limit and then by experiment, and the experiment always reveals effects the model ignored: friction, backlash, sensor delay, motor dead band.
+
+This is the pattern for all model-based control. The model gets you in the right region; the experiment reveals what the model omitted; and a robust design leaves margin for those omissions.
+
+HANDS-ON ACTIVITY: STATE SPACE ON A SIMPLE SYSTEM
+
+Take a second-order system you can model: a DC motor with an inertial load, a mass on a spring, or a thermal system with two masses. Write its state equations by hand, choosing the state variables and deriving the derivatives from physical laws. Identify the poles of the open-loop system. Then compute, or simulate, the closed-loop poles under proportional feedback on the output, and observe how they move as the gain varies. If you have software, plot the root locus. Then write down what additional sensor you would need to measure the second state directly, and explain what observability would be gained.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why can a system be stable and yet uncontrollable, and what is the practical consequence? Answer: stability concerns whether disturbances decay, while controllability concerns whether the input can influence every state; a system can be stable with an uncontrollable mode, in which case that mode cannot be corrected by any controller, so its behaviour is determined entirely by the plant and by disturbances, and the practical consequence is that you must change the actuator, change the process, or accept the mode's behaviour as a given.
+
+====================================================================
+MODULE SIX: DIGITAL CONTROL
+====================================================================
+
+Almost every controller today is a computer program, so the loop is sampled. This introduces three new effects that do not exist in continuous control: sampling delay, discretisation error, and quantisation. Each can degrade or destabilise a loop that was designed in the continuous domain.
+
+The first effect is the sampling delay. When a controller samples the measurement at intervals of T, it acts on information that is on average half a sample old, and it can only change its output at sample instants, which adds on average another half sample of delay. The total effect is approximately one sample interval of additional delay in the loop. That delay contributes phase lag, which reduces phase margin. A useful rule of thumb is that the sampling frequency should be at least ten times the loop's bandwidth, and preferably twenty to thirty times if you want the digital loop to behave like the continuous design. If the phase margin is fifty degrees and your sampling adds ten degrees of lag, you have consumed a fifth of your margin, and you must account for it in the design.
+
+The second effect is discretisation. A continuous controller has a transfer function in s; a digital one has a transfer function in z. The transformation between them is a design choice. The simplest method, called backward Euler, substitutes a first-order approximation of the derivative, and it is stable but distorts the frequency response, particularly near the Nyquist frequency. The bilinear or Tustin transform is better, because it maps the left half-plane into the unit circle and preserves the frequency response more faithfully, but it warps frequencies near Nyquist, requiring pre-warping if a particular frequency must be preserved exactly. Pole-zero matching places the discrete poles at the exponential of the continuous poles times the sampling interval, and matches zeros similarly, and it is often the most accurate for a given sampling rate. The practical guidance is: use Tustin or pole-zero matching, check the frequency response before and after discretisation, and increase the sampling rate if the discretised response differs materially.
+
+The third effect is quantisation. The measurement is quantised by the converter, the control output is quantised by the digital-to-analogue converter or by the actuator's resolution, and the arithmetic is quantised by the word length. Quantisation in the measurement produces a dead band, because a change smaller than one count cannot be seen; if the loop's steady-state error is smaller than one count, the controller may oscillate between two adjacent values, producing a small limit cycle. Quantisation in the output is worse, because a valve or drive that can only move in discrete steps will hunt across a step. The remedies are to use enough resolution that one count corresponds to a small fraction of the acceptable error, to add dither, or to use a controller structure with integral action that averages across the quantisation, which is what an integral term does naturally if it is allowed to accumulate fractional counts.
+
+There is a fourth effect that is often forgotten: the computation time itself. If your control algorithm takes longer than the sample period, the loop's timing is not what you designed. If it takes a variable time, the loop's phase varies with load, which is worse. The design must guarantee that the worst-case computation time is comfortably less than the sample period, ideally less than half of it.
+
+Let me also mention the practical implementation structure. The positional form of the PID computes the absolute output; the velocity form computes the change in output from the previous value. The velocity form has natural anti-windup properties, because if the actuator saturates, the change accumulates but the absolute output is clamped, and when the error reverses the change reverses immediately. The velocity form also handles bumpless transfer naturally, since the output is built up from its present value. For these reasons it is often preferred in practice, and you should know both forms.
+
+Discrete implementation requires care with the integral. In the positional form, the integral is a running sum, and it must be protected against windup and against the accumulated sum exceeding the range of its variable. In floating-point arithmetic on a modern processor this is rarely a problem, but on a small fixed-point microcontroller it is, and we met the consequences in EMI 902.
+
+Finally, the sampling of the measurement must respect everything we learnt about aliasing. A digital controller's input must be filtered before sampling, not after, and the filter's phase lag at the loop crossover must be included in the stability analysis. This is one place where the measurement and control courses meet directly, and where mistakes are common: a student adds a nice anti-alias filter, the loop becomes unstable, and the cause is a phase lag nobody accounted for.
+
+REAL-LIFE PRACTICAL: THE MOTOR THAT HUMMED AT THE SAMPLE RATE
+
+A student built a motor position controller on a microcontroller, sampling at one thousand hertz with a proportional-integral controller. The motor held position but emitted an audible buzz. The oscilloscope showed the control output switching between two adjacent values at the sample rate. The cause was output quantisation: the digital-to-analogue converter had only eight bits, so one count corresponded to a motor current that produced a discernible torque, and the integral term drove the output to alternate between two counts.
+
+Three fixes were possible. The first was to increase the converter's resolution to twelve bits, which reduced the torque step by a factor of sixteen. The second was to increase the sampling rate, which moved the switching frequency above the audible range and reduced its amplitude. The third was to add a small deliberate dither, which randomised the switching and spread its energy. The student applied the first and second and the buzz disappeared. The lesson: in digital control, resolution and sample rate are not only accuracy parameters; they are also dynamic-behaviour parameters.
+
+HANDS-ON ACTIVITY: SAMPLING RATE AND STABILITY
+
+Implement a simple proportional controller on a real or simulated first-order process. Start with a sampling rate fifty times the loop bandwidth, and increase the proportional gain until the response is critically damped with ten per cent overshoot; record the gain. Then reduce the sampling rate by factors of two, five and ten, retuning at each step to the same response, and record the gain and the observed behaviour. You will find that the achievable gain falls and that at low sampling rates the response becomes ragged. Plot achievable gain against sampling rate and identify the point where performance collapses. Write the conclusion in your logbook in one sentence, with the numbers.
+
+SELF-CHECK FOR MODULE SIX
+
+A loop must have a bandwidth of two hertz. What sampling rate would you choose, and what delay does the sampling introduce? Answer: at least ten times the bandwidth gives twenty hertz, which is the minimum, and twenty to thirty times gives forty to sixty hertz, which is preferable; the sampling introduces about one sample interval of delay, which at fifty hertz is twenty milliseconds, contributing about fourteen degrees of phase lag at two hertz.
+====================================================================
+MODULE SEVEN: ADVANCED CONTROL STRUCTURES
+====================================================================
+
+A single feedback loop is the beginning of control, not the end. Many processes are better controlled with structures that use additional measurements or additional knowledge. This module covers the five that you will meet most often, and the criterion for each is the same: does the structure remove a problem that tuning cannot?
+
+The first is cascade control, and it is the most valuable structure in process control. Suppose you must control the outlet temperature of a heat exchanger by manipulating a steam valve. Between the valve and the temperature there are two lags: the valve and steam line, which are fast, and the exchanger and sensor, which are slow. With a single loop, the controller cannot distinguish a change in steam pressure from a change in process load, and it must wait for the slow temperature to respond before it acts.
+
+Cascade control adds an inner loop. A flow or pressure sensor measures the steam flow, and an inner controller manipulates the valve to hold the steam flow at a value commanded by the outer temperature controller. Now a steam pressure disturbance is corrected by the fast inner loop within a second, before it can affect the temperature at all. The outer loop, relieved of the fast disturbance, can be tuned more slowly and more smoothly.
+
+Cascade control works when three conditions are met. The inner loop must be significantly faster than the outer loop, typically three to ten times, so that the outer loop sees the inner loop as almost instantaneous. The inner measurement must be of a variable that is causally between the manipulated variable and the controlled variable. And the inner loop must be stable on its own, because the outer loop relies on it. When these conditions hold, cascade control improves disturbance rejection dramatically, and it costs only one extra sensor and one extra controller.
+
+The second structure is feedforward control, which we introduced in Module One. Feedback acts after the error appears; feedforward acts before, using a measurement of the disturbance. In the heat exchanger, if you measure the inlet temperature and flow, you can compute the steam flow needed to bring that stream to the set point, and command it immediately, using a model of the process. Feedback then corrects the model's errors.
+
+Feedforward is powerful because it acts before the disturbance has propagated, so it removes the dead time from the disturbance response, which feedback cannot do. But it depends entirely on the model and on the disturbance measurement, and it cannot correct for unmeasured disturbances. The standard practice is to use feedforward for the dominant measured disturbance and feedback for everything else, and to combine them so that the feedforward provides the bulk of the action and the feedback trims it.
+
+The third is ratio control, a special case of feedforward in which one flow is held in fixed proportion to another. In a burner, the air flow is held in ratio to the fuel flow; in a blending plant, an additive is held in ratio to the main stream. The ratio can be set by an operator or by an analyser in a feedback loop. Ratio control is simple and is often implemented with a multiplier in the control path.
+
+The fourth is dead-time compensation, and it is the answer to the hardest problem in process control. When the dead time is comparable to the time constant, which is to say the controllability index is large, a conventional controller must be tuned very slowly to remain stable, and disturbance rejection becomes poor. The Smith predictor solves this by running a model of the process, including its dead time, alongside the real process. The model's output is compared with the real output; the difference represents the effect of disturbances and model errors, and this difference is fed back to a controller that sees only the process without dead time. The controller can therefore be tuned aggressively, as if the delay did not exist.
+
+The Smith predictor has one great weakness: it depends on the model's accuracy. If the dead time or the gain is wrong, the predictor can make performance worse than a simple loop, sometimes unstable. It is therefore used where the process is well characterised and stable, and it is combined with conventional feedback as a safety net. A related and more robust technique is the internal model control structure, which includes a filter to make the controller robust to model error.
+
+The fifth is gain scheduling, which we met in Module Two. The controller's parameters are changed according to the operating point, usually as a function of the measured variable or of a load signal. A boiler's dynamics change with load; an aircraft's change with speed and altitude; a pH process changes enormously with the operating point, because the titration curve is highly non-linear. Gain scheduling handles these by storing several sets of parameters and interpolating between them. Its weakness is that it requires knowing the process at several operating points, and that switching between schedules can cause bumps if it is not done smoothly.
+
+There is a sixth structure worth knowing by name even if you do not implement it: model predictive control. It uses a model to predict the future response of the process over a horizon, and at each step it computes the sequence of control moves that minimises a cost, typically the sum of squared future errors plus a penalty on control effort, subject to constraints on the inputs and outputs. It then applies only the first move and repeats the calculation at the next sample. Because it handles constraints explicitly, it is used wherever actuators have hard limits and products must not exceed specifications: refineries, chemical plants, and increasingly, building energy systems and power electronics.
+
+Model predictive control is attractive because it is conceptually simple, once you accept the idea of optimising over a horizon, and because it handles multi-variable interaction naturally. Its costs are the computational burden, the need for a reliable model, and the complexity of implementation and maintenance. For a PhD project with a fast processor and a well-understood plant, it can be a powerful choice and a strong contribution.
+
+Let me close the module with a word of judgement. Advanced structures are not automatically better. Each adds sensors, computation, and failure modes. The question is always whether the structure removes a limitation that tuning cannot. If your loop is unstable because of a two-second dead time and a two-second time constant, no amount of PID tuning will fix it, and dead-time compensation will. If your loop is sluggish because of a slow sensor, no structure will fix it, and a faster sensor will. Diagnose first, then choose the structure.
+
+REAL-LIFE PRACTICAL: THE CASCADE THAT SAVED A DRYER
+
+A spray dryer produced powder whose moisture content depended on the outlet air temperature, which was controlled by a steam valve. The single loop worked in steady conditions but failed whenever another user drew steam from the same header, because the steam pressure dropped, the flow fell, and the temperature sagged for several minutes before the controller recovered.
+
+The fix was a cascade. A steam flow meter was installed, and an inner flow loop was added, with the temperature controller commanding the flow. Now a pressure drop was immediately detected by the flow meter and corrected by opening the valve wider, within a second, before the temperature moved. The temperature variation fell from plus or minus eight degrees to plus or minus one point five. The cost was one flow meter and one afternoon of tuning, and the benefit was a product that met specification consistently.
+
+Note what made it possible: the inner loop was much faster than the outer, and the flow was causally between the valve and the temperature. Those two conditions are what you must check before proposing a cascade.
+
+HANDS-ON ACTIVITY: DESIGN A CASCADE ON PAPER
+
+Take a process you know: a water heater, an air conditioner, a motor with a load, a distillation column. Draw the single loop, then propose a cascade with an inner variable, and justify the choice by the three conditions. Estimate the relative speeds of the inner and outer loops from physical reasoning. Then repeat the exercise with a feedforward scheme, identifying the dominant measured disturbance and the model you would need. Compare the two and state which you would implement first, and why. Keep the drawings; they are the kind of diagram a thesis chapter needs.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does feedforward control not need to be stable in the same sense as feedback? Answer: because feedforward contains no closed loop, so there is no path for errors to circulate and grow; it simply computes an action from a measurement and a model, which is why it cannot destabilise the process, but also why it cannot correct its own mistakes and needs feedback alongside it.
+
+====================================================================
+MODULE EIGHT: NON-LINEARITIES AND PRACTICAL REALITIES
+====================================================================
+
+All the theory so far has assumed linearity, and real processes are not linear. This module is about the specific non-linearities that cause trouble, how to recognise them, and what to do.
+
+Saturation is the most common. Every actuator has a limit: a valve fully open, a heater at maximum power, a drive at current limit, a pump at maximum speed. Saturation does two harmful things. It makes the loop open, because the controller's command has no effect, so the error persists and the integral winds up. And it changes the effective gain of the loop, since a controller commanding more output achieves nothing, which makes the loop behave non-linearly during large transients. The remedies are anti-windup, which we have discussed, and rate limiting of the set point so that the loop does not ask for what it cannot deliver.
+
+Backlash, also called lash or play, is the dead zone in a mechanical transmission. When a gear train reverses direction, the input moves a little before the output moves at all. In a control loop, backlash causes a limit cycle: the controller drives the actuator, nothing happens, the controller drives harder, the backlash closes and there is an overshoot, and the cycle repeats. Backlash cannot be removed by tuning; it must be reduced mechanically, for example by preloading or by anti-backlash gears, or compensated by a model that adds an offset when the direction changes.
+
+Stiction, which is the combination of static friction and sticking, is the curse of the process industries. A valve that has not moved for a while requires more force to start moving than to keep moving, so small controller outputs produce no motion, and when the valve finally breaks free it jumps. In a flow loop, this produces a characteristic limit cycle at a period of minutes, with the valve position stepping up and down. It is often misdiagnosed as a tuning problem, and retuning never fixes it. The remedies are valve maintenance, the use of a valve positioner with a better actuator, or a deliberate dither, and there is a substantial literature on detection and compensation.
+
+Friction in general has both static and viscous components, and in a servo system it causes a position error that depends on direction, which is called the friction dead band. The standard compensation is a friction model, often the Stribeck curve, with a feedforward term that adds a small velocity-dependent offset.
+
+Hysteresis appears in valves, in actuators, in sensors and in magnetic devices. It means that the output depends on the direction of approach. In a loop, it produces a dead band that is twice the hysteresis width, and it causes position errors that are not correctable by feedback if the loop's gain is low. The remedies are to increase the loop gain, to use a model of the hysteresis, or to change the device.
+
+Dead band, or neutral zone, is a deliberate insensitivity in some actuators, designed to reduce wear. In a loop it produces a steady-state error and a limit cycle, and it must be accounted for in the tuning. Some controllers include a dead band deliberately to avoid hunting; this is a trade-off between precision and wear.
+
+Non-linearity of gain is extremely common. A valve's flow depends on the square root of the pressure drop; a pH process's gain varies by orders of magnitude across the range; a heater's gain falls as temperature rises and losses grow. For small variations about an operating point, the loop can be linearised, which is why tuning at one point works for nearby operating points. For large excursions, the loop's behaviour changes, and gain scheduling or a non-linear transformation is needed. The classic example is pH control, where the process gain near neutrality is so high that a linear controller tuned there is useless at other pH values, and the standard solution is to linearise by working in a transformed variable.
+
+Noise and filtering are the last practical matter and they are intimately connected to our measurement courses. A controller differentiates noise; a controller with integral action accumulates bias; a controller with high gain amplifies everything. The measurement must therefore be quiet enough for the loop, and the filtering must be justified by its phase lag at the crossover frequency. The right approach is to reduce the noise at its source, by shielding and grounding, before adding digital filtering, and then to add only as much filtering as the phase margin can afford.
+
+Let me give you a diagnostic table, because in the field you will be asked what is wrong with a loop and you will have only the trend chart to look at.
+
+A loop that oscillates rapidly, at a period of seconds, is usually too aggressive: too much gain, or too much derivative. A loop that oscillates slowly, at a period of many minutes, often has too much integral action, or a valve with stiction, or a long dead time. A loop that is always offset has insufficient integral action, or a saturated actuator, or a valve that does not close fully. A loop that responds to a set point change but not to a disturbance has a sensor or actuator problem on the disturbance path. A loop that is fine in the morning and poor in the afternoon has a temperature-dependent gain or a thermal drift, and needs compensation or scheduling. A loop that oscillates only after a large upset has windup, or saturation.
+
+That table, learnt well, will serve you better in industry than any amount of root locus plotting.
+
+REAL-LIFE PRACTICAL: THE FLOW LOOP THAT WOULD NOT SETTLE
+
+A steam flow loop oscillated with a period of about four minutes, with the valve position stepping up and down by two per cent. Three engineers had tuned it, each making it worse. A data historian showed that the oscillation persisted at constant amplitude regardless of tuning, which is the signature of a non-linearity rather than a mistuned linear loop. A valve signature test, in which the valve is stroked slowly and its position recorded against its command, showed a dead band of one point five per cent and a jump of two per cent when it broke free: stiction.
+
+The fix was valve maintenance, replacing the packing and the positioner, after which the original tuning was found to be acceptable. The instrumentation lesson is that the valve is part of the loop, and that its signature is measurable. The control lesson is that constant-amplitude oscillation that ignores tuning changes is a non-linearity, and you should stop turning the dial.
+
+HANDS-ON ACTIVITY: FIND YOUR NON-LINEARITY
+
+Take an actuator you can measure: a valve, a motor, a servo, a heater. Drive it slowly through its range in both directions, recording the actual output against the command. Plot the two curves on the same axes. The width between them is the hysteresis, and any flat portions are dead bands or saturation. Then apply small step commands of increasing size from rest, and find the smallest command that produces any movement: that is the stiction threshold. Compute the dead band as a percentage of range and the stiction as a percentage of the smallest useful command. Write a paragraph on how each would affect a loop, and what you would do about it.
+
+SELF-CHECK FOR MODULE EIGHT
+
+A loop shows a constant-amplitude oscillation whose period and amplitude do not change when the controller gain is halved. What is the most likely cause, and why does retuning not help? Answer: a non-linearity such as valve stiction or backlash, which produces a limit cycle whose properties are set by the mechanical behaviour rather than by the loop's linear dynamics; retuning cannot remove it because the oscillation is sustained by the non-linearity, so the fix must address the valve or the mechanism.
+
+====================================================================
+MODULE NINE: INSTRUMENTATION FOR CONTROL
+====================================================================
+
+This module returns to the heart of our programme: the measurement system inside the loop. Everything we have learnt in EMI 903, 904 and 905 applies here, but the criteria change, because a control loop values different properties from a display.
+
+The first criterion is speed, or more precisely, phase lag at the loop's crossover frequency. A sensor whose response time is a tenth of the loop's dominant time constant may be perfectly adequate for display and dangerous for control, because its lag adds to the loop's lag and reduces the phase margin. The rule is to keep the sensor's time constant below about a tenth of the loop's desired closed-loop time constant, and to know its value rather than to hope.
+
+The second criterion is noise. A controller acts on every fluctuation; a display averages over the eye's integration. A noise level that looks acceptable on a trend chart may cause the actuator to buzz, and in a position loop, noise directly becomes control effort, which causes heating and wear. The remedy is shielding and grounding first, averaging second, and filtering last, because filtering costs phase.
+
+The third criterion is resolution and dead band. A sensor whose resolution is coarse creates a dead band in the loop, and integral action will hunt across it. A level sensor with one-centimetre resolution in a loop that must hold level to two millimetres will produce a limit cycle, no matter how the controller is tuned. Resolution requirements in control come from the loop's steady-state tolerance, not from the display's convenience.
+
+The fourth criterion is reliability and failure behaviour. A sensor that fails high in a temperature loop will cause the controller to shut off the heater, which is safe. A sensor that fails low will cause the controller to apply full heat, which is dangerous. The loop design must consider the failure mode, and where the consequence is severe, redundant sensors with voting are used. This is not only a safety matter; it is a design specification that must be written at the same time as the accuracy specification.
+
+The fifth criterion is synchronisation and timing. In a multi-loop system, if the measurements are sampled at different times, the loops interact in ways that are hard to predict. Where several channels must be compared, as in cascade or feedforward, they must be sampled together, or their relative timing must be known and accounted for.
+
+Now the actuator side, which is often neglected by measurement specialists and which deserves equal attention. An actuator must have enough range to handle the largest expected disturbance plus the controller's action, enough resolution to make the smallest needed correction, enough speed to keep up with the loop, and a known, preferably linear, characteristic. Undersizing an actuator is a common and expensive error: a valve that is fully open during peak load has no control authority left, and the loop is open exactly when control matters most. A useful rule is to size the actuator so that it runs at about fifty to seventy per cent of its range under normal conditions, leaving margin in both directions.
+
+Valve characteristics deserve a special mention because they are the most common source of loop non-linearity in process plants. A linear valve's installed characteristic becomes non-linear because of the pressure drop variation; an equal-percentage valve compensates for this in many installations. The choice depends on the ratio of the pressure drop across the valve to the total system pressure drop. If the installation's characteristics are poor, the loop's gain will vary by a factor of ten or more across the range, and no single tuning will be satisfactory. This is a case where the solution is mechanical, not algorithmic.
+
+Signal conditioning and wiring for control have one additional requirement beyond those of a display instrument: determinism. A communication link that occasionally retransmits adds a variable delay, which appears as jitter in the loop and can destabilise a fast loop. Fieldbus systems with long cycle times must be evaluated for their effect on the loop, and hard real-time links used where speed matters. This is the point where EMI 924, Real-Time Systems, becomes directly relevant.
+
+Finally, commissioning and loop performance monitoring. When a loop is commissioned, record its step response, its tuning parameters, its sampling time, its sensor and actuator identities, and its performance measures. Then monitor it: most distributed control systems can compute the fraction of time a loop is in manual, its oscillation index, its valve travel per day and its saturation time. These metrics detect deterioration before it becomes a production problem. A loop that was well tuned and is now oscillating is telling you that something in the loop has changed, and the instrumentation is usually the culprit.
+
+REAL-LIFE PRACTICAL: THE LEVEL LOOP THAT COULD NOT BE TUNED
+
+A tank level loop could not be tuned to hold level within the required band. The level transmitter had a resolution of five millimetres and a response time of four seconds, and the tank's time constant was three minutes. The controller was a standard PID. The loop hunted continuously with an amplitude of about one centimetre.
+
+Three things were wrong. The transmitter's response time, at four seconds, was acceptable but its damping was heavy, adding lag. The resolution of five millimetres was coarser than the required two-millimetre tolerance, so the loop literally could not see the error it was supposed to correct. And the outlet valve had stiction, which the hunting also excited.
+
+The fixes were: a better transmitter with one-millimetre resolution and a faster response, valve maintenance, and a small amount of output filtering to reduce the effect of measurement noise on the valve. The loop then held level within one point five millimetres. Notice that two of the three fixes were in the instrumentation, not the controller, and the third was in the actuator. This is the normal distribution of causes in real control problems.
+
+HANDS-ON ACTIVITY: AUDIT A LOOP
+
+Choose a real control loop, in a laboratory, a plant or a simulation with realistic instrument models. Document: the sensor with its range, resolution, accuracy, response time and calibration status; the actuator with its range, resolution, dead band, hysteresis and stiction, measured if possible; the controller with its structure, sample time and settings; and the process with its identified gain, time constant and dead time. Then compute the controllability index and the ratio of sensor time constant to process time constant. Predict the achievable performance, then measure it with a step test. Compare the prediction with the measurement and explain the difference. This audit is the single most useful exercise in the course.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does sensor resolution matter more in a control loop than in a display instrument? Answer: because the loop acts on every difference, so a resolution coarser than the required tolerance creates a dead band within which no correction occurs, and integral action will hunt across that band, producing a limit cycle whose amplitude is set by the resolution rather than by the tuning.
+
+====================================================================
+MODULE TEN: CASE STUDY — TEMPERATURE CONTROL OF A TEST CELL, AND A LABORATORY EXERCISE
+====================================================================
+
+Let us now design a complete control system, and then build a small version of it.
+
+The problem. A materials testing laboratory needs a test cell held at a set temperature between fifty and three hundred degrees, stable to plus or minus zero point five degrees for hours, with the ability to change set point between tests over about ten minutes. The cell is a cylindrical steel chamber of twenty litres, with an electric band heater of two kilowatts and a cooling coil fed by chilled water. Disturbances include room temperature variation, the heat generated by the specimen under test, and the opening of the door between tests.
+
+Step one: identify the controlled and manipulated variables. The controlled variable is the cell's air temperature, measured at mid-height. There are two manipulated variables, heater power and cooling water flow, which makes this a split-range problem: the heater and the cooler cannot both be active, and the controller must hand over smoothly between them. The disturbances are as listed.
+
+Step two: measure and model. A step test on the heater, from twenty to thirty per cent power with the cooler closed, gives a gain of about nine degrees per per cent, a dead time of about forty seconds from heater to sensor, and a time constant of about seven minutes. The controllability index is about zero point one, which is favourable. A step test on the cooling water gives a much faster response, with a time constant of about one minute, because the coil responds quickly and the water carries heat away. This difference in speed matters: the two halves of the split range have different dynamics, so the controller's tuning must be a compromise or the loops must be separate.
+
+Step three: choose the structure. A single PID loop with split-range outputs is the simplest. But the asymmetric dynamics suggest a better arrangement: a main PID loop on the temperature, with its output split, and a feedforward term from a specimen power measurement, so that when the specimen generates heat, the heater reduces in anticipation. We include the feedforward because the specimen's heat is a large and measurable disturbance.
+
+Step four: instrumentation. The temperature sensor must have a time constant much smaller than the cell's, so a sheathed thermocouple of one millimetre diameter, or a platinum resistance thermometer in a thin sheath, is suitable. Its accuracy must be better than a quarter of the required stability, so a calibrated sensor with an uncertainty of zero point two degrees is appropriate. Its resolution must be better than zero point one degrees. The heater is controlled by a solid-state relay with phase-angle or zero-crossing control; if zero-crossing bursts are used, the burst period must be short compared with the cell's time constant, or the temperature will ripple. The cooling water valve must have a linear characteristic and low stiction, so a small equal-percentage valve with a positioner.
+
+Step five: controller implementation. A PID with derivative on measurement, an integral time of about two minutes, a derivative time of about twenty seconds with a filter of four seconds, anti-windup on both outputs, and set point ramping at about twenty-five degrees per minute to avoid demanding more than the heater can deliver. Split range configured so that the heater operates from zero to fifty per cent of controller output and the cooling valve from fifty to a hundred, with a small dead band at the crossover to prevent simultaneous heating and cooling.
+
+Step six: tuning and testing. Tune at the highest temperature, where the gain is lowest, and detune for margin. Test a set point change of fifty degrees and record overshoot and settling. Test a disturbance by turning on a resistive load inside the cell and record the deviation and recovery. Test the door opening. Test the failure modes: disconnect the sensor (the controller must detect the open circuit and shut off the heater), fail the heater (the controller must alarm on no response), and block the cooling water (the controller must alarm on over-temperature).
+
+Step seven: documentation and monitoring. Record the loop's parameters, the identified model, the tuning, the test results and the alarm settings. Monitor the loop's performance: the standard deviation of the temperature at steady state, the fraction of time at output limits, and the heater's duty cycle. A rising standard deviation over months indicates a degrading sensor or a changing insulation.
+
+Now the laboratory exercise, which you can perform at small scale.
+
+Build a temperature control loop around a small mass: a metal block with a cartridge heater and a thermocouple, or even a light bulb in a box with a thermistor. Use a microcontroller to sample the sensor, run a PID in software and drive the heater through a transistor or a solid-state relay. Implement, in order: a proportional controller; then proportional plus integral with anti-windup; then the full PID with derivative on measurement and a derivative filter; then set point ramping; then a feedforward term from a measured heat input.
+
+At each stage, perform a step test and record the response: rise time, overshoot, settling time, steady-state error, and the response to a disturbance such as opening the box. Then change the sample time and repeat, observing the degradation as the sampling becomes slow. Then deliberately set the integral time too short and observe the slow oscillation, and the derivative time too long and observe the noise-amplified chatter. Finally, measure the steady-state temperature ripple with burst-fired heating at two different burst periods, and explain the difference.
+
+This exercise touches every module in the course: modelling, stability, PID, digital implementation, non-linearity, instrumentation and documentation. If you do it properly and write it up, you have a chapter of your thesis and the practical foundation for any control work you will ever do.
+
+REAL-LIFE PRACTICAL: THE CELL THAT COULD NOT HOLD ITS SET POINT
+
+A similar cell failed to hold its temperature within one degree. The cause was found by logging the heater command and the temperature together. The heater was being driven by zero-crossing bursts with a two-second period, which is a reasonable choice for a fast process but far too short for this one: the cell's response was so slow that the burst pattern produced a sawtooth in the temperature of about one degree, because each burst delivered two kilowatts for part of every two seconds and the sensor responded to the local fluctuation. Lengthening the burst period to thirty seconds, which is short compared with the cell's seven-minute time constant but long compared with the sensor's response, reduced the ripple to zero point two degrees.
+
+The lesson is precise: the actuator's modulation period is a design parameter that must sit between the sensor's response time and the process's time constant. It is not a detail; it is the difference between meeting the specification and not.
+
+HANDS-ON ACTIVITY: THE FULL LABORATORY LOOP
+
+Perform the exercise described above, and document it as a formal report: the plant description, the identified model with the step response data, the controller structure and settings, the test results at each stage of implementation, the failure-mode tests, and the final performance with its uncertainty. Include the disturbance responses and the sample-time study. This report should be ten to fifteen pages, and it is the practical examination for this course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must the burst period of a zero-crossing heater controller be long compared with the sensor's response time and short compared with the process time constant? Answer: because if it is comparable to the sensor's response time, the sensor follows the bursts and the measured temperature ripples; if it is comparable to the process time constant, the control becomes coarse and the loop behaves as if it were sampled slowly, reducing stability margin.
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us gather the course into a single argument.
+
+We began with feedback: the idea that measuring the difference between what you want and what you have, and acting on that difference, buys robustness at the price of possible instability. We learnt that the ratio of dead time to time constant predicts the difficulty of control, and that performance always trades speed against smoothness. We learnt to model processes as first order, second order, or first order plus dead time, and to extract those parameters from step tests, including the caution that a model is valid only near the operating point where it was identified. We studied stability in three views, intuitive, algebraic and graphical, and adopted gain and phase margin as our working measures, with the practical rule that a healthy loop has forty-five to sixty degrees of phase margin. We studied PID control in full, including the five implementation details that decide whether it works in practice: derivative filtering, anti-windup, bumpless transfer, derivative on measurement and output limiting. We met state space methods and the two questions they answer, controllability and observability, and the observer that reconstructs unmeasured states. We studied digital control, with its sampling delay, discretisation and quantisation, and the rule that sampling should be ten to thirty times the loop bandwidth. We studied advanced structures, cascade, feedforward, ratio, dead-time compensation, gain scheduling and model predictive control, and the criterion for each: does it remove a limitation that tuning cannot? We studied the non-linear realities of saturation, backlash, stiction, hysteresis and varying gain, and built a diagnostic table that will serve you in any plant. We connected control back to instrumentation, insisting that sensor speed, resolution, noise and failure mode are control specifications. And we designed and built a temperature loop from first principles.
+
+The unifying idea is this: a control loop is a system whose performance is set by its weakest element, and that element is very often an instrument rather than an algorithm. When a loop misbehaves, look at the whole loop before you touch the tuning. Look for the delay you did not know about, the filter someone added, the valve that sticks, the sensor that is slower than its datasheet, the resolution that is coarser than the tolerance, the sampling that is too slow. The engineer who thinks in systems fixes loops; the engineer who thinks in parameters turns dials.
+
+For the examination, expect three kinds of question. First, conceptual: why does feedback buy robustness; why does dead time limit achievable performance; why does a filter destabilise a loop; why does stiction produce a limit cycle that tuning cannot remove. Second, analytical: derive a closed-loop transfer function from a block diagram; determine stability by root location or Routh-Hurwitz; compute gain and phase margins from a frequency response; extract first-order-plus-dead-time parameters from a step response; compute the delay introduced by sampling; select PID settings from a tuning rule. Third, design and diagnosis: given a process description and a specification, propose a structure, justify it, select instrumentation and state the tests; or given a trend chart showing a particular oscillation, diagnose the cause and prescribe the remedy.
+
+A final word, which I give every year. Control is learnt at the bench. You can read this course twice and still not know how to tune a loop, because tuning requires the feel for how a system responds that only comes from watching one respond. Build the small laboratory loop described in Module Ten. Watch it oscillate when you make the integral time too short. Watch it buzz when you forget the derivative filter. Watch the windup when you step the set point. Those hours will teach you more than a hundred pages, and they will make the theory you have learnt a tool rather than a subject.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Actuator: the device that converts a controller output into a physical action on the process.
+
+Anti-windup: a technique that prevents the integral term from accumulating when the controller output is saturated.
+
+Backlash: mechanical play in a transmission, causing a dead zone on reversal.
+
+Bode plot: a graph of magnitude and phase against logarithmic frequency, used to assess stability margins.
+
+Bumpless transfer: changing between manual and automatic control without a jump in the output.
+
+Cascade control: a structure with an inner fast loop and an outer slow loop, improving disturbance rejection.
+
+Closed-loop transfer function: the relationship between set point or disturbance and the controlled variable when feedback is connected.
+
+Controllability: the property that an input can influence every state of a system.
+
+Controlled variable: the quantity the loop seeks to hold at the set point.
+
+Crossover frequency: the frequency at which the open-loop gain magnitude equals one.
+
+Dead time: a period during which a change in input has no effect on the output.
+
+Derivative action: control action proportional to the rate of change of the error, providing anticipation.
+
+Derivative kick: a sharp output spike caused by differentiating a step change in the set point.
+
+Discretisation: conversion of a continuous controller into a sampled algorithm.
+
+Dither: a small deliberate oscillation or noise added to reduce the effects of stiction or quantisation.
+
+Feedforward: control action based on a measured disturbance and a model, acting before the error appears.
+
+Gain margin: the factor by which open-loop gain may be increased before instability, at the frequency of one hundred and eighty degrees phase lag.
+
+Gain scheduling: changing controller parameters with the operating point.
+
+Integral action: control action proportional to the accumulated error, eliminating steady-state error.
+
+Limit cycle: a sustained oscillation caused by non-linearity or quantisation.
+
+Manipulated variable: the quantity the controller adjusts.
+
+Model predictive control: a control method that optimises predicted future behaviour over a horizon subject to constraints.
+
+Nyquist criterion: a stability criterion based on encirclements of the critical point by the open-loop frequency response.
+
+Observer: an algorithm that estimates the internal state of a system from inputs and measurements.
+
+Observability: the property that the output reveals every state of a system.
+
+Open-loop: operation without feedback, where the output does not affect the control action.
+
+Overshoot: the extent to which the response exceeds its final value.
+
+Phase margin: the difference between the actual phase and one hundred and eighty degrees at the crossover frequency.
+
+Pole placement: design of state feedback gains so that the closed-loop poles lie at chosen locations.
+
+Process gain: the steady-state ratio of output change to input change.
+
+Proportional action: control action proportional to the present error.
+
+Relay test: a method of identifying ultimate gain and period by inducing a limit cycle with a relay.
+
+Rise time: the time for the response to rise from a low to a high fraction of its final value.
+
+Saturation: the condition in which an actuator or controller output reaches its limit.
+
+Settling time: the time for the response to remain within a specified band of its final value.
+
+Smith predictor: a dead-time compensation structure using a process model to remove the apparent delay.
+
+Split range: the use of one controller output to drive two actuators in sequence, such as a heater and a cooler.
+
+Stiction: static friction that requires extra force to start motion, causing stick-slip.
+
+Time constant: the time for a first-order system to reach sixty-three per cent of a step change.
+
+Transfer function: the ratio of output to input in the Laplace or z domain, characterising the system's dynamics.
+
+Ultimate gain: the proportional gain at which a closed loop oscillates continuously.
+
+Velocity form: a PID implementation that computes the change in output rather than the absolute output.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Explain why feedback makes a system robust to changes in the process.
+
+Model answer. Because the controller acts on the measured error rather than on an assumed process behaviour, so if the process gain falls, the error persists and the controller increases its output until it is corrected; the closed-loop response depends mainly on the measurement and the controller, not on the exact process parameters, provided the loop remains stable.
+
+Question two. A process has a gain of three, a time constant of sixty seconds and a dead time of twelve seconds. Compute the controllability index and comment on the achievable control.
+
+Model answer. The index is twelve over sixty, zero point two. This is moderate: a well-tuned PI controller will achieve good regulation with a settling time of the order of the time constant, but very tight control will require either dead-time compensation or a reduction in the dead time by relocating the sensor or the actuator.
+
+Question three. Why does a first-order filter in the measurement path reduce stability margin?
+
+Model answer. Because the filter adds phase lag that increases with frequency, so at the loop's crossover frequency the total phase lag is larger and the phase margin is smaller; excessive filtering therefore makes the loop oscillatory or unstable even though it improves the displayed signal.
+
+Question four. Describe the effects of proportional, integral and derivative action on the step response.
+
+Model answer. Proportional action speeds the response and reduces but does not eliminate steady-state error, at the cost of overshoot at high gain. Integral action eliminates steady-state error, at the cost of additional lag and possible slow oscillation. Derivative action reduces overshoot and settling time by anticipating, at the cost of noise amplification and sensitivity to dead time.
+
+Question five. What is integral windup, and name two methods of preventing it?
+
+Model answer. Windup is the accumulation of the integral term while the controller output is saturated, so that the integral becomes large and causes a subsequent overshoot; it is prevented by stopping integration when the output is saturated, by clamping the integral term, or by back-calculation using the difference between commanded and actual output.
+
+Question six. Why is derivative action often disabled in process control but essential in motion control?
+
+Model answer. In process control, dead time is significant and measurement noise is often present, so derivative action anticipates wrongly and amplifies noise; in motion control, the dynamics are fast, dead time is small, and the encoder signal is clean, so derivative action provides valuable damping and allows higher gain.
+
+Question seven. State the sampling rate rule for digital control and explain its origin.
+
+Model answer. The sampling frequency should be at least ten times the loop bandwidth, preferably twenty to thirty times. The origin is the delay introduced by sampling, about one sample interval, which contributes phase lag that grows with the ratio of sampling period to loop period; insufficient sampling therefore reduces phase margin and degrades the response.
+
+Question eight. A loop oscillates with a period of four minutes, and halving the controller gain does not change the amplitude. What do you suspect?
+
+Model answer. A non-linearity, most likely valve stiction or backlash, which sustains a limit cycle independent of the linear loop gain. The remedy is to test the valve signature, maintain or replace the valve, and possibly add dither, rather than to continue tuning.
+
+Question nine. When is cascade control preferable to a single loop, and what are the conditions for it to work?
+
+Model answer. When a fast measurable intermediate variable lies causally between the manipulated variable and the controlled variable, and disturbances enter through that intermediate path. The inner loop must be substantially faster than the outer, typically three to ten times, and the inner measurement must be reliable, since the outer loop depends on it.
+
+Question ten. Why does feedforward control improve disturbance rejection beyond what feedback can achieve?
+
+Model answer. Because it acts on the disturbance measurement before the disturbance has propagated through the process, so the effect of dead time in the disturbance path is removed; feedback can only respond after the output has deviated by at least the process delay, so its disturbance response is inherently slower.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Loop identifier and date.
+Controlled variable, manipulated variable and disturbances.
+Process description and operating point.
+Step test data: input change, output change, dead time, time constant, gain, and the operating point at which they were identified.
+Controllability index and comment.
+Sensor: type, range, resolution, accuracy, response time, calibration date.
+Actuator: type, range, characteristic, dead band, hysteresis, stiction, measured signature.
+Controller: structure, sample time, settings, anti-windup method, filter settings, output limits.
+Tuning method used, and the resulting settings.
+Step response: rise time, overshoot, settling time, steady-state error.
+Disturbance response: maximum deviation and recovery time.
+Failure-mode tests performed and results.
+Performance monitoring plan.
+One paragraph: what is the weakest element in this loop, and how would I detect its deterioration?
+Signature and witness.
+
+End of EMI 906.

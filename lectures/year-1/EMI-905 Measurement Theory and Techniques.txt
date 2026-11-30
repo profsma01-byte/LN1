@@ -1,0 +1,583 @@
+EMI 905 — MEASUREMENT THEORY AND TECHNIQUES
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Measurement Theory and Techniques. This is the philosophical heart of our programme, and I use the word philosophical deliberately, because the questions we will ask here are older than engineering. What does it mean to say that a length is one metre? What is the difference between a measurement and an opinion? When you state a result as twelve point four plus or minus zero point two, what exactly have you claimed about the world? Can that claim be defended in a laboratory, in a factory, in a court, or in a journal?
+
+Most courses teach you how to obtain numbers. This one teaches you what the numbers mean and how far you may trust them. It is, in my experience, the course that changes how a student writes for the rest of their career. A student who has not taken it will write, "the temperature was thirty-two degrees", and think the sentence is complete. A student who has taken it will write, "the temperature was thirty-two point zero degrees Celsius, with an expanded uncertainty of zero point three degrees at ninety-five per cent confidence, measured with sensor A, calibrated on the twelfth of March against reference B whose certificate is traceable to the national standard, under ambient conditions recorded in the log." The second sentence is longer, and it is the only one that can be defended when someone asks how you know.
+
+There is a hard truth in this course that deserves to be stated at the beginning. There is no such thing as a perfectly true value that we can know. There is the value we obtain, the model we have of the measurement process, and the uncertainty we assign. Metrology has therefore moved away from the language of true value and error, towards the language of estimate and uncertainty. That shift is not pedantry. It is the recognition that every measurement is a comparison performed with imperfect instruments by imperfect procedures in an imperfect world, and that honesty about those imperfections is what makes an engineer trustworthy.
+
+The practical consequence is liberating as well as demanding. If you cannot be exactly right, you can be reliably honest. You can state a value with a believable interval, and you can show how you arrived at that interval. And an interval that is honestly derived is worth more than a number quoted to eight digits with no justification, which is a very common habit in student reports and in published papers.
+
+How to use these lectures. Ten modules. The first establishes what measurement is, including the scales on which quantities are measured and the language of units. The second gives you the modern theory of error and uncertainty. The third supplies the statistics you will actually use. The fourth treats calibration, adjustment and traceability. The fifth looks at the international system of units and how standards are realised. The sixth surveys the classical measurement methods, because many of them are still the best available. The seventh examines the instruments themselves, including how they load the system they measure. The eighth treats digital measurement and the reporting of results. The ninth treats the analysis of a measurement system as a whole, including repeatability and reproducibility studies and the rules for deciding conformity. The tenth puts it all together in the design of a measurement, with a full case study.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims of the course are to ground you in the theory of measurement, including quantity, scale, unit and standard; to give you command of the modern uncertainty framework; to develop your statistical judgement for measurement data; to make you competent in calibration, traceability and metrological confirmation; to give you a systematic knowledge of measurement methods and their relative merits; and to enable you to design, document and defend a measurement procedure, including its uncertainty budget and its decision rules.
+
+By the end of the course you should be able to explain what a measurement is and distinguish the kinds of measurement scale; state and apply the SI units and perform dimensional checks; distinguish error from uncertainty and identify sources of each; compute Type A and Type B uncertainties, combine them, and report an expanded uncertainty with a coverage factor; construct confidence intervals and interpret degrees of freedom; design and document a calibration, distinguishing calibration from adjustment, and state the traceability chain; describe how the base units of the SI are realised and why the 2019 redefinition matters; select an appropriate measurement method for a stated problem, including null, deflection, substitution, differential and ratio methods; analyse the loading effect of an instrument on the measured system; treat digital quantisation, resolution and significant figures correctly in reporting; perform a repeatability and reproducibility study and interpret the results; apply the correct decision rule in conformity assessment with a guard band; and produce a complete measurement procedure with an uncertainty budget, validation evidence and reporting format.
+
+====================================================================
+MODULE ONE: WHAT MEASUREMENT IS
+====================================================================
+
+Let us begin at the beginning. A measurement is a set of operations having the object of determining a value of a quantity. Read that definition slowly, because every word is chosen. It is a set of operations, not an act of perception. It has an object, which is a value, not a sensation. And the value belongs to a quantity, not to an object in general. A quantity is a property of a phenomenon, body or substance that can be expressed as a number and a reference. Length, mass, time, electric current, thermodynamic temperature, amount of substance and luminous intensity are the seven base quantities, and from them we derive every other quantity we measure.
+
+The phrase "set of operations" is the operational insight. It tells us that a quantity is defined by the procedure used to measure it. Length is what a ruler measures under stated conditions. Hardness is what an indenter measures, which is why there are several different hardness scales that disagree with each other and all remain valid, because each is defined by its own procedure. Turbidity, which we met in EMI 903, is another operational quantity. This is not a weakness in measurement; it is honesty. When a quantity is operationally defined, you must state the method, and results from different methods are not interchangeable without a recognised correlation.
+
+Now the scales on which quantities are measured. The classification, due to the psychologist Stanley Smith Stevens, has four levels, and it matters because it determines which arithmetic and which statistics are legitimate.
+
+A nominal scale assigns labels. Numbers on football shirts, country codes, and the identification numbers of instruments are nominal. You can count how many of each, but you cannot add them, average them, or say one is greater.
+
+An ordinal scale ranks. The Mohs hardness scale, the Beaufort wind scale, and a patient's pain score from one to ten are ordinal. You can say that one is harder than another, but the intervals between the numbers are not equal, so you cannot say that a hardness of eight is twice a hardness of four. Averaging ordinal data is a common error, and it is statistically indefensible, although it is widely done.
+
+An interval scale has equal intervals but an arbitrary zero. The Celsius and Fahrenheit temperature scales are interval scales. You can say that the difference between twenty and thirty degrees is the same as between thirty and forty, but you cannot say that forty degrees is twice as hot as twenty, because the zero is a convention, not an absence of temperature.
+
+A ratio scale has equal intervals and a true zero. Length, mass, time, electric current and thermodynamic temperature measured in kelvin are ratio scales. Here you can multiply and divide, and it is meaningful to say that one object is twice as long as another. Most engineering quantities are ratio scale, which is why we use them so freely, but it is precisely because we use them so freely that we must notice when a quantity is not.
+
+A fifth level is sometimes added, the absolute scale, where the number is a count of entities, such as the number of photons detected or the number of cycles counted. Counting measurements have a peculiar property that we will exploit in Module Eight: their uncertainty is often governed by the statistics of discrete events rather than by the instrument.
+
+Now units. A unit is a specific quantity defined and adopted by convention, with which other quantities of the same kind are compared. The International System of Units, the SI, provides seven base units: the metre, the kilogram, the second, the ampere, the kelvin, the mole and the candela. Every other unit is derived from these by multiplication and division, and the derived units with special names, such as the newton, the joule, the watt, the volt, the ohm, the farad, the henry, the tesla, the pascal, the hertz, the coulomb, the siemens, the weber, the lux and the becquerel, are simply convenient abbreviations.
+
+The reason to be rigorous about units is not tidiness. It is dimensional analysis, which is one of the most powerful error-detecting tools available to an engineer. Every physical equation must be dimensionally homogeneous: the dimensions on both sides must be the same. If you derive an expression and the dimensions do not balance, you have made an algebraic error, and you have found it in seconds rather than after a week of debugging. I insist that students carry units through every calculation, cancel them, and check the result's dimensions. This single habit will save you more marks, and more embarrassment in later life, than any other.
+
+There is a second reason for rigour, which is the ambiguity of some units. The word "weight" is used in commerce for mass, but in physics it is a force, measured in newtons, and it varies with local gravity. The word "ton" means different things in different trades. The word "gallon" differs between countries. The word "calorie" has at least three definitions. If you report a quantity without a unit, you have not reported a measurement. If you report it with an ambiguous unit, you have reported an ambiguity. Precision in units is the beginning of precision in thought.
+
+A third reason is the treatment of dimensionless quantities. A ratio of two lengths is dimensionless, and so is a strain, which is a change in length divided by a length, usually quoted in microstrain, which is parts per million. A decibel is a logarithmic ratio, and it is dimensionless, but it is a ratio of powers or of root-mean-square quantities, and confusing the two produces the notorious factor of two error. Phase is an angle, measured in radians or degrees, and it is dimensionless but not a ratio in the same sense. Be careful with these quantities when you combine uncertainties; a ratio's relative uncertainty combines differently from an absolute one.
+
+Finally, a word about the word "accuracy". In everyday language it means roughly "how right". In metrology, since the publication of the International Vocabulary of Metrology, it is defined as closeness of agreement between a measured value and a true value of the measurand, and it is not a quantity: you cannot assign it a numerical value. What you can assign is an uncertainty, which quantifies the doubt. So a careful metrologist writes "the measurement uncertainty is zero point two degrees" and not "the accuracy is zero point two degrees". This distinction sounds fussy, and I promise you it matters at a thesis defence, because an examiner who knows the vocabulary will notice, and the examiner who notices is the one who asks the next question.
+
+REAL-LIFE PRACTICAL: THE MARKET SCALE
+
+Consider the weighing scale in a market. A trader has a mechanical balance with a set of brass masses, and a customer asks whether the scale is accurate. The trader answers that it has always been fair. Now ask the engineering questions. What is the smallest mass the balance can resolve? What is its repeatability when the same bag of rice is weighed ten times? Does it read the same when the bag is placed off-centre? Does the arm's zero drift as the day warms? Are the brass masses themselves traceable to any standard, or were they bought from a supplier with no certificate? Is the balance level, and does levelling matter? In a single question, "is it accurate", there are six separate measurements that would have to be made, and a full answer requires all of them.
+
+This is the habit I want you to acquire in this course: when someone asks whether a measurement is good, translate the question into a list of specific, testable questions about resolution, repeatability, linearity, eccentricity, drift, traceability, and the conditions of use. The person who can produce that list, and then answer it, is doing measurement science. The person who says "it is accurate" is guessing.
+
+HANDS-ON ACTIVITY: MEASURE A TABLE FIVE WAYS
+
+Choose a table. Measure its length five different ways: with a steel tape from the edge to the edge; with a rule laid on the surface; by marking the two ends on paper and measuring the marks; by measuring from the centre outwards in both directions and adding; and by asking a colleague to measure it independently with their own instrument. Record all five values to the finest division each instrument can support, and then make a table of the results with their differences. Do not compute an average yet. Instead, write a paragraph answering these questions: which measurement do you believe most, and why? What did you assume about the table's edge in each case? Where does the largest difference come from? This activity has no arithmetical answer, and that is the point. You are learning to interrogate a measurement rather than merely to perform one.
+
+SELF-CHECK FOR MODULE ONE
+
+Classify each of the following as nominal, ordinal, interval, ratio or absolute, and state one legitimate operation for each: the serial number of an instrument, the rank of a student in a class, the reading of a Celsius thermometer, the mass of a sample, the number of pulses counted by a counter in one second. Answer: nominal, count; ordinal, compare and rank; interval, add and subtract differences; ratio, multiply and divide; absolute, count and use Poisson statistics.
+
+====================================================================
+MODULE TWO: ERROR, UNCERTAINTY AND THE MODERN FRAMEWORK
+====================================================================
+
+The older language of measurement spoke of error: the difference between the measured value and the true value. This language has two fatal difficulties. First, the true value is unknowable, so an error can never be computed, only guessed. Second, the word "error" conflates two very different things, a mistake and an unavoidable limitation, and the conflation leads engineers to believe that a careful person can eliminate error entirely, which is false.
+
+The modern framework, codified in the Guide to the Expression of Uncertainty in Measurement and in the International Vocabulary of Metrology, replaces error with uncertainty. Uncertainty is a non-negative parameter characterising the dispersion of the values that could reasonably be attributed to the measurand, based on the information available. Notice the phrase "could reasonably be attributed". It is a statement about our state of knowledge, not about a hidden fact. Two laboratories measuring the same thing with different equipment may honestly report the same value with different uncertainties, and neither is lying.
+
+This shift has a philosophical consequence worth pausing on. A measurement result is not a number; it is a probability distribution, or at least a summary of one. When we write a result as a value plus or minus an uncertainty, we are compressing a distribution into two numbers. Everything we do in uncertainty analysis is an attempt to make that compression honest.
+
+Uncertainty is classified by how it is evaluated, not by its nature. This is a subtle but essential point, and it is the source of much confusion.
+
+Type A evaluation is by statistical analysis of repeated observations. If you take twenty readings and compute their standard deviation, the standard uncertainty from that source is the standard deviation of the mean, which is the standard deviation of the readings divided by the square root of the number of readings. Type A uncertainties have degrees of freedom, which we will use when we choose a coverage factor.
+
+Type B evaluation is by any other means: manufacturer's specifications, calibration certificates, physical constants, judgement based on experience. A datasheet saying that a sensor is accurate to zero point one per cent of span over a stated range gives rise to a Type B uncertainty. To convert such a statement into a standard uncertainty, you must assume a distribution. If the specification is a bound with no further information, the customary assumption is a rectangular distribution, for which the standard uncertainty is the bound divided by the square root of three. If the certificate states an expanded uncertainty with a coverage factor, you divide by that factor. If experience suggests the value is more likely near the middle, a triangular distribution with standard uncertainty equal to the bound divided by the square root of six may be appropriate.
+
+I want to be honest with you about a weakness in this system. The rectangular assumption is a convention, and different analysts may make different assumptions about the same specification, producing different uncertainties. The GUM acknowledges this and asks that you state your assumptions explicitly. So an uncertainty budget is not a mechanical calculation; it is a documented argument. That is why we present it as a table with a justification column.
+
+Once every source has been converted to a standard uncertainty, they are combined. If they are independent, they combine in quadrature: the combined standard uncertainty is the square root of the sum of the squares. If some are correlated, correlation terms must be included, and if the correlation coefficient is unknown, professional practice is either to treat them as fully correlated, which means adding them linearly, or to avoid the correlation by changing the measurement design, for example by measuring a ratio rather than two absolute values.
+
+The combined standard uncertainty is then expanded by a coverage factor k to give the expanded uncertainty, U equals k times u-c. The coverage factor is chosen from the Student t distribution using the effective degrees of freedom, computed by the Welch-Satterthwaite formula. In routine practice, k equals two is used, giving approximately ninety-five per cent confidence for a normal distribution with reasonable degrees of freedom. But you should know that when the degrees of freedom are small, say three or four, k equals two gives only about eighty-seven per cent confidence, and a larger factor, sometimes three or more, is appropriate. Reporting an uncertainty at a stated confidence without checking the coverage factor is one of the commonest errors in student work.
+
+Now the classification that people care about practically, which is the distinction between systematic and random effects. A random effect varies unpredictably between observations and is reduced by averaging. A systematic effect is constant or varies in a predictable way across all observations, and is not reduced by averaging. The distinction is about behaviour, not about knowledge, and the same physical cause can be random in one measurement and systematic in another. An instrument's offset is systematic if you use the same instrument throughout; it is random if you use a different instrument for each observation whose offset varies.
+
+Why does the distinction matter? Because it tells you which remedy applies. Repeat measurements reduce random effects only. Averaging a thousand readings of a systematic offset gives you a precise, confident, wrong answer. This is precisely the failure we met in EMI 903 with the water-level transmitters, and it is the single most important diagnostic idea in measurement practice. When your repeated readings agree beautifully but your answer is wrong, you have a systematic error, and no amount of statistics will find it. You need an independent check: a second instrument of different principle, a calibration against a reference, a physical plausibility test, or a designed experiment that varies the suspected cause.
+
+There is a third category that the standard treats separately and that practitioners should never forget: mistakes, blunders and gross errors. A misread scale, a transposed digit, a wrong unit, a recorded value from the wrong channel. These are not uncertainties; they are faults. They are found by checking, not by statistics, and their frequency rises sharply with fatigue, with complexity, and with the number of manual transfers of numbers from one place to another. The best defence is to automate the transfer and keep the raw record.
+
+REAL-LIFE PRACTICAL: THE OVEN THAT WAS TWENTY DEGREES HOT
+
+A laboratory baked samples at a nominal one hundred and eighty degrees. The oven's controller displayed one hundred and eighty, and three separate thermocouples placed inside agreed with each other to within half a degree. Yet the samples were consistently over-baked, as if the temperature had been twenty degrees higher. The investigation found that all three thermocouples had been calibrated against the same reference, and that reference had drifted since its last calibration, reading twenty degrees low. The three agreeing readings were not three pieces of evidence; they were one piece of evidence repeated three times, because they shared the same systematic error. The fix was a recalibration of the reference and, more importantly, a procedural change: the reference would in future be checked against a second, independent standard of a different type, and the oven would be profiled with an independent data logger at each annual service.
+
+This is the most important practical lesson of Module Two. Agreement between instruments does not prove correctness when they share a common calibration, a common method, or a common assumption. Independence is what gives you information, and independence must be designed in.
+
+HANDS-ON ACTIVITY: BUILD YOUR FIRST UNCERTAINTY BUDGET
+
+Measure the diameter of a coin or a pipe with a vernier caliper. Repeat the measurement ten times, at different positions around the circumference, and compute the mean and the standard deviation. The standard uncertainty from repeatability is the standard deviation divided by the square root of ten. Then read the caliper's specification: usually an accuracy of plus or minus zero point zero two millimetres, which, treated as a rectangular bound, gives a standard uncertainty of zero point zero two divided by the square root of three, about zero point zero one two millimetres. Then consider the temperature difference between calibration and use, and the resolution of the scale, which contributes a rectangular bound of half the last digit. Combine all four in quadrature, expand by two, and report the diameter as value plus or minus U with units and coverage. Then measure the same coin with a micrometer and compare the two results against their stated uncertainties. Are they consistent within the combined uncertainty? Write the answer down; this is your first real conformity test.
+
+SELF-CHECK FOR MODULE TWO
+
+A manufacturer states that a voltmeter has an accuracy of plus or minus zero point five per cent of reading plus two digits, over a range of twenty volts. At a reading of ten point zero zero volts, what is the standard uncertainty from that specification alone, assuming a rectangular distribution? Answer: the percentage term is zero point five per cent of ten, which is zero point zero five volts; the digit term on a two-decimal display is two times zero point zero one, which is zero point zero two volts; the total bound is zero point zero seven volts; dividing by the square root of three gives about zero point zero four volts as a standard uncertainty. Notice that the digit term matters at low readings, which is why specifications are written that way.
+
+====================================================================
+MODULE THREE: THE STATISTICS YOU WILL ACTUALLY USE
+====================================================================
+
+Measurement statistics is a small, sharp toolkit rather than a broad field. You need to know what a mean is, what a standard deviation means, why the standard deviation of the mean is different, what degrees of freedom do, how to form a confidence interval, and how to compare two results. The rest is refinement.
+
+Begin with the mean. The arithmetic mean of n observations is their sum divided by n. It is the best estimate of the central value when the observations are independent and come from a distribution with finite variance, and when there are no outliers. That last condition is important. A single wild value can move a mean substantially, which is why you must always plot your data before computing anything from it. A dot plot or a histogram of fifty readings takes a minute and prevents a great many embarrassments.
+
+The spread of independent observations is estimated by the sample standard deviation, which is the square root of the sum of squared deviations from the mean, divided by n minus one. The n minus one, rather than n, is Bessel's correction, and it exists because the deviations are measured from the sample mean rather than the true mean, which slightly underestimates the spread. For large n it hardly matters; for small n it does, and the formula with n minus one is the one to use.
+
+The standard deviation of the mean, often called the standard error, is the sample standard deviation divided by the square root of n. This is the quantity that enters a Type A uncertainty. Note carefully what it represents: it is the spread of the estimate of the mean, not the spread of individual readings. With a hundred readings, the standard deviation of the mean is one tenth of the standard deviation of a single reading. This is the square-root law again, and it is the reason precision measurement takes time.
+
+The interpretation of a standard deviation depends on the distribution. For a normal distribution, about sixty-eight per cent of readings lie within one standard deviation of the mean, about ninety-five per cent within two, and about ninety-nine point seven per cent within three. For other distributions, these percentages differ, which matters when the number of readings is small or the distribution is skewed.
+
+Degrees of freedom is the number of independent pieces of information that went into an estimate. For a sample standard deviation of n readings, it is n minus one, because the mean consumes one. Degrees of freedom appear in three places in measurement: in the choice of the coverage factor for a Type A uncertainty, in the Welch-Satterthwaite combination for the effective degrees of freedom of a combined uncertainty, and in the interpretation of goodness-of-fit. The practical message is simple and often ignored: an uncertainty estimated from three readings is not a reliable uncertainty, whatever the arithmetic says. Ten readings is a minimum for a defensible Type A estimate, and twenty or thirty is comfortable.
+
+Confidence intervals. Given a sample mean, a sample standard deviation, and n readings, the interval within which the true mean lies with a stated probability is the mean plus or minus t times the standard deviation of the mean, where t comes from the Student distribution with n minus one degrees of freedom. For n equal to ten and ninety-five per cent confidence, t is about two point two six; for large n it approaches one point nine six. The t distribution is wider than the normal for small samples precisely because small samples give unreliable estimates of spread.
+
+Now comparisons, which are the daily work of measurement. To compare a measured value with a reference value, compute the difference and compare it with the combined uncertainty of both, often by forming the ratio of the difference to the combined standard uncertainty. If that ratio is less than about two, the results are consistent; if it is much larger, there is a discrepancy to explain. To compare two means from two sets of readings, use the difference divided by the combined standard uncertainty of each mean. If you have many readings and unequal variances, the Welch version of the t test is the appropriate tool. What I want you to avoid is the more common practice of comparing numbers by eye and declaring them "close enough". Close enough is not a criterion; the uncertainty is.
+
+A word about outliers. An outlier is a reading that is implausibly far from the rest. The correct response is not to delete it, and not to keep it, but to investigate it. In measurement, an outlier is usually a mistake: a bump of the table, a missed trigger, a dropped sample. If you can identify the cause, you may legitimately reject the reading and record why. If you cannot, you must decide whether the distribution is genuinely heavy-tailed, in which case the reading is part of the data, or whether to use a robust estimator such as the median and a robust measure of spread such as the median absolute deviation. Statistical tests for outliers exist, such as Grubbs' test, and they are useful, but they are no substitute for knowing what happened in the laboratory.
+
+Regression deserves a mention because it is ubiquitous in calibration. Fitting a straight line to calibration points gives a sensitivity and an offset, and the residuals, which are the differences between the fitted line and the points, tell you whether a straight line is adequate. If the residuals show a systematic curve, your sensor is non-linear and a straight line is a lie. If they show a pattern in the order of measurement, your instrument drifts during the calibration. Always plot residuals against the quantity, and against time. Students who plot only the fitted line and the points, without residuals, miss the most informative part of the calibration.
+
+Finally, the statistics of counts. When the measurement is a count of discrete events, such as photons, particles or decays, the uncertainty is not estimated from repeated readings but from the count itself: if you count N events, the standard uncertainty is the square root of N. So a count of one hundred has an uncertainty of ten, which is ten per cent, while a count of ten thousand has an uncertainty of one hundred, which is one per cent. This is the single most useful statistical fact in radiation measurement, in photon counting and in any digital instrument operating near its resolution limit, and we will use it in Module Eight.
+
+REAL-LIFE PRACTICAL: THE TEN READINGS THAT AGREED TOO WELL
+
+A student measured the resistance of a standard resistor ten times and obtained readings agreeing to within one part in a hundred thousand, and reported a beautifully small uncertainty. The supervisor asked for the raw data. Every reading had been taken with the same instrument on the same range, within two minutes, without disconnecting the resistor. The agreement was real, but it reflected only the instrument's short-term repeatability. The instrument's calibration uncertainty, its gain drift over a year, its temperature coefficient and the effect of the leads on that range were all absent from the budget, and those contributions were ten times larger. The corrected uncertainty was a hundred times bigger. The lesson: repetition measures only one source of uncertainty. The dominant sources are often those you cannot see by repeating, and the discipline is to enumerate them by reasoning, not by repetition.
+
+HANDS-ON ACTIVITY: DISTRIBUTIONS AND THE MEAN
+
+Take fifty repeated readings of a stable quantity, such as the voltage of a battery, the temperature of a room, or the mass of a screw. Plot a histogram with appropriate bins. Compute the mean, the standard deviation, and the standard deviation of the mean. Then compute the median and compare. Remove the highest and lowest five readings and recompute the mean and standard deviation; note how much they change. Then repeat the entire exercise with only five readings, and compare your estimate of the standard deviation with the one from fifty readings. Write in your logbook a paragraph on how the number of readings affected your estimate of both the centre and the spread, and how confident you would be in an uncertainty statement based on five readings.
+
+SELF-CHECK FOR MODULE THREE
+
+Thirty readings have a mean of fifty point zero and a standard deviation of zero point six. What is the standard uncertainty of the mean, and what interval would you quote at ninety-five per cent confidence? Answer: the standard uncertainty is zero point six divided by the square root of thirty, which is about zero point one one. With twenty-nine degrees of freedom, t is about two point zero four, so the interval is fifty point zero plus or minus zero point two two. Always state the coverage and the units.
+====================================================================
+MODULE FOUR: CALIBRATION, ADJUSTMENT AND TRACEABILITY
+====================================================================
+
+Calibration is one of the most misunderstood words in engineering. It does not mean adjusting an instrument until it agrees with something. It means establishing a relation between the values indicated by an instrument and the values realised by a standard, under specified conditions. The output of a calibration is information: a correction, a sensitivity, or a table of readings, together with an uncertainty. Adjustment is a separate operation, and a calibration does not require it.
+
+Why does the distinction matter? Because a calibration that is followed immediately by an adjustment destroys the evidence. The readings obtained before any adjustment, called the as-found data, are the only evidence of how the instrument behaved in service. If you adjust first, you have erased the history, and you cannot tell whether the instrument has drifted gradually, jumped suddenly, or been misused. Every professional calibration record contains as-found and as-left data, with uncertainties, and usually a statement of conformity to a specification before and after adjustment.
+
+The hierarchy of standards is the backbone of measurement. At the top sit the definitions of the SI units and their realisation by national metrology institutes: the kilogram realised through the Planck constant, the second through the caesium transition, the volt through the Josephson effect, the ohm through the quantum Hall effect, the metre through the speed of light, the kelvin through the Boltzmann constant and acoustic or radiation thermometry, the ampere through the elementary charge, the mole through the Avogadro constant, and the candela through a defined luminous efficacy. These realisations are called primary standards, and their uncertainties are the smallest available.
+
+Below the primary standards sit secondary standards, which are calibrated against primaries and used to calibrate working standards. Below the working standards sit the reference instruments used in a laboratory, and below them the instruments under test. Each step in this chain is a comparison with a stated uncertainty, and the uncertainties accumulate along the chain. This is what traceability means: an unbroken chain of calibrations, each contributing a stated uncertainty, all leading back to the SI.
+
+When you report a measurement as traceable, you are making a strong claim. You are claiming that you can produce the certificates, that the uncertainties are stated, that the comparisons were performed with competent methods, and that the laboratories involved are competent, which in practice means accredited to the relevant standard, usually ISO/IEC 17025. A measurement made with an uncalibrated instrument is not traceable, and a measurement made with a calibrated instrument whose certificate you cannot produce is not traceable either, because the evidence is missing.
+
+Calibration intervals are a design decision, not a ritual. The interval should be chosen so that the instrument's drift cannot consume the whole of the permitted uncertainty. If an instrument drifts by zero point one per cent per year and the measurement requires zero point three per cent, then a three-year interval is too long and one year is reasonable. When you have as-found data over several cycles, you can estimate the actual drift rate statistically and adjust the interval. This is the difference between a calibration programme and a habit of sending instruments away annually because that is what has always been done.
+
+Metrological confirmation is the wider process: ensuring that the equipment used for measurement is fit for its intended use, through calibration, verification, maintenance and control. It includes the choice of instrument, its protection from misuse, the identification of its status, the control of its software, and the control of the environment in which it is used. In a laboratory, this is a management system; in a research project, it is a folder of certificates and a habit of label-checking that will save you from reporting a result based on an instrument that was dropped last month.
+
+Verification is distinct from calibration. Calibration establishes the relation and its uncertainty; verification checks that the instrument still meets its specification. A verification may be as simple as checking that the instrument reads within tolerance at a single point, using a stable check standard. Many industrial instruments are verified daily or weekly against a check standard that is itself calibrated less frequently, which is a cost-effective pattern: frequent cheap checks, infrequent full calibrations.
+
+Let me also distinguish a check standard from a reference standard. A check standard is used to detect change, and its own value need not be known precisely; its value must merely be stable. A reference standard must have a known value with a small uncertainty. Confusing the two roles leads either to over-calibrating everything or to trusting a check standard as if it were a reference.
+
+Finally, the environment of calibration. A calibration performed at twenty-five degrees does not automatically apply at forty-five. The certificate states the conditions; the correction applies to those conditions; and the effect of different conditions must come from the temperature coefficient, from the instrument's specification, or from additional measurements at other temperatures. This is why a calibration certificate is a document to be read, not a sticker to be filed.
+
+REAL-LIFE PRACTICAL: THE MICROMETER WITH TWO CERTIFICATES
+
+A workshop had two micrometers of the same model. One was calibrated annually at an accredited laboratory at a cost that the manager resented. The other had been "checked against the first" by a technician, who recorded the comparison in a notebook. Both were used interchangeably on production work. When a customer audit asked for evidence of traceability for the second, the notebook was produced. It showed a comparison, but no uncertainty, no conditions, no identification of the standard's certificate number, and no statement of what was compared. The audit finding was a nonconformity, and the whole batch of production measurements was retrospectively suspect. The technical fix was trivial: a proper verification procedure with a check standard, a calibrated standard gauge block, and a record form. The lesson is that traceability lives in documents, and that an undocumented comparison is worth nothing when it matters.
+
+HANDS-ON ACTIVITY: PERFORM A FULL CALIBRATION WITH AS-FOUND DATA
+
+Take any measuring instrument you can legally adjust, such as a laboratory thermometer, a pH meter, or a digital multimeter with a calibration function. Before touching anything, measure five points across its range with your best available reference and record the readings as-found. Compute the deviations from the reference and their uncertainty, and state whether the instrument meets its specification. Only then adjust it, following the manufacturer's procedure. Then measure the same five points again and record as-left. Compute the residual deviations and compare them with the as-found values. Write a calibration record with identification, date, conditions, standards used with certificate numbers, as-found and as-left data, uncertainty, and a statement of conformity. This record is the model for every calibration you will ever document.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why must as-found data be recorded before any adjustment, and what would you lose by adjusting first? Answer: because the as-found readings are the only evidence of the instrument's behaviour during its previous period of use; adjusting first destroys that evidence, so you can no longer demonstrate conformity retrospectively, cannot estimate the drift rate to set the calibration interval, and cannot investigate a measurement dispute.
+
+====================================================================
+MODULE FIVE: THE INTERNATIONAL SYSTEM OF UNITS AND HOW STANDARDS ARE REALISED
+====================================================================
+
+Until 2019, the SI was anchored by a physical artefact: the international prototype of the kilogram, a platinum-iridium cylinder kept near Paris. Every mass measurement in the world depended, through a chain of comparisons, on that cylinder. It was a remarkable achievement and a profound weakness. The artefact could change, if only by the mass of a fingerprint or the loss of atoms over a century, and no one would know, because there was nothing more fundamental to compare it with.
+
+In 2019 the SI was redefined so that every base unit is fixed by an exact numerical value of a fundamental constant. The caesium hyperfine frequency for the second, the speed of light in vacuum for the metre, the Planck constant for the kilogram, the elementary charge for the ampere, the Boltzmann constant for the kelvin, the Avogadro constant for the mole, and the luminous efficacy of monochromatic radiation for the candela. Each constant is now exact by definition, and the units follow from them. This is a profound change in the philosophy of measurement: the units no longer depend on objects, they depend on the laws of physics.
+
+Let me explain the consequences in practical terms, because they matter for how you think about standards.
+
+The second is realised by caesium atomic clocks, and the uncertainty is now so small, of order one part in ten to the sixteen, that the second is by far the best-known unit. Optical clocks using strontium or ytterbium lattices do even better in laboratories and are being developed as the basis of a future redefinition. This extraordinary precision is why time and frequency underpin so much of modern measurement: distances are measured by timing light, voltages by comparing against Josephson junctions driven at known frequencies, and currents by counting electrons.
+
+The metre is realised through the fixed speed of light: a metre is the distance light travels in one two hundred and ninety-nine million, seven hundred and ninety-two thousand, four hundred and fifty-eighth of a second. In practice, length is realised by laser interferometry, in which the count of optical wavelengths gives distance, with uncertainties of order one part in ten to the eleven for gauge blocks.
+
+The kilogram is now realised by the Kibble balance, which balances the weight of a mass against an electromagnetic force and relates the electrical quantities to the Planck constant through the Josephson and quantum Hall effects. Alternatively, the mass of a sphere of ultrapure silicon can be determined by counting atoms, using the Avogadro constant. The uncertainty of the realisation is now comparable to the old artefact's stability, around one part in ten to the eight, and it is improving.
+
+The ampere is realised by counting electrons with single-electron pumps, or by using Ohm's law with the quantum Hall and Josephson standards, which is how most national laboratories do it in practice.
+
+The kelvin is realised by acoustic gas thermometry, by radiation thermometry referenced to fixed points, and by the Boltzmann constant with dielectric constant gas thermometry; for practical thermometry, the International Temperature Scale of 1990 remains the working framework, with defined fixed points from the triple point of hydrogen to the freezing point of copper and beyond.
+
+The mole is realised by the Avogadro constant, and in practice by comparison with pure substances of known composition, enriched silicon spheres being the direct realisation.
+
+The candela is realised through a defined luminous efficacy at five hundred and fifty-five nanometres, which ties photometry to radiometry.
+
+Why should a student in Ibadan care about any of this? For three reasons. First, because it explains the origin of the uncertainties on your calibration certificates: the chain ends at these realisations, and their uncertainties contribute, though usually negligibly, to yours. Second, because it explains why some quantities are far better known than others. Time, frequency, voltage and resistance can be transferred with extraordinary fidelity, which is why electrical measurement is often more precise than mechanical measurement. Third, because it shows the direction of travel: quantum phenomena are now the basis of our standards, and the boundary between metrology and quantum physics has essentially disappeared. That is worth knowing as you plan a research career.
+
+Interlaboratory comparisons complete the picture. National laboratories compare their realisations through key comparisons coordinated by the International Bureau of Weights and Measures, and accredited laboratories participate in proficiency testing. When you see a laboratory's scope of accreditation, you are seeing what it has demonstrated competence in, through comparison with peers. Measurement is a social activity as well as a technical one: a result is credible when it is consistent with the results of others measuring the same thing by independent means.
+
+REAL-LIFE PRACTICAL: WHO DEFINES A KILOGRAM OF RICE?
+
+A trader sells rice by the kilogram. The scale was calibrated by a technician who used a standard mass of one kilogram. That mass was calibrated by a company using its own reference, which was calibrated by a national laboratory, which participates in international comparisons. Trace the chain and you reach a Kibble balance measuring against the Planck constant. Every bag of rice sold anywhere is, in principle, linked to the fundamental constants of nature by an unbroken chain of documents and comparisons.
+
+Now ask what happens if one link is broken by a sloppy record. The chain is not broken physically, but it is broken evidentially: the measurement can no longer be shown to be traceable. This is the practical meaning of a measurement system, and it is why a good metrology laboratory spends as much effort on records as on instruments.
+
+HANDS-ON ACTIVITY: TRACE THE CHAIN
+
+Obtain a calibration certificate for any instrument in your department, ideally an older one, and trace its chain. Identify the standard used, the laboratory that calibrated that standard, and the standard used in turn. Note the uncertainty at each step and see how the contributions combine. Then calculate what fraction of the final uncertainty comes from the national realisation and what fraction comes from the local comparisons. In almost every case, you will find that the national contribution is negligible and the local one dominates, which tells you where to spend effort to improve accuracy. Write the chain in your logbook as a diagram with uncertainties.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does fixing the Planck constant and the elementary charge allow electrical measurements to be traceable without a physical artefact? Answer: because the Josephson effect relates voltage to frequency through the elementary charge and the Planck constant, and the quantum Hall effect relates resistance to the same constants, so voltage and resistance can be realised by measuring frequency, which is the best-known quantity, with no artefact in the chain.
+
+====================================================================
+MODULE SIX: MEASUREMENT METHODS
+====================================================================
+
+A method is the organised way in which a measurement is made, and the choice of method often matters more than the choice of instrument. The classical methods were developed when instruments were crude, and their genius was to arrange the comparison so that the instrument's imperfections cancelled. Many of them remain the most accurate techniques available, which is why they are still taught.
+
+The deflection method reads a value directly from the instrument's indication. It is quick and general, and its accuracy is limited by the instrument's calibration. Almost all modern digital measurement is deflection: the voltmeter deflects its display to a number. Because the accuracy is limited by the instrument, the deflection method is improved by calibration, and by choosing an instrument with better specifications.
+
+The null method balances the unknown against a known quantity and adjusts until the indication is zero. Its power is that the instrument is used only as a detector of balance, so its linearity and calibration barely matter; only its sensitivity to a null matters. The Wheatstone bridge is a null method. The potentiometer, in which an unknown voltage is balanced against a known fraction of a reference, is a null method. The beam balance is a null method. All of them achieve accuracies far beyond what the indicating instrument alone could give. When you have a choice between measuring something small with a high-resolution display and balancing it against a known quantity, consider the null method; it removes whole categories of error.
+
+The substitution method replaces the unknown with a known quantity and makes the same measurement in both cases, so that the instrument's gain, offset and drift cancel. Suppose you wish to measure an unknown resistance with an instrument of uncertain calibration: measure the unknown, then substitute a known resistor of similar value, adjust until the instrument reads the same, and the unknown equals the known. The instrument's calibration is irrelevant; only its repeatability matters. Substitution is the basis of precise weighing with a two-pan balance, and of many electrical comparisons.
+
+The differential method measures the small difference between the unknown and a nearly equal reference. Instead of measuring one hundred point zero volts with a fifty-volt-range instrument, measure the difference of zero point zero volts with a one-volt-range instrument. The precision of the difference measurement, applied to the large quantity, gives an accuracy that would otherwise require an instrument ten times better. This technique is fundamental in strain measurement, in temperature measurement with matched sensors, and in any comparison of similar quantities. It is a direct application of the differential principle we met in the bridge.
+
+The ratio method measures a ratio rather than absolute values, as in ratiometric bridge measurement and in the Kelvin double bridge for low resistance. Ratios can be very stable because they depend on matching rather than on absolute calibration.
+
+The coincidence method counts events and compares two periodic phenomena by observing coincidences. It was used to compare frequencies before electronic counters: two clocks whose ticks slowly drift in and out of step produce a beat, and the beat period gives the frequency difference with great precision. Modern versions use phase comparison; time interval counters compare two clocks by counting the crossings of a common reference. This method achieves the extraordinary precision of frequency measurement, and it is essentially what a phase-locked loop does in instrumentation.
+
+The counting method counts discrete events or cycles over a defined interval. Its accuracy is limited by the definition of the interval, which is why the time base of a frequency counter matters, and by the statistics of the count, which introduce the square-root uncertainty we discussed. Digital measurement of frequency and period are counting methods, and so is the measurement of distance by counting encoder pulses.
+
+The sampling method uses repeated observations of a repetitive signal at different phases to reconstruct its shape, as in a sampling oscilloscope. It trades measurement time for bandwidth, and it is the reason sampling oscilloscopes can measure signals faster than any real-time converter.
+
+The comparison method simply compares the unknown with a reference using any of the above, and it is the basis of all calibration.
+
+Now, how do you choose? The method should be chosen against the error budget, not against fashion. If the dominant uncertainty is the instrument's calibration, choose a null or substitution method to remove it. If the dominant uncertainty is drift, choose a differential or ratio method that cancels common drift. If the dominant uncertainty is the reference, no method will help; you must obtain a better reference. If the measurement must be made in a second and the signal is tiny, choose sampling or averaging with a fast instrument and accept the resulting uncertainty.
+
+There is a further choice that is often overlooked: whether to measure the quantity directly or to measure something else and compute it. Torque can be measured by strain gauges on a shaft, or by measuring the reaction force on the housing and the moment arm. Flow can be measured directly, or inferred from pressure drop, or computed from a pump curve and power. Power can be measured with a wattmeter or computed from voltage and current with a knowledge of phase. The indirect route is sometimes cheaper and sometimes more accurate, and it always carries additional uncertainty from the computation. Document which route you took and why.
+
+REAL-LIFE PRACTICAL: MEASURING A SMALL RESISTANCE
+
+Suppose you must measure a shunt resistor of one milliohm, used for current sensing, with an uncertainty better than one per cent. A two-wire milliohmmeter reading of one point zero two milliohms is meaningless, because the lead and contact resistances are of the same order as the unknown. Five methods suggest themselves. First, the four-terminal method, driving current through two leads and sensing voltage across two others, removes lead resistance; this is the standard. Second, the substitution method: compare against a known one-milliohm standard using the same four-terminal connection. Third, the ratio method: pass the same current through the unknown and a known ten-milliohm resistor in series and compare the voltages. Fourth, increase the current: at ten amperes, one milliohm produces ten millivolts, which is comfortably measurable, though self-heating becomes a concern. Fifth, measure the voltage and current separately and divide, which is the least accurate because it combines two instruments.
+
+The professional answer is a four-terminal measurement with a known current, ideally by substitution against a standard of similar value, with a reversal of current to cancel thermal EMFs. Notice that the reversal trick removes a systematic effect that no amount of averaging would touch. This is the kind of method design that distinguishes a measurement scientist.
+
+HANDS-ON ACTIVITY: FOUR METHODS FOR ONE QUANTITY
+
+Measure the resistance of a short piece of copper wire, about ten centimetres of thin wire, four ways: with a two-wire ohmmeter; with a four-wire connection if you can arrange it; by passing a known current and measuring the voltage drop; and by substitution against a resistor of similar value. Record all four results with their uncertainties, and compare. Then reverse the current in the third method and average the two readings, and explain what changed. Write a paragraph identifying which method you trust and why, and estimate the resistance of the connecting leads from the difference between the two-wire and four-wire results.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does a null method achieve higher accuracy than a deflection method with the same detecting instrument? Answer: because in a null method the instrument is only required to indicate zero, so its gain calibration, linearity and scale accuracy do not affect the result; only its sensitivity and its zero stability matter, and the accuracy is transferred to the known quantity against which the balance is made.
+====================================================================
+MODULE SEVEN: INSTRUMENTS, LOADING AND ACCURACY CLASSES
+====================================================================
+
+An instrument is not a passive observer. It draws energy from the system it measures, and in drawing energy it changes the quantity it is trying to determine. Understanding this interaction is the difference between a reading and a measurement.
+
+Consider three classic cases. A voltmeter connected across a high-resistance circuit draws current, and the voltage it reads is lower than the voltage that was there before it was connected. A thermometer inserted into a small body conducts heat along its stem to the surroundings, and reads a temperature between the body and the surroundings. An ammeter inserted in series adds resistance, and reduces the current it is measuring. In each case, the reading is a property of the system with the instrument attached, not of the system alone.
+
+The general expression is that the relative loading error is approximately the ratio of the instrument's impedance to the source impedance, for the case where the instrument should ideally have zero or infinite impedance. For voltage measurement, the error fraction is the source resistance divided by the instrument resistance; a voltmeter of ten megohms measuring a source of one megohm reads eleven per cent low. For current measurement, the error fraction is the instrument's resistance divided by the total circuit resistance; an ammeter of one ohm in a circuit of ten ohms reads nine per cent low. For temperature, the error is governed by the ratio of the thermal resistances of the sensor path and the source path, which is why a small thermocouple in a large fluid reads correctly and a large probe in a small pipe does not.
+
+The remedy is to make the instrument's impedance overwhelmingly favourable, and then to check that it is. A ten-to-one ratio of impedances gives about nine per cent error, which is why the old rule for analogue meters was that the instrument should have at least a hundred times the source impedance; at a hundred to one the error is about one per cent, and at a thousand to one it is about zero point one per cent. This is a useful mental table to carry.
+
+Now accuracy classes, which are a feature of many industrial instruments. An accuracy class is a statement of the maximum permissible error, usually as a percentage of the full-scale value, over a defined range of conditions. A class one point zero instrument has a maximum error of one per cent of span. Notice that this is span-referenced, not reading-referenced, so the error at one tenth of full scale is ten per cent of the reading. This asymmetry is why an instrument should be chosen so that the expected reading lies in the upper part of its range, and why using a two-hundred-amp clamp meter to measure a two-amp current is a mistake even when the meter is accurate to its class.
+
+Many electrical instruments are specified as a percentage of reading plus a number of digits. The digits term dominates at low readings, and the percentage term at high readings, so the total uncertainty is a minimum at some intermediate point. Calculating that point is a useful exercise, and it often shows that an instrument should be used between about a third and full scale.
+
+Let me also mention the distinction between the instrument's specification and the uncertainty of a particular measurement made with it. The specification is a bound over a temperature range, a time since calibration, and a set of conditions. The uncertainty of your measurement adds the effects of how you used it: the loading we just discussed, the effect of the leads, the effect of the environment, the effect of the reading being taken off-scale or near a range change, and the repeatability of your own procedure. The instrument datasheet is the beginning of the uncertainty budget, not the end.
+
+Bias from method is the last and most insidious effect in this module. Consider measuring a cylinder's diameter with a caliper: the caliper's jaws have a finite width, and if the cylinder is not perfectly round, the reading depends on orientation. Consider measuring the height of a bouncing ball with a video camera: the frame rate biases the measured peak downward, because you are likely to miss the true apex. Consider measuring the mass of a heated object on a balance: convection currents produce an apparent mass change. In each case, the method itself introduces a bias that is not visible in repeatability. The only defences are thinking the method through physically, and comparing with an independent method.
+
+REAL-LIFE PRACTICAL: THE TWO-HUNDRED-AMP CLAMP METER AND THE PUMP
+
+A technician measured the current of a small pump with a clamp meter whose lowest range was two hundred amperes and whose accuracy was two per cent of full scale. The reading was four amperes. The uncertainty from the specification alone was plus or minus four amperes, which is one hundred per cent of the reading. The technician reported that the pump drew four amperes and used that number to compute efficiency, which came out as nonsense and led the team to look for a fault in the pump. The pump was fine. The measurement had been made with an instrument whose class made it useless at that current. The correct instrument had a twenty-ampere range, and the correct result was three point eight amperes with an uncertainty of zero point one.
+
+Notice that no error was made in reading the meter, and the meter was within its specification. The error was in the choice of instrument, which is a metrological decision, not an electrical one. This is why I insist that students compute the uncertainty implied by an instrument before they begin to trust its readings.
+
+HANDS-ON ACTIVITY: MEASURE THE LOADING OF A VOLTMETER
+
+Build a simple potential divider from two equal resistors of, say, one hundred kilohms each, fed from a battery. The open-circuit voltage at the midpoint should be half the battery voltage. Measure it with a digital multimeter on its normal voltage range, then with an analogue meter if you can find one, then with a moving-coil meter if available. Compare each reading with the expected value and compute the apparent source resistance from the discrepancy, using the divider relationship. Then repeat with ten-kilohm resistors, so that the ratio changes, and confirm that the loading error changes as predicted. Write the results in a table with the apparent instrument resistance for each case.
+
+SELF-CHECK FOR MODULE SEVEN
+
+A voltmeter with an input resistance of one megohm measures the voltage across a source of one hundred kilohms. What is the loading error, and what input resistance would reduce it to zero point one per cent? Answer: the error is one hundred kilohms divided by one megohm plus one hundred kilohms, which is about nine point one per cent. To reduce it to zero point one per cent, the input resistance must be about a thousand times the source resistance, which is one hundred megohms.
+
+====================================================================
+MODULE EIGHT: DIGITAL MEASUREMENT AND THE REPORTING OF RESULTS
+====================================================================
+
+Almost all contemporary measurement ends in a number held in a computer. This module examines what happens at that boundary, because several important subtleties live there.
+
+The first is resolution. A digital instrument's display has a last digit, and the value it reports is rounded to that digit. The rounding involves a decision about the last digit, and the convention matters. If you simply truncate, you introduce a bias; if you round to nearest, you do not. In a measurement that is then averaged, a truncating instrument introduces a systematic error of half a count, which may matter when the counts are coarse.
+
+The second is the relationship between counts and the quantity. A digital instrument often reports in counts, and the conversion to physical units involves a scale factor and an offset, both with uncertainties. A common error is to report a result to far more digits than the scale factor justifies. If your calibration factor is known to four significant figures, reporting eight is a fiction.
+
+The third is the treatment of the last digit in the uncertainty statement. The convention is to report the uncertainty to at most two significant figures, and to match the number of decimal places in the value to the uncertainty. So one writes twelve point four three plus or minus zero point one five, not twelve point four three two seven plus or minus zero point one five. This is not about modesty; it is about not implying precision that does not exist.
+
+The fourth is significant figures in calculations. The rule of thumb is that the result of a multiplication or division carries the number of significant figures of the least precise input, and the result of an addition or subtraction carries the number of decimal places of the least precise input. These are rules of thumb, and the rigorous approach is to propagate uncertainties properly, but they are useful for checking whether a computed number is absurd. If you compute a density and it comes out as seven point three seven two nine grams per cubic centimetre from a mass known to two significant figures, the extra digits are noise.
+
+The fifth is digital resolution versus instrument accuracy. We have discussed this in EMI 902, but here the concern is reporting. An instrument with six digits of display and one per cent accuracy invites the user to report six digits. The careful user reports the value with an uncertainty appropriate to the accuracy, and notes the display resolution for completeness. This is a discipline that examiners notice.
+
+Now, the reporting format. A complete measurement result contains, at a minimum: the value, the unit, the uncertainty with its coverage factor or confidence level, the measurand and its conditions, the instrument and its calibration status, and the date. A fuller report adds the method, the environment, the raw data location, and the name of the person who made the measurement. In a thesis, the fuller form is expected; in a calibration certificate, it is mandated by the standard.
+
+There is a specific reporting problem that deserves attention: results at or near a limit. Suppose a specification says a component must be between nine point eight and ten point two millimetres, and your measurement gives ten point two one with an uncertainty of zero point zero five. Is the component conforming? You cannot say it conforms, because the true value might be higher. You cannot say it does not conform with the required confidence either, because the true value might be lower. This is the zone of ambiguity, and the correct answer is that conformance cannot be demonstrated at the stated level of confidence. This is the subject of Module Nine, and it is one of the most practically important ideas in the course.
+
+The reporting of a measurement also involves the question of traceability evidence. A result without its chain of calibration is not, strictly, a measurement result in the metrological sense; it is an indication with an unknown relationship to the SI. For most engineering purposes we accept traceability on trust, but when accuracy matters, the evidence must be in the report.
+
+A final practical point about recorded data. Keep the raw readings, not merely the processed ones. A raw file allows you to recompute, to re-examine, to test alternative processing, and to answer a question six months later. A processed summary does not. Storage is cheap; the inability to answer a question about your own data is expensive. I have seen a doctoral candidate spend three weeks unable to reproduce a graph because the raw data had been overwritten by an averaged file.
+
+REAL-LIFE PRACTICAL: THE BALANCE WITH SIX DIGITS AND A ONE-PERCENT TRUTH
+
+A laboratory bought an analytical balance with a resolution of zero point one milligram. The balance was calibrated yearly, and its certificate stated an uncertainty of zero point five milligrams. A student weighed samples and reported masses to four decimal places in grams, implying a resolution of zero point one milligram and a precision of the same order. A reviewer pointed out that the reported digits exceeded what the calibration supported by a factor of five, and that the samples' own variability was far larger than either. The corrected report gave masses to three decimal places with an uncertainty of one milligram, and no conclusions changed. But the credibility of the report changed a great deal, because a reviewer who spots one over-claim begins to doubt everything else.
+
+HANDS-ON ACTIVITY: REPORTING PRACTICE
+
+Take three results from earlier activities in this course and write them out formally, as you would in a journal paper and as you would in a calibration certificate. For each, include value, unit, uncertainty, coverage, conditions, instrument identification and calibration status, method, and reference standard. Then take one of them and deliberately over-report the digits, and write a paragraph explaining what is wrong with the over-reported version. Finally, write the same result in a form suitable for a non-specialist reader, such as an operator on a plant, and consider how much of the metrological detail should survive. This exercise in audience awareness is part of professional communication.
+
+SELF-CHECK FOR MODULE EIGHT
+
+A digital thermometer displays to zero point one degree and is specified as accurate to plus or minus one degree. How should a reading of thirty-two point four degrees be reported, and why? Answer: as thirty-two point four degrees Celsius with an expanded uncertainty of one degree, since the display resolution is finer than the accuracy; the result should be quoted to the precision of the uncertainty, so thirty-two plus or minus one degree is the honest form, with the display resolution noted if relevant.
+
+====================================================================
+MODULE NINE: MEASUREMENT SYSTEM ANALYSIS AND CONFORMITY DECISIONS
+====================================================================
+
+We now treat a measurement system as a whole and ask how well it performs over repeated use by real people. This is the domain of measurement system analysis, which originated in manufacturing quality engineering and is now standard in any organisation that must demonstrate that its measurements are capable.
+
+The central tool is the gauge repeatability and reproducibility study, usually shortened to gauge R and R. The idea is to separate two sources of variation. Repeatability is the variation when the same person measures the same item with the same instrument, several times. Reproducibility is the variation between different people, or different instruments, measuring the same items. Together they give the measurement system's variation, which is then compared with the variation of the items themselves.
+
+The design is simple and you can do it in an afternoon. Select ten items that span the range of interest. Select two or three operators. Each operator measures each item two or three times, in random order, without seeing the other operators' results and ideally without seeing their own previous results. The analysis partitions the total variation into part-to-part variation, repeatability, and reproducibility, and reports the measurement system's variation as a percentage of the total.
+
+The interpretation follows common practice. If the measurement variation is below ten per cent of the total variation, the system is generally acceptable. Between ten and thirty per cent, it is acceptable depending on the application and the cost of improvement. Above thirty per cent, the system needs improvement, because you are measuring noise rather than parts. A related measure, the number of distinct categories, tells you how many distinguishable levels the system can resolve across the range of the items: it should be at least five.
+
+Why does this matter for a PhD student? Because it converts "my measurements are repeatable" from an assertion into evidence, and because it exposes the operator-dependent effects that single-person testing hides. A rig that only one person can operate correctly is not an instrument; it is a skill.
+
+The other major theme of this module is conformity assessment and decision rules. Suppose a specification requires a dimension to be within a tolerance, or a meter to be accurate to a class, or an instrument to meet an emission limit. Your measurement has an uncertainty. How do you decide?
+
+There are two simple rules and one sensible one. The simple rule of simple acceptance declares conformity if the measured value lies within the tolerance, ignoring the uncertainty. This maximises the chance of accepting non-conforming items, which is fine for the supplier and dangerous for the user. The simple rule of strict acceptance declares conformity only if the entire uncertainty interval lies within the tolerance; this maximises the chance of rejecting conforming items, which is safe but costly. The sensible rule uses a guard band: shrink the acceptance zone by a multiple of the uncertainty, chosen according to the risk that the parties agree to bear. This is the approach in the international standard on decision rules and in accreditation practice.
+
+The concept you should carry away is the shared risk. When you measure near a limit, somebody bears the risk of a wrong decision. Either the customer receives a non-conforming item, which is the customer's risk, or the supplier scraps a conforming item, which is the supplier's risk. A decision rule is a negotiated allocation of that risk, and it must be stated in advance, because a rule chosen after seeing the result is not a rule.
+
+This has a direct application in research. When you claim that a sensor meets a specification, or that a prototype meets a performance target, you are making a conformity statement. State the decision rule, state the uncertainty, and say which side of the guard band you are on. Examiners and reviewers increasingly expect this, and industrial partners certainly do.
+
+A third theme is stability monitoring. A measurement system's performance changes with time, with wear, with recalibration and with the environment. The classical tool is the control chart: a check standard is measured at intervals, and the results are plotted with control limits derived from the historical variation. A point outside the limits, or a run of points on one side of the mean, signals that the system has changed and needs investigation. Control charts are used in every accredited calibration laboratory, and they are the practical implementation of the principle that a measurement system must be monitored, not assumed.
+
+REAL-LIFE PRACTICAL: THE RIG THAT ONLY ONE STUDENT COULD USE
+
+A research group built a rig for measuring thermal conductivity. The measurements were excellent when the student who built it operated it, and erratic when anyone else did. A gauge study was performed, with three operators and ten samples. The repeatability was good, ten per cent of total variation, but the reproducibility was eighty per cent, which is to say almost all the variation came from the operator. The cause was a clamping pressure that was set by feel rather than by a gauge. Once a torque wrench and a fixture were added, reproducibility fell to fifteen per cent, and the results became publishable as a method rather than as an anecdote. The lesson: reproducibility is not a statistical nicety; it is the difference between a result and a personal record.
+
+HANDS-ON ACTIVITY: A SMALL GAUGE STUDY
+
+Choose a measurement with an available instrument, such as a caliper, a thermometer or a balance, and ten items that differ slightly, such as ten identical washers or ten similar resistors. Recruit two colleagues. Have each operator measure each item three times in random order, recording nothing but the value and the item code. Analyse the data: compute the repeatability from the within-operator spread, the reproducibility from the between-operator spread, and the total measurement variation. Express the measurement variation as a percentage of the total variation between items and compute the number of distinct categories. Then write a recommendation: accept the system, improve it, or replace it. This is exactly the analysis a quality department performs, and doing it once will make you sceptical of single-operator results forever.
+
+SELF-CHECK FOR MODULE NINE
+
+A measurement gives nine point nine eight millimetres with an expanded uncertainty of zero point zero five, and the tolerance is nine point nine to ten point one. Does the item conform? Answer: yes, by simple acceptance, because the measured value lies inside the tolerance; but by a guarded rule at k equals two, the acceptance limit would be nine point nine five to ten point zero five and the measured value would be inside it, so conformance can be demonstrated. If the measurement had been nine point nine three, it would lie inside the tolerance but outside the guard band, and conformance could not be demonstrated at ninety-five per cent confidence.
+
+====================================================================
+MODULE TEN: DESIGNING A MEASUREMENT, END TO END
+====================================================================
+
+We now bring the course together in a method for designing any measurement, whether it is a laboratory calibration, an industrial installation, or a research experiment. I will give you seven steps, and I suggest you use them as a checklist for every measurement you make in your career.
+
+Step one: state the question and the required uncertainty. Write down what decision the measurement will inform, and what uncertainty is good enough for that decision. A measurement whose uncertainty is much better than needed is a waste of resources; one whose uncertainty is worse than needed is a false comfort. The required uncertainty should come from the decision, not from the instrument.
+
+Step two: define the measurand precisely. Which quantity, at which location, under which conditions, over which time interval or averaging period? A temperature is not a number; it is a temperature at a place, at a time, with a defined averaging. A torque is not a number; it is a torque on a specific component with a specific thread condition. Vague measurands are the most common cause of measurements that cannot be compared with anything.
+
+Step three: choose the method. Consider the classical methods from Module Six, and explicitly consider whether a null, differential, substitution or ratio method would remove the dominant error. Write down the alternatives considered and rejected; this is the same discipline as sensor selection in EMI 903.
+
+Step four: build the uncertainty model before you measure. Enumerate every source you can think of, estimate its magnitude, classify it as Type A or Type B, and compute the combined uncertainty. If the total exceeds the requirement, change the design now, while it is cheap. This model is a prediction, and later you will compare it with the actual variation.
+
+Step five: design the procedure and the records. Numbered steps, unambiguous, repeatable by another person. The record form should capture the raw readings, the conditions, the instrument identifications, the standard used, and any deviation from the procedure. Include a check that detects blunders: a second person to verify critical readings, a plausibility test, or an independent repeat at a single point.
+
+Step six: verify and validate. Verification checks that you did what you said: the procedure was followed, the instruments were in calibration, the uncertainty model is complete. Validation checks that the measurement answers the question: compare against an independent method, against a reference material, or against a theoretical prediction. Do not skip validation; it is the only step that detects a bias in your method, and bias is the failure that statistics cannot find.
+
+Step seven: report, including the decision rule and the uncertainty, and archive the raw data with enough documentation that a stranger could recompute the result. Then review what you learnt: which source dominated, whether your predicted uncertainty matched the observed variation, and what you would do differently. That review, written down, is how a practitioner improves.
+
+Let me finish the module with a case study that exercises the whole method.
+
+A water utility must verify the accuracy of a hundred domestic water meters, to decide whether to replace them. The question is a decision: is the meter's error at low flow larger than the permitted limit. The required uncertainty is one per cent of reading at the test flows, because the permitted error is five per cent and the decision rule must leave margin. The measurand is the volume registered by the meter compared with the volume passed through it, at a specified flow rate and with specified water temperature.
+
+The method chosen is volumetric comparison with a reference tank whose volume is calibrated by weighing, using a four-wire measurement of the water temperature and density correction for the tank volume. The alternative, comparing against a master meter, was rejected because the master meter's uncertainty was comparable to the tolerance and because its calibration is more costly to maintain than a gravimetric tank.
+
+The uncertainty model includes: the tank volume calibration, two point zero millilitres per litre; the weighing resolution, one gram in twenty kilograms, which is negligible; the water density from temperature, which is small if temperature is measured to zero point two degrees; the timing of the test, since starting the flow introduces a transient; the meter's resolution and its own repeatability; and the effect of entrapped air, which is a real and often dominant error in such tests. The prediction is about zero point six per cent, which meets the requirement.
+
+The procedure specifies: flushing to remove air, a stable flow for thirty seconds before timing, three repetitions per flow rate at three flows, recording of temperature and pressure, and a check that the tank volume reading is consistent with the weight. Validation is by testing ten meters twice, weeks apart, and by testing one meter against a second method, a calibrated master meter, to detect a common bias.
+
+The reporting states each meter's error at each flow, the expanded uncertainty, and the conformity decision against the permitted limits using a guard band at the coverage factor of two. The archive contains the raw weights, temperatures and times, so that the whole computation can be repeated.
+
+Now look at what has been achieved by this discipline. The utility can defend a decision to replace or retain each meter. If a meter is disputed, the evidence exists. If the method later turns out to have a bias, the raw data allow the results to be corrected. That is what a measurement procedure is for, and it is the standard I expect of your dissertation work.
+
+REAL-LIFE PRACTICAL: THE EXPERIMENT THAT COULD NOT BE REPEATED
+
+A student reported that a treated surface reduced wear by thirty per cent. The result was based on a wear test with a rig of the student's design, and the measurement was the mass loss of the specimen, measured on a balance that was also used to weigh the abrasive. Two years later, a reviewer asked for the raw data. The file contained averaged mass losses but not the individual weighings, and the balance's calibration certificate had expired during the test period. The effect could not be reproduced by another student, because the rig had no written procedure and the clamping force had been set by feel. The result was withdrawn. Nothing in the case suggests dishonesty; everything in it suggests a missing measurement system. The lesson is the seven steps: an uncertainty model, a written procedure, a valid calibration, raw records, and an independent check would each have caught a different weakness.
+
+HANDS-ON ACTIVITY: THE FULL SEVEN STEPS
+
+Choose the measurement that matters most in your research. Write the seven steps out in full, in order, with numbers. Include the alternatives you considered at step three, the uncertainty model at step four with a table, the record form at step five, the validation plan at step six, and the reporting format at step seven. Then perform the measurement once, compare the observed variation with your prediction, and write half a page on the discrepancy. This document is a strong candidate for a chapter of your thesis, and it will be the most professional thing in it.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must the uncertainty model be built before the measurement rather than after? Answer: because its purpose is to predict whether the measurement can meet the requirement, so that the design can be changed while change is cheap; built afterwards, it becomes a rationalisation of whatever variation happened to occur, and it cannot guide the choice of method, instrument or procedure.
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us assemble the argument of the course, because it is one continuous argument rather than a list of topics.
+
+We began by asking what a measurement is, and answered that it is a defined set of operations determining the value of a quantity, where the quantity and its unit belong to the SI and the scale of measurement determines which arithmetic is legitimate. We confronted the impossibility of knowing a true value and adopted the modern language of uncertainty, distinguishing Type A from Type B evaluation, random from systematic effects, and uncertainty from blunder. We built the statistical toolkit: mean, standard deviation, standard deviation of the mean, degrees of freedom, coverage factor, and the square-root law that governs averaging. We studied calibration as the establishment of a relation and adjustment as a separate act, insisting on as-found data and on traceability as an evidential chain. We examined the SI as it now stands, with units fixed by fundamental constants, and saw how quantum effects realise voltage, resistance, time and length. We surveyed the classical methods, learning that null, substitution, differential and ratio arrangements remove categories of error that no instrument improvement can touch. We studied loading, accuracy classes and method bias, learning to compute the error an instrument introduces rather than hoping it is small. We studied digital measurement and the reporting of results, where over-reporting digits is the commonest sin. We studied the measurement system as a whole, with repeatability and reproducibility studies and with decision rules that allocate risk honestly. And finally we built a seven-step method for designing any measurement, and demonstrated it on a water meter verification programme.
+
+The one idea I most want you to carry is this. A measurement is not the number. A measurement is the number together with the evidence that supports it, and the evidence is the uncertainty budget, the calibration chain, the method, the conditions, and the records. Strip away the evidence and you have an indication, not a measurement, and an indication is worth very little when someone challenges it.
+
+For the examination, expect three kinds of question. First, definitional and conceptual: distinguish accuracy from uncertainty, calibration from adjustment, verification from validation, repeatability from reproducibility, error from uncertainty. Answer these crisply and with an example. Second, computational: combine Type A and Type B uncertainties, expand with a coverage factor, compute a confidence interval, compute a loading error, form a conformity decision with a guard band, compute a digit plus percentage specification at a given reading. Third, procedural: design a measurement for a stated purpose, or critique a described procedure and identify its weaknesses. For the critique questions, work through the seven steps in order and name what is missing at each.
+
+A final word for your research. In three years you will write a thesis in which every claim rests on measurements. The examiners will not simply ask whether your instrument works; they will ask how you know, and whether another person could obtain the same answers. If you have built your measurement systems with the discipline of this course, your answer will be a folder of evidence rather than a profession of confidence, and that is the difference between a thesis that is accepted and one that is questioned.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Accuracy: closeness of agreement between a measured value and a true value of the measurand; not a quantity and not assigned a numerical value.
+
+Adjustment: the operation of bringing an instrument to a state of performance suitable for its use.
+
+As-found data: readings taken before any adjustment, providing evidence of prior performance.
+
+Bessel's correction: the use of n minus one in the sample variance to account for estimation of the mean from the same data.
+
+Bias: a systematic deviation of the indication from the reference value.
+
+Calibration: the operation establishing the relation between the values indicated by an instrument and the values of a reference, under specified conditions.
+
+Check standard: a stable artefact used to detect change in a measurement system, whose own value need not be precisely known.
+
+Combined standard uncertainty: the standard uncertainty obtained by combining all contributions, usually in quadrature.
+
+Conformity assessment: the decision whether an item meets a specification, made with a stated decision rule.
+
+Coverage factor: the multiplier applied to a combined standard uncertainty to obtain an expanded uncertainty.
+
+Degrees of freedom: the number of independent pieces of information used in an estimate.
+
+Deviation: the difference between an indication and a reference value.
+
+Expanded uncertainty: the combined standard uncertainty multiplied by a coverage factor, with a stated confidence.
+
+Guard band: a reduction of the acceptance zone used to control the risk of a wrong conformity decision.
+
+Interval scale: a scale with equal intervals and an arbitrary zero, such as Celsius temperature.
+
+Loading effect: the change in a measured quantity caused by the measuring instrument drawing energy from the system.
+
+Measurand: the particular quantity intended to be measured.
+
+Measurement: a set of operations having the object of determining the value of a quantity.
+
+Metrological confirmation: the process of ensuring that equipment is fit for its intended use, including calibration, verification and control.
+
+Null method: a method in which the unknown is balanced against a known quantity, the instrument serving only as a detector of balance.
+
+Ordinal scale: a scale that ranks but has unequal or undefined intervals.
+
+Primary standard: a standard established by a primary realisation of a unit, with the smallest available uncertainty.
+
+Quantity: a property of a phenomenon, body or substance that can be expressed as a number and a reference.
+
+Random effect: an influence that varies unpredictably between observations and is reduced by averaging.
+
+Ratio scale: a scale with equal intervals and a true zero, permitting multiplication and division.
+
+Reference standard: a standard with a known value and stated uncertainty, used as the basis of calibration.
+
+Repeatability: closeness of agreement of repeated measurements of the same quantity under the same conditions.
+
+Reproducibility: closeness of agreement of measurements of the same quantity under changed conditions, such as different operators or instruments.
+
+Resolution: the smallest change in a quantity that produces a perceptible change in the indication.
+
+SI: the International System of Units, with seven base units fixed by defined values of fundamental constants.
+
+Significant figures: the digits of a number that carry meaning about its precision.
+
+Standard uncertainty: the uncertainty of a measurement result expressed as one standard deviation.
+
+Substitution method: a method in which a known quantity replaces the unknown and the instrument indication is kept the same, cancelling instrument errors.
+
+Systematic effect: an influence that remains constant or varies predictably and is not reduced by averaging.
+
+Traceability: the property of a measurement result whereby it can be related to a reference through an unbroken chain of documented calibrations, each with a stated uncertainty.
+
+True value: the value consistent with the definition of a measurand; unknowable in practice.
+
+Type A evaluation: evaluation of uncertainty by statistical analysis of repeated observations.
+
+Type B evaluation: evaluation of uncertainty by means other than statistical analysis of observations, such as specifications and certificates.
+
+Uncertainty: a parameter characterising the dispersion of values that could reasonably be attributed to the measurand.
+
+Verification: provision of objective evidence that an item meets a specified requirement.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish error from uncertainty, and explain why metrology has moved from one to the other.
+
+Model answer. Error is the difference between a measured value and the true value, and since the true value is unknowable, an error can never be known, only estimated. Uncertainty is a parameter describing the dispersion of values that could reasonably be attributed to the measurand, evaluated from the information available. Metrology adopted uncertainty because it is knowable, it can be quantified with a stated confidence, it can be combined systematically through an uncertainty budget, and it makes honest allowance for imperfect knowledge rather than implying an attainable exactness.
+
+Question two. A specification states an accuracy of plus or minus zero point two per cent of reading plus three digits on a four-digit display reading one point five zero zero volts. Estimate the standard uncertainty.
+
+Model answer. The percentage term is zero point two per cent of one point five, which is zero point zero zero three volts. The digit term is three times the last digit, and if the display shows four digits with the last in the thousandths place, that is zero point zero zero three volts. The total bound is zero point zero zero six volts, and treating it as rectangular gives a standard uncertainty of about zero point zero zero three five volts, or three point five millivolts.
+
+Question three. Explain the difference between repeatability and reproducibility, and why a measurement can be repeatable but not reproducible.
+
+Model answer. Repeatability is agreement under identical conditions, with the same operator, instrument and environment; reproducibility is agreement when conditions change, such as a different operator or a different day. A measurement can be repeatable but not reproducible if a hidden variable, such as clamping force set by feel or an unrecorded ambient condition, is held constant by the original operator's habit but changes when someone else takes over.
+
+Question four. Why does a null method not require a calibrated detector?
+
+Model answer. Because the detector is only used to indicate the absence of a signal, so its gain and linearity do not enter the result; only its sensitivity to small deviations from null and its zero stability matter, and the accuracy of the result is transferred to the known quantity against which the balance is made.
+
+Question five. A voltmeter of ten megohms is used to measure the voltage across a one megohm resistor in a divider. What is the loading error, and how would you avoid it?
+
+Model answer. The error is the ratio of source to source plus instrument resistance, one megohm over eleven megohms, about nine point one per cent, and the reading is low. It is avoided by using an instrument with far higher input impedance, by measuring with a buffer amplifier, or by making a ratio measurement in which the loading affects the reference arm equally.
+
+Question six. Describe a gauge repeatability and reproducibility study and state the usual interpretation thresholds.
+
+Model answer. Ten items spanning the range are measured by two or three operators, two or three times each, in random order and blinded. The analysis separates part-to-part variation, repeatability within operators, and reproducibility between operators. Measurement system variation below ten per cent of total variation is generally acceptable, ten to thirty per cent is conditionally acceptable, and above thirty per cent requires improvement; the number of distinct categories should be at least five.
+
+Question seven. What is a guard band, and why is a decision rule necessary in conformity assessment?
+
+Model answer. A guard band is a reduction of the acceptance zone by a multiple of the measurement uncertainty, so that conformity is declared only when the measurement is sufficiently far inside the tolerance. A decision rule is necessary because near the limit any measurement can be wrong, so the risk of accepting a non-conforming item or rejecting a conforming one must be allocated deliberately and agreed in advance.
+
+Question eight. Why is the as-found record essential in a calibration?
+
+Model answer. Because it is the only evidence of the instrument's behaviour since its last calibration; it supports retrospective conformity assessment of measurements made during that period, allows estimation of the drift rate to set the calibration interval, and provides the facts needed if a measurement is disputed.
+
+Question nine. Explain the principle of the substitution method with an example.
+
+Model answer. The unknown is measured, then replaced by a known quantity and the measurement repeated until the indication is the same; since the instrument's indication is identical in both cases, its gain, offset and drift cancel, leaving the unknown equal to the known. An example is weighing an object on a two-pan balance by substitution with standard masses, which removes the balance's arm-length inequality.
+
+Question ten. What does it mean to say a measurement is traceable, and what evidence is required?
+
+Model answer. It means the result can be related to a reference through an unbroken chain of documented calibrations, each performed by competent personnel using suitable methods, each with a stated uncertainty, ending at a primary realisation of the SI. The evidence is the set of calibration certificates with uncertainties and identification, the procedures, and where applicable the accreditation of the laboratories involved.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The question this measurement answers, and the decision it informs.
+Measurand, defined precisely: quantity, location, conditions, averaging interval.
+Required uncertainty, and where that requirement comes from.
+Method chosen, with alternatives considered and reasons for rejection.
+Instrument and reference standard, with identification and calibration certificate numbers.
+Conditions: temperature, humidity, supply, time of day, and anything unusual.
+Raw readings, in the order taken, without processing.
+Uncertainty budget: source, type, value, distribution, sensitivity coefficient, contribution.
+Combined standard uncertainty, coverage factor, expanded uncertainty, confidence.
+Result as reported, in the correct form with units and significant figures.
+Conformity statement with the decision rule applied, if applicable.
+Checks performed to detect blunders, and their outcome.
+Deviation from the procedure, with the reason.
+One paragraph: which uncertainty source dominated, and how would I reduce it next time?
+Signature and witness.
+
+End of EMI 905.

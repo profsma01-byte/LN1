@@ -38,8 +38,8 @@ electives are written leaner).
 | EMI 902 | Digital Signal Processing Techniques | 1 | 14,019 | complete |
 | EMI 903 | Sensor Technology and Applications | 1 | 16,160 | complete |
 | EMI 904 | Instrumentation Systems Design | 1 | 15,527 | complete |
-| EMI 905 | Measurement Theory and Techniques | 1 | — | pending |
-| EMI 906 | Advanced Control Systems | 1 | — | pending |
+| EMI 905 | Measurement Theory and Techniques | 1 | 16,043 | complete |
+| EMI 906 | Advanced Control Systems | 1 | 16,931 | complete |
 | EMI 907 | Wireless Sensor Networks | 1 | — | pending |
 | EMI 908 | Microelectromechanical Systems (MEMS) | 1 | — | pending |
 | EMI 909 | Data Acquisition Systems | 2 | — | pending |
