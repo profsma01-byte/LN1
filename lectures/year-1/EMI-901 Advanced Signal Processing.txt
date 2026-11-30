@@ -1,0 +1,545 @@
+EMI 901 — ADVANCED SIGNAL PROCESSING
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND THE FIRST TWO MODULES
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Advanced Signal Processing. My name is your lecturer for this course, and over the next ten modules we are going to learn one of the most useful skills in the whole of measurement science: the skill of taking a signal that nature, or a machine, or a human body has given us, and turning it into something we can trust, understand and act upon.
+
+Let me say at the beginning what this course is, and what it is not. This is not a mathematics course that happens to mention instruments. Neither is it a tour of software menus. It is a course about a practical problem that you will meet on your very first day in a laboratory and on every day after that. The problem is this. You connect a sensor to a patient, or to a generator, or to a pipeline, and the trace on your screen is a mess. There is a slow drift, there is a thick fuzzy band of noise, there is a sharp spike every time a refrigerator compressor starts, and somewhere inside all of that is the thing you actually came to measure. Advanced signal processing is the set of ideas and tools that gets you from the mess to the meaning.
+
+I want you to hold one sentence in your mind for the whole semester. Processing is not decoration added after measurement. Processing is part of the measurement. If you choose the wrong filter, you have not merely made a prettier graph; you have changed the number you will report, and therefore you have changed the engineering decision that follows. A doctor may treat or not treat. A maintenance team may shut down a turbine or let it run. A bridge may be passed safe or unsafe. Every one of those decisions rests on numbers, and the numbers rested on processing. So we will learn the tools, but we will learn them with a constant eye on what they do to the truth.
+
+How should you use these lectures? Each module is written to be listened to once and then worked through a second time with a pen. Every module gives you three things: the idea, explained in plain language with a real-life example; a practical, something you can actually do with equipment you already have; and a short self-check, so that you find out whether you understood before the examination finds out for you. Do the practicals. In our field, a person who has only read about filtering is like a person who has only read about swimming. The water is where the learning happens.
+
+A word about the language of the course. Signal processing has a reputation for being difficult because it borrows words from mathematics that sound intimidating: convolution, correlation, transform, spectrum, aliasing. I promise you that every one of these words describes something you have already experienced with your own senses. Convolution is what a room does to your voice. Correlation is what your ear does when you pick out one voice in a crowded market. Aliasing is what happens when a car wheel looks as if it is turning backwards in a film. By the end of the course, the mathematics will feel like shorthand for experience rather than a wall in front of it.
+
+COURSE DESCRIPTION AND AIMS
+
+Advanced Signal Processing builds on the basic treatment of signals and systems and takes you to the level where you can design, justify and defend a processing chain for a real measurement problem. The course covers the representation of signals in time, frequency and time-frequency domains; sampling and reconstruction; linear systems and convolution; the design and use of digital filters; spectral estimation; correlation and averaging techniques; adaptive and statistical processing; wavelet and multiresolution ideas; and the engineering discipline of building a complete processing chain that is verifiable and reproducible.
+
+The aims of the course are, first, to give you a physical intuition for what processing does to a signal; second, to give you the mathematical tools to predict that effect before you switch on the instrument; third, to give you the practical skill to implement, test and document a processing chain; and fourth, to develop the judgement to know when processing is helping you and when it is quietly lying to you.
+
+LEARNING OUTCOMES
+
+By the end of this course you should be able to do the following. Describe any measured signal in the time domain, the frequency domain and the time-frequency domain, and explain what each view reveals and hides. Explain sampling, quantisation and reconstruction, and choose sampling rates and converter resolution for a given measurement task. Analyse a linear time-invariant system using impulse response, convolution and frequency response, and predict its effect on a signal. Design and evaluate low-pass, high-pass, band-pass and band-stop digital filters for noise removal and interference rejection, including mains interference at fifty hertz. Estimate spectra and power spectral density correctly, with attention to windowing, averaging and leakage. Use correlation and synchronous averaging to recover weak signals buried in noise. Explain and apply adaptive noise cancellation, and describe the family of statistical estimation methods used in instrumentation. Explain the principles of time-frequency analysis and wavelets, and choose an appropriate method for non-stationary signals such as faults, transients and biomedical events. Finally, design a complete, documented and reproducible processing chain for a stated measurement problem, and defend the design against the question, how do you know your answer is right?
+
+Let us now begin. Ten modules. One idea at a time.
+
+====================================================================
+MODULE ONE: WHAT IS A SIGNAL, AND WHY MUST WE PROCESS IT?
+====================================================================
+
+Everything we measure arrives to us as a signal. A signal is simply a quantity that changes, and whose pattern of change carries information. That is the whole definition. The voltage at the terminals of a microphone changes as a lecturer speaks. The temperature of a transformer winding changes as the load rises. The displacement of a bridge deck changes as a lorry crosses. The light intensity falling on a photodiode changes as a flame flickers. In each case, the changing quantity is not interesting in itself; what is interesting is what it tells us about something else. The microphone voltage tells us about the sound. The temperature tells us about the winding. The displacement tells us about the bridge. A signal is a messenger, and like every messenger, it can be fast, slow, clear, stammering, or drunk.
+
+We write a signal as a function of time, x of t. The letter t is time in seconds. The value x is whatever we are measuring, in whatever unit: volts, degrees Celsius, metres, photons per second. When we sample a signal with a computer, we no longer have a continuous function of time; we have a list of numbers taken at regular instants. We call that x of n, where n counts the samples: sample zero, sample one, sample two, and so on. If the samples are taken every T seconds, where T is the sampling interval, then sample n was taken at time n times T. The whole of digital signal processing works on lists of numbers like this, and the art is in making sure that the list still contains the truth of the original signal.
+
+Signals come in families, and it helps to know which family you are dealing with, because the right tool depends on it. A deterministic signal is one whose future you can predict from a formula. A sine wave from a signal generator is deterministic. A random signal is one whose exact future you cannot predict, though you may know its statistics: noise from a resistor, turbulence in a pipe, the electrical activity of the brain. A stationary signal keeps the same statistics over time; a non-stationary signal does not. A person's speech is spectacularly non-stationary: it changes character many times a second. A bearing that is beginning to fail produces a signal that is stationary this month and non-stationary next month, and that slow change is exactly what we want to detect.
+
+Now, why must we process? Let me give you four reasons, and I want you to notice that each of them corresponds to something engineers actually do on a Tuesday afternoon.
+
+The first reason is to remove things that should not be there. Noise, interference, drift, spikes. A photoplethysmograph on a patient's finger picks up the heartbeat, but it also picks up the patient's breathing, the fifty-hertz hum from the mains, and the movement of the hand. If we do nothing, the heart rate we compute may be wrong by twenty per cent. Processing is how we get the real pulse.
+
+The second reason is to extract a feature that is hidden in the raw waveform. The raw vibration of a gearbox is a jumble. But inside that jumble, at a particular frequency, there is a small sideband that only appears when a gear tooth is cracked. Extracting it turns a vague worry into a definite diagnosis. In industry this is called condition monitoring, and it saves enormous amounts of money because it converts a sudden failure into a planned repair.
+
+The third reason is to compress and to transmit. A sensor in a remote pipeline may need to send data over a low-power radio link for years on one battery. If we send every sample, the battery dies. If we compute a small set of features locally, or compress the waveform, the measurement survives. Processing here is the difference between a monitoring system that exists and one that does not.
+
+The fourth reason is to make a decision. A smoke detector must decide, many times a second, whether what it sees is dust or fire. That decision is a signal processing decision, and it is made with thresholds, averaging and classification. The output of measurement is very often not a number but a decision, and processing is what makes the decision defensible.
+
+REAL-LIFE PRACTICAL: THE EAR IS A SIGNAL PROCESSOR
+
+Here is an example that will make the whole course concrete. Stand in a room where a radio is playing and two people are talking. You can choose to follow the conversation. You can also choose to follow the music. Your ear and brain perform a separation that a computer finds very difficult. You are doing this without effort, which is why we underestimate how hard it is.
+
+Now do something harder. Ask a friend to stand ten metres away and speak while a water tap is running nearby. At first you struggle; then, after a minute, your hearing adapts and the words become clear. You have not changed the signal. You have changed the processing. That adaptation, done with a computer, is called adaptive filtering, and we will meet it properly in Module Eight.
+
+Finally, put on a pair of noise-cancelling headphones in a bus. The headphones contain a microphone outside, a microphone inside, and a processor. The outside microphone hears the engine rumble, the processor inverts the rumble, and the earphone adds the inverted rumble to the sound arriving at your ear, so the two nearly cancel. That is a measurement, a model, and a control loop all happening a few thousand times a second. It is one of the clearest demonstrations that signal processing is a physical intervention, not a cosmetic one.
+
+HANDS-ON ACTIVITY: MEET YOUR OWN NOISE
+
+Take any smartphone. Record thirty seconds of silence in a quiet room, then thirty seconds in a busy corridor, then thirty seconds of your own voice at a normal distance, and finally thirty seconds of your voice from the other end of the corridor. Load all four recordings into free audio software. Look at the waveform. Write down, in your logbook, what you see: the thickness of the fuzzy band in the silent recordings, the peak height of the speech, and how the speech peak compares with the corridor noise as distance increases. Do not calculate anything yet. Just look, and describe. This exercise builds the most valuable habit in the course: before you process, you observe.
+
+SELF-CHECK FOR MODULE ONE
+
+Can you define a signal in one sentence without using the word "information"? Can you give an example of a measurement in your own field where the raw signal is unusable without processing, and state precisely what makes it unusable? If you cannot yet, read the module again before continuing; everything that follows is built on this foundation.
+
+====================================================================
+MODULE TWO: SEEING A SIGNAL IN TIME AND IN FREQUENCY
+====================================================================
+
+We are going to learn two ways of looking at the same signal, and the central lesson of this module is that neither view is more true than the other. They are two windows on one room.
+
+In the time domain, we ask: what is the value now, and how does it change? We describe a signal by its amplitude, meaning how far it swings; its mean, the average level; its root mean square, which is the effective value of a changing quantity and is what a voltmeter usually reports; its peak, the largest excursion; its rise time, how quickly it climbs; its period, the time between repeats; and its phase, which tells us where in the cycle we are. These are the numbers an engineer writes on a specification sheet. If you know them, you can describe the signal to another engineer in a sentence.
+
+In the frequency domain, we ask a different question: out of what pure tones is this signal built? This idea came from Joseph Fourier, who showed in the early nineteenth century that any well-behaved signal can be written as the sum of sine waves of different frequencies, amplitudes and phases. That single idea is the foundation of an enormous part of modern technology: radio, medical imaging, telecommunications, vibration analysis, and every spectrum analyser on the market.
+
+Why does the sum of sine waves work so well? Because sine waves have a beautiful property: if you pass a sine wave through a linear system, you get back a sine wave of the same frequency, only with a changed amplitude and a shifted phase. Nothing else is created. So if we can break a complicated signal into sine waves, we can predict exactly what a filter will do to it, one sine wave at a time, and then add the answers back together. That is the secret of the whole subject: complicated problems become simple when viewed frequency by frequency.
+
+Let me make this concrete with a waveform you have all seen, the square wave. A square wave looks as if it has nothing to do with sine waves; it jumps abruptly between two levels. Yet it is exactly the sum of a sine at the fundamental frequency, plus a sine at three times that frequency at one third the amplitude, plus a sine at five times at one fifth the amplitude, and so on forever. Those higher multiples are called harmonics. If you build a square wave from only the first three terms, you get a lumpy shape; add ten terms and the edges become sharp. The sharp edge of a square wave is therefore made of high frequencies. This single fact explains a great deal of practical trouble: it explains why a square wave looks rounded after passing through a cable, why fast digital edges radiate interference, and why you cannot low-pass filter a pulse train without changing its shape.
+
+Now let us look at the practical consequences, because this is where the frequency view earns its place.
+
+REAL-LIFE PRACTICAL: THE HUM IN THE CHURCH HALL
+
+You have all heard this. A public address system in a hall produces a steady low hum underneath the speech. Everybody says "there is a hum", and somebody wiggles a cable and it goes away. What is actually happening? In a country with a fifty-hertz supply, the mains voltage completes fifty cycles every second. Any cable loop near a mains cable picks up a small voltage at fifty hertz by electromagnetic induction. That voltage enters the amplifier and appears at the loudspeaker as a fifty-hertz tone. Often you also hear one hundred hertz, which is the second harmonic, produced because the magnetic material in a transformer does not behave symmetrically.
+
+Now here is the important part. To the ear, the hum and the speech are mixed into one sound. To an engineer with a frequency view, they are at completely different places on the frequency axis. Speech energy spans roughly three hundred hertz to three thousand four hundred hertz, with useful content above and below. The hum sits at fifty and one hundred hertz, far below the speech band. So we can remove the hum by placing a high-pass filter that passes everything above, say, one hundred and fifty hertz and blocks everything below. The speech is barely touched. That is not a clever trick; it is a direct consequence of seeing the signal in two domains.
+
+Similarly, if the hum were in the middle of the speech band, a simple filter would damage the speech, and we would need a narrow notch filter, which removes only fifty hertz and its harmonics while leaving adjacent frequencies alone. We will design exactly such a notch in Module Six.
+
+HANDS-ON ACTIVITY: SEE A SPECTRUM WITH YOUR OWN EQUIPMENT
+
+You need a phone, a computer, and a source of hum. Step one: record twenty seconds of room tone near a mains socket, using a laptop with the charger connected. Step two: open the recording in free audio software and switch on its frequency analysis display. Step three: note the frequencies of the tallest peaks below two hundred hertz. You should find something near fifty, one hundred, one hundred and fifty and two hundred hertz. Step four: unplug the charger, record again, and compare. Step five: whistle a steady note, record it, and find its peak. Write down the frequency of your whistle to the nearest ten hertz. You have now measured a physical quantity using nothing but a spectrum.
+
+There is a useful piece of vocabulary here. The range of frequencies a signal occupies is called its bandwidth. The bandwidth of a signal determines the fastest sampling rate we will need, and therefore the cost of our data acquisition system. A signal that occupies zero to one thousand hertz cannot be sampled at five hundred samples per second without destroying information; we will prove exactly why in the next module, and the proof is the most important safety rule in digital measurement.
+
+One more idea before we close this module, because it will recur. Real signals are never clean single tones. A violin note has a fundamental and a rich set of harmonics, and the pattern of harmonic amplitudes is what gives the violin its character. Two different instruments playing the same note at the same loudness have the same frequency-domain peak at the fundamental but different patterns above it. This means the spectrum can identify things that the time waveform cannot, and it also means the spectrum can deceive you if you look only at the biggest peak. Always look at the whole pattern.
+
+SELF-CHECK FOR MODULE TWO
+
+Take a square wave of one thousand hertz and pass it through an ideal low-pass filter with a cut-off of two thousand hertz. Sketch, or describe in words, what comes out. Then answer: why is the result not a square wave? Which harmonics survived and which were removed? If you can answer both, you have understood the essential relationship between the two domains.
+====================================================================
+MODULE THREE: SAMPLING, ALIASING, AND THE SAFETY RULE
+====================================================================
+
+A digital instrument does the following. It looks at the signal at regular instants, writes down a number each time, and throws away everything that happened between the instants. That is sampling. It sounds like a small detail and it is in fact the most consequential decision in the whole measurement chain, because sampling can create false information that no filter afterwards can remove. I am going to explain this carefully, because in my experience it is the one idea that separates engineers who trust their data from engineers who merely hope.
+
+Imagine a wheel with a single bright mark on the rim, spinning very fast. In daylight you see a blur. Now film it with a video camera at twenty-five frames per second. If the wheel turns a little less than a full revolution between frames, the mark appears to move slightly backwards from frame to frame, and you see the wheel turning slowly in reverse. This is not a camera fault. The camera is telling the truth about what it observed: it observed the mark at instants, and the mark was at positions that, connected together, look like slow reverse rotation. Between frames, the truth was different, and the camera had no way to know.
+
+This effect is called aliasing. The word comes from the idea that one frequency takes on the alias, or false name, of another. A signal at a high frequency, when sampled too slowly, appears at a low frequency. The mathematical statement is precise, and you must memorise it, because it is a safety rule in our profession.
+
+If you sample at a rate of f-s samples per second, you can faithfully represent frequencies only up to half of f-s. That limit, half the sampling rate, is called the Nyquist frequency. Any frequency content above the Nyquist frequency will fold down and appear as a lower frequency, and there is no way afterwards to tell the difference between the false low frequency and a true one.
+
+For example. Suppose you sample at one thousand samples per second. The Nyquist frequency is five hundred hertz. A real vibration at three hundred hertz appears correctly at three hundred hertz. A real vibration at seven hundred hertz cannot be represented; it appears at three hundred hertz, because seven hundred is one thousand minus three hundred, and the sampling process folds it. This is the famous folding relationship: a frequency f above the Nyquist limit appears at the sampling rate minus f. So seven hundred appears at three hundred. Nine hundred appears at one hundred. Twelve hundred appears at two hundred. The folding repeats like a mirror in a hall of mirrors, and each real frequency has infinitely many aliases.
+
+Now consider what this means for a real instrument. You have a vibration sensor on a pump. The pump runs at twenty-five hertz, so you expect twenty-five hertz, fifty hertz, seventy-five hertz and so on. You set your analyser to sample at one hundred samples per second, thinking that fifty hertz is all you need. But the bearing has a defect that produces a small burst of energy at four hundred and seventy hertz. That energy is above your Nyquist frequency of fifty hertz, so it folds down and appears at one hundred minus four hundred and seventy, which is minus three hundred and seventy; using the absolute folding rule, it appears thirty hertz away from multiples, and in this case shows up near thirty hertz. You look at your spectrum, see a peak at thirty hertz, and conclude that something is running at thirty hertz. There is nothing running at thirty hertz. You have been lied to by your own instrument, and the lie is perfectly consistent, which is what makes it dangerous.
+
+The remedy is simple in principle, and it is this. Before the sampler, put an analogue low-pass filter whose cut-off is below the Nyquist frequency. This is called an anti-aliasing filter. It removes the high frequencies physically, in the analogue world, before they can be sampled and folded. Once the fold has happened, no digital filter can undo it, because the folded component is now indistinguishable from a genuine low-frequency signal. This is why good data acquisition hardware always has an anti-alias filter, and why you should be suspicious of a cheap card that claims high sample rates but has no analogue filtering. The card is not lying to you; it is sampling, and sampling has rules.
+
+There is a second consequence, about reconstruction. If you sample strictly above twice the highest frequency, then the original continuous signal can be reconstructed exactly, in principle, by an ideal interpolation. This result, due to Nyquist and Shannon, is one of the great theorems of engineering. In practice, digital-to-analogue converters reconstruct with a staircase and then smooth with a filter, which is why the output of a cheap function generator looks slightly stepped at high frequency.
+
+REAL-LIFE PRACTICAL: THE AIR CONDITIONER THAT HUMMED AT THE WRONG FREQUENCY
+
+Here is a case from maintenance practice. A technician recorded the noise of an air-conditioning compressor with a data logger set to one thousand samples per second. The spectrum showed a strong peak at forty hertz, which was puzzling because the compressor motor ran at twenty-five hertz and its supply was fifty hertz. The chief engineer suspected a mechanical fault at forty hertz and ordered an inspection. Nothing was found. Later it emerged that the fan blade passing frequency was nine hundred and sixty hertz, and nine hundred and sixty folds, at a one-thousand-sample rate, to forty hertz. The "fault" was an alias of a perfectly normal fan. The lesson is not that the technician was foolish; the lesson is that a spectrum without knowledge of the sampling rate is not evidence.
+
+HANDS-ON ACTIVITY: MAKE AN ALIAS ON PURPOSE
+
+This activity needs only a computer and free software. Generate a sine wave at four hundred hertz in software, with a sampling rate of one thousand samples per second, and play it. Then generate the same four hundred hertz sine as a continuous tone using a synthesiser or a tuning app, and play it. Listen to the difference: the sampled version sounds like six hundred hertz if you resample or if you examine the samples, and the ear can often hear the pitch shift in a short loop. Better still, examine the sample values and count the zero crossings. Four hundred hertz sampled at one thousand per second gives a pattern that repeats every five samples, which corresponds to six hundred hertz. Write in your logbook the relationship between four hundred, six hundred and one thousand. Then do the same with two hundred hertz and confirm that no aliasing occurs, because two hundred is below the Nyquist frequency of five hundred. Finally, write one sentence explaining why an anti-alias filter placed before the sampler would have prevented the six hundred hertz false tone.
+
+SELF-CHECK FOR MODULE THREE
+
+Your sensor has useful content up to two kilohertz, and you want at least ten samples per cycle of the highest frequency for a comfortable margin. What minimum sampling rate do you choose? Answer: twenty thousand samples per second, because two kilohertz times ten is twenty thousand. Now the harder question: if your signal also contains switching noise at forty kilohertz, what do you do? The answer is not to raise the sampling rate indefinitely, although you could; the better answer is to place an analogue anti-alias filter with a cut-off near two kilohertz, so the noise never reaches the sampler. Explain why this is better than sampling at eighty thousand and filtering afterwards.
+
+====================================================================
+MODULE FOUR: QUANTISATION, RESOLUTION AND THE ANALOGUE-TO-DIGITAL CONVERTER
+====================================================================
+
+Sampling handles time. The other half of digitisation handles amplitude. An analogue-to-digital converter, or ADC, can only report a value from a finite list of levels. If the input voltage falls between two neighbouring levels, the converter reports the nearer one. The gap between levels is called the quantisation step, often written with the Greek letter delta, and the process of rounding to the nearest level is called quantisation.
+
+The number of levels is set by the number of bits. A converter with n bits has two raised to the power n levels. Eight bits gives two hundred and fifty-six levels. Ten bits gives one thousand and twenty-four. Twelve bits gives four thousand and ninety-six. Sixteen bits gives sixty-five thousand five hundred and thirty-six. Twenty-four bits gives more than sixteen million. Notice how fast this grows: every extra bit doubles the number of levels and therefore halves the quantisation step.
+
+The step size itself is the full-scale range divided by the number of levels. So a ten-bit converter with a five-volt range has a step of about four point nine millivolts. That means any change smaller than about five millivolts is invisible. If your sensor produces one millivolt per degree Celsius, your temperature resolution is about five degrees. That is useless for a clinical thermometer and perfectly fine for a room thermostat. This is why the first question to ask about any instrument is not "how accurate is it" but "what is the smallest change it can see, and is that small enough for my purpose?"
+
+Quantisation produces an error, and it behaves remarkably like noise. If the signal is busy enough to cross many levels, the rounding error is effectively random, uniformly spread between minus half a step and plus half a step. Its root mean square value is the step divided by the square root of twelve. From this we get the famous rule for an ideal converter: the signal-to-quantisation-noise ratio is approximately six point zero two times the number of bits, plus one point seven six, in decibels. So eight bits gives about fifty decibels, twelve bits about seventy-four decibels, sixteen bits about ninety-eight decibels, and twenty-four bits about one hundred and forty-six decibels. Those numbers are worth remembering, because they tell you instantly whether a converter is good enough for a vibration measurement that needs ninety decibels of dynamic range.
+
+There is a subtlety that catches many students. The six-point-zero-two rule assumes the signal uses the full range of the converter. If you amplify a small signal so that it only fills one tenth of the range, you lose more than three bits of effective resolution. This is the single most common mistake in student data acquisition: a perfectly good sixteen-bit card used with a signal that occupies only two hundred of the sixty-five thousand codes, giving an effective performance no better than an eight-bit card. Gain is not decoration. Set the amplification so that the largest expected signal nearly fills the range, and then protect the input against the larger signals that will occasionally arrive.
+
+It is also worth knowing that real converters are not ideal. They have offset error, gain error, non-linearity, and missing codes. Their specified resolution in bits is often more optimistic than the number of noise-free bits you will actually get, which manufacturers call the effective number of bits. A twenty-four-bit converter may deliver nineteen or twenty effective bits at a useful speed. This is normal engineering, not deception, and it is why we calibrate (a later course, EMI 913, is devoted to it).
+
+Finally, a word on dither, because it is beautiful. If you add a tiny amount of random noise to a signal before quantising, the average of many quantised samples can resolve detail smaller than one step. The noise randomises the rounding, so sometimes we round up and sometimes down, and averaging recovers the true level with more precision than the step size. This is dithering, and it is used in audio, in imaging and in high-resolution measurement. It is the first example in this course of a deep principle: noise, handled correctly, can buy you resolution. We will return to this principle when we discuss averaging in Module Seven.
+
+REAL-LIFE PRACTICAL: THE LOAD CELL THAT COULD NOT SEE A GRAM
+
+Consider a kitchen scale built around a load cell. The cell outputs about one millivolt per volt of excitation at full load, and the full load is five kilograms. With five volts of excitation, full load gives five millivolts. If you connect that directly to a ten-bit converter with a five-volt range, each step of four point nine millivolts represents about five kilograms, so the scale cannot weigh anything at all. This is why real scales have an instrumentation amplifier with a gain of about one thousand before the converter, raising five millivolts to five volts, so that now one step represents five grams. And this is why the amplifier must be low-noise and stable, because any drift in the amplifier appears directly as weight. When you next stand on a digital scale, you are standing on a signal processing chain, and the chain begins with a very good amplifier.
+
+HANDS-ON ACTIVITY: MEASURE YOUR OWN RESOLUTION
+
+Take a microcontroller board with a ten-bit ADC, or a data logger with a known bit depth. Connect the input to a stable voltage divider made from two equal resistors, so that the input should sit at half the supply. Take one thousand readings and compute the mean and the standard deviation in counts. The standard deviation tells you the noise in codes. If it is two codes, then your real resolution is about two steps, not one, and your effective number of bits is roughly one bit less than the rated value. Now change the divider so that the input is only one tenth of full scale, keep the same readings, and compare the standard deviation. Write down what happened and explain it in terms of the effective number of bits. This is exactly the experiment an instrument designer performs before committing to a design.
+
+SELF-CHECK FOR MODULE FOUR
+
+A twelve-bit converter with a two point five volt range: what is the step size, and what is the ideal signal-to-noise ratio? Work it out: step equals two point five divided by four thousand and ninety-six, about zero point six one millivolts. Signal-to-noise ratio equals six point zero two times twelve plus one point seven six, about seventy-four decibels. Now explain, in your own words, why you should not simply always buy the converter with the most bits.
+
+====================================================================
+MODULE FIVE: LINEAR SYSTEMS, IMPULSE RESPONSE AND CONVOLUTION
+====================================================================
+
+We now move from describing signals to describing what instruments do to them. Almost every element in a measurement chain, from the sensor to the amplifier to the filter to the cable, behaves, to a good approximation, as a linear time-invariant system. Those words have precise meanings. Linear means that if you double the input you double the output, and if you feed in two signals added together you get the two corresponding outputs added together. Time-invariant means that the system does not change its behaviour as the clock ticks; the same input given tomorrow produces the same output as today. These are idealisations, but they are extremely good ones for a wide range of equipment, and their consequence is that we can describe the system completely with one function.
+
+That function is the impulse response. Imagine hitting the system with an infinitely short, infinitely strong kick, and watching how it settles. The way it rings, decays and settles is its signature. Call that signature h of t. If the system is linear and time-invariant, then knowing h of t is enough to predict the response to any input whatever. The prediction is made by convolution.
+
+Convolution deserves a plain-language explanation. Take the input signal. Break it into a long series of tiny kicks, each one representing the value of the input at one instant. Each kick produces a scaled, delayed copy of the impulse response. Add all those copies together, and you have the output. That is convolution. It is, quite literally, the sum of echoes.
+
+This is why a room is the best teacher of convolution. Clap your hands once in a large hall. You hear the clap, then a series of reflections from the walls, floor and ceiling, arriving with different delays and strengths. The sound reaching your ear is your clap convolved with the impulse response of the hall. Now imagine not one clap but a whole sentence. Each syllable is spread out by the hall, and the spreads overlap, so the end of one word smears into the beginning of the next. That is why a room with a long reverberation time makes speech unintelligible. It is not that the room is loud; it is that the room's impulse response is long compared with the spacing between speech events.
+
+Everything follows from the impulse response. Its duration tells you how quickly the system responds and how long it takes to forget. Its shape tells you whether the system rings like a bell, which happens when it is underdamped, or creeps slowly, which happens when it is heavily damped. Its integral tells you the steady-state gain. And its Fourier transform, which we call the frequency response, tells you exactly how the system treats each frequency: how much it amplifies or attenuates, and how much it delays. The frequency response is the impulse response seen in the mirror of Module Two.
+
+The frequency response has two parts, magnitude and phase. Magnitude says how much each frequency is changed in size. Phase says how much each frequency is shifted in time. Engineers often neglect phase, and that neglect causes some of the ugliest errors in measurement. A filter with a flat magnitude but a badly shaped phase will distort a pulse even though it "passes all frequencies equally". For measurement work we therefore favour filters with linear phase, meaning the delay is the same at all frequencies, so the shape of a pulse is preserved. This is one reason we use digital filters with symmetric coefficients: symmetry gives exactly linear phase.
+
+There is a practical rule linking time and frequency that you should carry with you always. A system that responds quickly must have a wide bandwidth; a system with a narrow bandwidth must respond slowly. For a simple first-order system the product of rise time and bandwidth is approximately zero point three five for a ten to ninety per cent rise, or more conveniently, the bandwidth in hertz multiplied by the rise time in seconds is roughly one third. So a sensor with a one-millisecond rise time has a bandwidth of roughly three hundred and fifty hertz. If you need to measure a two-millisecond feature, you need a bandwidth of about one hundred and seventy-five hertz, and a sensor with only one hundred hertz of bandwidth will round off the feature and understate its peak. This rule is the quickest way to decide whether a given instrument can capture a given event.
+
+REAL-LIFE PRACTICAL: THE THERMOMETER THAT MISSED THE SPIKE
+
+A technician is monitoring the exhaust of an engine with a thermocouple in a metal sheath. The engine misfires briefly, and the exhaust temperature jumps for about half a second. The recorded trace shows a smooth bump rising to only one fifth of the true peak. The technician concludes the misfire was mild. In fact the thermocouple, with its sheath and its thermal mass, has a time constant of about two seconds, which means a bandwidth of well under one hertz. It simply cannot follow a half-second event. The instrument convolved the true event with its own slow impulse response, and the output is a smeared, reduced version. No amount of digital processing recovers the true peak, because the information was destroyed at the sensor. The correct engineering response is to use a faster sensor, such as an exposed fine-wire thermocouple or an optical pyrometer, and to reserve the slow sensor for slow trends.
+
+HANDS-ON ACTIVITY: CONVOLVE BY HAND
+
+Take a sequence of five numbers: one, two, three, two, one. This is your input. Take an impulse response of three numbers: one, one, one. This is a three-point moving average, which is a simple low-pass filter. Convolve them by hand on paper: the first output is one; the second is one plus two, which is three; the third is one plus two plus three, which is six; and so on. Write out all seven output values. Then draw the input and the output on the same axes and describe the change: the sharp peak has been rounded and spread. Finally, note that the sum of the output equals the sum of the input multiplied by the sum of the impulse response, which is a useful check that you have not made an arithmetic error. This exercise, done once by hand, removes all the mystery from convolution for the rest of your career.
+
+SELF-CHECK FOR MODULE FIVE
+
+An accelerometer has a mounted resonance at twenty-five kilohertz and is used to measure vibration up to one kilohertz. Is that acceptable, and why? Answer: yes, comfortably, because the useful band is far below the resonance, so the sensor's frequency response is flat and its phase is nearly linear in the band of interest. A rule of thumb is to keep the measured band below one fifth of the mounted resonance. Now explain what would go wrong if the same accelerometer were used up to ten kilohertz.
+====================================================================
+MODULE SIX: DIGITAL FILTERS — THE TOOL YOU WILL USE MOST
+====================================================================
+
+A filter is a device or an algorithm that treats different frequencies differently. That is the whole definition, and once you accept it, filters stop being mysterious. A low-pass filter keeps low frequencies and removes high ones. A high-pass filter does the opposite. A band-pass filter keeps a band in the middle. A band-stop, or notch, filter removes a band and keeps everything else.
+
+Analogue filters are built from resistors, capacitors and inductors, or from operational amplifier circuits. Digital filters are built from numbers. A digital filter takes the incoming samples and computes each output sample as a weighted sum of present and past inputs, and often of past outputs too. That is all. A three-point moving average is a digital filter: the output is one third of the sum of the last three inputs. It is a low-pass filter, because rapid changes get averaged away while slow trends survive.
+
+Digital filters fall into two great families, and you must know the difference because it decides which one you choose for a job.
+
+The first family is the finite impulse response filter, or FIR. Its output depends only on inputs, never on past outputs. Because of that, its impulse response is exactly the list of its coefficients and it is finite in length. FIR filters have two great virtues. First, they can be designed with exactly linear phase, by making the coefficients symmetric, which preserves pulse shapes. Second, they are always stable, because there is no feedback loop to run away. Their weakness is that they need many coefficients, which means more computation, and a long delay if the coefficients are numerous.
+
+The second family is the infinite impulse response filter, or IIR. Its output depends on past outputs as well as past and present inputs, which is feedback. This makes it efficient: a handful of coefficients can produce a very sharp cut-off. It also makes it risky: badly chosen coefficients can make the filter unstable, so the output grows without limit. And its phase is generally non-linear, so pulse shapes get distorted. IIR filters are the digital cousins of the classical analogue filter designs: Butterworth, Chebyshev, Bessel and elliptic.
+
+How do you choose? If you are processing a signal where the shape of pulses matters, or where you need guaranteed stability and simple verification, choose FIR. If you are processing a long continuous signal where computation is limited, or where you want a very sharp transition with little arithmetic, choose IIR. In instrumentation, FIR is the safer default; IIR is the pragmatic choice when a microcontroller is struggling.
+
+Let me now take you through the four standard designs, because each corresponds to a real measurement problem.
+
+The low-pass filter is used for anti-aliasing, for smoothing, and for removing high-frequency noise. Its key parameters are the pass-band edge, where signals pass nearly unchanged; the stop-band edge, where signals are strongly attenuated; the ripple allowed in each; and the transition width between them. A steep transition costs computation or filter order. You should always ask: how much attenuation do I actually need, and over what band? A filter that attenuates ten times at twice the cut-off is very different from one that attenuates a thousand times.
+
+The high-pass filter removes drift and offset. Many sensors drift slowly with temperature, and a biomedical signal such as an electrocardiogram has a wandering baseline caused by breathing. A high-pass filter with a cut-off of about half a hertz removes the wander while leaving the heartbeat, which has most of its energy above one hertz. But be careful: set the cut-off too high and you will remove the slow parts of the waveform itself, such as the T wave, and your diagnosis will change.
+
+The band-pass filter is the workhorse of vibration analysis. You know where your information lives and where your interference lives, so you keep the band between. A machine running at fifty hertz might be monitored in the band from two hundred to two thousand hertz, where bearing defects show up as bursts of high-frequency energy, while the fifty-hertz running speed and its low harmonics are excluded.
+
+The notch filter is the surgical instrument. It removes a narrow band and touches nothing else. The classic instrumentation use is the removal of mains interference at fifty hertz, or sixty hertz in some countries. A notch filter at fifty hertz with a quality factor of thirty will have a bandwidth of less than two hertz, so it removes the hum and leaves the neighbouring frequencies of the electrocardiogram almost untouched. There is a catch, and it is worth stating plainly: a notch filter also removes any genuine signal at that frequency. If you are measuring a phenomenon that actually occurs at fifty hertz, a fifty-hertz notch deletes your measurement. Always plot the spectrum before and after filtering, so that you can see what you have removed.
+
+Two more practical points, and then we will do the mathematics by hand.
+
+The first is about order. The order of a filter is a measure of its complexity: the number of past samples it uses. Higher order gives a sharper transition and more attenuation, but also more delay, more sensitivity to numerical error, and more risk of ringing. In practice, for measurement work, start with a modest order and increase it only when the spectrum shows you need to. Do not use a two-hundred-tap filter to remove a hum when a twenty-tap filter does the job.
+
+The second is about over-filtering. Every filter removes something you wanted as well as something you did not. The discipline is to decide, before filtering, which frequency band contains the information you will report, and to verify afterwards that the band of interest is intact. A filtered signal is a different signal; you should never present a filtered number as if it were raw.
+
+REAL-LIFE PRACTICAL: CLEANING AN ELECTROCARDIOGRAM
+
+Suppose you have recorded a single-lead electrocardiogram with a sampling rate of five hundred samples per second. The trace shows the heartbeats, but also a slow wander of the baseline and a thick fifty-hertz hum. The processing chain you would defend in a clinical engineering report is this. First, a high-pass filter at half a hertz with linear phase, to remove the baseline wander without distorting the ST segment. Second, a notch filter at fifty hertz with a quality factor of about thirty, to remove the hum. Third, no low-pass beyond what is needed for display, because the diagnostic information in the QRS complex extends to about one hundred and fifty hertz, and a careless forty-hertz low-pass would smooth the very feature the cardiologist needs. Then you would plot the spectrum of the raw signal, the spectrum after each stage, and the time waveform at each stage, and place all six plots in the report. That is what a defensible processing chain looks like: not clever, but transparent and verifiable.
+
+HANDS-ON ACTIVITY: BUILD A THREE-POINT AND A FIVE-POINT MOVING AVERAGE
+
+Using any spreadsheet or a few lines of Python or MATLAB, create fifty samples of a noisy sine wave. Apply a three-point moving average by writing the formula in a cell and copying down. Then apply a five-point moving average to the original, not to the output. Plot all three curves. Measure the peak-to-peak noise in each and the reduction in sine amplitude. You will find that the noise falls faster than the sine, because the sine is at a low frequency that the filter passes, while the noise has energy at high frequencies that the filter removes. Then compute the frequency response of each filter: for the three-point average the magnitude is one third times the magnitude of one plus two cosine omega plus cosine two omega. Sketch it and find the first frequency at which the gain is zero. For a three-point average at a sampling rate of one thousand per second, that null is at three hundred and thirty-three hertz. This null is why moving averages are poor anti-alias filters: they do not stop high frequencies, they merely fold them.
+
+SELF-CHECK FOR MODULE SIX
+
+You need to remove a fifty-hertz hum from a signal whose information occupies one hundred to one thousand hertz, and you must not alter the phase of that information. Which filter type and which design do you choose, and why? Answer: a linear-phase FIR notch, or better, a high-pass FIR at about eighty hertz if you truly have nothing below one hundred hertz, because a high-pass with a low cut-off and linear phase removes the hum and its harmonics at the same time without introducing phase distortion in the band of interest.
+
+====================================================================
+MODULE SEVEN: CORRELATION, AVERAGING AND SPECTRAL ESTIMATION
+====================================================================
+
+In Module Five we learned that convolution sums echoes. Correlation asks a different question: how much does one signal resemble another? This simple question, properly formalised, gives us some of the most powerful tools in measurement.
+
+Autocorrelation compares a signal with a delayed copy of itself. For each delay, we multiply the signal by its delayed copy and average the product. When the delay matches a periodicity in the signal, the product is consistently positive and the average is large. When the delay does not match, the products cancel and the average is near zero. So the autocorrelation of a periodic signal has peaks at multiples of the period, and the autocorrelation of noise dies away quickly with delay. From this we can measure period, detect periodicity hidden in noise, and find the point at which a signal stops being predictable about its own past, which is its correlation time. The correlation time tells you how long you must average to get an independent estimate, and therefore how much averaging will help.
+
+Cross-correlation compares one signal with another, with a delay. It answers the question: is signal B a delayed, scaled copy of signal A, and by how much is it delayed? This is used constantly in measurement. If you have two microphones a known distance apart and you cross-correlate their outputs, the delay at which the cross-correlation peaks gives the time of arrival difference, and from that you can compute the direction of a sound source. This is acoustic source location, and it is used to find leaks in buried pipes, faults in high-voltage insulators, and the position of a partial discharge in a transformer. If you have a transmitted radar pulse and a received echo, cross-correlation finds the delay and therefore the distance. If you have an input to a system and its output, cross-correlation estimates the system's impulse response.
+
+The computational form matters in practice. Doing cross-correlation directly costs a number of operations proportional to the square of the record length. Doing it through the Fourier transform costs a number proportional to the length times the logarithm of the length, which is vastly cheaper for long records. This is why the fast Fourier transform, published by Cooley and Tukey in the nineteen sixties, transformed the field. Most correlation work in real instruments is done in the frequency domain for this reason. You do not need to derive the fast Fourier transform to use it, but you must know that it exists, that it assumes periodic repetition of your record, and that this assumption produces artefacts you must handle.
+
+Two of those artefacts deserve names. The first is leakage. If your record does not contain a whole number of cycles of a frequency, the transform treats the record as if it repeated abruptly, creating a discontinuity at the join, and energy from a strong tone spreads into neighbouring frequency bins. The remedy is to multiply the record by a window function that tapers smoothly to zero at both ends, such as a Hann or Hamming window. This reduces leakage at the cost of a slightly wider peak. The second artefact is the picket-fence effect: a frequency lying between two bins appears at reduced amplitude in both. Windowing reduces this too, at the cost of resolution.
+
+Resolution in frequency is set by the length of the record. If you analyse a record of duration T seconds, your frequency resolution is approximately one over T hertz. A record of one second gives about one hertz resolution; a record of ten seconds gives about zero point one hertz. This is a hard limit, not a matter of cleverness. It means that to separate two close frequencies you need a long record, and it explains why high-resolution spectral analysis in vibration monitoring uses records of many seconds.
+
+For random signals, the spectrum of a single record is a poor estimate: it fluctuates wildly from one frequency bin to the next. The cure is averaging. The method of Welch divides the record into overlapping segments, computes the spectrum of each, and averages the spectra. Averaging reduces the variance of the estimate at the cost of frequency resolution, because each segment is shorter. The trade-off is fundamental: you cannot have both a smooth spectrum and fine resolution from the same short record. Choose according to your purpose. For detecting a rough broadband trend, use many short segments. For separating two closely spaced tones, use one long segment and accept a noisy curve.
+
+Now, synchronous averaging, sometimes called time-synchronous averaging, deserves special attention because it is the most powerful noise-reduction method in rotating machinery and in biomedical measurement. The idea is this. If a signal repeats exactly in step with an external event, such as once per revolution of a shaft or once per heartbeat, you can record many cycles, align them all to the triggering event, and average them. The repeating part adds coherently, while the random noise adds incoherently, growing only as the square root of the number of averages. Average one hundred cycles and the noise falls by a factor of ten, a twenty-decibel improvement, while the signal is unchanged. Average ten thousand cycles and the noise falls by a factor of one hundred, a forty-decibel improvement. This is how a vibration signal buried so deep in noise that you cannot see it becomes perfectly clear, and it is how a foetal electrocardiogram can be extracted from a record dominated by the mother's much larger heartbeat.
+
+REAL-LIFE PRACTICAL: FINDING A LEAK IN A PIPE
+
+A buried water pipe leaks. Water escaping through the hole produces a hiss that travels through the soil and along the pipe. Two accelerometers are placed on the pipe on either side of the suspected leak, and their outputs are recorded simultaneously at a high sampling rate. The leak noise arrives at the nearer sensor first. Cross-correlating the two records produces a peak at a delay. If the speed of sound in the pipe material is known, say one thousand two hundred metres per second in cast iron filled with water, then the distance between the sensors and the delay together locate the leak along the pipe. The cross-correlation peak stands out above the traffic noise, the pump noise and the general urban rumble because it is coherent between the two sensors while the rest is not. This is a commercially deployed technique; water utilities use it every day, and it rests on nothing more than the multiplication and averaging you just learnt.
+
+HANDS-ON ACTIVITY: RECOVER A SIGNAL YOU CANNOT SEE
+
+Generate in software a sine wave of amplitude one at fifty hertz, and then add random noise of standard deviation ten. Plot the result. You will see nothing but a thick band; the sine is invisible. Now compute the autocorrelation of the record over a range of delays from zero to one hundred milliseconds, and plot it. You will see a decaying oscillation at fifty hertz. The oscillation is the hidden sine. Explain in your logbook why the autocorrelation succeeds at a delay of twenty milliseconds, where the sine repeats in phase, and why it gradually dies away as the delay grows, because the noise contribution becomes relatively larger. Then compute a periodogram with a one-second rectangular window and plot it; note the leakage skirts. Repeat with a Hann window and compare. Then split the record into ten overlapping segments and average the spectra, and describe how the curve becomes smoother and the frequency resolution becomes coarser.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Two tones are four hundred and ninety-nine hertz and five hundred and one hertz. What record length do you need to resolve them as separate peaks, and what does that tell you about the measurement time? Answer: a separation of two hertz requires a resolution of about one hertz or better, so a record of at least one second, and realistically several seconds with windowing to make the peaks clearly visible. This is why high-resolution measurements take time, and why a specification such as "one hertz resolution" is really a statement about how long the instrument must listen.
+
+====================================================================
+MODULE EIGHT: STATISTICAL AND ADAPTIVE PROCESSING
+====================================================================
+
+Up to now we have treated signals as things to be filtered. Now we treat them as things to be estimated. This shift of viewpoint is the beginning of modern instrumentation, and it is where measurement meets statistics.
+
+The central idea is that every measurement is an estimate, contaminated by uncertainty, and the job of processing is to combine imperfect information into the best possible estimate. Three tools do most of this work: averaging, optimal filtering, and adaptive filtering.
+
+Averaging you already know, but let me state its law precisely because it governs everything. If you average N independent measurements each having standard deviation sigma, the standard deviation of the average is sigma divided by the square root of N. To halve your uncertainty you must average four times; to reduce it by a factor of ten you must average one hundred times. This is the square-root law, and it is the reason precision measurement is slow. It also explains why averaging fails when the noise is not independent: if the "noise" is a slow drift, averaging makes it worse, not better, because consecutive samples are correlated. Good averaging requires knowing what is independent and what is not.
+
+The second tool is optimal filtering, of which the Wiener filter is the classical example, and the Kalman filter the most important modern one. A Wiener filter asks: given that my signal and my noise have known spectra, what linear filter produces the smallest mean squared error? The answer is elegant and beautifully practical: the filter should pass frequencies where the signal dominates and attenuate frequencies where the noise dominates, weighted by the ratio of their powers. When signal and noise overlap in frequency, the filter compromises, and the compromise is the mathematically best one possible for a linear system.
+
+The Kalman filter goes further, because it handles change over time and it handles models. It maintains an estimate of the state of a system together with an estimate of its own uncertainty. When a new measurement arrives, it compares the measurement with the prediction and corrects the estimate, weighting the correction according to how much it trusts the measurement versus how much it trusts the model. When the sensor is noisy, it leans on the model; when the model is uncertain, it leans on the sensor. This is how inertial navigation systems, drone flight controllers, and satellite tracking work. It is also, increasingly, how modern instruments fuse readings from several sensors into one coherent estimate. The mathematical details belong in a later treatment; what you should carry away is the philosophy: predict, measure, correct, and keep track of how wrong you might be.
+
+The third tool is adaptive filtering, and it is the one that changes the most about how you think. A fixed filter assumes that the noise is the same everywhere and forever. In reality the noise changes: a machine ages, a room fills with people, a vehicle moves from a quiet street to a highway. An adaptive filter modifies its own coefficients continuously to minimise an error signal.
+
+The classic configuration is adaptive noise cancellation with two inputs. One input is the primary signal, which contains what you want plus the noise. The other input is a reference, which contains the noise but not the signal. The adaptive filter's job is to transform the reference into the best possible estimate of the noise in the primary, and then subtract it. The filter learns by minimising the power of the leftover, using an algorithm called the least mean squares algorithm, which adjusts each coefficient a little in the direction that reduces the error. It is simple enough to run on a small microcontroller and powerful enough to remove interference that no fixed filter could touch.
+
+The condition for success is precise and easy to forget: the reference must be correlated with the noise and uncorrelated with the signal. If the reference contains the signal, the adaptive filter will cancel the signal too, and it will do so quietly, giving you a beautifully clean recording of nothing. I have seen this happen in a laboratory, and I want you to remember it, because it is the characteristic failure of adaptive methods.
+
+REAL-LIFE PRACTICAL: THE AMBULANCE SIREN AND THE HEADPHONES
+
+Think of a paramedic speaking into a radio headset inside an ambulance with the siren wailing. A fixed filter cannot remove the siren, because the siren's frequency sweeps up and down continuously. But a second microphone mounted on the outside of the headset hears the siren strongly and the paramedic's voice weakly. An adaptive filter takes that outside microphone as the reference, learns the siren's instantaneous character, and subtracts it from the inside microphone's signal. The result is speech that the dispatcher can understand. The system works because the siren is coherent between the two microphones, while the voice is not. This is exactly the headphone noise-cancellation idea, applied to speech rather than to quiet.
+
+Another real example is the removal of mains interference from a very weak biopotential measurement. Instead of a notch filter, you can take a reference signal from a mains transformer, and adaptively subtract the mains and its harmonics, whatever their amplitude and phase. This tracks the hum even as it drifts, which a fixed notch cannot do without becoming so wide that it removes the signal.
+
+HANDS-ON ACTIVITY: MEDIAN FILTERING AND WHY IT WORKS
+
+Create a slow sine wave in software, then corrupt it with random noise and, separately, with sharp spikes: set every fiftieth sample to a wildly wrong value. Apply a five-point moving average and plot. The noise smooths, but the spikes spread out into wide humps and shift the local average. Now apply a five-point median filter, which simply replaces each sample by the middle value of its five neighbours. The spikes vanish completely, because a single outlier cannot be the middle of five values. Explain in your logbook why the median is robust to outliers while the mean is not, and identify one measurement situation in your own field where spikes from switching equipment or static discharge make median filtering the right first step. Then note the cost: median filters distort smooth signals slightly and are slower to compute, which is why they are used for cleaning, not for shaping.
+
+SELF-CHECK FOR MODULE EIGHT
+
+You are measuring a slowly changing temperature with a noisy sensor. Your samples are one second apart and consecutive samples are strongly correlated, with a correlation time of about twenty seconds. How many samples should you average, and what is the danger of averaging more? Answer: average about twenty samples, since beyond the correlation time additional samples add little independent information; averaging two hundred will not reduce the noise by ten times, and it will blur any real change in temperature, so your instrument will report yesterday's weather.
+====================================================================
+MODULE NINE: TIME-FREQUENCY ANALYSIS AND WAVELETS
+====================================================================
+
+Everything so far has assumed something that is often false: that the frequency content of the signal stays the same for the whole record. A spectrum computed over ten seconds describes an average over those ten seconds. If the signal is a steady machine hum, that is fine. If the signal is a bearing that clicks once per revolution, or a brain wave that bursts and fades, or a musical note that begins with a hard attack and then decays, the average spectrum tells you that the frequencies exist but not when.
+
+We need a picture that shows both time and frequency at once. There are several ways to make one, and they trade off in a way that is worth understanding deeply.
+
+The simplest is the short-time Fourier transform. You take the long record, cut it into short overlapping windows, compute the spectrum of each window, and stack the spectra side by side to form a spectrogram. Time runs along one axis, frequency along the other, and the darkness or colour shows the energy. A whistle appears as a horizontal line, a chirp as a rising diagonal, a heartbeat as a repeating vertical column of broadband clicks, a spoken word as a structured blob.
+
+The trade-off is the one hinted at in Module Seven, and it has a name: the uncertainty principle of the Fourier transform. You cannot have arbitrarily fine resolution in both time and frequency at once. If you use a short window, you know precisely when something happened but only vaguely at what frequency. If you use a long window, you know the frequency precisely but not the time. The product of the two uncertainties is bounded below. This is not a limitation of our instruments; it is a property of the mathematics itself, and it is the same principle that appears in quantum mechanics. In engineering we simply choose the window according to the question. For a bearing click lasting one millisecond, use a window of a few milliseconds. For a slow drift in a mains frequency over minutes, use windows of seconds.
+
+Now, wavelets take a different approach, and the idea is genuinely elegant. Instead of using windows of fixed length, wavelets use short windows at high frequencies and long windows at low frequencies. This matches the way most real signals behave. A sudden sharp event is high frequency and short; a slow swell is low frequency and long. So the wavelet transform analyses each band with a resolution appropriate to that band.
+
+How does it work in practice? A mother wavelet, a short oscillation that starts at zero, rises and returns to zero, is stretched and squeezed to produce a family of versions at different scales. Each version is compared with a segment of the signal by multiplication and summation, exactly as in correlation. The result is a two-dimensional map of scale against time, called a scalogram. Large values mean the signal resembles the wavelet at that scale at that moment.
+
+A particularly practical form is the discrete wavelet transform, which repeatedly splits the signal into a low-frequency approximation and a high-frequency detail, then splits the approximation again, and so on, like a set of nested sieves. At each level, half the samples are discarded, because after low-pass filtering the signal contains less independent information. This gives a compact multiresolution description, and it is the basis of the JPEG 2000 image compression standard, of some audio compression formats, and of a great deal of biomedical signal analysis.
+
+Why should an instrumentation engineer care? Because wavelets are outstanding at exactly the tasks that Fourier methods handle awkwardly: detecting transients, denoising without smearing sharp edges, compressing signals while preserving spikes, and separating components that overlap in frequency but differ in their local behaviour.
+
+Let me give you a concrete example, because it is worth more than a page of theory. A gearbox has a cracked tooth. Each time that tooth meshes, it produces a brief impact, which excites a resonance of the housing at, say, three kilohertz. The impacts occur at the tooth mesh rate, perhaps twenty-five times per second, and each impact lasts less than a millisecond. In the ordinary Fourier spectrum, the three-kilohertz resonance appears as a broad hump, and it is often buried under the noise from other gears. But in a wavelet scalogram, the impacts appear as a regular train of bright spots at the three-kilohertz scale, spaced by forty milliseconds. The regularity of the bright spots is the diagnosis. You can even see the modulation: the impact is slightly stronger when the cracked tooth is under load, so the spots pulse once per revolution. Nothing in a simple spectrum shows that so clearly.
+
+REAL-LIFE PRACTICAL: SEEING A CHIRP
+
+A bat emits a call that sweeps from about eighty kilohertz down to forty kilohertz in a few milliseconds. If you compute the ordinary spectrum of the whole call, you get a broad smear from forty to eighty kilohertz, and you cannot tell whether the bat swept up or down, fast or slow. If you compute a spectrogram with a window of one millisecond, you see a clean downward diagonal. The shape of that diagonal identifies the species. The same principle applies to the frequency sweep of a radar, to the squeal of a brake, to the acceleration of a motor at start-up, and to the rising pitch of a turbine as it spins up. Whenever something changes its frequency, you need a time-frequency view; a plain spectrum will hide the very behaviour you are looking for.
+
+HANDS-ON ACTIVITY: BUILD A SPECTROGRAM OF YOUR OWN VOICE
+
+Record yourself saying a single word, twice: once slowly, once quickly. Compute a spectrogram with a short window of about twenty milliseconds, then again with a long window of about one hundred milliseconds. Compare the two. With the short window you will see the individual pitch pulses and the timing of each consonant clearly, but the formants, the resonances of your vocal tract that identify the vowel, will be blurred vertically. With the long window the formant bands become crisp horizontal stripes, but the consonants smear in time. Write in your logbook which window you would choose to identify a vowel and which to identify the timing of a plosive, and state the rule you used. Then say the word "splash" and describe where the burst of noise for the letter s appears in the spectrogram. This is precisely how speech recognition systems look at sound.
+
+SELF-CHECK FOR MODULE NINE
+
+You have a signal containing a slow temperature drift and a series of millisecond electrical spikes. Would you use a Fourier spectrum, a spectrogram, or a wavelet decomposition, and why? Answer: a wavelet decomposition, because the spikes are transient and the drift is slow; a wavelet separates scale naturally, so the small-scale coefficients capture the spikes and the large-scale approximation captures the drift, and you can remove either without touching the other. A plain spectrum would mix them into one curve and tell you nothing about when the spikes occurred.
+
+====================================================================
+MODULE TEN: DESIGNING, TESTING AND DEFENDING A PROCESSING CHAIN
+====================================================================
+
+We come now to the module that turns a student into a practitioner. All the tools you have learned are useless unless they can be assembled into a chain that produces a number you can defend in front of a critical examiner, a regulator, or a court.
+
+A processing chain is the ordered list of everything that happens to a signal between the physical quantity and the reported result. It begins with the sensor and its mounting, continues through cabling and shielding, the amplifier, the anti-alias filter, the converter, and then every digital operation in sequence: detrending, filtering, windowing, transforming, averaging, feature extraction, classification, and the final calculation. Every stage has a cost and a risk, and the discipline is to justify each one.
+
+Here is the design method I recommend, and I have used it in industry for years.
+
+Step one: write the requirement in one sentence, with units and tolerance. Not "monitor vibration" but "measure the amplitude of the second harmonic of shaft rotation, in the band from one hundred to one hundred and ten hertz, with an uncertainty better than five per cent, updating once every ten seconds". A requirement that cannot be checked is not a requirement.
+
+Step two: identify the information band. Where in frequency does the quantity you must report actually live? Where does the interference live? This decides your sampling rate, your anti-alias filter, and your sensor bandwidth. Write the numbers down.
+
+Step three: work backwards through the chain, checking the dynamic range at each stage. Does the sensor produce enough signal? Does the amplifier gain put the largest expected signal near full scale without clipping? Does the converter have enough effective bits for the resolution you need? Does the anti-alias filter attenuate the out-of-band content enough before sampling? Most design failures are found at this step, before a single component is bought.
+
+Step four: choose the digital operations, and justify each in one sentence. "A fourth-order high-pass Butterworth at half a hertz removes baseline wander; it is applied with zero phase using forward-backward filtering, so no delay is introduced." If you cannot write the sentence, you do not yet know why the stage is there.
+
+Step five: validate with a known signal. Inject a calibration signal with known amplitude and frequency into the front end, run the entire chain, and check that the reported number matches the truth. Then inject a signal plus interference, and check that the reported number is unchanged. Then inject a signal at the edge of the band and check the roll-off. A chain that has not been tested with a known input is a hypothesis, not an instrument. And test with a deliberately degraded input: a poor cable, a weak signal, a large interfering tone. Robustness is discovered under stress.
+
+Step six: record everything. Sampling rate, filter type, order, cut-off, window type, segment length, overlap, number of averages, units, and the software version. Reproducibility is not bureaucracy. In a dispute, the engineer who cannot reproduce their own number loses. In research, a result that cannot be reproduced is not a result.
+
+Step seven: report the uncertainty of the answer. Not only the value, but how wrong it might be. If your processing removes some genuine signal along with the noise, that removal is part of the uncertainty. A notch filter's bandwidth is a statement of what you have deleted.
+
+There is one more consideration that separates laboratory work from field work: real-time operation. If the instrument must produce an answer within a fixed time, then the computational cost of every stage becomes a design constraint. A two-thousand-tap FIR filter may be mathematically ideal and impossible on a small microcontroller at twenty kilohertz. In that case you change the design: use a decimating filter, use a cascade of short filters, or move to a faster processor. The skill is to know which compromises preserve the measurement and which do not.
+
+Two failures I want you to recognise, because they are common in dissertations.
+
+The first is circular validation. A student builds a chain, tunes its parameters until the output looks like what they expect, and then reports that the output matches expectation. This proves nothing. The parameters must be chosen from first principles or from a separate training set, and validated on data that was not used for tuning.
+
+The second is silent information loss. A student low-pass filters at one hundred hertz, then reports peak amplitudes of a phenomenon whose energy extends to two hundred hertz, and wonders why the field data disagrees with the simulation. The filter did its job; the student forgot it was there. Always keep the raw data, always keep an audit trail, and always ask of every stage: what did this remove, and could that have mattered?
+
+REAL-LIFE PRACTICAL: THE CASE OF THE DISAPPEARING SPIKE
+
+An engineer was measuring the inrush current of a motor with a data acquisition card. The recorded waveform showed a smooth rise and no spike. The motor's protection circuit, however, kept tripping on a fast transient. Investigation showed that the card's input filter had a cut-off of five hundred hertz, chosen to reduce noise, and the transient contained energy above twenty kilohertz. The instrument had filtered away the phenomenon under investigation. The fix was not to remove the filter, which was protecting the converter, but to use a card with a ten-kilohertz cut-off and to add a genuine anti-alias stage at fifty kilohertz. The lesson, and I want it in your logbook in your own words: an instrument that cannot see the event has not measured its absence.
+
+HANDS-ON ACTIVITY: FULL CHAIN VALIDATION
+
+Assemble the simplest complete measurement chain you can: a signal generator, a sensor or a voltage divider, an amplifier if available, a microcontroller or data logger, and a computer. Inject a one-kilohertz sine of known amplitude. Run your processing chain and report the amplitude. Compare with the generator's setting and with an oscilloscope reading. Compute the percentage error. Now add a fifty-hertz interfering tone ten times larger, apply your notch filter, and repeat the measurement. Then raise the sine to five kilohertz while keeping the sampling rate at ten thousand per second, and confirm that the reported amplitude is still correct. Finally, lower the sampling rate to eight thousand per second and observe whether a five-kilohertz sine is reported correctly or aliases. Document every stage, every number, and every discrepancy. This activity is the rehearsal for your dissertation's measurement chapter, and you should keep the record.
+
+SELF-CHECK FOR MODULE TEN
+
+Your reported value differs from the calibration value by six per cent, and the requirement is five per cent. List, in order, the five most likely causes and the test that would distinguish them. A good answer starts with the calibration source itself, then the sensor's frequency response and mounting, then the amplifier gain error, then the converter's offset and gain error, and finally the processing chain's attenuation in the band of interest.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us draw the threads together. We began with the observation that every measurement arrives as a signal contaminated by the world, and that processing is part of measurement rather than an addition to it. We learned to see signals in two domains, and to use the frequency view to predict what any linear stage will do. We learned the safety rule of sampling: no content above half the sampling rate, or it folds and lies. We learned that amplitude is also finite, and that resolution is bought with bits, gain and averaging. We learned to describe any instrument by its impulse response and to predict its output by convolution, and from that followed the trade-off between speed and bandwidth. We learned to filter, with the four standard responses and a clear idea of when each applies. We learned to correlate and average, which is how weak periodic signals are rescued from noise. We learned to estimate statistically, adaptively and robustly, and to beware the reference that contains the signal. We learned to look at signals in time and frequency at once, and to use wavelets where transients matter. And finally we learned to build, test, document and defend a complete chain.
+
+If you remember only one thing, remember this. Every processing step is an assumption about what is signal and what is not. Make the assumption explicit, test it, and report its consequences. An engineer who can say "I removed everything below half a hertz because the phenomenon of interest has no energy there, and here is the spectrum proving it" is worth ten engineers who say "I applied a filter and it looks much better now".
+
+For the examination, expect three kinds of question. First, conceptual questions that ask you to explain a phenomenon in plain language: why does a wheel appear to turn backwards, why does a notch filter endanger a measurement, why does averaging help with noise but not with drift. Answer these with the physical picture first and the formula second. Second, numerical questions: compute a quantisation step, a signal-to-noise ratio, a Nyquist frequency, a component of a convolution, a frequency resolution, a noise reduction factor from averaging. Practise these by hand until they are quick, because they are easy marks. Third, design questions: given a measurement problem, propose a chain and defend it. For these, use the seven steps of Module Ten explicitly. State the requirement, identify the band, check the dynamic range, justify each stage, validate, document, and state the uncertainty. Examiners reward structure.
+
+A word about the dissertation. The processing chain you build for your research will be examined more closely than anything else you do, because it is where your results come from. Start the logbook now, keep the raw data, and write the chain documentation while you are building it, not afterwards. In three years, when you are writing up, the notes you made on the day will be worth more than any amount of reconstruction.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Aliasing: the folding of frequencies above half the sampling rate down to false lower frequencies, which cannot be distinguished from genuine content.
+
+Amplitude: the size of a signal's swing from its mean.
+
+Anti-alias filter: an analogue low-pass filter placed before a sampler to remove content above the Nyquist frequency.
+
+Autocorrelation: the average product of a signal with a delayed copy of itself; it reveals periodicity and correlation time.
+
+Band-pass filter: a filter that passes a band of frequencies and attenuates those above and below.
+
+Bandwidth: the range of frequencies a signal or system occupies or passes.
+
+Bias: a systematic error that shifts an estimate consistently in one direction.
+
+Convolution: the operation by which an input signal is combined with a system's impulse response to produce the output.
+
+Correlation time: the delay beyond which a signal's samples become effectively independent.
+
+Cross-correlation: the average product of one signal with a delayed copy of another; it measures similarity and delay.
+
+Cut-off frequency: the frequency at which a filter's response has fallen to a defined level, often three decibels below the pass band.
+
+Dither: small added noise used to randomise quantisation and allow resolution below one step by averaging.
+
+Downsampling: reducing the sampling rate, which requires prior low-pass filtering to prevent aliasing.
+
+Effective number of bits: the resolution actually achieved by a converter in the presence of noise and distortion.
+
+Fast Fourier transform: an efficient algorithm for computing the discrete Fourier transform.
+
+Filter order: a measure of a filter's complexity, related to the number of past samples used.
+
+FIR filter: a filter whose output depends only on inputs, giving finite impulse response and possible linear phase.
+
+Frequency response: the gain and phase shift a system applies at each frequency.
+
+Harmonic: a frequency that is an integer multiple of a fundamental frequency.
+
+IIR filter: a filter whose output depends on past outputs, giving feedback, efficiency and possible instability.
+
+Impulse response: the output of a system when struck by a very short, very strong input; it characterises the system completely if linear and time-invariant.
+
+Leakage: the spreading of energy from one frequency bin into neighbours caused by analysing a record that does not contain whole cycles.
+
+Linear phase: a phase response proportional to frequency, meaning all frequencies are delayed equally and pulse shapes are preserved.
+
+Median filter: a non-linear filter that replaces each sample by the median of its neighbours, removing spikes while preserving edges.
+
+Noise: unwanted fluctuation that obscures the quantity of interest.
+
+Notch filter: a narrow band-stop filter used to remove a single interfering frequency such as mains hum.
+
+Nyquist frequency: half the sampling rate; the highest frequency that can be represented without aliasing.
+
+Oversampling: sampling well above the Nyquist rate, which eases analogue filtering and improves resolution.
+
+Power spectral density: the distribution of signal power across frequency, per unit bandwidth.
+
+Quantisation: rounding a continuous amplitude to the nearest available level in a converter.
+
+Resolution: the smallest change an instrument can distinguish.
+
+Sampling rate: the number of samples taken per second.
+
+Signal-to-noise ratio: the ratio of signal power to noise power, usually expressed in decibels.
+
+Spectrogram: a two-dimensional display of frequency content against time.
+
+Stationary: having statistical properties that do not change with time.
+
+Synchronous averaging: averaging many cycles aligned to a trigger, which suppresses incoherent noise.
+
+Time constant: the time for a first-order system to reach about sixty-three per cent of a step change.
+
+Transfer function: the ratio of output to input in the frequency domain, including magnitude and phase.
+
+Wavelet transform: a multiresolution decomposition using stretched and squeezed versions of a short oscillating function, suited to transients.
+
+Window function: a taper applied to a record before transformation, used to reduce leakage.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Explain, with an example, why aliasing cannot be removed by filtering after sampling.
+
+Model answer. Aliasing folds a high frequency onto a low one, and the folded component becomes numerically identical to a genuine low-frequency signal in the sampled record. A digital filter cannot distinguish the two, so removing the alias would also remove the real signal. For example, a nine-hundred-hertz tone sampled at one thousand samples per second produces samples identical to a one-hundred-hertz tone. Only an analogue anti-alias filter before the sampler prevents this, by ensuring the high frequency never reaches the sampler.
+
+Question two. A twelve-bit converter has a five-volt range and is used with an amplifier that raises a sensor's full-scale output of fifty millivolts to four volts. What is the resolution in terms of the sensor's input?
+
+Model answer. The converter step is five volts divided by four thousand and ninety-six, about one point two two millivolts. With a gain of eighty, this corresponds to about fifteen microvolts at the sensor input. Since the sensor's full scale is fifty millivolts, the resolution is about three hundred and three parts per million of full scale, or roughly three thousand three hundred counts across the range. Note that the amplifier's noise must be below fifteen microvolts for this resolution to be real.
+
+Question three. Why does a moving average make a poor anti-alias filter?
+
+Model answer. A moving average has nulls at specific frequencies but its response does not stay low above them; it rises again between nulls. Frequencies above the Nyquist limit are therefore only partly attenuated and can still fold into the band of interest. A proper anti-alias filter must attenuate all frequencies above the Nyquist limit, not merely some of them.
+
+Question four. A first-order low-pass filter has a time constant of ten milliseconds. Estimate its bandwidth and the rise time for a step input.
+
+Model answer. The three-decibel bandwidth of a first-order system is approximately one divided by two pi times the time constant, so about sixteen hertz. The ten to ninety per cent rise time is approximately two point two times the time constant, about twenty-two milliseconds.
+
+Question five. Describe how synchronous averaging could reveal a small vibration component in a gearbox.
+
+Model answer. A tachometer pulse once per revolution triggers acquisition of a fixed number of samples per revolution. Many revolutions are recorded and aligned on the trigger, then averaged sample by sample. Components that repeat exactly once per revolution add coherently, while random noise adds incoherently and grows only as the square root of the number of averages. After, say, four hundred averages, the noise is reduced by a factor of twenty, or about twenty-six decibels, revealing the periodic component.
+
+Question six. What is the essential condition for adaptive noise cancellation to work, and what happens if it is violated?
+
+Model answer. The reference input must be correlated with the noise and uncorrelated with the desired signal. If the reference contains some of the desired signal, the adaptive filter will cancel that part of the signal along with the noise, producing a clean but empty output.
+
+Question seven. A spectrum computed over a one-second record shows a smeared peak. What are two possible causes, and how would you distinguish them?
+
+Model answer. The first cause is leakage from insufficient windowing or a non-integer number of cycles; applying a Hann window should sharpen the peak. The second is genuine amplitude or frequency modulation of the source over the second; a spectrogram would show the peak wandering in time. A third possibility is insufficient resolution, which a longer record would resolve.
+
+Question eight. Explain why a notch filter at fifty hertz can be dangerous in a measurement of power-system behaviour.
+
+Model answer. If the phenomenon of interest includes genuine content at fifty hertz, the notch deletes the measurement along with the interference. In power-system work, fifty hertz is often the signal, not the noise. The filter must be justified by a spectrum, and an alternative such as adaptive or reference-based cancellation should be considered.
+
+Question nine. What does the six point zero two times bits rule tell you, and what are its limitations?
+
+Model answer. It gives the ideal signal-to-quantisation-noise ratio in decibels for a converter using its full range with a busy signal. Its limitations are that it assumes full-scale use, an ideal converter with no distortion, a signal that crosses many levels, and it ignores the analogue noise of the circuitry, which usually dominates in practice.
+
+Question ten. Outline a defensible processing chain for measuring the amplitude of a five-hundred-hertz tone in the presence of mains hum and broadband noise.
+
+Model answer. Set the sampling rate to at least five thousand samples per second with an analogue anti-alias filter at about two kilohertz. Apply a linear-phase high-pass at one hundred hertz, or a notch at fifty and one hundred hertz if content below one hundred hertz matters. Apply a band-pass from four hundred to six hundred hertz to reject broadband noise. Compute the spectrum with a Hann window on a record of at least two seconds to give half-hertz resolution. Average at least ten segments. Report the amplitude at five hundred hertz with its uncertainty, and document the attenuation of each stage at that frequency.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Copy this template into your notebook for every experiment in this course.
+
+Record number and date.
+Title of the measurement.
+Purpose, in one sentence.
+Quantity to be measured, with unit and required tolerance.
+Instrument list, including model numbers and serial numbers.
+Sampling rate, converter resolution, gain, anti-alias filter setting.
+Sensor mounting and cable arrangement, with a sketch.
+Ambient conditions: temperature, humidity, time of day, sources of interference nearby.
+Raw data file name and storage location.
+Processing chain, stage by stage, with parameters.
+Validation: known signal injected, expected value, measured value, percentage error.
+Interference test: interference injected, effect on reported value.
+Result, with uncertainty.
+Anomalies observed, and what you did about them.
+One paragraph of interpretation: what does this number mean physically?
+Signature and witness.
+
+End of EMI 901.
