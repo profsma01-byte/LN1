@@ -1,0 +1,525 @@
+EMI 902 — DIGITAL SIGNAL PROCESSING TECHNIQUES
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Digital Signal Processing Techniques. This course is the practical companion to EMI 901. There, we learnt what processing does to a signal and why. Here, we learn how to make a machine do it: how to write the arithmetic, how to arrange the memory, how to choose a processor, and how to make an instrument that produces a correct answer in real time, every time, in a hot equipment room with a noisy power supply, for the next ten years.
+
+Let me be direct about the difference between the two courses with an example. In EMI 901 you learnt that a low-pass filter removes high frequencies. In this course you will learn that a filter with one hundred and one coefficients, running on a sixteen-bit fixed-point processor, needs its coefficients scaled so that no intermediate sum overflows, and that if you choose the wrong scaling, your filter will work perfectly in simulation and produce a screaming noise in the field. Both statements are about filters. Only the second one gets you a product.
+
+The single most important idea in this course is that digital signal processing is arithmetic under constraints. The constraints are real: a fixed number of bits, a fixed number of clock cycles per sample, a fixed amount of memory, a fixed power budget, and a fixed time in which the answer must appear. Mathematics tells you what is possible. Engineering tells you what fits. Your job as a PhD-level instrumentation engineer is to know both, and to be the person in the room who can say why a design that looks elegant on paper will fail in hardware.
+
+We will move in a deliberate order. We begin with the anatomy of a digital signal processing system, because you must be able to draw it from memory. Then we formalise discrete-time signals and systems and the difference equation, which is the only equation you will write a thousand times. Then we meet the z transform, which is to discrete systems what the Laplace transform is to analogue ones, and which tells you instantly whether a filter will blow up. Then the discrete Fourier transform and the fast Fourier transform, the most used algorithm in our field. Then filter design, in two long modules, one for finite impulse response filters and one for infinite impulse response filters. Then multirate processing, which is how modern instruments handle enormous bandwidths cheaply. Then fixed-point arithmetic, the place where most real projects quietly fail. Then real-time implementation, where we discuss buffers, latency and throughput. And finally a full case study, in which we design one complete instrument from requirement to verification.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you fluency in the mathematics of discrete-time systems, competence in the design of digital filters, understanding of transform algorithms and their numerical behaviour, mastery of multirate and fixed-point techniques, and the engineering judgement to implement a processing chain on real hardware and prove that it works.
+
+By the end of the course you should be able to write and solve difference equations and determine stability from pole locations; compute and interpret discrete Fourier transforms, including the effects of windowing, zero padding and circular convolution; design finite impulse response filters by the window method and infinite impulse response filters from analogue prototypes by the bilinear transform; explain and apply decimation and interpolation with correct anti-alias and anti-image filtering; analyse the effects of word length, rounding and overflow in fixed-point implementations and choose scaling accordingly; select an appropriate processor architecture and a suitable algorithm structure for a given throughput and latency requirement; and design, implement, test and document a complete digital signal processing instrument, including a verification plan.
+
+====================================================================
+MODULE ONE: THE ANATOMY OF A DIGITAL SIGNAL PROCESSING SYSTEM
+====================================================================
+
+Every digital instrument, from a five-dollar heart-rate monitor to a hundred-thousand-dollar vector signal analyser, has the same anatomy. Learn it once and you will never be lost in a new machine.
+
+The chain begins with the physical quantity and the sensor. Then an analogue conditioning stage: amplification, filtering, sometimes isolation. Then the anti-alias filter, which is the last analogue element and the first guardian of truth. Then the analogue-to-digital converter, which samples and quantises. Then the digital processing core, which may be a microcontroller, a digital signal processor, a field-programmable gate array, or a general-purpose computer. Then the output: a display, a stored file, a control signal, a radio transmission, or a decision. Around all of this sits a clock, which is the heartbeat of the whole system, and a power supply, which is where most of the noise comes from.
+
+Let me say something about that clock, because it is under-appreciated. In an analogue instrument, time is continuous and errors in timing smear gradually. In a digital instrument, time is a count of clock cycles, and everything is synchronised to that count. This brings a great gift: perfect repeatability. Two identical digital instruments processing the same samples will produce bit-identical results, which no two analogue instruments can do. It also brings a great danger: if the clock is wrong, or if the sample timing jitters, every subsequent calculation inherits the error. A sample clock with jitter produces noise that looks exactly like a noisy signal, and no averaging removes it. When you debug a digital instrument that seems to have unexplained noise, check the clock before you check the algorithm.
+
+There are three broad families of processing hardware, and the choice between them shapes everything else.
+
+A microcontroller is a general-purpose processor with modest arithmetic capability and excellent input and output. It is cheap, low power, and easy to program. It is the right choice for slow signals, for control loops, and for instruments where the processing is simple but the connectivity is complex. Its weakness is arithmetic speed: a microcontroller that takes ten cycles to multiply two numbers will struggle with a two-hundred-coefficient filter at fifty thousand samples per second.
+
+A digital signal processor is designed for exactly our problem. It has a hardware multiplier that can complete a multiply and an accumulate in a single cycle, several memory buses so that it can fetch a coefficient, fetch a sample and store a result simultaneously, and special addressing modes such as circular buffering that make filter loops fast. It is the classic choice for audio, for vibration analysis, and for communications. Its weakness is that it is specialised, so it can be harder to program and less flexible for general tasks.
+
+A field-programmable gate array contains thousands of logic elements that you wire together in hardware. It can process many samples in parallel, in different pipelines, with deterministic timing down to the clock cycle. It is the choice for very high sample rates, for multi-channel systems, and for anything where latency must be guaranteed. Its weakness is design effort and the difficulty of implementing complex algorithms in hardware description languages.
+
+There is also the general-purpose computer, which is where you will do your development and much of your analysis, and increasingly where instruments do their heavy processing, sending raw or partly processed data to a host. The engineering question is always the same: how many operations per second do I need, how much latency can I tolerate, how much power may I use, and how much development time do I have?
+
+A useful habit is to compute the arithmetic load before choosing hardware. Take a filter with N coefficients applied at a sampling rate of f-s. The number of multiply-accumulate operations per second is N times f-s. A two-hundred-coefficient filter at forty-eight thousand samples per second needs nine point six million multiply-accumulates per second. That is trivial for a digital signal processor, comfortable for a modern microcontroller with a hardware multiplier, and nothing at all for a field-programmable gate array. But if you have thirty-two channels of that filter, you need three hundred million operations per second, and now the architecture matters enormously. Do this calculation early. It prevents the most expensive mistake in instrument development, which is choosing the processor before understanding the load.
+
+REAL-LIFE PRACTICAL: THE HEARING AID
+
+A hearing aid is a complete digital signal processing system in your ear, running on a button cell, and it illustrates every constraint at once. The microphone is the sensor. The analogue front end must be extremely low noise, because the signal is tiny. The converter typically runs at sixteen to thirty-two thousand samples per second with sixteen bits or more. The processor performs multiband compression, feedback cancellation, noise reduction and directional processing. The total power budget is a few milliwatts, which forces the designer to count every operation, and the latency must be under about ten milliseconds, or the wearer hears their own voice as if in a tunnel. Here is the lesson: the algorithm that wins is not the most sophisticated one but the best one that fits in the power and latency budget. That is the whole discipline of this course, miniaturised.
+
+HANDS-ON ACTIVITY: DRAW AND MEASURE YOUR OWN CHAIN
+
+Take any digital instrument you can access: a digital multimeter, a sound level meter, an oscilloscope, a data logger. Draw its block diagram from the outside in, writing down what you can infer about each stage: the sensor type, the likely amplifier, the probable converter resolution, the display update rate. Then measure the end-to-end latency by tapping the sensor sharply and videoing the display at high frame rate, or by injecting a step and observing the response time. Write the latency in your logbook. Then estimate the number of operations per second for the most demanding stage you can identify. You will not get exact numbers, and that is the point: you are learning to reason about a black box from its behaviour, which is what you will do throughout your career.
+
+SELF-CHECK FOR MODULE ONE
+
+You must measure vibration up to ten kilohertz on sixteen channels, with a filter of sixty-four coefficients per channel, and a latency under two milliseconds. Estimate the multiply-accumulate load and recommend a hardware family. Answer: sixty-four times twenty-five thousand samples per second times sixteen channels gives about twenty-six million multiply-accumulates per second, which is modest, but the latency requirement and the parallelism favour a field-programmable gate array, or a digital signal processor with multiple cores and direct memory access.
+
+====================================================================
+MODULE TWO: DISCRETE-TIME SIGNALS, SYSTEMS AND DIFFERENCE EQUATIONS
+====================================================================
+
+A discrete-time signal is a sequence of numbers indexed by an integer. We write x of n, where n is the sample index, not the time. The time is n times the sampling interval. This small change of viewpoint, from continuous time to an index, is what makes digital processing tractable, because an index can be counted, stored and addressed.
+
+Two elementary sequences are worth knowing by name. The unit impulse, written delta of n, is one at index zero and zero everywhere else. It is the discrete cousin of the kick we used in EMI 901 to find the impulse response. The unit step, written u of n, is zero for negative indices and one for zero and above. Nearly every test signal in this course is built from these two.
+
+A discrete-time system takes a sequence in and produces a sequence out. The most useful class is again the linear time-invariant system, and the discrete version has exactly the properties we met before: superposition and shift invariance. Its impulse response, h of n, is the output when the input is the unit impulse, and the output for any input is the convolution sum: y of n equals the sum over k of h of k times x of n minus k. In words, each input sample produces a scaled and delayed copy of the impulse response, and the output is the sum of all those copies. The only difference from the continuous case is that the sum is a sum, not an integral.
+
+Now we come to the difference equation, the workhorse. A causal, linear, time-invariant system with finite memory can always be written as a relationship between the present and past inputs and the past outputs. In words: the new output equals a weighted sum of the last few inputs, minus a weighted sum of the last few outputs. When there are no output terms, the system is finite impulse response. When output terms appear, the system has feedback and, in general, an infinite impulse response.
+
+Let me work a simple example, because you must be able to do this by hand. Consider the difference equation: y of n equals x of n plus zero point nine times y of n minus one. This is a first-order system with feedback. Suppose the input is a unit impulse at n equals zero, and the system is at rest before that. Then y of zero equals one. y of one equals zero point nine. y of two equals zero point eight one. And so on. The impulse response is a geometric decay: one, zero point nine, zero point eight one, and so on, forever. It never reaches exactly zero, which is why we call the response infinite. The sum of the impulse response is one divided by one minus zero point nine, which is ten, so the direct-current gain of this system is ten. If you fed it a constant input of one, the output would climb towards ten and settle there.
+
+Now change the coefficient from zero point nine to one point one. The impulse response is one, one point one, one point two one, and it grows without limit. The system is unstable. This is the moment where the difference equation stops being arithmetic and becomes a statement about physical danger: an unstable filter in an audio system produces a deafening howl, and an unstable filter in a control loop drives an actuator to its limit.
+
+Stability for a causal system has a simple rule in terms of the impulse response: the sum of the absolute values of the impulse response must be finite. If it is, a bounded input produces a bounded output, which is the definition of stability we care about in practice. You can check this by hand for simple systems, and you can check it from the roots of the characteristic equation for larger ones, which is what the next module does.
+
+Two practical points about difference equations. The first is about initial conditions. In a real instrument, when you switch on, the filter's memory is either zero or full of whatever was in the memory. If it is zero, the output starts from rest and settles; if it is stale, the first few outputs may be nonsense. Real designs flush or pre-load the memory and ignore the first few samples, which is called the settling period. When you write a processing script, always discard the first block after start-up. The second point is about the order of operations in a recursive equation. You must compute the new output before you shift the memory, or you will use the new value where you meant to use the old one. This single mistake accounts for a surprising fraction of student filter bugs.
+
+REAL-LIFE PRACTICAL: THE ECHO CANCELLER IN A CONFERENCE PHONE
+
+In a conference room, the loudspeaker feeds the microphone, and the microphone feeds the loudspeaker, and you get a howl. Before the howl, you get an echo, because the far end hears its own voice returning after the room delay. The echo canceller is a long finite impulse response filter, often with a thousand or more coefficients, that models the room's acoustic path from loudspeaker to microphone. It subtracts its estimate of the echo. The room is described by a difference equation with many terms, one per delay, and the difference equation is exactly the convolutional sum we wrote above. When someone moves a chair or the air conditioning changes, the room's impulse response changes, and the filter must adapt, which is why an echo canceller is an adaptive filter. When it works, you hear nothing; when it fails, everyone in the meeting says "you are echoing". That is a difference equation with a thousand coefficients, running millions of times a second, judged by the human ear.
+
+HANDS-ON ACTIVITY: SOLVE THREE DIFFERENCE EQUATIONS BY HAND
+
+Compute the first ten terms of the impulse response for each of these systems and state whether each is stable. First, y of n equals x of n minus zero point five y of n minus one. Second, y of n equals x of n plus zero point five x of n minus one plus zero point two five x of n minus two. Third, y of n equals x of n plus two y of n minus one. For each, compute the direct-current gain from the sum of the impulse response, and verify by feeding a constant input of one and watching the output settle. Then implement all three in a spreadsheet and confirm that your hand values match. Write in your logbook which of the three is finite impulse response and which is infinite, and why.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a system with feedback have an infinite impulse response, and what condition makes it nevertheless usable? Answer: the feedback re-circulates energy, so the response continues indefinitely; it is usable as long as the decay is fast enough that the sum of absolute response values is finite, which requires the feedback coefficient magnitude to be less than one for a first-order system.
+
+====================================================================
+MODULE THREE: THE Z TRANSFORM AND SYSTEM STABILITY
+====================================================================
+
+The z transform is the tool that turns difference equations into algebra. It does for discrete systems what the Laplace transform does for continuous ones, and it is worth learning properly because it gives you a picture, not just a procedure.
+
+The definition is this: the z transform of a sequence x of n is the sum over all n of x of n times z to the power minus n, where z is a complex variable. That is all. For our purposes, the useful consequences are three.
+
+First, delay becomes multiplication by z to the power minus one. A sample delayed by one step is the original sequence multiplied by z to the power minus one. A delay of m steps is multiplication by z to the power minus m. This is why you will see z to the power minus one written in every signal processing text as a shorthand for a one-sample delay element in a block diagram.
+
+Second, a difference equation becomes a ratio of polynomials, which we call the transfer function, H of z, equal to Y of z over X of z. For the first-order example from the last module, H of z equals one over one minus zero point nine z to the power minus one, or multiplying top and bottom by z, z over z minus zero point nine.
+
+Third, and most important for engineering, the behaviour of the system is encoded in the roots of those polynomials, which we call poles and zeros. A zero is a value of z at which the transfer function is zero, meaning that frequency is blocked. A pole is a value at which the transfer function is infinite, meaning that frequency is boosted without limit.
+
+Now the stability rule, and I want you to write it down and never forget it. A causal discrete-time system is stable if and only if all of its poles lie strictly inside the unit circle in the z plane. The unit circle is the set of points where the magnitude of z equals one. A pole at the centre is maximally damped and dies instantly. A pole just inside the circle decays slowly. A pole on the circle oscillates forever without decaying, which is marginally stable. A pole outside the circle grows without limit, and the system is unstable.
+
+This gives you a design discipline that is far more useful than any amount of simulation. When you write a filter, plot its poles. If any pole is outside or very near the unit circle, you have a problem, and you can see it before you waste a day debugging. In fixed-point implementation, a further subtlety appears: the coefficient values are rounded to a finite number of bits, and rounding can push a pole from just inside the circle to just outside it. This is one reason high-order infinite impulse response filters are dangerous in fixed-point hardware, and why we often cascade several second-order sections instead of implementing one high-order equation. Each second-order section has only two poles, and each pair can be checked and scaled independently.
+
+Now, the frequency response. Here is the beautiful part. The frequency response of a discrete-time system is found by evaluating the transfer function on the unit circle, that is, by setting z equal to the exponential of j omega, where omega is the angular frequency in radians per sample, between zero and pi. Why only up to pi? Because a sampled system cannot distinguish frequencies above half the sampling rate; the response repeats with period two pi, which is precisely the aliasing symmetry we met in EMI 901. So the whole frequency behaviour of any digital filter is contained in the interval from zero to pi, or in ordinary frequency, from zero to half the sampling rate.
+
+Let me make this vivid with a practical example. Suppose you design a single-pole low-pass filter with pole at zero point nine. Its frequency response has a maximum at zero frequency and falls as frequency rises. The minus three decibel point occurs where the magnitude of the response has fallen by a factor of about zero point seven zero seven. For a pole at a radius r, the cut-off in radians per sample is approximately one minus r for r close to one, so here about zero point one radians per sample. If the sampling rate is eight thousand samples per second, one radian per sample is eight thousand divided by two pi, about one thousand two hundred and seventy-three hertz, so zero point one radians per sample is about one hundred and twenty-seven hertz. That is a plausible cut-off for a biomedical signal, and we computed it in our heads from one number. This is the kind of fluency the course is aiming at.
+
+A word about the zeros. A zero on the unit circle blocks that frequency completely. This is how a notch filter works: place a pair of zeros exactly on the unit circle at the interfering frequency and its mirror, and the response is zero there. But a pure zero pair gives a very narrow notch with an uneven response elsewhere, so practical notches place poles just inside the zeros to sharpen the shape while keeping stability. This is the pole-zero placement method of filter design, and it is the most intuitive of all design methods: choose where you want silence and put zeros there, choose how sharp you want it and put poles near the zeros.
+
+REAL-LIFE PRACTICAL: WHY THE AUDIO AMPLIFIER HOWLED
+
+A student built a digital filter on a microcontroller and connected it to a loudspeaker. On power-up, the speaker emitted a loud, rising squeal. The student checked the code and found nothing wrong. The problem was a coefficient rounded to sixteen bits: the intended pole lay at a radius of zero point nine nine nine nine, but the available coefficient values in the chosen format forced it to one point zero zero zero one. The pole had stepped outside the unit circle. The filter was doing exactly what the mathematics said it would do, which was to amplify its own noise exponentially until it hit the supply rail. The cure was to use a different coefficient format, or a lower-order design, or a cascade of second-order sections whose poles could be represented accurately. This is not an unusual story. It is the classic fixed-point filter failure, and you will meet it in your own work. Always check your implemented poles, not the poles you designed.
+
+HANDS-ON ACTIVITY: PLOT POLES AND PREDICT BEHAVIOUR
+
+Using a spreadsheet or a short script, compute and plot the pole-zero diagram for these three systems and predict their behaviour before you simulate. First, H of z equals one minus zero point five z to the power minus one, a finite impulse response high-pass. Second, H of z equals one over one minus zero point nine five z to the power minus one, a strong low-pass. Third, H of z equals one over one plus one point zero one z to the power minus one, which is unstable. Then simulate all three with an impulse input of one hundred samples and confirm your predictions. Finally, implement the second filter with coefficients rounded to only eight bits and observe the change in the response; you will see the cut-off move, and in some cases the response become unstable. Record the effect of coefficient rounding in your logbook with numbers.
+
+SELF-CHECK FOR MODULE THREE
+
+Two filters have poles at radius zero point seven and zero point nine nine respectively, with the same sampling rate. Which has the narrower bandwidth, and which has the longer settling time? Answer: the pole at zero point nine nine gives the narrower bandwidth and therefore the longer settling time, since bandwidth and settling time are inversely related; a pole close to the unit circle remembers its input for a long time.
+====================================================================
+MODULE FOUR: THE DISCRETE FOURIER TRANSFORM AND THE FAST FOURIER TRANSFORM
+====================================================================
+
+The discrete Fourier transform, or DFT, is the algorithm that converts a block of samples into a block of frequency coefficients. If the input block has N samples, the output block has N complex coefficients. Coefficient k tells you the amplitude and phase of the frequency k times the sampling rate divided by N. That statement contains everything you need to interpret a spectrum, so let me unpack it slowly.
+
+Suppose you take one thousand and twenty-four samples at a rate of eight thousand samples per second. Then N is one thousand and twenty-four, the record lasts zero point one two eight seconds, the frequency spacing between coefficients is eight thousand divided by one thousand and twenty-four, which is seven point eight one hertz, and the highest usable frequency is half the sampling rate, four thousand hertz, corresponding to coefficient five hundred and twelve. Coefficients above five hundred and twelve are the mirror images, the negative frequencies, and carry no new information. This mirror symmetry is a consequence of sampling with real numbers, and it is why spectrum displays usually show only the first half.
+
+The DFT has a cost. Computing it directly requires on the order of N squared complex multiplications. For one thousand and twenty-four points that is about a million operations, which is acceptable; for a million points it is a trillion, which is not. The fast Fourier transform, or FFT, computes exactly the same result using on the order of N times the logarithm to base two of N operations. For one million points, that is about twenty million operations instead of a trillion: a factor of fifty thousand. This is one of the most important algorithms ever published, and it is why real-time spectrum analysis exists.
+
+The FFT achieves this by divide and conquer. It splits the sequence into even-indexed and odd-indexed samples, computes the transforms of each half, and combines them with twiddle factors, which are complex exponentials. Then it recurses. When N is a power of two, the recursion is perfectly balanced and the number of operations is minimised. When N is not a power of two, algorithms exist for mixed radix or arbitrary lengths, and they are slower. In practice, choose block lengths that are powers of two unless there is a strong reason not to.
+
+Now let me give you the four properties of the DFT that cause the most practical trouble, because these are what examiners and field problems are made of.
+
+The first is periodicity and circular convolution. The DFT treats your block as if it repeated forever, exactly as the Fourier series treats a waveform as periodic. Multiplication of two transforms corresponds to circular convolution, not ordinary convolution, which means that the tail of the convolution wraps around and contaminates the beginning. If you filter a block by multiplying transforms, you must either zero-pad the block or use overlap-add or overlap-save techniques to avoid this wrap-around. When a student's fast convolution gives a small spurious burst at the start of the record, this is almost always the cause.
+
+The second is leakage, which we met in EMI 901. If the block does not contain an integer number of cycles of a component, the transform assumes a discontinuity at the boundary, and energy spreads into neighbouring bins. The remedy is a window: Hann, Hamming, Blackman, flat-top, Kaiser. Each has a different trade-off between the width of the peak and the depth of the skirt. A flat-top window gives the best amplitude accuracy and is used for calibration; a Hann window is the general-purpose choice; a rectangular window, which is to say no window at all, is only appropriate for signals that are exactly periodic in the block.
+
+The third is zero padding, which is widely misunderstood. Adding zeros to the end of a record before the transform does not add information or improve true resolution. It interpolates the spectrum, giving more points on the same curve and therefore a smoother-looking peak. Students often zero-pad to make their spectra "sharper". They are not sharper; they are better sampled. The resolution remains one over the record length in seconds. If you need genuine resolution, record for longer.
+
+The fourth is averaging and the difference between magnitude and power. A single DFT of a noisy signal has a standard deviation at each bin comparable to its mean, which means the curve looks like a grass field. Averaging magnitude spectra is different from averaging power spectra, and averaging power spectra and then taking the square root is generally the better estimator of the underlying amplitude. Be explicit about which you did; it changes your numbers by a decibel or so.
+
+Two further practical points. First, scaling: different software normalises the DFT differently, some dividing by N, some by the square root of N, some not at all. Always verify scaling with a known sine of known amplitude before you trust absolute values. Second, phase: the phase of each coefficient is meaningful and is often discarded. For measurement work it is not decoration. Cross-correlation, impedance measurement, transfer function estimation and time-of-flight all depend on phase. When you compute a transfer function, you need both magnitude and phase, and the phase you compute is only meaningful if the input and output records are aligned in time.
+
+REAL-LIFE PRACTICAL: THE POWER QUALITY ANALYSER
+
+A power quality analyser samples the mains voltage and current at, say, twelve thousand eight hundred samples per second, computes an FFT every two hundred milliseconds, and reports the amplitude of the fundamental and each harmonic up to the fiftieth. In a fifty-hertz system the fiftieth harmonic is two and a half kilohertz, well within range. Because the mains frequency drifts slightly, a fixed sampling rate would produce leakage, so good analysers synchronise their sampling clock to the mains zero crossings, which makes the record contain exactly an integer number of cycles. That technique is called synchronous sampling, and it is the difference between a harmonic reading you can defend in a dispute and one you cannot. Notice that a pure software fix, windowing, helps, but hardware synchronisation is better. Good instrument design solves problems at the right layer.
+
+HANDS-ON ACTIVITY: MEASURE THE FFT THREE WAYS
+
+Using software of your choice, create a one-second record sampled at one thousand samples per second containing a sine of fifty hertz at amplitude one, and a sine of fifty-three hertz at amplitude zero point five. Compute the spectrum with no window, with a Hann window, and with a flat-top window. Report the measured amplitude of each peak in all three cases. You will find that the no-window case gives poor amplitude accuracy because of leakage, that the Hann window improves matters, and that the flat-top window gives the most accurate amplitude at the cost of a broad peak. Then zero-pad the record to four thousand samples and observe that the peaks become smoother but the two tones are still not resolved. Finally, use a four-second record and show that the fifty and fifty-three hertz tones are now separated. Write the three conclusions in your logbook in your own words.
+
+SELF-CHECK FOR MODULE FOUR
+
+You need to resolve two tones three hertz apart and measure their amplitudes to one per cent. What record length, window, and sampling rate do you choose? Answer: a record of at least two seconds, preferably four, to give a resolution of about a quarter of a hertz; a flat-top window for amplitude accuracy, accepting its wider peak; and a sampling rate comfortably above the tones, say one thousand samples per second, with the record arranged to contain a whole number of cycles if possible.
+
+====================================================================
+MODULE FIVE: DESIGNING FINITE IMPULSE RESPONSE FILTERS
+====================================================================
+
+A finite impulse response filter is a weighted moving sum. Its output at sample n is the sum of the last N input samples, each multiplied by a coefficient. There is no feedback, so there are no poles, so it can never be unstable. That single fact explains why finite impulse response filters are the default in serious instrumentation.
+
+The design problem is this: choose the coefficients so that the frequency response has the shape you want. There are three main methods, and you should know all three.
+
+The first is the window method, which is the most instructive. Begin with the ideal filter you would like: a perfect rectangle in frequency, passing everything below the cut-off and nothing above. Its impulse response, computed by the inverse transform, is a sinc function, which extends infinitely in both directions and decays slowly. We cannot use an infinite response, so we truncate it to N coefficients. But abrupt truncation is the same as multiplying by a rectangular window, and we already know that a rectangular window causes ripple. The result is a filter whose response oscillates around the ideal, with ripples in the pass band and limited attenuation in the stop band. The remedy is to multiply the truncated sinc by a smoother window: Hamming, Hann, Blackman, or Kaiser. Each window trades transition width against ripple. The Blackman window gives very low ripple and a wide transition; the Kaiser window has a parameter you can tune to hit a specified ripple and transition.
+
+The window method gives you a reliable design rule of thumb for the number of coefficients. For a Kaiser or Hamming design, the number of taps needed is roughly the stop-band attenuation in decibels divided by twenty-two times the transition width in normalised frequency, meaning cycles per sample. So if you need sixty decibels of attenuation across a transition of zero point zero five cycles per sample, you need about sixty divided by one point one, roughly fifty-five taps. This is the kind of estimate you should be able to make in your head at a design meeting.
+
+The second method is frequency sampling, in which you specify the desired response at equally spaced frequencies and invert the transform. It is simple and intuitive, and it is very good for filters with arbitrary shapes, but it gives no direct control over the response between the specified points.
+
+The third method is optimal design, of which the Parks-McClellan algorithm, also called the Remez exchange, is the classic. It minimises the maximum error across the pass and stop bands, which is called equiripple design. For a given number of taps, no filter can do better. The price is that you must specify the bands and their relative weights and the algorithm does the rest, which feels less intuitive but gives the most efficient result. In practice, most serious designs use either a tuned Kaiser window or an optimal design, and both are available in every standard software package.
+
+There are four types of linear-phase finite impulse response filter, distinguished by whether the length is odd or even and whether the coefficients are symmetric or antisymmetric. The symmetry is what gives exactly linear phase, which means all frequencies are delayed by the same amount and pulse shapes are preserved. Type one has odd length and symmetric coefficients, and it can realise any response including a low-pass with a nonzero direct-current gain. Type two has even length and symmetric coefficients, and it cannot have a nonzero response at the Nyquist frequency, so it is unsuitable for high-pass design. Type three has odd length and antisymmetric coefficients, and it must be zero at both zero and Nyquist, which suits differentiators. Type four has even length and antisymmetric coefficients, and it is zero at zero frequency but can be nonzero at Nyquist. Students regularly design a high-pass with an even-length symmetric filter and wonder why the result is nonsense; now you know why. Check the type before you trust the design.
+
+The delay of a linear-phase filter is exactly half the filter length minus one, in samples. A two-hundred-and-one tap filter delays by one hundred samples. At fifty thousand samples per second, that is two milliseconds. In a control loop, two milliseconds may be fatal. In an offline analysis, it does not matter. This is why we sometimes use minimum-phase designs, which concentrate the delay at the start of the response, or non-linear-phase infinite impulse response filters, which have much less delay for the same selectivity. There is no free lunch: linear phase costs delay.
+
+One more practical matter: the transient at the start. When you filter a finite record, the first half-length samples are contaminated because the filter's memory is not yet filled with real data. The remedy is to discard the first half-length samples, or to extend the record with mirrored or reflected data at both ends before filtering. Forward-backward filtering, in which the record is filtered forwards and then backwards, doubles the effective order, gives zero phase, and requires careful handling of the ends. Explain in your report which you did; a reviewer will ask.
+
+REAL-LIFE PRACTICAL: A FIFTY-HERTZ NOTCH IN A BIOMEDICAL AMPLIFIER
+
+A student needs to remove mains interference from a respiration signal that occupies zero point one to two hertz. She designs a finite impulse response band-stop filter with a notch at fifty hertz and a width of two hertz, using the window method with a Kaiser window for seventy decibels of attenuation. The required transition width is two hertz, which at a sampling rate of five hundred per second is zero point zero zero four cycles per sample. The estimate gives about seventy divided by twenty-two times zero point zero zero four, which is roughly eight hundred taps. Eight hundred taps at five hundred samples per second is four hundred thousand operations per second, which is easy. The filter works, but the delay is four hundred samples, zero point eight seconds, which is acceptable for respiration. The lesson is that the design rule, applied in thirty seconds, told her the cost before she wrote a line of code.
+
+HANDS-ON ACTIVITY: DESIGN THREE FILTERS AND COMPARE THEM
+
+Using software, design a low-pass filter with a cut-off of one hundred hertz at a sampling rate of one thousand per second, with at least sixty decibels of stop-band attenuation. Design it three ways: with a rectangular window, with a Hamming window, and with a Kaiser window tuned to sixty decibels. Plot the magnitude response of all three on one graph. Count the taps in each. Then measure, from the plots, the transition width of each and the pass-band ripple. Write down which design you would choose for an instrument that must report amplitude to one per cent, and why. Finally, pass a square wave of twenty hertz through your chosen filter and observe the Gibbs ringing at the edges, then explain why the ringing is smaller for the smoother windows.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why can a finite impulse response filter never be unstable, and what is the price you pay for that guarantee? Answer: it has no feedback, so its impulse response is finite and its sum of absolute values is finite; the price is that achieving a sharp transition requires many coefficients, which costs computation and introduces a delay of half the filter length.
+
+====================================================================
+MODULE SIX: DESIGNING INFINITE IMPULSE RESPONSE FILTERS
+====================================================================
+
+Infinite impulse response filters achieve sharp selectivity with few coefficients, because they use feedback. The price is the risk of instability, non-linear phase, and sensitivity to coefficient rounding. In measurement work they are used where computation is scarce or where the phase requirement is mild, and they are used heavily in communications and audio.
+
+Almost all infinite impulse response design begins with an analogue prototype, because analogue filter theory was worked out in great detail long before digital computers existed. The classical prototypes are worth knowing by name and character, because the choice shapes the result.
+
+The Butterworth prototype is maximally flat in the pass band: it has no ripple, and its response falls smoothly. It is the default for measurement because it distorts the pass band least. Its weakness is a gradual transition, so you need a higher order than some alternatives.
+
+The Chebyshev type one prototype has ripple in the pass band and a steeper transition than Butterworth of the same order. Type two has a flat pass band and ripple in the stop band. Both give sharper skirts at the cost of ripple somewhere.
+
+The elliptic, or Cauer, prototype has ripple in both bands and the steepest transition of all for a given order. It is efficient but it rings more, because its poles lie closer to the imaginary axis.
+
+The Bessel prototype has maximally flat group delay, which means it preserves pulse shapes better than the others, at the cost of a gentler transition. For measurement of transients, Bessel is often the best choice, and it is under-used.
+
+Having chosen a prototype, you convert it from the analogue domain to the digital domain. The classical method is the bilinear transform, which maps the analogue frequency axis onto the unit circle by a tangent relationship. It has one crucial property: it maps the entire left half of the analogue plane into the interior of the unit circle, so a stable analogue filter always yields a stable digital filter. That is a very valuable guarantee. Its cost is frequency warping: the analogue axis is compressed and distorted near the Nyquist frequency, so the digital cut-off is not exactly the analogue one. The remedy is pre-warping: you choose the analogue cut-off so that, after the warp, the digital cut-off lands where you want it. This is a standard step, and forgetting it is the most common error in student designs.
+
+An alternative method is impulse invariance, which samples the analogue impulse response. It preserves the shape of the impulse response but aliases the frequency response, so it is only suitable for low-pass designs with content well below Nyquist. The matched z transform is a variant used for specific structures. In practice, bilinear with pre-warping is the method you will use.
+
+Once the transfer function is obtained, it must be implemented. You never implement a high-order polynomial directly. You factor it into second-order sections, called biquads, and cascade them. Each biquad has two poles and two zeros, is numerically well behaved, and can be checked, scaled and tested independently. A tenth-order filter becomes five biquads. This is standard practice in every serious implementation, and it is the reason a well-designed infinite impulse response filter works reliably in sixteen-bit arithmetic while a direct-form tenth-order implementation falls apart.
+
+Scaling matters too. Within a cascade, the gain of each section can be distributed so that no intermediate variable exceeds the available range. Choose the ordering so that the section with the smallest signal levels comes first, to preserve dynamic range, and place sections with high gain later. These details are what separate a filter that works from one that merely simulates.
+
+A word about phase. Infinite impulse response filters have non-linear phase, which means different frequencies are delayed differently. For a measurement of amplitude at steady state, this usually does not matter. For a measurement of the shape of a pulse, it matters a great deal, and the pulse will be distorted even if all its frequencies pass. If you need zero phase with an infinite impulse response filter, you can filter forwards and then backwards, which squares the magnitude response and cancels the phase. That doubles the effective order, so choose the order accordingly, and handle the ends carefully.
+
+REAL-LIFE PRACTICAL: THE ANTI-ALIAS FILTER IN A DIGITAL OSCILLOSCOPE
+
+A digital oscilloscope samples at one billion samples per second and must not alias. The anti-alias filter is a hardware low-pass with a very steep transition, often an eighth-order elliptic or a switched-capacitor design. But notice something: at those rates the filter is analogue, because the sampling is too fast for a digital filter to run before it. This is a general principle. Anti-alias filtering is always analogue, because it must act before sampling. Digital filters act after. When you see a design that claims to prevent aliasing with a digital filter, look for the analogue filter that must also be there, or look for the sampling rate that makes the analogue filter unnecessary.
+
+HANDS-ON ACTIVITY: BUTTERWORTH VERSUS CHEBYSHEV VERSUS BESSEL
+
+At a sampling rate of two thousand samples per second, design a low-pass filter with a cut-off of two hundred hertz and an order of four, using each of the three prototypes. Plot the magnitude responses together and note the transition sharpness. Then plot the group delay of each and note how the Bessel design is the flattest. Finally, pass a one-millisecond pulse through all three and overlay the outputs. You will see that the Butterworth and Chebyshev designs ring and distort the pulse, while the Bessel preserves it best. Write in your logbook which prototype you would choose for a measurement of pulse amplitude and which for a measurement of a steady tone, and justify both choices in one sentence each.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is the bilinear transform preferred over impulse invariance, and what correction does it require? Answer: because it maps the whole stable analogue region into the stable digital region, guaranteeing stability, and because it avoids aliasing by compressing the frequency axis rather than folding it; it requires pre-warping of the cut-off frequency to compensate for the tangent distortion.
+
+====================================================================
+MODULE SEVEN: MULTIRATE PROCESSING
+====================================================================
+
+Here is a problem that appears in almost every modern instrument. Your signal contains useful information from zero to twenty hertz, but you must sample at fifty thousand samples per second because your converter's anti-alias filter requires it, or because you share a converter between channels. Now you have fifty thousand samples per second of data that only needs forty. You are storing a thousand times more numbers than you need, and every later stage runs a thousand times too often.
+
+Multirate processing is the set of techniques for changing the sampling rate inside the instrument, and it is one of the highest-leverage skills in digital design.
+
+Decimation is the process of reducing the sampling rate by an integer factor M. The naive approach, keeping every Mth sample, is wrong, because the discarded samples contained high-frequency information that now folds into the band you keep. Decimation therefore consists of two steps: first low-pass filter with a cut-off below the new Nyquist frequency, then discard samples. The filter is the essential part; the discarding is trivial. This is the same anti-alias principle as in EMI 901, applied inside the digital domain.
+
+Interpolation is the reverse: increasing the sampling rate by an integer factor L. Insert L minus one zeros between each sample, then low-pass filter to remove the images that zero insertion creates. The filter is called an anti-imaging filter. Without it, the output contains spurious high-frequency images that sound metallic and measure as false content.
+
+Rational rate conversion combines both: interpolate by L, then decimate by M, with a single combined filter running at the intermediate rate. Efficient implementations use polyphase decomposition, which exploits the fact that you only need the filter outputs at the times you keep. Instead of computing all filter outputs and throwing most away, polyphase structures compute only the needed ones, reducing the arithmetic by the decimation factor. A well-designed multirate chain can be hundreds of times cheaper than a naive one, and this is why it is used in every digital audio converter, every software-defined radio, and every modern vibration analyser.
+
+The classic instrumentation application is the sigma-delta converter. It samples at a very high rate, often millions of samples per second, with only one bit of resolution, and relies on noise shaping: the quantisation noise is pushed to high frequencies where it can be removed. A digital decimation filter then removes the out-of-band noise and reduces the rate to something usable, gaining resolution in the process. This is why a modern twenty-four-bit converter for strain gauges can be cheap, accurate and immune to aliasing without an expensive analogue filter. The intelligence has moved into the digital decimation chain, where it costs nothing but arithmetic.
+
+Two practical warnings. First, cascaded rate changes must be planned so that no intermediate stage aliases. If you decimate by four and then by four again, each stage needs its own filter, though the first can be a simple half-band filter because the second will remove what it lets through. Second, integer factors only take you so far; arbitrary resampling, such as converting forty-four point one kilohertz to forty-eight kilohertz, requires a rational factor or a fractional-delay interpolator, and those introduce their own small errors. In measurement work, arbitrary resampling is used for time-base correction and for aligning channels sampled by different clocks, and the interpolation error becomes part of your uncertainty budget.
+
+REAL-LIFE PRACTICAL: THE VIBRATION ANALYSER THAT CUT ITS DATA BY A THOUSAND
+
+A condition-monitoring instrument samples eight accelerometer channels at fifty-one thousand two hundred samples per second, twenty-four bits, continuously. That is about one hundred megabytes per second, which cannot be stored or transmitted. The design uses a digital decimation chain: first a half-band filter decimating by two, then a cascade decimating by another sixteen, giving an output rate of one thousand six hundred samples per second, which is ample for the bearing frequencies of interest. The decimation filters also act as anti-alias filters for the reduced rate, and they average out noise, gaining effective resolution. The instrument now stores about three megabytes per second, computes spectra on the reduced data, and sends only features over the network. Every stage is justified in the design document by its pass band, stop band and attenuation. This is what modern instrument design looks like: analogue first, then a carefully planned cascade of digital rate changes, then analysis on the smallest sufficient data set.
+
+HANDS-ON ACTIVITY: DECIMATE WITH AND WITHOUT FILTERING
+
+Create a signal sampled at eight thousand samples per second containing a two-hundred-hertz component and a three-thousand-hertz component of similar amplitude. Decimate by four without filtering, and compute the spectrum of the result. You will see the three-thousand-hertz component appear at a false frequency, because eight thousand divided by four gives a new rate of two thousand, whose Nyquist is one thousand, so three thousand folds to one thousand. Now repeat with a proper low-pass filter at eight hundred hertz before discarding samples, and confirm that the false component disappears. Record both spectra in your logbook with the alias frequency calculated by hand, and verify that your calculation matches the measurement.
+
+SELF-CHECK FOR MODULE SEVEN
+
+You must convert a signal from forty-eight thousand to eight thousand samples per second. Describe the correct operations and the filter specification. Answer: decimate by six; before discarding samples, low-pass filter with a cut-off below four thousand hertz, with a transition band ending before any frequency that would alias into the pass band, and with sufficient stop-band attenuation for your required dynamic range; implement efficiently as a polyphase structure.
+====================================================================
+MODULE EIGHT: FIXED-POINT ARITHMETIC AND WORD LENGTH
+====================================================================
+
+Nearly every algorithm you develop will be written in floating point on a computer and then implemented in fixed point on an embedded processor. The difference between the two is the single largest source of unexpected behaviour in real instruments, so we will treat it carefully.
+
+Floating point represents a number as a mantissa and an exponent. It has enormous dynamic range, roughly from ten to the minus thirty-eight to ten to the thirty-eight in single precision, and its precision is relative: it keeps about seven significant digits wherever the number is on that range. This is why floating point is so forgiving. You can multiply a very small number by a very large one and lose almost nothing.
+
+Fixed point represents a number as an integer with an implied binary point at a fixed position. The Q notation describes this: Q fifteen means fifteen fractional bits, leaving one sign bit, giving a range from minus one to almost one with a resolution of about thirty-one millionths. Q one point fifteen means one integer bit and fifteen fractional bits, giving a range from minus two to almost two. With sixteen-bit words and Q fifteen, the range is fixed and narrow, and the resolution is fixed and coarse.
+
+Two consequences follow immediately. First, if a sum exceeds the range, it overflows. In two's complement arithmetic, overflow wraps around: the largest positive number plus one becomes the largest negative number. In an audio filter, that produces a click; in a control loop, it produces a violent reversal of the actuator. The remedy is either to scale all signals so overflow cannot occur, which costs resolution, or to use saturating arithmetic, which clamps at the maximum and minimum. Saturation is gentler than wrapping and is preferred in most signal processing, because a short clipped peak is less damaging than a full-scale sign reversal. Many processors offer both and you must choose deliberately.
+
+Second, every multiplication of two Q fifteen numbers produces a Q thirty result, which must be shifted back to Q fifteen, and the discarded bits must be rounded rather than truncated. Truncation always rounds towards negative infinity, which introduces a small direct-current bias that accumulates through a recursive filter. Rounding to nearest, or rounding with random dither, avoids this. The bias from truncation is one of those errors that is invisible in a short test and obvious after an hour of operation, which is exactly the class of bug that reaches production.
+
+The art of fixed-point design is scaling. You must know the maximum possible magnitude of every variable in the algorithm and choose its format so that the maximum fits with a little headroom, while the smallest meaningful value is still resolvable. In a filter, the intermediate state variables often exceed the input and output in magnitude, sometimes by a large factor, particularly in high-order sections with resonant poles. The standard technique is to compute the gain of each section and the bound on each state, then insert scaling factors between sections. This is called scaling in the L-norm sense: for filters whose inputs are bounded, use the sum of absolute coefficient magnitudes; for filters whose inputs are random, use a root-mean-square bound. Getting this right is a routine part of professional filter implementation, and it is why textbooks devote chapters to it.
+
+Coefficient quantisation is a separate issue from signal quantisation. The coefficients themselves are stored in finite precision, and rounding them moves the poles. We saw in Module Three how a pole at zero point nine nine nine nine can become one point zero zero zero one. For narrow-band filters, such as notches or resonators, the coefficients are close to the stability boundary and are very sensitive. Remedies include using wider coefficient words, which costs memory but not much arithmetic; cascading biquads, which confines the sensitivity; and choosing structures with low coefficient sensitivity, such as the coupled form for narrow-band resonators. When a design fails only at low frequencies or only with a narrow bandwidth, suspect coefficient quantisation before anything else.
+
+Let me give you a working procedure for fixed-point implementation, because it is the most valuable practical routine in this module.
+
+Step one: implement in floating point and verify against theory or against a known-good reference. Never start in fixed point.
+
+Step two: instrument the floating-point version to record the maximum absolute value of every variable over a large and representative data set, including deliberately difficult inputs such as a full-scale step and an impulse.
+
+Step three: choose formats so each variable has headroom of about a factor of two, and record the expected resolution and therefore the expected noise floor.
+
+Step four: implement with saturating arithmetic where available, and with rounding rather than truncation.
+
+Step five: compare the fixed-point output with the floating-point output on the same data. Compute the error signal and look at it. A well-scaled implementation shows an error that looks like smooth low-level noise. A badly scaled one shows occasional spikes, which are overflows, or a rising drift, which is truncation bias.
+
+Step six: run for a long time, at least hours, with the extremes of temperature and supply voltage you expect. Fixed-point bugs often appear only after the accumulator has drifted.
+
+REAL-LIFE PRACTICAL: THE ACCELEROMETER THAT REPORTED A CRASH
+
+An automotive data logger integrated acceleration with a first-order recursive filter to obtain velocity, using sixteen-bit fixed point with truncation. On the bench, everything was correct. In the field, after about forty minutes of gentle driving, the velocity estimate began to drift steadily downward, reaching a large negative value. No crash had occurred. The cause was truncation bias in the recursive accumulator: every multiplication rounded towards negative infinity, and because the output fed back, the bias accumulated without limit. The cure was a rounding shift rather than a truncating shift, plus a slow high-pass to remove residual drift. The lesson is worth writing down twice: bias in a feedback loop grows without limit, so rounding rules matter in feedback paths far more than in feedforward ones.
+
+HANDS-ON ACTIVITY: BREAK A FILTER ON PURPOSE
+
+Take the first-order low-pass filter from Module Three with a pole at zero point nine five, and implement it in fixed point with Q fifteen arithmetic, first with truncation and then with rounding. Feed it a noisy constant input for one million samples. Plot the output over the whole run. With truncation you will observe a small but persistent offset, and if you make the input slightly negative you will see the drift. With rounding the offset reduces dramatically. Then deliberately scale the input up so that the internal state overflows, and record what happens: with wrapping you get a large sign reversal, with saturation you get clipping. Write one sentence in your logbook for each outcome, describing the physical consequence in an instrument.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a cascade of biquads more robust than a direct-form tenth-order filter in fixed point? Answer: because each biquad contains only two poles, the sensitivity of pole positions to coefficient rounding is far lower, the internal signal ranges can be scaled section by section, and a fault in one section is confined rather than spreading through a single high-order polynomial.
+
+====================================================================
+MODULE NINE: REAL-TIME IMPLEMENTATION
+====================================================================
+
+An algorithm becomes an instrument when it runs in real time. Real time does not mean fast; it means predictable. A system is real time if it produces each output within a defined deadline, every time, including on the worst day.
+
+Three quantities define the timing behaviour. Throughput is how much work you can complete per second. Latency is how long it takes from an input sample to the corresponding output. Jitter is the variation in that time from event to event. All three must be specified, because a design that meets the average but violates the deadline occasionally is not real time, it is merely usually on time.
+
+The fundamental structure of any real-time processing system is the buffer. Samples arrive at the converter's rate and are placed in memory, and the processor works on blocks. Three patterns dominate.
+
+The first is interrupt-driven sample processing: every time the converter has a new sample, it raises an interrupt and the processor runs the filter for that one sample. This gives the lowest latency, but the interrupt overhead per sample is high, and if the algorithm is long the processor spends all its time in interrupt entry and exit.
+
+The second is block processing: the converter fills a buffer of, say, two hundred and fifty-six samples using direct memory access, and interrupts only when the block is complete. The processor then filters the whole block at once, which is far more efficient and allows the use of block algorithms such as the FFT. The cost is latency: you wait for the block to fill, which is the block length divided by the sample rate. Two hundred and fifty-six samples at eight thousand per second is thirty-two milliseconds of latency, which is fine for a spectrum analyser and fatal for a control loop.
+
+The third is double buffering, also called ping-pong: two buffers alternate, one being filled while the other is processed. This guarantees that no sample is lost while processing occurs, provided the processing finishes before the other buffer fills. The condition to be checked is simple and must be written in the design document: processing time for one block must be less than the block duration, with margin. If you do not have at least a factor of two of margin, your system will fail on the day the processor is busy with something else, such as writing to flash memory or servicing a communication port.
+
+Circular buffers are the standard tool for filters, and they explain a great deal of digital signal processor architecture. The history of past samples is stored in a buffer whose write pointer wraps around, so that the newest sample overwrites the oldest. Filter code then addresses the buffer by an offset from the write pointer, and the hardware does the wrapping automatically, which costs no cycles. This is why digital signal processors have special modulo addressing modes; it is one of the few places where the hardware architecture is a direct expression of the algorithm.
+
+A word about the memory hierarchy, because it now dominates performance on general-purpose processors. Data in a cache is fast; data in main memory is slow. An algorithm that accesses memory in a scattered pattern will run many times slower than one that accesses it sequentially, even though the arithmetic is identical. This is why block processing of contiguous arrays is fast and pointer-chasing linked lists are slow. When you optimise, measure before you optimise, and know that the compiler's arrangement of loops and data can matter more than the choice of algorithm.
+
+Then there is the question of operating systems. A general-purpose operating system with a scheduler is convenient but not deterministic, because the scheduler may decide to run something else. Real-time operating systems guarantee that high-priority tasks run within a bounded time. If your measurement must be deterministic, either use a real-time operating system, or run your critical loop on bare metal, or move the critical part to hardware. Be explicit about which you have done, because a claim of "real time" that rests on a desktop operating system is a claim about averages.
+
+Finally, testing. Real-time systems must be tested for timing, not only for correctness. Record the worst-case execution time over hours of operation, with all other functions active, at the extremes of temperature. Log the arrival times of blocks and look for the occasional late block. If a block is ever late, your design is not yet finished, even if the answer is right ninety-nine point nine per cent of the time.
+
+REAL-LIFE PRACTICAL: THE RECORDER THAT LOST ONE SAMPLE IN A MILLION
+
+A team built a data recorder that wrote to a memory card. Every few seconds, one sample was missing from the stream. The processing was correct, the buffer size was correct, and the code had been reviewed twice. The cause was the memory card's internal garbage collection, which occasionally took several milliseconds longer to write than the specification suggested, during which the card's write buffer was full and the processor was blocked. The double-buffer margin was only twenty per cent, so the occasional long write caused an overflow. The team's fix was to increase the buffer depth and to write in larger blocks, reducing the number of write operations. The deeper lesson is that in real-time design, the worst case, not the typical case, sets your buffer size, and specifications are written for typical conditions.
+
+HANDS-ON ACTIVITY: MEASURE YOUR OWN LATENCY AND JITTER
+
+On any microcontroller board with an analogue input and a digital output, write a program that samples at a fixed rate, applies a filter, and toggles a pin when each output is ready. Use an oscilloscope to measure the time from a step applied at the input to the corresponding change at the output. That is your latency. Then measure the variation of the period of the output toggle over ten thousand cycles; the peak-to-peak variation is your jitter. Now increase the filter length until the processing time approaches the sample period, and find the point at which jitter grows sharply. Write down the throughput limit you found and the margin you would require in a real design.
+
+SELF-CHECK FOR MODULE NINE
+
+You must run a two-hundred-tap filter on eight channels at twenty-five thousand samples per second, and your processor can perform one multiply-accumulate per cycle at one hundred megahertz. Is it feasible, and what margin should you require? Answer: the load is two hundred times twenty-five thousand times eight, which is forty million multiply-accumulates per second, against a capacity of one hundred million, so the arithmetic occupies forty per cent of the processor; a factor of two margin is just about satisfied, but you must also account for data movement, overheads and other tasks, so you would seek a faster processor or reduce the filter length.
+
+====================================================================
+MODULE TEN: CASE STUDY — DESIGNING A COMPLETE DSP INSTRUMENT
+====================================================================
+
+We now assemble everything into one worked case, in the way you will actually work. The instrument is a portable acoustic leak detector for buried water pipes, a real product class with real constraints.
+
+The requirement, written first and in one sentence: detect and locate leaks in buried metal pipes up to two hundred metres apart, with a location accuracy of one metre, operating for eight hours on a battery, in ambient noise from traffic, pumps and people.
+
+Step one, the physics. Leak noise is broadband, typically from one hundred hertz to about two kilohertz, and it propagates along the pipe at a known speed, roughly one thousand to one thousand five hundred metres per second depending on material and diameter. The location comes from the arrival time difference at two sensors, which is a cross-correlation peak. A location accuracy of one metre with a propagation speed of one thousand two hundred metres per second requires a time resolution of about zero point eight milliseconds, which requires a sampling rate of at least a few kilohertz with interpolation, so we choose twenty-five thousand samples per second to give margin and to allow fine spectral analysis.
+
+Step two, the analogue front end. Piezoelectric accelerometers with a charge amplifier, or preferably integral electronics accelerometers with voltage output, since they are simpler and more robust for a field instrument. A band-pass from fifty hertz to five kilohertz, both to remove the strong low-frequency traffic rumble and to limit the bandwidth before sampling. A programmable gain amplifier with several ranges, because pipe materials and leak sizes vary enormously. An anti-alias filter at ten kilohertz, at least sixth order, before the converter.
+
+Step three, conversion. Twenty-four-bit sigma-delta converters at twenty-five thousand samples per second, one per channel, synchronised to a common clock, because the time difference measurement fails if the two channels are not sampled simultaneously. This last point is critical and often forgotten: two converters driven by separate clocks will drift relative to each other, and the cross-correlation peak will move with the drift, producing location errors that look like a mysterious dependence on measurement time. Use one clock, or synchronise the converters.
+
+Step four, the digital chain. First a high-pass at fifty hertz to remove residual rumble, implemented as a linear-phase finite impulse response filter of modest length. Then a decimation by five to five thousand samples per second, using a half-band plus a further stage, which reduces the data rate and the arithmetic load while providing additional anti-alias attenuation. Then cross-correlation of the two channels, computed by FFT, with a Hann window and zero padding to twice the block length to avoid circular wrap-around, and with interpolation of the cross-correlation peak to obtain sub-sample delay accuracy. Then a coherence estimate, which tells the operator whether the correlation is trustworthy: if the two signals are not coherent in the band of interest, the leak is not between the sensors or the sensors are badly coupled, and the instrument should say so rather than produce a confident wrong answer. Then the location calculation, using the measured delay, the sensor spacing and the propagation speed entered by the operator.
+
+Step five, the human factors. The instrument must display a correlation curve, a coherence value and a distance, and it must indicate uncertainty. A single number without an uncertainty is a liability in the field. The display must be readable in sunlight and the interface must work with wet gloves, because that is the reality of water utility work. None of this is signal processing, and all of it determines whether the instrument is used.
+
+Step six, power and memory. The load calculation: two channels, one hundred taps of filter at five thousand samples per second after decimation, plus an FFT of eight thousand points once per second. That is about two million multiply-accumulates per second for filtering, trivial, plus the FFT, also trivial. The battery life is therefore dominated by the converters and the display, not the processor. This is a common finding, and it changes the design priorities: choose a low-power converter and a low-power display, and stop worrying about the algorithm's arithmetic.
+
+Step seven, verification. The instrument is tested with a known acoustic source at a known position on a test pipe, at several distances, with the source at several amplitudes, with and without simulated traffic noise, and with the two sensors deliberately mismatched. The delay measurement is verified against the known propagation time. The uncertainty is estimated from repeated measurements. Every test is recorded in the logbook with raw data retained. Only then is the instrument used on a real network, and the first real measurements are compared against excavation results.
+
+Notice what this case study demonstrates. The hardest parts were not the mathematics of correlation, which you learnt in an afternoon. The hardest parts were synchronising the converters, choosing the anti-alias filter, designing for battery life dominated by something other than the processor, providing an uncertainty to the user, and proving that the instrument works. That is the true shape of digital signal processing engineering, and it is what I want you to take into your dissertation.
+
+REAL-LIFE PRACTICAL: THE COHERENCE CHECK THAT SAVED A CONTRACT
+
+On one deployment, the instrument reported a leak at a location that, when excavated, was dry ground. The operator had trusted the correlation peak. The engineering team then enabled the coherence display, which showed that coherence was low across the whole band, because one sensor had been mounted on a plastic section of pipe with poor acoustic coupling. The correlation peak was a coincidence of noise. The team's response was to make the coherence check mandatory: the instrument refuses to report a location when coherence is below a threshold. A single extra computed quantity, displayed honestly, turned a liability into a dependable tool. This is what I mean when I say processing must be transparent.
+
+HANDS-ON ACTIVITY: WRITE THE DESIGN DOCUMENT FOR YOUR OWN INSTRUMENT
+
+Choose a measurement you actually need for your research. Write the requirement in one sentence with units and tolerance. Then write the seven steps of the design method for it, with numbers at every step: sampling rate and why, anti-alias filter order and cut-off, converter resolution, processing operations with their arithmetic load, latency budget, verification plan with named tests, and the uncertainty budget. Keep it to four pages. Bring it to the next session and be prepared to defend every number. This document will become a chapter of your dissertation.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must the two converters in a two-channel time-difference instrument share a clock? Answer: because the measurement is of a delay between the channels; independent clocks drift, and the drift changes the apparent delay continuously, corrupting the location estimate in a way that cannot be separated from a genuine change in the acoustic path.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+Let us review the arc of the course. We began with the anatomy of a digital signal processing instrument and the arithmetic load calculation that should precede every hardware decision. We formalised discrete-time signals and the difference equation, and saw how feedback creates infinite responses and the risk of instability. We used the z transform to turn difference equations into algebra, learnt that stability means poles inside the unit circle, and saw how coefficient rounding can move a pole across that boundary. We studied the discrete Fourier transform and the fast Fourier transform, with the four properties that cause practical trouble: circular convolution, leakage, the true meaning of zero padding, and the choice between magnitude and power averaging. We designed finite impulse response filters by the window method and by optimal methods, learnt the four linear-phase types and the delay they cost, and designed infinite impulse response filters from analogue prototypes by the bilinear transform, implemented as a cascade of biquads. We learnt multirate processing, decimation and interpolation with their filters, polyphase efficiency, and the sigma-delta principle that has quietly transformed precision measurement. We faced fixed-point arithmetic, where scaling, rounding and saturation decide whether a design survives. We learnt real-time structure: interrupts, blocks, double buffering, circular buffers, worst-case timing and jitter. And we walked through a complete instrument, from requirement to verification.
+
+For the examination, expect three kinds of questions. Conceptual ones: why does a finite impulse response filter never go unstable; why does zero padding not improve resolution; why does the bilinear transform require pre-warping. Numerical ones: compute the number of taps for a given attenuation and transition width; compute the frequency of each DFT bin; compute the alias frequency after decimation by four; compute the execution load and decide whether a processor is adequate. Design ones: given a specification, propose a chain, defend each stage, and state the verification plan.
+
+Here is my advice for the design questions, and it is the same advice I gave in EMI 901. Be structured, be numerical, and be honest about uncertainty. An examiner who sees a candidate write the requirement first, then the band of interest, then the sampling rate that follows from it, then the filter that follows from that, marks with pleasure regardless of whether the final design is the one they had in mind.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Anti-alias filter: an analogue low-pass filter placed before a sampler to prevent aliasing.
+
+Anti-imaging filter: a digital low-pass filter placed after interpolation to remove spectral images.
+
+Biquad: a second-order filter section, used as the building block of higher-order cascades.
+
+Bilinear transform: a mapping from the analogue to the digital frequency domain that preserves stability but warps frequency, requiring pre-warping.
+
+Butterworth: an analogue prototype with a maximally flat pass band and no ripple.
+
+Chebyshev: an analogue prototype with ripple in one band and a steeper transition than Butterworth.
+
+Circular buffer: a memory buffer whose pointer wraps around, holding the most recent samples for filter history.
+
+Coherence: a normalised measure of how well two signals are linearly related at each frequency.
+
+Decimation: reducing the sampling rate by an integer factor after appropriate low-pass filtering.
+
+Difference equation: a relationship expressing the present output as a weighted sum of past inputs and outputs.
+
+Discrete Fourier transform: an algorithm converting a finite block of samples into frequency coefficients.
+
+Double buffering: alternating between two buffers so that one is filled while the other is processed.
+
+Equiripple: a design in which the approximation error oscillates with equal magnitude, minimising the maximum error.
+
+Fast Fourier transform: an efficient algorithm for computing the discrete Fourier transform.
+
+Fixed point: number representation with a fixed binary point, giving limited range and uniform resolution.
+
+Floating point: number representation with an exponent, giving wide range and relative precision.
+
+Group delay: the delay experienced by a narrow band of frequencies, equal to the negative derivative of phase with respect to frequency.
+
+Impulse invariance: a digital design method that samples the analogue impulse response and therefore aliases.
+
+Interpolation: increasing the sampling rate by an integer factor, with anti-imaging filtering.
+
+Jitter: variation in the timing of sampling or output events, which appears as noise.
+
+Latency: the time between an input event and the corresponding output.
+
+Leakage: spreading of spectral energy into neighbouring bins caused by analysing a non-integer number of cycles.
+
+Linear phase: a phase response proportional to frequency, giving equal delay at all frequencies and preserving pulse shape.
+
+Multirate: processing in which the sampling rate changes within the system.
+
+Nyquist frequency: half the sampling rate, the highest frequency representable without aliasing.
+
+Overflow: the condition in which a computed value exceeds the representable range.
+
+Polyphase: a decomposition that computes only the needed filter outputs when changing sample rate, greatly reducing arithmetic.
+
+Quantisation: rounding a value to the nearest representable level.
+
+Saturation: clamping an arithmetic result at the maximum or minimum instead of wrapping.
+
+Sigma-delta converter: an oversampling converter using noise shaping and digital decimation to achieve high resolution.
+
+Throughput: the amount of processing completed per unit time.
+
+Twiddle factor: the complex exponential used in the butterfly operations of the fast Fourier transform.
+
+Window method: designing a filter by truncating an ideal impulse response and applying a taper to control ripple.
+
+z transform: the transform that converts difference equations into algebraic relationships in the complex variable z.
+
+Zero padding: appending zeros to a record before transformation, which interpolates the spectrum without improving true resolution.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish between throughput, latency and jitter, and say which matters most for a control loop.
+
+Model answer. Throughput is the quantity of processing per second; latency is the delay from input to output; jitter is the variation in the timing of that delay. A control loop is most sensitive to latency and jitter, because the loop's stability depends on the phase margin, which is eroded by delay, and unpredictable delay can destabilise a loop that would be stable with constant delay.
+
+Question two. A filter has a pole at radius zero point nine nine eight and is implemented with sixteen-bit coefficients. Explain the risk and one remedy.
+
+Model answer. The coefficient resolution may not represent the intended pole position, and the nearest representable pole may lie outside the unit circle, making the filter unstable. The remedy is to cascade second-order sections, use a wider coefficient word, or use a structure with lower coefficient sensitivity such as the coupled form.
+
+Question three. Why does a finite impulse response filter with an even number of symmetric coefficients fail as a high-pass filter?
+
+Model answer. An even-length symmetric filter is type two, and its frequency response is necessarily zero at the Nyquist frequency, so it cannot pass content near half the sampling rate. A high-pass design therefore requires an odd-length symmetric filter, or an antisymmetric type four.
+
+Question four. Compute the frequency of bin seven for a one thousand and twenty-four-point transform at a sampling rate of eight thousand samples per second.
+
+Model answer. The bin spacing is eight thousand divided by one thousand and twenty-four, which is seven point eight one hertz, so bin seven is at fifty-four point seven hertz.
+
+Question five. Explain why decimation requires a filter, using numbers.
+
+Model answer. Decimating by four from eight thousand to two thousand samples per second lowers the Nyquist frequency from four thousand to one thousand hertz. Without prior filtering, a component at three thousand hertz would fold to one thousand hertz and appear as false content in the retained band. The filter must attenuate content above one thousand hertz before the samples are discarded.
+
+Question six. What is the arithmetic load of a cascade of five biquads at twenty thousand samples per second, per channel, and how does it compare with a direct-form tenth-order implementation?
+
+Model answer. Each biquad requires about five multiply-accumulates per sample, so five biquads require about twenty-five per sample, giving five hundred thousand multiply-accumulates per second per channel. A direct-form tenth-order implementation requires about twenty per sample in principle, slightly less, but with far worse numerical behaviour, so the cascade is preferred despite a small extra cost.
+
+Question seven. Explain the difference between truncation and rounding in a recursive filter, and why it matters.
+
+Model answer. Truncation always discards bits in the same direction, producing a small bias. In a feedback loop the bias is re-circulated and accumulates, producing a growing drift in the output. Rounding to nearest produces errors that average to zero, so no systematic drift occurs. This is why rounding is mandatory in feedback paths.
+
+Question eight. A student zero-pads a two-hundred-and-fifty-six-point record to one thousand and twenty-four points and claims the resolution has improved four times. Is the claim correct?
+
+Model answer. No. Zero padding interpolates the spectrum, producing four times as many points on the same underlying curve. True resolution depends on the record duration, which is unchanged. The peaks look smoother and the apparent resolution of a peak maximum improves slightly, but two close tones are not separated any better.
+
+Question nine. Describe a verification plan for a new digital filter in a production instrument.
+
+Model answer. Compare against a floating-point reference implementation on the same data; inject known sine waves at several frequencies, including near the cut-off, and measure gain and phase against the theoretical response; inject full-scale steps and impulses to check for overflow and saturation; inject out-of-band tones to confirm anti-alias attenuation; run for many hours at temperature extremes to detect accumulation and drift; and measure worst-case execution time and jitter on the target hardware.
+
+Question ten. Why is coherence useful in a two-channel delay measurement?
+
+Model answer. Coherence indicates how much of the signal in one channel is linearly predictable from the other, frequency by frequency. A genuine leak produces high coherence in its band; unrelated noise produces low coherence. Displaying coherence prevents the instrument from reporting a location based on a coincidental correlation peak.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Title of experiment.
+Requirement, with units and tolerance.
+Hardware: processor, converters, clock source, sample rate, resolution.
+Algorithm: structure, coefficients, word length, scaling, rounding mode.
+Reference implementation used for comparison, and its output for the same input.
+Measured gain and phase at each test frequency.
+Overflow and saturation test result.
+Worst-case execution time and jitter over one hour.
+Raw data file names.
+Discrepancies between design and implementation, with cause and fix.
+One paragraph: what would break first in the field, and how would you detect it?
+Signature and witness.
+
+End of EMI 902.
