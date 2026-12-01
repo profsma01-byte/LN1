@@ -32,7 +32,7 @@ electives are written leaner).
 
 ## Delivery status
 
-**Year 1 complete:** EMI 901–908, all eight courses delivered (127,978 words).
+**Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
 Year 2 next.
 
 | Code | Course title | Year | Words | Status |
