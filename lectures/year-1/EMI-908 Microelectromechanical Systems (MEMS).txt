@@ -1,0 +1,586 @@
+EMI 908 — MICROELECTROMECHANICAL SYSTEMS (MEMS)
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Microelectromechanical Systems, universally called MEMS. This course closes our first year, and it does so by shrinking the subject. Everything we have studied so far has been built from components you could hold in your hand and, if necessary, repair with a soldering iron. MEMS are devices whose moving parts are measured in micrometres, whose masses are measured in nanograms, and whose fabrication is a branch of semiconductor manufacturing. You cannot repair them. You can barely see them. And yet there are several in the phone in your pocket, in your car, in the instrument on your bench.
+
+Let me begin with an example that will fix the scale in your mind. A MEMS accelerometer of the kind in a mobile phone contains a proof mass of perhaps a microgram, suspended on springs a few micrometres wide, that moves by nanometres when you tilt the phone. Its resonant frequency is a few kilohertz. Its noise floor is a few tens of micro-g per root hertz, which means it can detect accelerations a million times smaller than gravity. It is fabricated a thousand at a time on a silicon wafer, tested on the wafer, diced, packaged in plastic, and sold for about a dollar. There is no conventional machining that could produce such a thing, and no conventional instrument that could match its cost per unit.
+
+The reason this course belongs in a measurement programme, rather than only in a microfabrication programme, is that MEMS have become the default transducer for a great many measurements, and their error characteristics are peculiar. A MEMS accelerometer has bias instability, temperature hysteresis, cross-axis sensitivity, and a noise floor that is often worse than a laboratory piezoelectric device but enormously better in cost and size. A MEMS pressure sensor has excellent sensitivity and a thermal drift that must be compensated. A MEMS gyroscope has bias drift that limits how long it can integrate. Understanding these error mechanisms, and how to compensate and calibrate them, is a measurement problem, and it is the one you will actually face.
+
+There is a second reason. A PhD in instrumentation may require you to design or specify a microdevice, or to use one in a novel way, or to characterise one better than its manufacturer does. You will need to know what is inside, why it behaves as it does, and what its limits are. That is what this course provides.
+
+And a third reason, which is intellectual. MEMS is where mechanics, electronics, materials science, thermodynamics and fabrication meet at a scale where the familiar intuitions fail. Surfaces stick. Air is viscous. Beams are stiff. Heat diffuses in milliseconds. Noise is not merely electrical but mechanical, arising from the thermal motion of atoms. Understanding why a device works at that scale is one of the most satisfying things in engineering, and it will change how you think about every instrument, large or small.
+
+How to use these lectures. Ten modules. The first introduces MEMS and the scaling laws that explain both their advantages and their difficulties. The second covers fabrication, not because you will build a clean room, but because the fabrication process explains the device's geometry, its limitations and its cost. The third treats mechanics at the micro scale: springs, damping and thermal noise. The fourth treats electrostatic actuation and capacitive sensing, which underlie most MEMS. The fifth covers the other transduction mechanisms, piezoresistive, piezoelectric and thermal. The sixth treats inertial sensors in depth, because they are the most important MEMS measurement devices. The seventh covers pressure, flow and acoustic devices. The eighth covers optical and radio-frequency MEMS. The ninth treats interfaces, packaging, reliability and calibration. The tenth is a case study of using MEMS in an instrumentation system, with a laboratory exercise on the accelerometer in your own phone.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you an understanding of the physical principles and fabrication methods of MEMS; to develop your intuition for mechanics and transduction at the micro scale, including thermal noise and damping; to make you competent in the interpretation of MEMS specifications, particularly for inertial sensors; to teach you the interface, packaging and reliability issues that decide whether a MEMS device performs in a product; and to enable you to select, calibrate, compensate and integrate MEMS devices into measurement systems with a defensible uncertainty budget.
+
+By the end of the course you should be able to explain the scaling laws that make microscale devices fast, sensitive and fragile; describe the main fabrication steps and distinguish bulk from surface micromachining; calculate the stiffness, resonant frequency and damping of simple microstructures; explain electrostatic actuation, pull-in instability and comb-drive sensing; distinguish capacitive, piezoresistive, piezoelectric and thermal transduction and select among them; interpret the specifications of accelerometers and gyroscopes, including noise density, bias instability and angle random walk, and use an Allan deviation plot; explain the operation and limitations of MEMS pressure sensors, microphones and ultrasonic transducers; describe representative optical and radio-frequency MEMS devices; explain the readout, packaging and reliability challenges including stiction, shock and thermal hysteresis; and design a measurement using MEMS sensors with a full uncertainty budget, calibration plan and validation evidence.
+
+====================================================================
+MODULE ONE: WHAT MEMS ARE, AND WHY SMALL IS DIFFERENT
+====================================================================
+
+MEMS are devices that combine mechanical structures, sensors, actuators and electronics on a common substrate, fabricated with the techniques of integrated circuit manufacturing. The mechanical structures are typically made of polysilicon, single-crystal silicon, silicon nitride, or metals, with dimensions from a few micrometres to a few millimetres, and with features as small as a fraction of a micrometre.
+
+The first thing to understand is that scaling is not neutral. When you shrink a device by a factor of ten, its area falls by a hundred, its volume by a thousand, its mass by a thousand, and its stiffness, which depends on the cross-section, falls by a factor that depends on the geometry. The consequences are dramatic and they explain almost everything about MEMS.
+
+Consider weight. Weight scales with volume, but the elastic forces that support a structure scale with area. So as you shrink, the force available to support the structure falls more slowly than its weight, which suggests small structures should sag. But the stiffness of a beam in bending scales as the width times the cube of the thickness divided by the cube of the length, so shrinking all dimensions proportionally scales the stiffness as the length, and the gravitational sag actually decreases with size. This is why microstructures are relatively stiff and do not sag under their own weight, and why a micro-cantilever can be a force sensor rather than a drooping strip.
+
+Consider surface forces. Surface area scales as length squared, while volume scales as length cubed, so the surface-to-volume ratio rises as one over length. At the micro scale, surface forces dominate body forces. This is why stiction, the sticking of microstructures to one another or to the substrate by capillary and van der Waals forces, is the central fabrication and reliability problem of MEMS, and why a device that is perfectly fine in air can be destroyed by a drop of water.
+
+Consider thermal time constants. The rate of heat flow by conduction scales with area, and the heat capacity with volume, so the thermal time constant scales as length squared. A structure at the micro scale equilibrates thermally in milliseconds, which is why micro-bolometers can form images at video rates, and why micro-hotplates for gas sensing can reach four hundred degrees in milliseconds with a few milliwatts.
+
+Consider fluid damping. The viscous damping of a moving plate squeezed against a nearby surface, called squeeze-film damping, is inversely proportional to the cube of the gap, so at micrometre gaps the damping is enormous. This is why microstructures in air are heavily damped unless the pressure is reduced, and why many MEMS are packaged in vacuum to raise their quality factor.
+
+Consider resonance. The resonant frequency of a mechanical structure scales inversely with its length, if the material is the same, so shrinking raises the frequency: a millimetre-scale cantilever resonates at kilohertz, a micrometre-scale one at megahertz. This is why MEMS resonators can replace quartz crystals as frequency references, and why micro-resonators are used in filters and clocks.
+
+And consider the noise floor. The thermal motion of atoms produces a mechanical noise force, whose spectral density is proportional to the square root of temperature times damping. At the micro scale, this thermomechanical noise sets a fundamental limit on resolution. For a high-quality accelerometer, the limit is in the nano-g range; for an ordinary consumer device, the electronic noise dominates by orders of magnitude. But the existence of the limit is a beautiful reminder that a mechanical measurement has a noise floor from the same physics as an electrical one.
+
+These scaling consequences give MEMS both their great advantages and their great difficulties, and I want you to be able to reason from size to behaviour. If you can do that, the rest of the course becomes a set of examples.
+
+Now the applications, to show the breadth. Inertial sensors, accelerometers and gyroscopes, used in phones, cars, drones and stabilised platforms. Pressure sensors, in tyre monitoring, blood pressure, altimetry and process control. Microphones, in every phone and hearing aid. Ultrasonic transducers, for medical imaging and ranging. Micro-mirrors, in projectors and in optical switching. Resonators and oscillators, as frequency references. Radio-frequency switches and tunable capacitors. Microfluidic devices, for lab-on-a-chip analysis. Infrared bolometers, for thermal imaging. Micro-hotplates, for gas sensors. Micro-speakers. And many biological and chemical sensors.
+
+For our purposes, the four that matter most to an instrumentation engineer are the accelerometer, the pressure sensor, the microphone and the gyroscope, because these are the ones you will specify in a measurement system, and their error characteristics are the ones you must understand.
+
+REAL-LIFE PRACTICAL: THE PHONE IN YOUR POCKET
+
+Take your phone and count the MEMS devices in it. There are at least three: a three-axis accelerometer, a three-axis gyroscope, and a pressure sensor for altitude, plus a magnetometer which may be of a different technology, and a MEMS microphone or three. The accelerometer detects when you rotate the screen, counts your steps, and detects the fall that triggers a crash call. The gyroscope stabilises the camera and detects the orientation for games. The barometer tells your altitude to a metre or so, which helps the satellite navigation system decide which floor of a building you are on. The microphones are used for noise cancellation and for beamforming.
+
+Now consider the engineering that makes this possible. Each device is a few millimetres square and a fraction of a millimetre thick, consumes microwatts to milliwatts, and costs a fraction of a dollar in volume. Each has been calibrated at the factory, usually by a trimming procedure that writes correction coefficients into the device's memory. Each has an interface that a microcontroller can read without any analog design. And each has been tested for shock: a phone dropped onto concrete experiences accelerations of thousands of g, and the device survives because its proof mass is tiny and its travel is limited by mechanical stops.
+
+The lesson for an instrument designer is the one that recurs throughout this course: these devices give you capability you could not otherwise afford, at a level of accuracy that is adequate for many purposes and inadequate for others, and the skill is in knowing which.
+
+HANDS-ON ACTIVITY: FIND AND IDENTIFY THE SENSORS
+
+Use any smartphone sensor application, or write a few lines of code on an Android device, to read the accelerometer, gyroscope, magnetometer and barometer. Record the raw values at rest for one minute. Compute the mean and the standard deviation of each axis. Convert the accelerometer's mean to an inclination angle and compare with a spirit level. Compute the noise density by dividing the standard deviation by the square root of the sample bandwidth, and compare with the datasheet's specification, which you can find by searching for the part number reported by the application. Then place the phone on a table, tap the table, and observe the response. Write all of this in your logbook with the numbers; you are characterising a real MEMS device.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does stiction become a serious problem only at the micro scale? Answer: because surface forces such as capillary action and van der Waals attraction scale with area while restoring elastic forces scale with the structure's stiffness, which falls faster as dimensions shrink, so the ratio of surface attraction to restoring force grows as the device gets smaller, and a microstructure can be pulled into contact and held there irreversibly.
+
+====================================================================
+MODULE TWO: HOW MEMS ARE MADE
+====================================================================
+
+You will not build a MEMS device in this course, but you must understand fabrication, because the process determines the geometry that is possible, the materials that are available, the cost, and the failure modes. When a datasheet says a device is made by surface micromachining with a polysilicon structural layer, that sentence tells you its thickness, its stiffness range, its likely stress state and its packaging needs.
+
+Fabrication begins with a substrate, almost always a single-crystal silicon wafer, typically one hundred to three hundred millimetres in diameter, a few hundred micrometres thick, with a crystallographic orientation such as one-one-one or one-zero-zero that matters for etching.
+
+Photolithography is the patterning step, and it works like a photographic process. A light-sensitive polymer, called photoresist, is spun onto the wafer to a thickness of a micrometre or so. It is exposed through a mask to ultraviolet light, and the exposed regions change their solubility. Development removes the soluble regions, leaving a patterned resist that protects the material beneath. The pattern is then transferred by etching or by deposition. The resolution depends on the wavelength and the optics, and modern processes reach tens of nanometres. For MEMS, the feature sizes are much larger, typically one to ten micrometres, but the aspect ratios are extreme: a trench can be a hundred times deeper than it is wide.
+
+Deposition adds material. Chemical vapour deposition grows films from gaseous precursors, and comes in low-pressure and plasma-enhanced varieties; it produces polysilicon, silicon nitride and silicon dioxide, which are the main structural and sacrificial materials of MEMS. Sputtering bombards a target with ions and deposits the ejected atoms, producing metals such as aluminium, gold, platinum and titanium. Evaporation heats a source in vacuum and condenses the vapour, producing similar metals with different stress characteristics. Electroplating grows thick metal layers, used in some inertial devices and in radio-frequency components. Spin coating deposits polymers. Wafer bonding joins two wafers together, by anodic bonding at high voltage and temperature, by fusion bonding at very high temperature, or by adhesive or eutectic bonding at lower temperature.
+
+Etching removes material, and it is the step that gives MEMS its three-dimensional character. Wet etching uses liquid chemicals: potassium hydroxide or tetramethylammonium hydroxide etches silicon anisotropically, attacking the one-one-zero planes much faster than the one-one-one planes, which produces the characteristic sloped walls and pyramidal pits that define many MEMS geometries. Hydrofluoric acid etches silicon dioxide, which is why oxide is used as a sacrificial layer. Dry etching uses plasmas: reactive ion etching is directional, and the deep reactive ion etching process alternates etching and passivation steps to produce vertical walls with aspect ratios of twenty or more, which is how comb fingers and deep trenches are made. Xenon difluoride etches silicon isotropically as a gas, and is used for releasing structures without stiction.
+
+There are two great fabrication architectures, and the distinction matters for what devices you can build.
+
+Bulk micromachining removes material from the substrate itself, so the device is made of single-crystal silicon. It gives excellent mechanical properties, low stress, and large masses, which suits pressure sensors, accelerometers with high sensitivity, and devices that need thick structures. Its limitation is that the geometry is constrained by the crystal, though deep reactive ion etching has relaxed this considerably.
+
+Surface micromachining builds structures on top of the substrate from deposited thin films, using a sacrificial layer that is later removed to release the moving parts. It is compatible with integrated circuit processing, so the electronics and the mechanics can be on the same chip. Its limitation is that the structural layers are thin, so the masses are small and the devices are more susceptible to stiction and to squeeze-film damping.
+
+A third approach, silicon-on-insulator, starts with a wafer that has a buried oxide layer, so a device layer of controlled thickness sits above it. Etching through the device layer and removing the oxide beneath releases structures of precisely defined thickness, which is excellent for resonators and for devices requiring uniformity. This is the dominant approach for many modern sensors.
+
+Then there is the question of integration. Some devices are made as a separate MEMS chip bonded or connected to a separate integrated circuit, which is simpler and cheaper for small volumes. Others integrate both on one die, which improves performance by removing interconnect parasitics but is harder to manufacture. The choice affects the device's noise and its cost.
+
+Finally, the release step, in which the sacrificial layer is removed to free the moving structure, and the drying step, which is the most delicate moment in the whole process. As the liquid dries, capillary forces pull the structure down onto the substrate, and if the restoring force is insufficient, it sticks permanently. The remedies are critical point drying, using carbon dioxide above its critical point so that no liquid-vapour interface exists, or freeze drying, or the use of a self-assembled monolayer coating that makes the surfaces hydrophobic, or release in a vapour phase with xenon difluoride. Every MEMS engineer has a story about a process that worked perfectly until the drying step, and every one of those stories is a story about surface tension at the micro scale.
+
+REAL-LIFE PRACTICAL: WHY A PRESSURE SENSOR HAS A PYRAMIDAL PIT
+
+Open a cheap MEMS pressure sensor, if you can find a failed one, or look at a cross-section in an application note. You will see a thin silicon membrane over a cavity, with the cavity formed by an anisotropic wet etch, so its walls follow the crystal planes at about fifty-four degrees. The membrane thickness is defined by the etch stop, which may be an electrochemical stop, an oxide layer, or a silicon-on-insulator buried oxide. The piezoresistors are implanted in the membrane at its edges, where the strain is greatest when pressure deflects it.
+
+Now look at what the process has imposed. The membrane's thickness uniformity determines the sensitivity's spread from device to device, which is why each device is trimmed or calibrated. The crystal orientation determines the shape, which is why the pit is pyramidal rather than round. The etch stop determines the membrane thickness, which determines the pressure range. And the package determines the reference: an absolute sensor has a sealed vacuum reference, a gauge sensor has a vent to atmosphere, and a differential sensor has two ports. Each of these facts came from the process, and each appears in the specification. This is why understanding fabrication helps you read a datasheet.
+
+HANDS-ON ACTIVITY: A FABRICATION FLOW DIAGRAM
+
+Choose any MEMS device whose fabrication is documented, preferably an accelerometer or a pressure sensor from a manufacturer's application note. Draw the process flow as a series of cross-sections, at least eight steps, from bare wafer to released structure. Label each deposition, each lithography step, each etch, and the release. Then annotate the drawing with the consequences: which layer sets the mass, which sets the spring stiffness, which sets the gap, and which step is at risk of stiction. This exercise converts an abstract process into a mental model, and it is the single best way to learn MEMS fabrication without a clean room.
+
+SELF-CHECK FOR MODULE TWO
+
+Why is deep reactive ion etching so important for MEMS? Answer: because it produces vertical, high-aspect-ratio features by alternating etching and passivation, which allows thick structures with narrow gaps, such as comb fingers and deep trenches, giving larger masses, larger capacitances and better performance than isotropic or crystal-limited etching could provide.
+
+====================================================================
+MODULE THREE: MECHANICS AT THE MICRO SCALE
+====================================================================
+
+We now build the mechanical intuition, because every MEMS sensor is a mechanical structure whose motion is measured. Three quantities recur: stiffness, resonance and damping. If you can estimate these for a simple structure, you can predict the device's behaviour.
+
+Stiffness. A beam clamped at one end and loaded at the other, a cantilever, has a stiffness of three times the Young's modulus times the second moment of area, divided by the cube of the length. The second moment of area for a rectangular cross-section is the width times the cube of the thickness divided by twelve. Put in words: stiffness rises steeply with thickness and falls steeply with length. Doubling the length makes the beam eight times more compliant; doubling the thickness makes it eight times stiffer. This is why MEMS designers control thickness precisely and why the aspect ratio of a beam is the main design lever. For a beam clamped at both ends, the stiffness is sixteen times higher than a cantilever of the same dimensions, because the boundary conditions are more restrictive.
+
+Resonance. A mass on a spring has a natural frequency of one over two pi times the square root of stiffness divided by mass, and a quality factor that describes how sharply it resonates. For a beam, the effective mass is a fraction of its actual mass, typically about a quarter for a cantilever's fundamental mode. The resonant frequency of a polysilicon cantilever a hundred micrometres long, two micrometres wide and two micrometres thick, with a Young's modulus of about one hundred and sixty gigapascals and a density of two thousand three hundred kilograms per cubic metre, works out to roughly fifty to a hundred kilohertz. That is the frequency range of typical MEMS resonators and of the sensing mode of many accelerometers.
+
+Damping. A moving microstructure loses energy to the surrounding gas and to its own material. In air at atmospheric pressure, the dominant mechanism is usually squeeze-film damping, in which gas is compressed and rarefied in the narrowing gap beneath a moving plate. Its magnitude is proportional to the pressure and inversely proportional to the cube of the gap, so a one-micrometre gap gives a thousand times the damping of a ten-micrometre gap. This is why devices with small gaps are heavily damped in air and why they are packaged in vacuum or at reduced pressure when a high quality factor is wanted. In vacuum, the damping falls to the level set by the material's internal friction and by anchor losses, and quality factors of thousands to hundreds of thousands become possible.
+
+The quality factor matters because it determines the noise floor and the bandwidth. A high quality factor gives a narrow bandwidth and a large response at resonance, which is excellent for resonant sensors and for clock resonators, but makes a device slow to settle, which is bad for a sensor that must respond to a changing input. A low quality factor is broadband and fast but noisy. This trade-off appears repeatedly in MEMS design, and it is why accelerometers are usually operated below resonance in a heavily damped mode, while resonators are operated at resonance in vacuum.
+
+Thermomechanical noise. Because the structure is at a finite temperature, its atoms vibrate, and these vibrations appear as a random force on the proof mass. The spectral density of that force is the square root of four times Boltzmann's constant times temperature times the damping coefficient. This is the mechanical analogue of Johnson noise, and it is fundamental: you cannot design it away, only reduce it by reducing damping and temperature. Its effect on an accelerometer is a noise floor that, for a well-designed device at room temperature, corresponds to accelerations of a few micro-g per root hertz, and for exceptional laboratory devices, to nano-g levels. Understanding that this limit arises from thermodynamics, and not from the electronics, is one of the deepest insights in the course.
+
+Stiction, which we have already met, is the failure mode that follows from surface forces. Its magnitude is set by the capillary force of a liquid bridge, by van der Waals attraction, and by electrostatic attraction if there is any voltage between the surfaces. The remedies are to avoid liquids in the final process, to use hydrophobic coatings, to use mechanical stops that prevent contact, and to control humidity in the package. In service, a device that has been exposed to condensing humidity may stick permanently, which is why MEMS packages are hermetic or well sealed.
+
+Residual stress is the last mechanical matter, and it is a fabrication consequence. Thin films deposited at elevated temperature develop stress as they cool and as they crystallise. A film in tension makes a clamped-clamped beam stiffer; a film in compression makes it buckle, which changes its resonant frequency and may cause it to collapse out of plane. Designers account for this by using stress-relief structures, by choosing deposition conditions, and by measuring the stress on test structures on each wafer.
+
+REAL-LIFE PRACTICAL: THE ACCELEROMETER THAT CHANGED WITH HUMIDITY
+
+A student used a low-cost MEMS accelerometer to measure the tilt of a solar panel mounting. The readings were stable in the dry season and drifted by up to one degree during the humid months. The cause was moisture in the plastic package: the package absorbed water, swelled slightly, and transmitted stress to the die, which changed the spring stiffness and therefore the sensitivity. The datasheet had a note about humidity sensitivity and about the need for a conformal coating in humid environments, which the student had not read.
+
+The fixes were a conformal coating, a bake-out at installation to remove absorbed moisture, and a temperature and humidity measurement alongside the accelerometer to allow compensation. The lesson generalises to every MEMS device: the package is part of the sensor, and its interaction with the environment is a measurement error that must be budgeted.
+
+HANDS-ON ACTIVITY: ESTIMATE A MICROSTRUCTURE
+
+Using the formulas given above, estimate the stiffness, effective mass and resonant frequency of a polysilicon cantilever one hundred and fifty micrometres long, three micrometres wide and two micrometres thick, and then repeat for a beam of the same length but five micrometres thick. Use a Young's modulus of one hundred and sixty gigapascals and a density of two thousand three hundred kilograms per cubic metre. Then estimate the stiffness of the same beam clamped at both ends. Tabulate the three results and state in words how each change affected the frequency. Finally, compute the gravitational sag of each and confirm that it is negligible, and explain in one sentence why the sag is small even though the beam is thin.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is a high quality factor undesirable in a broadband accelerometer but desirable in a resonator? Answer: because in an accelerometer the quality factor sets the trade between bandwidth and settling time, so a high factor makes the response narrow and slow and the device unsuitable for measuring changing acceleration; in a resonator the high factor gives a sharp, stable resonance and a narrow linewidth, which is precisely what a frequency reference or a resonant sensor needs.
+====================================================================
+MODULE FOUR: ELECTROSTATIC ACTUATION AND CAPACITIVE SENSING
+====================================================================
+
+Most MEMS devices both sense and actuate electrostatically, because the same structure can be used for both and because electrostatic forces are strong at small gaps. This module explains why, and introduces the two geometries you must know: the parallel plate and the comb.
+
+Consider two conducting plates of area A separated by a gap g, with a voltage V between them. The capacitance is the permittivity times the area divided by the gap. The energy stored is half the capacitance times the square of the voltage. The force between the plates is the derivative of energy with respect to gap, which is the permittivity times the area times the square of the voltage divided by twice the square of the gap.
+
+Two features of that result matter enormously. First, the force is proportional to the square of the voltage, so it is unipolar: reversing the voltage does not reverse the force. Second, and more important, the force is inversely proportional to the square of the gap, so it grows steeply as the plates approach. This creates a mechanical instability that is the central fact of electrostatic actuation.
+
+Think about it physically. If the structure is held by a spring, the spring's restoring force grows linearly with displacement, while the electrostatic force grows as the inverse square of the remaining gap. At small displacement, the spring wins and the structure is stable. But as the displacement approaches one third of the original gap, the two curves become tangent, and beyond that point there is no equilibrium: the plates snap together. This is called pull-in, and the critical voltage is called the pull-in voltage. It occurs at exactly one third of the gap in the ideal parallel-plate case, and it is a fundamental limit on electrostatic actuation. You cannot stably position a parallel-plate actuator beyond one third of its travel by simple voltage control; to go further you must use charge control, or a mechanical stop, or a different geometry.
+
+This is why the comb drive exists. A comb drive consists of interdigitated fingers, like two combs with their teeth interleaved. When a voltage is applied between the two combs, the force acts along the direction of the fingers, pulling them deeper into engagement. Crucially, the capacitance changes linearly with the overlap, so the force is constant with displacement rather than increasing, and there is no pull-in in the direction of travel. This makes the comb drive a linear, stable actuator over its full travel, and it is why almost every MEMS actuator that needs controlled displacement uses a comb.
+
+The comb has a second virtue, which is its use as a sensor. If the fingers move laterally, the capacitance between them changes in proportion to the displacement, and if the fingers are arranged in a differential configuration, with two sets of fixed fingers on either side of the moving ones, the difference between the two capacitances is proportional to the displacement and insensitive to common changes. This differential arrangement is the bridge principle again, at the micro scale, and it is used in essentially every capacitive inertial sensor.
+
+Now capacitive readout, which is harder than it looks. The capacitances involved are tiny: a comb with fifty fingers might have a total capacitance of a picofarad, and the change due to motion might be a femtofarad per micrometre. Detecting femtofarads in the presence of parasitics of several picofarads requires careful design. The standard techniques are: place the readout circuit close to the structure to minimise parasitic capacitance; drive the structure with an alternating voltage and measure the resulting current synchronously, so that only the component at the drive frequency is detected and low-frequency drift is rejected; use a differential configuration so that parasitics common to both sides cancel; and use a switched-capacitor amplifier, in which the charge is transferred onto a feedback capacitor in a defined sequence, so that the gain depends on a ratio of capacitances rather than on absolute values.
+
+A modern variant is the sigma-delta interface, in which the capacitive sensor is embedded in a feedback loop so that the readout electronics continuously balance the proof mass's position against electrostatic forces, and the bit stream of the loop is the digitised signal. This gives high resolution and a digital output, and it is what makes modern accelerometers so small and so accurate. It is a beautiful example of co-design: the mechanical structure and the electronic interface are designed together, because neither works well alone.
+
+The same principle underlies the closed-loop operation of high-performance accelerometers, where electrostatic forces hold the proof mass at its null position and the force required is proportional to the acceleration. Closed-loop operation gives better linearity and bandwidth than open-loop, at the cost of complexity, and it is why a laboratory-grade MEMS accelerometer performs far better than a consumer one despite similar mechanics.
+
+REAL-LIFE PRACTICAL: WHY A MEMS MICROPHONE NEEDS A CHARGE PUMP
+
+A MEMS microphone consists of a thin membrane and a perforated backplate, forming a capacitor whose gap changes as sound pressure moves the membrane. The capacitance is very small, a fraction of a picofarad, and the change due to sound is a tiny fraction of that. To make the device sensitive, the manufacturers apply a bias voltage of ten to twelve volts between the membrane and the backplate.
+
+But the microphone must work from a supply of one point eight to three point three volts, so the bias must be generated internally by a charge pump, which is an on-chip circuit that steps up the supply using switched capacitors. The charge pump is a source of noise, and its noise appears directly in the audio output, which is why the quality of a MEMS microphone depends as much on its charge pump and its readout as on its mechanical design.
+
+This example shows something important: in a MEMS device, the electronics is not an accessory. The mechanical structure produces a signal so small that the interface electronics determines the performance. When you compare two MEMS microphones with identical mechanical specifications, the difference in their noise floor and their dynamic range is the difference in their interface circuits.
+
+HANDS-ON ACTIVITY: THE PARALLEL PLATE BY HAND
+
+Using the formulas above, compute the capacitance and the electrostatic force for a plate of one square millimetre separated by two micrometres, at one volt and at five volts. Then compute the pull-in voltage for a structure of stiffness one newton per metre with the same area and gap, using the standard result that the pull-in voltage is the square root of eight times the stiffness times the cube of the gap divided by twenty-seven times the permittivity times the area. Verify that the pull-in occurs at one third of the gap. Then compute the same quantities for a comb of fifty fingers, each fifty micrometres long, two micrometres thick, with a two-micrometre gap, and compare the force per volt. Write down in your logbook why the comb is preferred for actuation.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does the comb drive avoid pull-in in its direction of travel while the parallel-plate actuator cannot? Answer: because the comb's capacitance varies linearly with the overlap, so the electrostatic force is constant with displacement and never outgrows the linear restoring force, whereas the parallel plate's capacitance varies inversely with the gap, so its force grows as the inverse square and inevitably overtakes the restoring force at one third of the gap.
+
+====================================================================
+MODULE FIVE: PIEZORESISTIVE, PIEZOELECTRIC AND THERMAL TRANSDUCTION
+====================================================================
+
+Capacitive transduction is the most common in MEMS, but three other mechanisms are important and often better suited to particular applications. This module covers them, together with the materials that make them possible.
+
+Piezoresistance is the change of a material's resistance when it is strained. In silicon, the effect is large because of the band structure, and it is anisotropic: the sensitivity depends on the crystallographic direction of the current relative to the stress. A piezoresistor is simply a doped region of silicon, connected in a bridge with three other resistors, so that the strain changes one arm and the bridge output is proportional to it. This is exactly the Wheatstone bridge from EMI 903, integrated into the silicon.
+
+Piezoresistive sensing has three advantages. It is simple, requiring no complex readout electronics, just a bridge and an amplifier. It is linear over a wide range. And it works at zero frequency, so it can measure static pressure or static acceleration. Its disadvantages are temperature sensitivity, since the piezoresistive coefficients and the resistance itself vary strongly with temperature, and power consumption, since the bridge draws current continuously. The temperature problem is handled by making all four bridge arms piezoresistive, with two in tension and two in compression, so that the sensitivities add and the temperature effects cancel. That is the same differential principle that has appeared in every module of this programme, and it remains the most reliable design idea in instrumentation.
+
+Piezoelectric transduction uses the charge generated by stress in a polar material. In MEMS, the materials are usually aluminium nitride, zinc oxide or lead zirconate titanate, deposited as thin films. Aluminium nitride is favoured because it is compatible with standard semiconductor processing and does not contain lead. A piezoelectric sensor produces charge, so it needs a charge amplifier, which we studied in EMI 903. It responds only to changing stress, so it cannot measure static quantities, which makes it ideal for microphones, ultrasonic transducers and vibration sensors, and useless for static pressure or tilt.
+
+Piezoelectric MEMS has grown rapidly because it offers a way to make ultrasonic transducers on a chip. A piezoelectric micromachined ultrasonic transducer is a thin piezoelectric film on a membrane, which flexes when driven and generates charge when receiving. An array of them can form a beam, steer it electronically, and produce images. The competing technology, the capacitive micromachined ultrasonic transducer, uses a capacitor with a vibrating membrane and requires a large bias voltage but offers excellent bandwidth. Both are used in medical imaging, in fingerprint sensing and in range finding.
+
+Thermal transduction uses the change of a material's resistance with temperature, or the generation of a voltage by a thermocouple, or the deflection of a bimaterial strip. In MEMS, thermal sensing takes several forms. A micro-bolometer measures infrared radiation by the temperature rise it produces in a thermally isolated membrane, and an array of them forms an uncooled thermal imager. A thermopile, which is a series of thermocouples, converts a temperature difference into a voltage and is used in gas sensors and in infrared detectors. A micro-hotplate heats a sensing film to several hundred degrees with milliwatts, which is how metal oxide gas sensors and some flow sensors work. A thermal flow sensor heats a resistor and measures how the flow carries the heat away, which is the principle of the thermal mass flow meters we met in EMI 903.
+
+Each of these mechanisms has a characteristic error profile. Piezoresistive devices drift with temperature and have offset that varies between parts. Piezoelectric devices have charge leakage and cable sensitivity, and their sensitivity drifts with temperature and ageing. Thermal devices are slow, because thermal time constants, although short at the micro scale, are long compared with the electronic signals; and they are sensitive to ambient temperature and to any flow of air, which is why a thermal flow sensor in a draught reads wrongly.
+
+The materials matter as much as the mechanism. Single-crystal silicon is the mechanical material of choice because of its excellent elastic properties, its lack of fatigue, and its compatibility with processing. Polysilicon is used for surface-micromachined structures, but its residual stress and its grain structure make it less ideal than single crystal. Silicon nitride is used for membranes because of its strength and its low stress when properly deposited. Silicon carbide is used where high temperature or chemical resistance is needed. Aluminium nitride and zinc oxide provide piezoelectricity. Gold and aluminium provide conductors and reflective surfaces. Polymers provide soft membranes and biocompatible surfaces.
+
+The choice among mechanisms is a design decision, and it follows the same logic as sensor selection in EMI 903. Ask: does the quantity change slowly or quickly? If slowly, capacitive or piezoresistive; if quickly, piezoelectric is natural. Does the device need to be simple and cheap? Piezoresistive. Does it need low power? Capacitive, because it draws no static current. Does it need to work at high temperature? Silicon carbide, or piezoelectric. Does it need to be biocompatible? Polymers and silicon nitride. And does it need to be integrated with complex electronics? Capacitive, because it is the easiest to co-fabricate.
+
+REAL-LIFE PRACTICAL: THE TYRE PRESSURE SENSOR THAT READ LOW IN THE MORNING
+
+A vehicle tyre pressure monitoring system uses a piezoresistive MEMS pressure sensor, a battery, a radio and a microcontroller in a package the size of a thumbnail, mounted on the valve stem inside the tyre. Drivers noticed that the reported pressure was lower in the morning and higher after a long drive, which is physically correct, since tyre temperature changes the pressure. But they also noticed that two tyres with the same pressure and temperature reported differently by up to zero point one bar.
+
+The difference came from the sensors' offset and sensitivity tolerances, which are calibrated at manufacture but drift with temperature and with the mechanical stress of being mounted in the valve stem. The system compensates for temperature using an on-chip temperature sensor, and it calibrates the offset at each cold start, when the tyre is assumed to be at ambient. That clever assumption is why the reading is best in the morning.
+
+The lesson is that a MEMS sensor in a product is surrounded by compensation logic that assumes things about the environment. If you use such a sensor outside its intended context, for example to measure a pressure vessel rather than a tyre, those assumptions may not hold, and the accuracy you inferred from the datasheet may not be the accuracy you obtain.
+
+HANDS-ON ACTIVITY: COMPARE TWO TRANSDUCTION MECHANISMS
+
+Using datasheets for two devices that measure the same quantity by different mechanisms, for example a piezoresistive pressure sensor and a capacitive pressure sensor, or a piezoelectric accelerometer and a capacitive MEMS accelerometer, build a comparison table with: range, sensitivity, resolution, noise density, temperature coefficient, power consumption, response time or bandwidth, ability to measure static quantities, interface complexity, package size and cost at volume. Then write a paragraph recommending one for a battery-powered static application and one for a high-frequency vibration application, justifying each by the table. Keep the table; it is the kind of comparison your thesis should contain when you choose a transducer.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is a piezoelectric MEMS device unsuitable for measuring static pressure, and what device would you use instead? Answer: because the piezoelectric effect produces charge only in response to changing stress, and the charge leaks away through the device and the amplifier, so a static load produces a decaying output; a piezoresistive or capacitive device, which responds to static deflection, would be used instead.
+
+====================================================================
+MODULE SIX: INERTIAL MEMS — ACCELEROMETERS AND GYROSCOPES
+====================================================================
+
+Inertial sensors are the most commercially important MEMS measurement devices, and their specifications require careful interpretation. This module is the technical heart of the course for an instrumentation engineer.
+
+An accelerometer measures acceleration by detecting the displacement of a proof mass on a spring. The physics is simple: a mass on a spring in a frame that accelerates experiences an inertial force equal to mass times acceleration, which displaces it by the force divided by the stiffness. In a MEMS device, that displacement, typically nanometres, is measured capacitively.
+
+The transfer function is that of a second-order system with a resonant frequency and a quality factor, and this determines the usable bandwidth. Below resonance, the response is flat and the displacement is proportional to acceleration; that is the operating region. Near resonance, the response is amplified and phase-shifted, so the device is unusable unless it is operated closed-loop. Above resonance, the response rolls off. The usable bandwidth is therefore a fraction, typically a fifth to a third, of the resonant frequency, which is why a device with a five-kilohertz resonance has a bandwidth of one to two kilohertz.
+
+The sensitivity is set by the mass and stiffness: a bigger mass and a softer spring give more displacement per g, and therefore better resolution, but also a lower resonant frequency and a narrower bandwidth, and greater susceptibility to stiction. This trade-off defines the product families. A high-g accelerometer for crash detection has a stiff suspension, a small displacement, a high resonance and a wide range with modest resolution. A seismic accelerometer has a large mass, a soft suspension, a low resonance and a high resolution over a narrow band. A consumer device is somewhere between.
+
+Now the specifications, which are where students and even experienced engineers go wrong. The sensitivity is quoted in millivolts per g or in least significant bits per g, and it is usually specified with a tolerance, which is the reason each part is calibrated. The zero-g offset is the output at zero acceleration, and it varies from part to part and with temperature. The offset temperature coefficient tells you how it drifts. The sensitivity temperature coefficient is usually smaller. The non-linearity is a percentage of full scale over the range. The cross-axis sensitivity tells you how much a perpendicular acceleration appears in the axis of interest, typically one to three per cent. The noise density is quoted in micro-g per root hertz, and it is the specification that determines the smallest signal you can resolve in a given bandwidth; a device with one hundred micro-g per root hertz in a ten-hertz bandwidth has a noise of about three hundred micro-g.
+
+Two specifications deserve special attention because they are often misunderstood. The first is the resolution, which is sometimes quoted as the smallest detectable change and sometimes as the noise floor, and these are not identical. Ask which. The second is the bias instability, which is the slow random wandering of the offset. It is not visible in a short test, because it takes minutes to hours to appear, and it is the specification that limits long-term measurements, such as integrating acceleration to obtain velocity or tilt.
+
+The tool for characterising these slow effects is the Allan deviation, borrowed from the frequency stability community. The idea is to record the sensor's output at rest for hours, average it over intervals of different lengths, and compute the variability of successive averages. Plotted against averaging time on logarithmic axes, the curve shows distinct regions. At short averaging times, the deviation falls as one over the square root of time, which is white noise, and averaging helps. It reaches a minimum at the averaging time where white noise and bias instability balance. Then it rises, because bias instability dominates and averaging makes things worse. At longer times, it may rise more steeply due to drift or temperature effects.
+
+The minimum of the Allan deviation curve gives the bias instability, and the averaging time at which it occurs tells you the longest useful averaging interval. This is an immensely practical result: it tells you that averaging an accelerometer's output for longer than the minimum does not improve the measurement, and may make it worse. Every engineer using inertial sensors for long-term measurement should produce an Allan deviation plot for their own device in their own environment, because the datasheet's plot is from a different device in a different laboratory.
+
+Now gyroscopes, which are harder. A MEMS gyroscope measures angular rate by exciting a structure into oscillation and detecting the Coriolis force, which is proportional to the product of the angular rate and the velocity of the vibrating mass, and acts perpendicular to both. The device therefore needs a drive mode and a sense mode, and the two must be tuned to match, because the Coriolis response is amplified when the sense mode's resonance coincides with the drive frequency. Manufacturing tolerances make the modes slightly mismatched, so each device has an electronic tuning mechanism, usually electrostatic, to bring them together.
+
+The specifications of a gyroscope mirror those of an accelerometer but with different names. The rate noise density is quoted in degrees per second per root hertz. The bias instability is quoted in degrees per second, and it is the drift of the zero-rate output. The angle random walk is quoted in degrees per root hour, and it describes how the integrated angle drifts due to white noise. And there is the scale factor non-linearity and the cross-axis sensitivity, which in a gyroscope is called g-sensitivity, since acceleration can couple into the rate measurement.
+
+The practical consequence is that a MEMS gyroscope cannot be used alone for long-term orientation. Its bias drift, integrated, produces an angle error that grows with time: a bias instability of one degree per hour produces sixty degrees of error after a minute of integration if the bias were constant, though the random walk makes it grow as the square root of time instead. Either way, the drift is significant. This is why every practical orientation system fuses the gyroscope with an accelerometer, which provides a long-term reference through gravity, and often with a magnetometer, which provides a heading reference. The fusion is the Kalman filter we met in EMI 906, and it is the standard architecture of every inertial measurement unit.
+
+The design of that fusion is worth a moment. The accelerometer gives a good estimate of tilt when the platform is not accelerating, but is corrupted by acceleration. The gyroscope gives a good estimate of short-term rotation but drifts. The magnetometer gives heading but is corrupted by nearby magnetic material. A well-designed fusion weights each according to its reliability, which is exactly what a Kalman filter does with its measurement and process noise covariance matrices. The result is better than any individual sensor, and the engineering is in characterising the noise and the biases of each.
+
+REAL-LIFE PRACTICAL: THE DRONE THAT DRIFTED
+
+A student built a quadcopter with a cheap inertial measurement unit and wrote a simple complementary filter to estimate attitude. In hover, the aircraft slowly drifted in yaw. The student assumed a controller problem and retuned the yaw controller three times without improvement.
+
+A log of the sensor data showed the cause. The gyroscope's bias at zero rate was about two degrees per second, far worse than its datasheet's typical value, and the filter's time constant was long, so the bias was integrated into a slow yaw drift before the magnetometer corrected it. The bias was larger than typical because the gyroscope was mounted close to the motor drivers, whose thermal gradients produced a temperature difference across the die and therefore a bias.
+
+Two fixes were applied: a thermal calibration, in which the bias was measured at several temperatures and a correction applied, and physical separation of the inertial unit from the heat sources. The drift fell by an order of magnitude. The lesson is that a MEMS inertial sensor's bias is a strong function of temperature and of mechanical stress, so where you mount it is part of its specification. This is the same lesson as the accelerometer mounting in EMI 903, translated to the micro scale.
+
+HANDS-ON ACTIVITY: AN ALLAN DEVIATION PLOT
+
+Place a phone or a development board with an accelerometer on a stable surface, ideally in a basement or on a concrete floor, away from traffic and air currents, and log the accelerometer's output at the highest rate available for at least one hour. Compute the Allan deviation for averaging times from one sample up to a thousand seconds, and plot it on logarithmic axes. Identify the minimum and read off the bias instability and the optimal averaging time. Then repeat with the device near a warm laptop and compare. Write both plots in your logbook with your interpretation. This exercise teaches more about inertial sensor performance than any datasheet, and it is a strong addition to a thesis.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does averaging an inertial sensor's output stop helping beyond a certain time? Answer: because beyond the averaging time corresponding to the minimum of the Allan deviation, the dominant noise is bias instability and drift, which are correlated over time and do not average out, so further averaging reduces the white noise contribution but the correlated drift remains and eventually dominates.
+====================================================================
+MODULE SEVEN: PRESSURE, FLOW AND ACOUSTIC MEMS
+====================================================================
+
+Pressure measurement was one of the first MEMS applications, and it remains one of the largest. This module explains the devices, their error mechanisms and their applications, and then extends the discussion to flow and sound.
+
+A MEMS pressure sensor is a thin membrane over a sealed cavity or a port, with the pressure difference deflecting the membrane. The deflection is measured either piezoresistively, by resistors at the membrane's edges where the strain is greatest, or capacitively, by the change in gap between the membrane and a fixed electrode, or by a resonant method, in which the membrane's resonant frequency changes with stress.
+
+The membrane's mechanics are those of a clamped plate: its deflection under uniform pressure is proportional to the pressure times the fourth power of its width or diameter, divided by its thickness cubed and by its stiffness. This is why a wide, thin membrane is sensitive and a small, thick one is stiff. The membrane's non-linearity appears when the deflection exceeds about a fifth of its thickness, because the membrane begins to carry the load in tension rather than in bending, which stiffens it. Good sensors are designed to operate below this limit, and their linearity specification reflects it.
+
+The three reference configurations matter for a purchase decision. An absolute sensor has a sealed reference cavity, usually evacuated, so it measures pressure relative to vacuum. A gauge sensor has a vent to atmosphere, so it measures pressure relative to the local atmospheric pressure. A differential sensor has two ports, so it measures the difference between them. The choice is dictated by physics: measuring atmospheric pressure requires absolute; measuring the pressure in a pipe requires gauge; measuring the pressure drop across a filter requires differential, and a differential sensor is much better than subtracting two gauge measurements, because the sensor's common-mode error cancels.
+
+The error mechanisms are the familiar ones, translated to silicon. Offset comes from the membrane's residual stress and from the resistor mismatch. Sensitivity spread comes from the membrane's thickness tolerance, which is why devices are trimmed or calibrated individually. Temperature effects come from the piezoresistive coefficients, from the difference in thermal expansion between the silicon and the package, and from the gas in a sealed cavity. Long-term drift comes from stress relaxation in the die attach and from moisture in the package. Overpressure can rupture the membrane, so devices have mechanical stops and specified burst pressures. And for low-pressure sensors, the membrane's own weight and the package's stress become significant, which is why high-accuracy low-range sensors are large and expensive.
+
+A particularly instructive device is the resonant pressure sensor, in which a micro-machined resonator, often a vibrating beam or a wine-glass mode disc, is excited electrostatically and its frequency measured. Pressure strains the resonator and shifts its frequency, and because frequency can be measured with extraordinary precision, the resolution is excellent, the output is quasi-digital, and the drift is low because it depends on the resonator's material rather than on resistor matching. This is a case where the choice of transduction mechanism determines the whole performance class of the instrument.
+
+Flow sensing at the micro scale is dominated by thermal methods. A micro-flow sensor consists of a heater and two temperature sensors, one upstream and one downstream. With no flow, the temperature profile is symmetric. With flow, the downstream sensor is warmed and the upstream sensor cooled, and the difference is proportional to flow. This is the same principle as the thermal mass flow meters of EMI 903, miniaturised, and it is used in gas chromatography, in medical ventilators, in anaesthesia and in semiconductor process gas control. Its limitations are the dependence on the gas's thermal properties and the sensitivity to the flow's direction and profile.
+
+Microfluidic devices go further, integrating channels, valves, mixers, pumps and detectors on a chip. A lab-on-a-chip device can perform chemical analysis, immunoassay or DNA amplification with microlitre volumes, which is transformative for medical diagnostics because it reduces cost, reduces reagent consumption and allows testing at the point of care. The engineering problems are those of fluid mechanics at the micro scale, where flow is almost always laminar, mixing is by diffusion rather than turbulence, surface tension dominates, and bubbles are a persistent nuisance.
+
+Acoustic MEMS covers microphones, speakers and ultrasonic transducers. A MEMS microphone consists of a thin membrane and a perforated backplate forming a capacitor, biased to ten to twelve volts as we discussed. Its specifications are sensitivity in millivolts per pascal, signal-to-noise ratio in decibels, acoustic overload point in decibels sound pressure level, and frequency response. The signal-to-noise ratio is the specification that matters most for measurement, because a microphone with a high signal-to-noise ratio can hear quieter sounds; consumer devices range from about sixty to seventy-five decibels, and measurement microphones are higher. The acoustic overload point is the level at which distortion reaches a specified threshold, and it matters for loud environments.
+
+MEMS microphones have replaced electret condensers in almost every application because of their consistency, their small size, their insensitivity to vibration and their compatibility with automated assembly. For measurement purposes, the important caution is that a MEMS microphone's frequency response and sensitivity are specified at a reference condition, and its low-frequency response may roll off, which matters if you are measuring infrasound or the pressure fluctuations of a building's ventilation.
+
+Ultrasonic transducers in MEMS come in two families. Piezoelectric micromachined ultrasonic transducers use a piezoelectric film on a membrane, are simple to drive and need no bias. Capacitive micromachined ultrasonic transducers use a biased capacitor with a vibrating membrane, offer wider bandwidth and higher efficiency in some designs, but require a large bias voltage and are more complex. Arrays of either can form and steer beams electronically, which is why they are used in medical imaging, in fingerprint sensors and in automotive range finding. The performance measures are the transmit efficiency, the receive sensitivity, the bandwidth and the crosstalk between elements.
+
+REAL-LIFE PRACTICAL: THE VENTILATOR'S FLOW SENSOR
+
+A medical ventilator measures the flow of air and oxygen delivered to a patient, in order to deliver a precise volume and to detect a disconnection. The sensor is a thermal MEMS flow sensor in the breathing circuit, close to the patient.
+
+Two problems arise that are specific to this application. First, the gas composition changes: the sensor is calibrated for air, but the patient may receive a mixture enriched with oxygen, whose thermal properties differ, so the reading is biased unless the composition is measured or the oxygen fraction is known. Second, the sensor is in a humidified, warm path, and condensation on the sensor changes its response, so the device must be heated above the dew point and its housing designed to drain.
+
+Both problems are measurement problems of the kind we studied in EMI 903 and 905: the sensor's calibration depends on fluid properties, and the environment changes the sensor's transfer function. The engineering response is to measure the oxygen fraction with a separate sensor, to compensate the flow reading, to heat the flow sensor, and to verify the whole assembly against a calibrated flow analyser at each service. Notice that none of the fixes was in the MEMS device itself.
+
+HANDS-ON ACTIVITY: A BAROMETRIC PRESSURE SENSOR AS AN ALTIMETER
+
+Using a phone's barometer or a MEMS pressure sensor on a development board, record the pressure at two locations with a known height difference: the ground floor and an upper floor of a building, or two points on a staircase. Compute the height difference using the standard atmosphere approximation, in which the pressure falls by about twelve pascals per metre near sea level. Compare with the known height, and explain the discrepancy in terms of the sensor's resolution and the actual air density. Then record the pressure for ten minutes at a fixed location and compute its standard deviation, and interpret it as the sensor's noise plus real atmospheric variation. Write the numbers and the interpretation.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is a differential pressure sensor preferable to two gauge sensors when measuring the pressure drop across a filter? Answer: because the differential sensor measures the difference directly, so errors common to both pressures, such as atmospheric variation and the sensors' individual offsets, cancel; two separate gauge sensors each contribute their own offset and drift, and their difference has an uncertainty larger than a single differential measurement.
+
+====================================================================
+MODULE EIGHT: OPTICAL AND RADIO-FREQUENCY MEMS
+====================================================================
+
+Micro-optics and radio-frequency MEMS show the breadth of the technology, and they also illustrate a general principle: at the micro scale, moving a small mass a small distance can change an optical or electrical path length by a significant fraction of a wavelength, which gives exquisite sensitivity.
+
+Begin with the digital micromirror device, which is one of the most successful MEMS products ever made. It consists of an array of up to several million microscopic mirrors, each about ten micrometres across, suspended on torsion hinges above a memory cell. Each mirror tilts by about twelve degrees in one direction or the other, depending on the bit stored beneath it. Light from a lamp or a laser falls on the array, and each mirror either directs its light into the projection lens or into a beam dump.
+
+The device forms images by switching mirrors thousands of times per second, so that a grey level is produced by the proportion of time each mirror is on, a technique called pulse-width modulation. Colour is produced by a colour wheel or by three separate devices. The engineering achievement is remarkable: millions of moving parts, each cycling billions of times, with a lifetime measured in decades, in a package with a glass window. The reliability comes from the tiny mass, which means the hinges experience negligible stress, and from careful control of stiction and of the packaging atmosphere.
+
+The same technology appears in optical switching for telecommunications, in spectrometers, in lidar and in maskless lithography. Wherever light must be steered rapidly and precisely, a micromirror array is a candidate.
+
+Optical MEMS also includes tunable Fabry-Perot filters, in which a movable mirror changes the cavity length and therefore the transmitted wavelength; variable optical attenuators; tunable lasers; and adaptive optics mirrors for astronomy, which deform to correct atmospheric distortion. Each exploits the same idea: mechanical motion at the micro scale changes an optical property precisely and repeatably.
+
+In fibre optic sensing, MEMS complements the fibre Bragg gratings we met in EMI 903, providing tunable filters and switches for the interrogation system. The integration of MEMS and photonics, sometimes called MOEMS, is a field where optical measurement and micro-mechanics meet.
+
+Now radio-frequency MEMS, which addresses a problem in communications: switches that are small, low loss and low power. A conventional transistor switch has an insertion loss and a finite isolation; a MEMS switch is a physical contact or a capacitive bridge that, when closed, is a nearly perfect short, and when open is a nearly perfect open. Its insertion loss is a tenth of a decibel and its isolation is excellent, and it consumes no power to hold its state.
+
+The difficulty is reliability. A mechanical contact that must operate billions of times at low force suffers from micro-welding, from contact resistance growth and from stiction. Early RF MEMS switches failed in the field for these reasons, and the technology has struggled commercially as a result. This is an instructive case: a device with exquisite electrical performance that failed because a mechanical contact at the micro scale is a hard thing to make reliable.
+
+A more successful RF MEMS product is the film bulk acoustic resonator, which is a thin piezoelectric film between electrodes, resonating at gigahertz frequencies. Its high quality factor makes it an excellent filter element, and it is in every mobile phone's front end. The related contour-mode resonators and the micro-mechanical resonators used as frequency references have also found niches, particularly where a quartz crystal is too large or too expensive.
+
+The use of MEMS resonators as clocks deserves a note, because it connects to our measurement courses. A silicon resonator with a quality factor of tens of thousands, temperature-compensated by doping or by an oven, can replace a quartz crystal with a smaller device that can be co-fabricated with the electronics. Its phase noise and its stability are the key specifications, and they are directly comparable to the frequency stability metrics we met in EMI 905 and EMI 907. For a wireless sensor node, a MEMS oscillator may save space and cost, at some penalty in stability, which for a duty-cycled protocol with frequent resynchronisation is irrelevant.
+
+Two general principles emerge from this module. The first is that at the micro scale, mechanical motion is a way to control light and radio waves with a precision that is otherwise hard to achieve. The second is that the failure modes of micro-mechanical devices are mechanical, and mechanical failure modes such as wear, stiction and fatigue do not appear in electronic devices. A MEMS product must therefore be qualified by cycling and shock testing in a way that a purely electronic product need not be. This is why the qualification standards for MEMS are severe and why the field took longer to mature than its early advocates expected.
+
+REAL-LIFE PRACTICAL: THE PROJECTOR IN A CLASSROOM
+
+A classroom projector using a digital micromirror device has a lamp with a limited life and a MEMS chip with a much longer one. When the projector fails, it is almost always the lamp, the colour wheel's motor or the fan, not the mirrors. This is a useful perspective: the MEMS device is often the most reliable component in the system, precisely because it has been engineered for billions of cycles and because it has no macroscopic wear surfaces.
+
+For an instrumentation engineer, the lesson is about system reliability. When you specify a MEMS component, its own reliability may exceed that of the surrounding electronics, the power supply, the connectors and the cooling. An instrument's failure is therefore usually not the MEMS device, and diagnosing a fault by replacing the sensor first is often wasted effort. Measure before you replace.
+
+HANDS-ON ACTIVITY: A MICROMIRROR IN A LASER PRINTER OR PROJECTOR
+
+If you can obtain a failed projector or laser printer, examine the optical path and identify where a MEMS device, if any, is used. If a micromirror or a polygon mirror is present, note its size, its mounting and its drive. If you cannot obtain one, find a teardown article or video for a digital micromirror device and write a one-page summary of the device's construction, its package, its window and its drive scheme. Then answer in writing: why must the package be hermetic, and what would happen if moisture entered? This exercise connects fabrication, mechanics and packaging into one example.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why has the radio-frequency MEMS switch struggled commercially despite excellent electrical performance? Answer: because its mechanical contact must survive billions of operations at micro scale forces, suffering micro-welding, contact resistance growth and stiction, so its reliability in the field fell short of the electronic switches it was intended to replace, and reliability, not performance, decided the market.
+
+====================================================================
+MODULE NINE: INTERFACES, PACKAGING, RELIABILITY AND CALIBRATION
+====================================================================
+
+A MEMS die is not an instrument. It becomes one only when it is interfaced, packaged, calibrated and tested. This module covers those steps, and it is where the difference between a laboratory demonstration and a product lies.
+
+Interfacing begins with the readout. For a capacitive sensor, the readout must resolve femtofarads in the presence of picofarad parasitics, which requires the amplifier to be close to the sensor, differential sensing, synchronous demodulation and often a sigma-delta loop. For a piezoresistive sensor, the readout is a bridge and an instrumentation amplifier with low offset drift and a stable excitation, exactly as in EMI 904. For a piezoelectric sensor, it is a charge amplifier. In each case, the interface's noise, offset and drift must be included in the device's error budget, and in many products the interface dominates the performance, which is why MEMS manufacturers sell a die and an application-specific integrated circuit as a matched pair.
+
+The trend towards co-integration is driven by this. Integrating the readout on the same die as the mechanism removes bond wires and their parasitic capacitance and inductance, improves the noise floor and reduces size. The cost is complexity of fabrication and yield. Integrated accelerometers with on-chip analogue-to-digital conversion and digital output are now the norm for consumer devices, and they are extraordinarily convenient for the instrument designer: a supply, a bus and a register map, and the device reports acceleration in milligees.
+
+Packaging is the second great challenge and, for MEMS, it is often the most expensive part. A MEMS package must protect the device from moisture, particles and mechanical damage, while allowing it to interact with what it measures. A pressure sensor needs a port; a microphone needs a sound hole; an accelerometer needs to move freely; a resonator needs vacuum. These requirements conflict, and each family has its own package technology.
+
+Wafer-level packaging is the dominant approach: a cap wafer is bonded over the device wafer, with a cavity that is either evacuated or filled with a controlled gas, and the devices are then diced as capped units. The bond must be hermetic, which is verified by measuring the quality factor of a resonator over time, since gas damping reduces it. A leaking package therefore shows as a falling quality factor, and this is the standard leak test for MEMS.
+
+Stress isolation is a subtle but crucial part of packaging. The package's materials expand differently from silicon, so temperature changes and mounting stresses are transmitted to the die and change the sensor's offset and sensitivity. The remedies are to mount the die on a compliant adhesive, to use a stress-isolated die attach, to design the mechanical structure so that package stress does not couple to the sensing element, and to calibrate after packaging, since the packaged offset differs from the wafer-level offset. A device that is calibrated before packaging and not after will be wrong, and this is a common source of error in research prototypes.
+
+Reliability has its own vocabulary for MEMS. Stiction has been discussed. Shock and vibration are handled by mechanical stops that limit the proof mass's travel; the specification is a shock rating in g for a given pulse duration, and exceeding it can break the stops or the suspension. Fatigue is less of a concern in single-crystal silicon than in metals, because silicon has no dislocation motion at ordinary temperatures, which is why silicon microstructures can oscillate billions of times without failure. Wear affects contacting surfaces, which is why RF switches and some actuators have limited lifetimes. And drift comes from stress relaxation, from moisture and from charge trapping in dielectric layers, which shifts the offset of capacitive sensors over time.
+
+Calibration is the last step and the one most relevant to us. A MEMS sensor is calibrated at manufacture by measuring its output under known stimuli and storing correction coefficients in memory. The stimuli are usually gravity and a controlled temperature for accelerometers, a pressure reference for pressure sensors, and a rate table for gyroscopes. The calibration's uncertainty, the number of points, and the temperature range over which it is valid all matter, and they determine the accuracy you can claim.
+
+For a research user, three practical points follow. First, always perform your own verification against an independent reference, because the manufacturer's calibration applies to their reference conditions and their definition of accuracy. Second, characterise the temperature dependence in your own environment, because in a tropical climate the device may operate outside the range where the factory calibration is tightest. Third, measure the device's noise and bias stability in situ, using the Allan deviation method, because these are the parameters that limit your long-term measurement and they vary from part to part.
+
+Testing at manufacture is itself a field. Because MEMS devices must be tested while moving, and because testing is a large fraction of cost, manufacturers have developed wafer-level test techniques: electrical actuation of the structure to verify its resonance, measurement of the quality factor to verify the vacuum, and stimulation with a known acceleration by shaking the wafer. The cost of test is one reason why MEMS prices did not fall as fast as purely electronic components, and it is a reminder that a mechanical device cannot be tested by an electrical probe alone.
+
+REAL-LIFE PRACTICAL: THE PROTOTYPE THAT WORKED ON THE BENCH
+
+A research group built a custom MEMS pressure sensor and characterised it on a probe station at wafer level, achieving excellent linearity and a resolution of a few pascals. After dicing and packaging in a plastic package, the same devices showed offsets that varied by several hundred pascals from device to device, and a temperature coefficient three times worse than expected.
+
+The cause was package stress: the plastic's cure shrinkage and its thermal expansion, transmitted through the die attach to the membrane, changed its stress state and therefore its sensitivity. The solution was a different die attach with a compliant layer, and a calibration performed after packaging with a temperature sweep. The result was acceptable, but the group's schedule had assumed that the packaged device would perform like the probed one.
+
+The lesson is universal in MEMS: the die is not the device. Packaging changes the mechanics, and calibration must be performed on the final assembly. A thesis that reports wafer-level results and claims product performance will be challenged on exactly this point.
+
+HANDS-ON ACTIVITY: STRESS AND TEMPERATURE TEST
+
+Using the accelerometer or pressure sensor in a phone or a development board, measure the reading at room temperature, then place the device in a refrigerator for thirty minutes and measure again immediately after removal, recording the reading as it warms up. Plot the reading against temperature, using a separate thermometer to measure the device's temperature. Then squeeze the device's package gently between your fingers while it is on a table and observe the reading change, which demonstrates package stress sensitivity. Estimate the temperature coefficient in units per degree, and write a paragraph on how you would compensate it.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must a MEMS sensor be calibrated after packaging rather than at wafer level? Answer: because the package's materials and the die attach transmit stress to the die, and temperature changes cause differential expansion, both of which alter the sensor's offset and sensitivity; the packaged device therefore has different characteristics from the probed die, and only a post-packaging calibration captures them.
+====================================================================
+MODULE TEN: USING MEMS IN INSTRUMENTATION — CASE STUDY AND LABORATORY EXERCISE
+====================================================================
+
+We now put the course to work. The case study is a vibration and tilt monitoring node for a rural water pumping station, and the laboratory exercise is a characterisation of the accelerometer in your own phone. Between them they exercise selection, error budgeting, calibration, packaging and validation.
+
+The problem. A solar-powered borehole pump drives a vertical turbine. The utility wants early warning of bearing wear and misalignment, and it wants to detect a change in the tilt of the pump's mounting base, which settles over time and misaligns the shaft. The environment is hot, humid, dusty, and there is no mains power. A technician can visit quarterly.
+
+The measurement requirements. Vibration in the band from ten to one thousand hertz, with a resolution better than one milligram of acceleration in a one-hertz bandwidth, and an amplitude accuracy of five per cent. Tilt from minus five to plus five degrees with a resolution of zero point zero one degrees and an accuracy of zero point one degrees, measured once per hour. Operation from ten to sixty degrees ambient, and a three-year life on a battery.
+
+Step one: choose the device. A laboratory piezoelectric accelerometer has excellent noise and bandwidth, but it needs a charge amplifier, a cable, and a power budget that a battery node cannot support for continuous monitoring. A MEMS accelerometer has a noise density of a few tens of micro-g per root hertz, which in a one-hertz bandwidth is a few tens of micro-g, comfortably better than the one-milligram requirement. Its bandwidth, typically one to several kilohertz, covers the requirement. Its cost is a few dollars. Its power is microwatts when duty-cycled at a low output data rate. So the MEMS device is chosen for vibration, and the same device, used quasi-statically, measures tilt.
+
+This is an important and common result: one MEMS accelerometer, read in two ways, replaces two instruments. The vibration measurement uses a high sample rate for a burst; the tilt measurement uses a long average of the same signal, with the direct-current component extracted. The trade-offs are that the MEMS device's noise is higher than a piezoelectric one's, and that its low-frequency performance is limited by bias instability, which is why the tilt is averaged over minutes and why the tilt accuracy is specified loosely.
+
+Step two: the error budget for vibration. Contributions are the accelerometer's noise density, its sensitivity tolerance and temperature coefficient, the mounting's resonance and coupling, the analog front end's noise and gain error, the converter's noise, and the resonance of the enclosure. The dominant terms in practice are the mounting and the sensitivity temperature coefficient. The mounting must therefore be a stud or an adhesive with a known resonance well above one kilohertz, and the temperature must be measured for compensation.
+
+Step three: the error budget for tilt. Contributions are the accelerometer's offset and its temperature coefficient, its bias instability, the noise, the mounting misalignment, and the reference surface's flatness. The dominant terms are the offset temperature coefficient and the mounting misalignment. A device with an offset temperature coefficient of one millig per degree, at a sixty-degree temperature swing, gives sixty millig of offset change, which corresponds to about three point four degrees of tilt error: completely unacceptable. So the design must compensate the temperature coefficient using a characterisation performed on the actual device, and it must calibrate the mounting misalignment by a procedure in which the node is placed on a known level surface.
+
+This calculation is the heart of the exercise, and it shows why MEMS tilt measurement is not simply reading an accelerometer. The raw device is unusable; the calibrated, compensated system is excellent.
+
+Step four: the sampling strategy. Vibration is measured in bursts of one second at two kilohertz, twice a day, triggered by the node's schedule. Tilt is measured as a one-minute average of the accelerometer's output once an hour. This duty cycle keeps the average current in the tens of microamperes, and the energy budget then allows three years on a suitable lithium cell, with a margin for cold weather.
+
+Step five: calibration and validation. Each node is calibrated on a tilt table, or on a precision spirit level and a set of machined wedges, at three angles and three temperatures, and the coefficients are stored in the node. The vibration channel is verified by mounting it beside a calibrated piezoelectric accelerometer on a shaker, comparing root-mean-square values and spectra over the band. The mounting is verified by a tap test, in which the assembly's resonance is measured and confirmed to be above the band of interest. All of this is recorded per node.
+
+Step six: what fails, and how we see it. The accelerometer's offset will drift with stress relaxation; the hourly tilt record's slow variation will show it, and comparison with a manual spirit-level check at the quarterly visit will bound it. The mounting adhesive may creep; the tap test at the quarterly visit will detect it, and a change in the resonance is the signature. Moisture may enter and change the package stress; the humidity record and a comparison between nodes will show it. The battery may fail early; the node reports its supply voltage with each transmission.
+
+Notice how every failure has a designed detection mechanism. That is the standard to which a monitoring network should be built, and it is the same discipline we applied in EMI 904 and EMI 907.
+
+Now the laboratory exercise, which you should perform on your own device.
+
+Take a phone or a development board with an accelerometer and, if available, a gyroscope. Perform five measurements.
+
+First, static noise. Place the device on a stable surface and log for ten minutes at the highest rate. Compute the mean and standard deviation of each axis, and convert to a noise density in micro-g per root hertz. Compare with the datasheet.
+
+Second, Allan deviation. From the same log, compute the Allan deviation for averaging times from one sample to one hundred seconds, and identify the bias instability and the optimal averaging time.
+
+Third, tilt calibration. Place the device on a level surface and record the mean of each axis. Then place it on a wedge of known angle, or prop one edge on a stack of known thickness, and record. Compute the sensitivity in counts per degree and the offset, and compare with the datasheet's nominal sensitivity.
+
+Fourth, temperature sensitivity, if you can cool the device safely, for example by placing it in a sealed bag in a refrigerator and allowing it to warm. Record the reading and the temperature together and estimate the offset temperature coefficient.
+
+Fifth, vibration response. Tap the table, or attach the device to a speaker cone driven by a tone, and record the response while computing a spectrum. Identify any resonance of the mounting, and compare the spectrum with what an independent measurement, such as a microphone, suggests.
+
+Write the whole exercise as a short report with the five sets of results, a comparison with the datasheet, and a conclusion on what accuracy could be claimed for tilt and for vibration with this device. This report is the practical examination for the course, and it is the kind of characterisation that a thesis using MEMS sensors should contain.
+
+REAL-LIFE PRACTICAL: THE TILT READING THAT DRIFTED WITH THE SUN
+
+A similar monitoring node was installed on a pump base and its tilt was logged hourly. The readings drifted by about zero point two degrees each day, rising in the afternoon and falling at night. The technician's first hypothesis was that the base was moving thermally, which is plausible for a steel base in the sun. The second hypothesis was that the sensor's offset was drifting with its own temperature.
+
+The two hypotheses were distinguished by installing a second accelerometer on a granite block next to the pump. The granite, being thermally stable and not loaded, should have shown no movement. Its reading drifted with the same daily pattern and the same amplitude, which proved the drift was in the sensor's temperature response, not the base. A temperature coefficient of about zero point zero five degrees per degree Celsius, applied as a correction using the node's own temperature sensor, removed most of the drift, and the residual was small enough for the application.
+
+The lesson is the importance of a reference measurement when diagnosing a drift. Without the granite block, the engineer could not distinguish real movement from sensor drift, and might have recommended unnecessary mechanical work on a perfectly sound base.
+
+HANDS-ON ACTIVITY: THE FULL MEMS CHARACTERISATION REPORT
+
+Perform the five measurements described above and write the report. Include the raw data files, the plots, the calculated parameters, the comparison with the datasheet, and an uncertainty budget for one derived quantity, such as tilt. Conclude with a recommendation: for what applications is this device adequate, and for what is it not? This is the deliverable that demonstrates you can use MEMS as instruments rather than as novelties.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must a MEMS accelerometer's offset temperature coefficient be characterised on the individual device before it can be used for tilt measurement, rather than relying on the datasheet? Answer: because the coefficient varies between parts and the tilt error is directly proportional to the offset change, so a typical datasheet value may be several times the actual device's value, and the accuracy requirement may be exceeded by an order of magnitude if the individual characteristic is not measured and compensated.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have completed the first year of the programme, and the course has done what the whole year set out to do: taken a physical quantity, converted it to a signal, conditioned and digitised it, compensated and calibrated it, and produced a number with an uncertainty that can be defended.
+
+MEMS is the extreme case of that chain. We began with scaling laws, and learnt that shrinking changes the balance between surface and volume forces, between stiffness and weight, between conduction and heat capacity, and that this explains stiction, damping, speed and fragility. We studied fabrication, and learnt that the process determines the geometry, the materials, the cost and the failure modes. We studied mechanics at the micro scale, with stiffness, resonance, damping and thermomechanical noise, and learnt that a mechanical sensor has a noise floor from thermodynamics. We studied electrostatic actuation and capacitive sensing, with pull-in and the comb drive, and saw how the interface electronics can dominate the performance. We studied piezoresistive, piezoelectric and thermal transduction, and the materials that enable them. We studied inertial sensors in depth, with noise density, bias instability and Allan deviation, and the fusion of gyroscope, accelerometer and magnetometer. We studied pressure, flow and acoustic devices, and the reference configurations that matter. We studied optical and radio-frequency MEMS, and the reliability lessons from mechanical contacts. We studied interfaces, packaging, reliability and calibration, and the crucial point that a die is not a device. And we used all of it in a case study and a laboratory characterisation.
+
+For the examination, expect three kinds of question. First, physical reasoning: why stiction matters only at small scale; why pull-in occurs at one third of the gap; why a comb drive is more linear than a parallel plate; why a packaged device differs from a probed die; why averaging beyond the Allan minimum does not help. Second, specification interpretation: given a datasheet, compute the noise in a stated bandwidth, compute the tilt error from an offset temperature coefficient, decide whether a device meets a requirement, interpret an Allan deviation plot. Third, design: choose a transduction mechanism and package for a stated application, produce an error budget, and state a calibration and validation plan.
+
+The one sentence to remember is this: a MEMS device is a mechanical instrument made by a semiconductor process, so it must be treated as both, with the mechanical failure modes and the electronic tolerances of each.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Allan deviation: a measure of the stability of a sensor's output as a function of averaging time, revealing white noise, bias instability and drift.
+
+Bias instability: the slow random wandering of a sensor's zero output, limiting long-term measurement.
+
+Bulk micromachining: fabrication in which structures are formed from the substrate material itself.
+
+Capacitive sensing: measuring displacement by the change in capacitance between electrodes.
+
+Comb drive: interdigitated electrodes producing a force or capacitance change linear with overlap.
+
+Coriolis force: the apparent force on a moving mass in a rotating frame, the basis of MEMS gyroscopes.
+
+Critical point drying: a release-drying technique that avoids liquid-vapour interfaces, preventing stiction.
+
+Deep reactive ion etching: an anisotropic plasma etch producing deep, vertical, high-aspect-ratio features.
+
+Die attach: the material and process that mount a die in its package, a source of stress and drift.
+
+Digital micromirror device: an array of tilting micromirrors used to form images by pulse-width modulation.
+
+Damping: the dissipation of mechanical energy, dominated at the micro scale by squeeze-film effects.
+
+Electrostatic actuation: producing motion by the force between charged electrodes.
+
+Gyroscope: a sensor of angular rate, using the Coriolis effect in a vibrating structure.
+
+Inertial measurement unit: a combination of accelerometers and gyroscopes, often fused with other sensors.
+
+Micro-hotplate: a thermally isolated microstructure heated with milliwatts, used for gas sensing.
+
+MEMS: microelectromechanical systems, devices combining micro-mechanical structures and electronics.
+
+Noise density: the spectral density of a sensor's noise, quoted per root hertz.
+
+Photolithography: patterning of a photosensitive resist by exposure through a mask.
+
+Piezoresistance: the change of electrical resistance with mechanical strain.
+
+Piezoelectricity: the generation of charge by mechanical stress, and the reciprocal strain under voltage.
+
+Pull-in: the instability in which electrostatic force overcomes the restoring force and the electrodes snap together.
+
+Quality factor: a measure of the sharpness of a resonance, relating stored to dissipated energy per cycle.
+
+Release: the fabrication step that removes the sacrificial layer to free a moving structure.
+
+Residual stress: stress remaining in a deposited film after processing, affecting stiffness and stability.
+
+Sacrificial layer: a layer deposited to define a cavity and later removed.
+
+Squeeze-film damping: viscous damping of a plate moving normal to a nearby surface, growing as the inverse cube of the gap.
+
+Stiction: the permanent adhesion of microstructures by surface forces such as capillary action.
+
+Surface micromachining: fabrication of structures from deposited thin films above the substrate.
+
+Thermomechanical noise: mechanical noise arising from thermal motion, the fundamental limit on mechanical sensing.
+
+Wafer bonding: joining two wafers to form a sealed cavity or a composite structure.
+
+Wafer-level packaging: packaging performed while the devices are still on the wafer, before dicing.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Explain why stiction becomes a dominant failure mode at the micro scale.
+
+Model answer. Surface forces such as capillary action, van der Waals attraction and electrostatic attraction scale with area, while the elastic restoring forces that resist them scale with the structure's stiffness, which falls rapidly as dimensions shrink; at micrometre dimensions the surface forces exceed the restoring force for typical structures, so contact becomes permanent unless prevented by design, coatings and dry release.
+
+Question two. Derive, in words, why pull-in occurs at one third of the gap.
+
+Model answer. The electrostatic force grows as the inverse square of the remaining gap while the spring force grows linearly with displacement; as the plates approach, the electrostatic force grows faster, and at one third of the initial gap the two curves become tangent, beyond which no stable equilibrium exists and the plates snap together.
+
+Question three. Why is a comb drive preferred to a parallel-plate actuator for controlled displacement?
+
+Model answer. Because the comb's capacitance varies linearly with overlap, producing a force independent of displacement and therefore no pull-in along the direction of travel, whereas the parallel plate's force increases with decreasing gap and becomes unstable at one third of travel.
+
+Question four. A MEMS accelerometer has a noise density of fifty micro-g per root hertz. What is the noise in a bandwidth of ten hertz, and how does it compare with a required resolution of one milligram?
+
+Model answer. The noise is fifty times the square root of ten, about one hundred and fifty-eight micro-g, which is zero point one five eight milligrams. That is comfortably better than a one-milligram requirement, with a factor of about six in hand.
+
+Question five. Explain what an Allan deviation plot tells you and why averaging beyond its minimum is unhelpful.
+
+Model answer. It shows the variability of the sensor's output as a function of averaging time: falling as the inverse square root of time while white noise dominates, reaching a minimum where white noise and bias instability balance, then rising as correlated drift dominates. Beyond the minimum, averaging reduces white noise further but the drift does not average out, so the total variability increases.
+
+Question six. Why cannot a MEMS gyroscope provide long-term orientation on its own?
+
+Model answer. Because its bias drifts and its angle random walk accumulates, so the integrated angle grows away from the true value with time; a long-term reference such as gravity measured by an accelerometer, or heading from a magnetometer, is needed to bound the error through fusion.
+
+Question seven. Why is a differential pressure sensor better than two gauge sensors for measuring a small pressure drop?
+
+Model answer. Because the differential sensor measures the difference directly, cancelling errors common to both sides such as atmospheric variation and common-mode thermal effects, whereas the difference of two independent gauge measurements includes both sensors' full uncertainties.
+
+Question eight. Why must a MEMS device be calibrated after packaging?
+
+Model answer. Because package materials and the die attach transmit stress to the die and expand differently with temperature, changing the sensor's offset and sensitivity; the packaged device therefore differs from the probed die, and only post-packaging calibration is valid.
+
+Question nine. Why do MEMS microphones require an internal charge pump?
+
+Model answer. Because the sensing capacitance and its change are extremely small, so a bias of ten to twelve volts is needed to obtain usable sensitivity, while the supply is only a few volts; a charge pump generates the bias on chip, and its noise becomes part of the microphone's noise floor.
+
+Question ten. Explain why a MEMS resonator can replace a quartz crystal in a wireless node, and what the trade-off is.
+
+Model answer. Because it can be fabricated at small size and co-packaged with the electronics, offering lower cost and size. The trade-off is frequency stability: a silicon resonator's temperature dependence and phase noise are generally worse than quartz, which is acceptable in a duty-cycled network that resynchronises frequently but not in a precision timing application.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Device identification: part number, package, serial or lot, and datasheet revision.
+Quantity to be measured and the required accuracy.
+Mounting: how the device is attached, its orientation, and the mounting's measured resonance.
+Environmental conditions: temperature, humidity, supply voltage, duration.
+Test equipment and its calibration status, including the reference instrument.
+Measurement procedure, in numbered steps as executed.
+Raw data file names and locations.
+Results: sensitivity, offset, noise density, Allan deviation minimum, temperature coefficients, cross-axis sensitivity.
+Comparison with the datasheet, and explanation of any difference.
+Uncertainty budget for the derived quantity, including package stress, mounting misalignment and temperature effects.
+Failure modes tested and observed.
+One paragraph: what would cause this device's reading to drift in service, and how would I detect it?
+Signature and witness.
+
+End of EMI 908.
+End of Year One.

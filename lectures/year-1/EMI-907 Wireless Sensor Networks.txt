@@ -1,0 +1,586 @@
+EMI 907 — WIRELESS SENSOR NETWORKS
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Wireless Sensor Networks. This course is about taking the measurement chain we built in EMI 903 and EMI 904 and cutting the wire. That single act, cutting the wire, changes almost everything. It frees the sensor from the cable and therefore from the cable's cost, its weight, its corrosion, its earth loops and its route through walls. And it introduces a new set of constraints that no wired instrument faces: a radio link that fails unpredictably, a battery that must last for years, a clock that drifts, a network that must organise itself, and a data path that can lose or delay the very samples on which your measurement depends.
+
+Let me be precise about why this matters to a measurement scientist, and not only to a communications engineer. When you measure over a radio link, the measurement is no longer only a physical comparison. It is a physical comparison plus a communication event, and the communication event has its own uncertainty. A sample may arrive late, so its timestamp is wrong and its apparent time of measurement is wrong. A packet may be lost, so your average is computed over fewer samples than you think. A radio may retransmit, so the latency becomes variable and a control loop downstream inherits jitter. A node may reset after a brownout, so its calibration coefficients revert to default. Each of these is a measurement error, and each must appear in your uncertainty budget if you are honest.
+
+The second reason this course matters is the application space in our region and in the wider world. Water quality in distributed boreholes and reservoirs, soil moisture across a farm, structural health of bridges and buildings, air quality in a city, flow and pressure across a water distribution network, temperature in a cold chain. All of these are measurements that are valuable precisely because they are distributed over distance, and all of them are uneconomic with cables. The instruments of the next twenty years will be networks, not boxes, and the engineer who can design a network that produces trustworthy data will be in demand.
+
+The third reason is research. A great many PhD projects in instrumentation involve deploying sensors in the field, and the difference between a dataset that supports a thesis and one that supports nothing is usually the care with which the network was designed: its power budget, its time synchronisation, its data recovery after outages, its calibration discipline. I have seen students collect a year of data and discover that the timestamps were meaningless because the clocks drifted by hours. This course exists to stop that happening to you.
+
+How to use these lectures. Ten modules, in a deliberate order that follows the physics outward. We begin with the node and its constraints, and with the question of whether wireless is even the right choice. We then study radio propagation and link budgets, which decide whether a link exists at all. Then modulation and transceivers, which decide the trade between range and data rate. Then medium access and duty cycling, which decide how long the battery lasts and how much the latency varies. Then networking and routing, which decide how data gets home. Then energy, which decides the deployment's lifetime and therefore its scientific value. Then time synchronisation and localisation, which are the metrological heart of the course. Then reliability and security. Then the measurement-specific issues: interfacing, data reduction, calibration and uncertainty in a network. And finally a full deployment case study with a laboratory exercise you can perform with two cheap radio modules.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a firm grasp of radio propagation and link budgeting so that you can predict whether a link will work; to make you competent in selecting modulation, transceiver and protocol for a stated range, rate, latency and energy requirement; to teach you medium access and duty cycling so that you can compute and achieve a target battery life; to give you a working knowledge of network topologies, routing and gateway architecture; to develop your understanding of energy harvesting and storage; to establish the metrological discipline of time synchronisation, localisation and network-induced uncertainty; to introduce reliability and security engineering for field deployments; and to prepare you to design, deploy, commission and document a wireless measurement network that produces trustworthy data.
+
+By the end of the course you should be able to compute a link budget and interpret received signal strength measurements; explain the relationship between bandwidth, data rate, receiver sensitivity and range; select among Bluetooth Low Energy, Zigbee, LoRa, and cellular narrowband technologies for a stated application and justify the choice; compute the energy per bit and the average current of a duty-cycled node; design a medium access scheme and explain its effect on latency and collisions; describe star, mesh and tree topologies and name the routing protocols used in each; design a power system with primary cells, rechargeable cells and harvesting, and predict deployment lifetime with uncertainty; specify a time synchronisation scheme and quantify the timestamp uncertainty it gives; explain the main threats to a field network and the countermeasures; and produce a deployment plan with commissioning tests, data integrity checks and an uncertainty statement that includes the network's contribution.
+
+====================================================================
+MODULE ONE: WHY WIRELESS, AND WHAT A NODE IS
+====================================================================
+
+Let us start by being sceptical, because wireless is fashionable and fashion is expensive. A cable is a wonderful thing. It carries power, it carries signal, it is shielded, it is deterministic, it has known characteristics, and its failure mode is usually visible. A radio link carries no power, is shared with everyone else's radios, is affected by rain, metal, bodies and foliage, and its failure mode is silence.
+
+So the first question in any project is whether wireless is justified, and the honest answers are these. Wireless wins when the sensor is inaccessible, moving or rotating, when the distance is great and the terrain hostile to cable, when the number of points makes cabling cost dominate, when the installation must be temporary or retrofitted, and when the structure being monitored must not be penetrated or loaded. Wireless loses when the data rate is high, when power is available at the sensor, when latency must be deterministic, when the environment is electromagnetically hostile, and when security cannot be compromised. Many projects should use a hybrid: a cable to a local node, and a radio link from that node to the world.
+
+Having decided to go wireless, the second question is what a node must contain. The anatomy is nearly always the same. There is a sensing element and its conditioning, which we studied in EMI 903. There is a converter. There is a microcontroller with memory. There is a radio transceiver with an antenna. There is a power source, which may be a primary cell, a rechargeable cell with a harvester, or a supercapacitor. There is a real-time clock, with its own tiny battery or a low-power oscillator. And there is the mechanical package, which must protect against water, dust, ultraviolet light and, above all, against the two enemies of field electronics: moisture ingress and thermal cycling.
+
+Now the constraints, and they are severe. Energy is the first. A node that runs for a year on two AA cells has an average energy budget of a few tens of microwatts, which is a thousandth of what a mains-powered instrument may use. Radio transmission is by far the largest consumer: a typical transceiver draws twenty to fifty milliamperes while transmitting, a few milliamperes while receiving, and microamperes while sleeping. Because transmitting is so expensive, the design principle of a wireless node is to spend almost all of its time asleep and to transmit as few bits as possible, as rarely as the measurement allows.
+
+This gives the first great rule of wireless sensing: the energy cost of transmitting one bit is thousands of times the energy cost of one instruction on the microcontroller. Sending a value is expensive; computing something from it is cheap. Therefore, whenever you can compute rather than communicate, you should. This is the origin of edge processing, which we will study in Module Nine, and it is why the best wireless instruments are local computers that occasionally report, not remote sensors that continuously stream.
+
+Range is the second constraint. It is not a single number, because it depends on the environment, the antenna, the data rate and the required reliability. Manufacturers quote line-of-sight ranges under ideal conditions, which are almost never achieved. A node rated at a kilometre line of sight may manage a hundred metres through two walls and a metal roof. This is why the course spends two modules on propagation and link budgets: so that you can predict, rather than hope.
+
+Latency and reliability are the third constraint. A duty-cycled network may take seconds or minutes to deliver a message, and may lose a fraction of messages. For monitoring soil moisture, this is irrelevant. For controlling a valve or detecting an event, it is decisive. The phrase "real-time wireless" should always prompt the question: what deadline, with what probability of meeting it? Without that, the phrase is marketing.
+
+Cost is the fourth, and it is not only the cost of components. It is the cost of installation, of commissioning, of maintenance, of replacing batteries, and of the data backhaul. A node that costs ten dollars and needs a battery change every year in an inaccessible location is far more expensive than one that costs fifty dollars and runs for ten years.
+
+Finally, and most importantly for this course, the metrological constraint. A wireless node is an instrument that reports a value and a time. The value has an uncertainty from the sensor and its conditioning; the time has an uncertainty from the clock; and the association between them has an uncertainty from the network's latency and retransmissions. All three belong in your uncertainty statement, and a network that reports beautiful numbers with meaningless timestamps is worthless. We will return to this repeatedly.
+
+REAL-LIFE PRACTICAL: THE BRIDGE THAT REPORTED ALTERNATING STRAIN
+
+A student deployed eight wireless nodes on a pedestrian bridge to monitor strain. The nodes used a low-power protocol with a mesh routing layer, and they stored data locally with a timestamp from their own clocks, synchronised once at commissioning. Over six months, the timestamps drifted by up to forty seconds between nodes, and the mesh occasionally delivered a backlog of stored records in the wrong order. When the strain records from two nodes were plotted against each other, they appeared to alternate: one node high while the other was low, then the reverse.
+
+The student's first interpretation was that the bridge was oscillating in a mode at a period of about twenty minutes. The real explanation was that the two nodes' clocks had drifted, so their records were offset in time, and the apparent alternation was an artefact of the offset. Two weeks were spent analysing a mode that did not exist.
+
+The fixes are instructive. A periodic time synchronisation from a gateway reference every hour reduced drift to milliseconds. A sequence number and a gateway reception timestamp were stored with every record, so that the arrival order could be reconstructed independently of the node clocks. And the analysis was repeated with the corrected timestamps, at which point the real behaviour emerged. The lesson is the metrological heart of this course: in a wireless network, time is a measurement, and it must be designed, synchronised and verified like any other.
+
+HANDS-ON ACTIVITY: ANATOMY OF A NODE
+
+Obtain any wireless sensor device, ideally an inexpensive commercial one such as a wireless door sensor, a weather station, or a development board with a radio. Disassemble it if permitted. Photograph the board and identify, marking each on the photograph: the antenna and its type, the transceiver chip, the microcontroller, the sensor element, the power source, the crystal or the real-time clock, and any power management components. Measure the quiescent current with a multimeter if you can, and the current during transmission if you can arrange it. Estimate the average current for its normal duty cycle. Write a table in your logbook with your estimates, and compare with the manufacturer's claimed battery life.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is computing locally preferred to transmitting raw data in a wireless node? Answer: because the energy cost of transmitting one bit is thousands of times the cost of a microcontroller instruction, so any reduction in transmitted bits yields a large increase in battery life; local processing that extracts a feature or a decision, rather than streaming raw samples, is the fundamental energy strategy of wireless sensing.
+
+====================================================================
+MODULE TWO: RADIO PROPAGATION AND THE LINK BUDGET
+====================================================================
+
+A radio link either exists or it does not, and whether it exists is a question of energy, not of hope. The link budget is the accounting of that energy, and it is the single most useful calculation in this course. Learn to do it in your head for simple cases and properly with a table for real ones.
+
+Begin with the transmitter's output power, quoted in decibel-milliwatts, written dBm. Zero dBm is one milliwatt; ten dBm is ten milliwatts; twenty dBm is one hundred milliwatts, which is the maximum for many unlicensed systems and is a hundred times the power of zero dBm. A typical low-power transceiver transmits at zero to fourteen dBm.
+
+Now the losses and gains along the path. The antenna has a gain, quoted in decibels relative to an isotropic radiator, written dBi. A quarter-wave whip has a gain of about two dBi; a small chip antenna may have minus three dBi, which is a loss; a directional patch can give six to twelve dBi. The cable between the transceiver and the antenna has a loss, typically zero point two to one decibel per metre at these frequencies, and connectors add a little more. The receiver has a sensitivity, quoted as the minimum power at which it can demodulate with an acceptable error rate, typically minus one hundred to minus one hundred and thirty-seven dBm depending on the technology and data rate.
+
+The path loss is the interesting term. In free space, the received power falls with the square of distance and with the square of frequency: doubling the distance costs six decibels, and doubling the frequency also costs six decibels. This is the Friis relationship, and its practical consequence is that higher frequencies travel less far for the same power and antenna gain, which is why long-range low-power systems use sub-gigahertz bands and why two point four gigahertz is best suited to short links or to moderate links with good antennas.
+
+Real environments are worse than free space. Ground reflection, buildings, foliage, rain and human bodies absorb and scatter, and the path loss exponent rises from two in free space to between two and a half and four in cluttered environments, and higher still through walls. A useful engineering rule is that each doubling of distance costs six decibels in free space, but nine to twelve decibels in a building, and that a wall costs five to fifteen decibels depending on construction, with reinforced concrete and metal cladding at the top of that range.
+
+Two further effects matter. Fading is the variation of received power at a fixed distance due to multipath, in which signals arrive by several paths and interfere constructively or destructively. Fading can cause tens of decibels of variation as a receiver moves by a fraction of a wavelength, which is centimetres at two point four gigahertz. This is why a link can work when the node is on a shelf and fail when it is on the floor, and why a link budget must include a fade margin of at least ten to twenty decibels for reliable operation. Shadowing is the slower variation caused by large obstructions, and it is why site surveys matter more than calculations.
+
+There is also the effect of the antenna's height and orientation. Raising an antenna above ground and obstructions helps enormously, because it approaches line of sight; this is the cheapest way to improve a link. Orientation matters because most small antennas are not isotropic: a whip's pattern has a null along its axis, so two vertical whips work well, but a vertical whip pointing at another vertical whip end-on works badly. In the field, a node mounted flat on a metal surface may have its antenna shorted out or detuned, which is a common and invisible failure.
+
+Now the link budget itself. In words: the received power equals the transmitted power, plus the transmitting antenna gain, minus the cable and connector losses, minus the path loss, plus the receiving antenna gain, minus its cable losses. The link margin is the received power minus the receiver sensitivity. A margin of zero means the link works at exactly the specified error rate under exactly the assumed conditions, which is useless in practice. Design for at least ten decibels of margin above the sensitivity, and preferably twenty, with the extra ten to twenty being the fade margin.
+
+Let me give a worked example, because the arithmetic is worth doing once slowly. Suppose a transmitter at fourteen dBm, an antenna gain of two dBi at each end, cable losses of one decibel total, a path loss at three hundred metres in a suburban environment of about ninety decibels at eight hundred and sixty-eight megahertz, and a receiver sensitivity of minus one hundred and twenty dBm. Then the received power is fourteen plus two plus two minus one minus ninety, which is minus seventy-three dBm. The margin over sensitivity is forty-seven decibels. That is a very comfortable link, which is why sub-gigahertz low-power systems reach kilometres at low data rates.
+
+Now the same link at two point four gigahertz: the free-space loss is higher by about nine decibels for the frequency ratio, and the sensitivity is typically minus ninety-five dBm at a higher data rate, so the margin is roughly twenty-five decibels less, perhaps twenty-two decibels. Still usable, but with far less headroom in a cluttered building.
+
+This is the practical trade-off that dominates wireless design. Lower frequency, narrower bandwidth and lower data rate give longer range for the same power. Higher frequency, wider bandwidth and higher data rate give more data but less range. The physics is not negotiable, and no amount of protocol cleverness changes the energy per bit arriving at the receiver. What protocol cleverness can do is to allow the receiver to work at lower signal-to-noise ratios by using coding gain, which is precisely what LoRa's chirp modulation does.
+
+Finally, the units. Because power spans enormous ranges, we work in decibels, and the arithmetic is addition rather than multiplication. Three decibels is a factor of two in power; ten decibels is a factor of ten; twenty decibels is a factor of a hundred. A received power of minus one hundred dBm is one tenth of a picowatt, which is why receiver design at these levels is an exercise in noise. Signal-to-noise ratio, in decibels, is the difference between the received signal power and the noise power, and the noise floor for a receiver of given bandwidth at room temperature is about minus one hundred and seventy-four dBm per hertz plus ten times the logarithm of the bandwidth. For a bandwidth of one hundred and twenty-five kilohertz, that is about minus one hundred and twenty-three dBm, so a receiver with sensitivity of minus one hundred and thirty-seven dBm must be using coding gain of about fourteen decibels, which is exactly what LoRa provides.
+
+REAL-LIFE PRACTICAL: THE WATER TANK THAT DISAPPEARED
+
+A utility deployed level sensors on twenty elevated tanks. Nineteen worked. The twentieth, on a tank with a metal roof, reported for a week and then fell silent. The installer had mounted the node inside the tank's steel access hatch, reasoning that it was protected from the weather. The steel enclosure acted as a Faraday cage: the transmitted power was attenuated by thirty to forty decibels, and the received signals from the gateway were below sensitivity.
+
+The fix was a remote antenna on a short cable, mounted outside the hatch, with the cable's loss of two decibels accepted in exchange for escaping the shield. The link margin returned to twenty decibels and the node has run since.
+
+The lesson is not subtle but it is constantly repeated: metal near an antenna is not a detail. A node in a metal box, behind a metal panel, inside a metal pipe or against a metal wall is a node with an antenna that is detuned, shielded or both. Always ask where the antenna is, not where the electronics is.
+
+HANDS-ON ACTIVITY: A LINK BUDGET AND A RANGE TEST
+
+Choose a radio module and its datasheet. Extract the transmit power, the receiver sensitivity at the data rate you intend, the antenna gains, and the frequency. Compute the link budget for a distance of one hundred metres, five hundred metres and two kilometres, assuming a path loss exponent of three in a suburban environment. Compare the margin at each distance with the ten-decibel design rule and the twenty-decibel comfortable rule, and state the maximum distance at which you would deploy with confidence. Then, if you have two modules, measure the received signal strength at increasing distances in an open space and in a building, plot it against the logarithm of distance, and estimate the path loss exponent from the slope. Compare with your assumption. The difference between your calculation and your measurement is the most valuable number in the exercise.
+
+SELF-CHECK FOR MODULE TWO
+
+A link has a transmit power of ten dBm, antenna gains of zero and two dBi, cable loss of one dB, path loss of one hundred and five dB, and receiver sensitivity of minus one hundred and ten dBm. Is it viable? Answer: the received power is ten plus zero plus two minus one minus one hundred and five, which is minus ninety-four dBm, giving a margin of sixteen decibels. That is viable but not comfortable, so it would be acceptable in a stable environment and marginal in one with fading or foliage.
+
+====================================================================
+MODULE THREE: MODULATION, TRANSCEIVERS AND THE RANGE-RATE TRADE
+====================================================================
+
+A radio transmitter must impress information onto a carrier, and the choice of how it does so determines sensitivity, data rate, spectral efficiency and complexity. This module surveys the modulations you will meet and explains the trade-offs, without requiring you to design a modulator.
+
+The simplest is on-off keying, in which the carrier is switched on and off. It is easy to build and was used by the earliest radio systems, and it is still used in the cheapest remote controls. It is inefficient in spectrum and sensitive to interference, and it is not used in serious sensor networks.
+
+Frequency shift keying transmits one frequency for a zero and another for a one. It is robust, constant-envelope, and easy to demodulate, and it is the basis of most low-power transceivers. Its minimum shift keying variant, and the Gaussian-filtered version used in Bluetooth, achieve better spectral efficiency. These are the workhorses of short-range sensing.
+
+Phase shift keying changes the phase of the carrier, and quadrature amplitude modulation changes both amplitude and phase, achieving high spectral efficiency at the cost of linearity and complexity. These are used in Wi-Fi and in cellular systems, where data rates matter.
+
+Then there is the family that has transformed long-range low-power sensing: chirp spread spectrum, used in LoRa. Instead of transmitting a narrow tone, the transmitter sends a chirp whose frequency sweeps across the band. The receiver correlates the received chirp with its own, and the correlation is sharp in time, so the receiver can extract the signal from noise far below what a narrowband receiver could manage. In effect, the chirp provides processing gain: the signal is spread over a wide bandwidth, and the receiver integrates coherently over the whole sweep. The result is a sensitivity improvement of the order of fifteen to twenty-five decibels compared with a narrowband system of the same power, which translates directly into three to eight times the range.
+
+The general principle here is worth stating clearly, because it links this course to EMI 901. Anything that spreads a signal over a wider bandwidth than it needs, and then correlates at the receiver, buys processing gain, which is measured in decibels and which is the ratio of the spread bandwidth to the information bandwidth. That is how a signal twenty decibels below the noise floor can still be received: the correlation raises it above the noise by twenty decibels. This is the same mathematics as the averaging and correlation we studied in EMI 901, applied to radio.
+
+Two receiver parameters matter in every datasheet. The first is sensitivity, the minimum received power for a specified packet error rate, which we have used in the link budget. The second is the adjacent-channel rejection, which describes how well the receiver ignores a strong signal in the neighbouring channel. A receiver with excellent sensitivity and poor adjacent-channel rejection will fail in a crowded band, because a nearby transmitter swamps it. In a shared unlicensed band, this matters more than sensitivity.
+
+Now the transceiver architectures. A superheterodyne receiver converts the signal to an intermediate frequency, filters it sharply and demodulates it; it has excellent selectivity and is used in higher-performance systems. A direct-conversion or zero-intermediate-frequency receiver demodulates at the carrier frequency, which is cheaper and simpler but suffers from direct-current offset and flicker noise, and from interference at the image frequency. A low-intermediate-frequency architecture is a compromise widely used in low-power radios.
+
+The frequency bands you will use are mostly unlicensed industrial, scientific and medical bands. Around four hundred and thirty-three megahertz in much of Africa, Europe and Asia, eight hundred and sixty-eight megahertz in Europe, nine hundred and fifteen megahertz in the Americas, and two point four gigahertz worldwide. These bands have power limits and duty-cycle limits set by regulation, and compliance is a legal requirement, not an option. The lower bands penetrate buildings and foliage better and have lower free-space loss, which is why they dominate long-range low-power sensing. The two point four gigahertz band is crowded with Wi-Fi, Bluetooth and microwave ovens, and although it works well for short links, it is a noisy place for weak signals.
+
+Finally, the physical layer options that decide the achievable trade. For a given transmit power and antenna, the receiver needs a certain energy per bit to make a decision. Increasing the data rate shortens each bit, so the energy per bit falls, so the range falls. This is why long-range systems use very low data rates, sometimes as low as a few hundred bits per second, and why increasing the data rate by a factor of ten reduces the range by roughly a factor of three to five depending on the scheme. Designers who ask for a kilometre of range and a megabit of data simultaneously are asking for physics that does not exist in a low-power device.
+
+REAL-LIFE PRACTICAL: THE TWO NETWORKS THAT LOOKED IDENTICAL
+
+Two projects deployed soil moisture sensors in the same district. The first used a two point four gigahertz mesh with a nominal range of a hundred metres per hop, with multi-hop routing. The second used a sub-gigahertz star network with a range of several kilometres per hop from each node directly to a single gateway.
+
+The first network needed forty nodes with repeated intermediate hops, because the fields were separated by hedgerows and a road, and the mesh had to route around obstacles. It worked, but its latency was unpredictable, its nodes spent much of their energy relaying for others, and its batteries lasted eighteen months. The second network needed one gateway on a hill and forty nodes that transmitted directly, at a very low data rate, once every fifteen minutes. It worked, its latency was constant, and its batteries lasted five years.
+
+Neither design was wrong in principle. The mesh was appropriate for a dense deployment with many nodes in a small area; the star was appropriate for sparse nodes over a wide area. But the second design was much better suited to the actual application, and the reason was a single question asked early: do the nodes need to talk to each other, or only to the gateway? Almost always, they need only to reach the gateway, and a star at long range beats a mesh at short range.
+
+HANDS-ON ACTIVITY: RANGE VERSUS RATE
+
+With two configurable radio modules, measure the achievable range at three data rates, for example the slowest, a middle rate and the fastest available. Use a fixed transmit power, hold the antenna orientation constant, and increase the distance until packets start to fail, then record the distance at which the packet error rate exceeds ten per cent. Plot range against data rate and against the logarithm of data rate, and estimate the slope. Then change the antenna orientation to point the antennas end-on and repeat at one data rate, to demonstrate the antenna null. Record all the numbers and the conditions in your logbook.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a chirp spread spectrum system achieve greater range than a narrowband system of the same transmit power? Answer: because it spreads the signal over a wide bandwidth and the receiver correlates over that bandwidth, providing processing gain, which lowers the required signal-to-noise ratio in any one narrow band and therefore the minimum detectable received power.
+====================================================================
+MODULE FOUR: MEDIUM ACCESS AND DUTY CYCLING
+====================================================================
+
+A radio channel is shared. If two nodes transmit at once in the same band and within range of each other, both signals arrive at the receiver together, and if they are comparable in strength, both are lost. The rules that govern who transmits when constitute the medium access control, and they determine a network's throughput, latency, reliability and energy consumption.
+
+The simplest rule is to divide time. In time division multiple access, each node is allocated a slot, and it transmits only in its slot. Collisions are impossible if clocks are aligned, and the behaviour is deterministic, which makes latency predictable. The cost is that clocks must be synchronised, that a node must know the schedule, and that slots are wasted when a node has nothing to send. For a network of twenty nodes reporting once per minute, time division is excellent: the gateway defines a frame of twenty slots, each node wakes for its slot, transmits, and sleeps. Its energy cost is minimal because the radio is on only in its slot, and its latency is exactly one frame.
+
+The alternative is to contend. In carrier sense multiple access, a node listens before transmitting, and if the channel is busy it waits; in the collision avoidance variant, it waits a random time to reduce the chance of two nodes starting together. This is how Wi-Fi works, and it is the basis of many low-power protocols. Its virtue is that it adapts to traffic without a schedule. Its weakness is that collisions still happen, that listening costs energy, and that the hidden node problem arises: two nodes may be out of range of each other but both in range of the gateway, so neither hears the other's transmission and both transmit simultaneously. Acknowledgements and randomised backoff mitigate this but do not eliminate it.
+
+Now the central energy idea of low-power wireless: duty cycling. A radio that listens continuously draws milliamperes, which flattens a battery in days. A radio that sleeps at microamperes lasts years. So the fundamental strategy is to keep the radio off as much as possible, and to arrange that the transmitter and receiver are awake at the same moments.
+
+The simplest scheme is the low-power listening family, in which each node wakes briefly and periodically to sample the channel, and the transmitter sends a long preamble before its packet so that any receiver waking during the preamble will catch it. A receiver that wakes at least once during the preamble can detect the transmission. This costs the transmitter energy in the form of a long preamble, which is why improved versions use a strobed preamble, in which the transmitter sends a series of short preambles and listens between them, so that it can stop as soon as a receiver responds.
+
+A more structured scheme pre-schedules wake-up times. Nodes are synchronised to a common frame, and each knows when its neighbours will listen. The transmitter sends a short preamble only long enough to cover the clock drift since the last synchronisation, which is much more efficient than a long preamble. This is the approach of synchronous low-power protocols and of Bluetooth Low Energy's connection model, in which the master and slave agree on connection events.
+
+Let me make this concrete with the technology families you will actually choose among, because the protocols that matter in practice are few.
+
+Bluetooth Low Energy is designed for short-range, moderate-rate, very low-energy links. It has advertising mode, in which a device broadcasts at intervals from twenty milliseconds to ten seconds, and connection mode, in which a master polls a slave at a negotiated interval. Its range is ten to a hundred metres, its data rate is up to a megabit or two per second in the newer versions, and its energy per bit is excellent. It suits wearables, tags, and sensors near a phone or a gateway.
+
+Zigbee and its Thread and 802.15.4 relatives use a mesh over two point four gigahertz, with synchronised sleeping routers and battery-powered end devices. Their virtue is the interoperability standards and the mature ecosystem; their weakness is that two point four gigahertz is crowded and mesh routing adds latency and complexity.
+
+LoRa and its network layer LoRaWAN use sub-gigahertz chirp spread spectrum with a star topology. End devices transmit at random times in one of three classes: class A, in which the device transmits and then listens for two short windows, class B, in which the device synchronises to gateway beacons and listens at scheduled times, and class C, in which the device listens continuously. Class A is the default and the most energy-efficient, with latency determined by the transmit interval. LoRa achieves kilometres per hop and years of battery life, at the cost of very low data rate and of a duty-cycle limit that restricts the number of messages per day.
+
+Narrowband Internet of Things and LTE for machines use licensed cellular spectrum and piggyback on existing base stations, giving wide coverage with no gateway to install, at the cost of a subscription, higher power during transmission, and total dependence on the operator. For water utilities and municipal monitoring, they are often the pragmatic choice, and the engineering decision becomes commercial rather than technical.
+
+The comparison is never abstract. For each candidate you must write: range, data rate, latency, energy per message, network topology, infrastructure cost, and regulatory constraints. Then match against the requirement. A useful discipline is to compute the energy per useful byte delivered to the gateway, including retries and protocol overhead, for each candidate. This number, rather than the datasheet's current, predicts battery life.
+
+Finally, a word about collisions and retries in duty-cycled networks. A packet loss rate of ten per cent is normal in a field deployment, and retries multiply both energy and latency. A protocol that retries three times triples the transmit energy of a failing link, and a network where many links are marginal will spend most of its energy on retries. This is why link margin is not a luxury but an energy strategy: a link with twenty decibels of margin has few retries and therefore long battery life.
+
+REAL-LIFE PRACTICAL: THE NETWORK THAT DIED AT NOON
+
+A soil moisture network of thirty nodes reported reliably at night and lost most of its packets between eleven and three. The nodes used two point four gigahertz Zigbee in a mesh. The cause was not the sun; it was the pumps. The irrigation pumps ran during the hottest hours, and their variable-speed drives generated broadband radio-frequency interference that raised the noise floor by twenty decibels. The mesh then attempted to route around the damage, which increased retries and energy, and several battery-powered routers died within a month.
+
+Three fixes were applied. The nodes were moved to a sub-gigahertz band, which is less affected by drive interference and has better range. The reporting schedule was left as it was, so that the interference's effect could be measured before and after. And the network topology was changed from mesh to star, removing the battery-powered routers, whose early death had been caused by relaying other nodes' traffic.
+
+The general lesson is that the radio environment is part of the measurement environment, and that it changes with the process being monitored. A network designed for the quiet case will fail exactly when the plant is busy, which is when the data matters.
+
+HANDS-ON ACTIVITY: MEASURE A DUTY CYCLE
+
+With two radio modules, implement the simplest possible duty-cycled link: the transmitter sends one packet every ten seconds, and the receiver sleeps for eight seconds and listens for two. Measure the current consumption of both with a multimeter in series with the supply, and compute the average current and the projected lifetime for a two-thousand-milliamp-hour battery. Then change the transmit interval to one minute and repeat. Then implement an acknowledgement and a retry, and measure the current when the receiver is out of range, so that every transmission fails and retries three times. Record the three average currents and explain the difference in your logbook. This experiment teaches more about wireless energy than any datasheet.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a long preamble waste energy in low-power listening, and how does a strobed preamble reduce the waste? Answer: because the transmitter must keep transmitting long enough for every receiver to wake and hear it, which may be many times the packet length; a strobed preamble sends short preambles with listening gaps, so the transmitter stops as soon as a receiver responds, reducing the average preamble duration.
+
+====================================================================
+MODULE FIVE: NETWORK ARCHITECTURE, ROUTING AND THE JOURNEY HOME
+====================================================================
+
+A network is more than a collection of links. Data must travel from each node to a place where it can be used, and the architecture determines how, with what latency, and at what energy cost.
+
+The star is the simplest topology: every node talks directly to a central gateway. It requires each link to close on its own, which means either short distances or long-range radio. Its virtues are simplicity, deterministic latency, no routing overhead and no relaying energy cost. Its weakness is that nodes out of range cannot participate, and that the gateway is a single point of failure. Most long-range low-power networks, including LoRaWAN, are stars.
+
+The tree extends the star with intermediate nodes that aggregate: end nodes talk to routers, routers to the gateway. It scales beyond the range of a single link with less overhead than a mesh, but the routers must be powered or have large batteries, and a router failure detaches its subtree.
+
+The mesh allows any node to relay for any other, with routes discovered and maintained dynamically. It is robust to individual failures and can cover large areas with short links. Its costs are significant: routing overhead, variable latency, and the energy cost of relaying, which falls on battery-powered nodes. A mesh in which every node is battery-powered and relays for its neighbours has a lifetime governed by the busiest node, not the average. This is why practical meshes use mains-powered routers and battery-powered leaf nodes.
+
+Routing in a mesh is a research field in itself, but three families cover practice. Flooding simply rebroadcasts every packet, which is robust but wasteful; it is used for route discovery and for occasional commands. Proactive protocols maintain routes continuously, so that a packet can be sent immediately, at the cost of periodic control traffic. Reactive protocols discover a route only when needed, saving energy in sparse traffic but adding latency at the start of each conversation. For sensor networks, the most influential idea is the gradient or collection tree: nodes build a tree rooted at the gateway based on a metric, often the expected number of transmissions to reach the root, which accounts for link quality rather than hop count. Protocols such as the routing protocol for low-power and lossy networks implement this, and their metric is instructive: a link that is one hop but unreliable may be worse than two reliable hops.
+
+Above the network layer sit the standards and the gateways. On two point four gigahertz, six-low-power-personal-area-network adaptation compresses internet protocol version six headers so that internet addressing fits in small frames, and Thread and Zigbee build on it. On sub-gigahertz, LoRaWAN defines the network server architecture, with gateways that simply forward packets and a server that manages keys, deduplication and downlinks. In cellular, the network is the operator's.
+
+For your purposes as a measurement engineer, the architecture decision reduces to a few questions. How far apart are the nodes? Is there a location with power and backhaul for a gateway? Do nodes need to receive commands, or only to transmit? What latency is acceptable? How many nodes, and what will the traffic be per node per day? What is the cost of a gateway versus the cost of long-range radios in every node?
+
+The answers usually point clearly. Sparse nodes over kilometres: long-range star. Dense nodes in one building: short-range star or mesh with powered routers. Nodes spread over a city with existing cellular coverage: narrowband cellular. A research deployment in a remote field site: long-range star with a solar-powered gateway and local storage, because the backhaul may be the least reliable element.
+
+That last point deserves emphasis, because it is the failure mode of research deployments. The backhaul, whether it is a cellular modem, a satellite link, or a Wi-Fi bridge to a distant building, is often the least reliable and least monitored part of the system. Design the gateway to store data locally for weeks, to timestamp on arrival, and to resume transmission automatically after an outage, with sequence numbers so that gaps are detectable. A gateway that loses data when its backhaul fails has thrown away the measurements it existed to collect.
+
+REAL-LIFE PRACTICAL: THE MESH THAT ATE ITS OWN BATTERIES
+
+A campus deployment of sixty nodes monitored room temperature and humidity. The design used a two point four gigahertz mesh, with all nodes battery-powered, on the argument that a mesh is self-healing and needs no infrastructure. Within four months, a third of the nodes had flat batteries, and the pattern was not random: the failures were concentrated near the stairwells and the main corridor, which were the busiest relay points.
+
+The analysis was straightforward once the traffic was counted. A node near the centre of the mesh was relaying, on average, forty other nodes' packets per hour, which multiplied its radio-on time by a factor of forty and reduced its battery life from the predicted three years to under four months. The design had assumed every node to be a leaf, but the protocol had promoted them to routers.
+
+The fix was architectural: six mains-powered routers were installed in the corridors and stairwells, and the protocol was configured so that battery nodes never route. Battery life returned to the predicted two and a half years, and the network's reliability improved because the routers had no energy constraint.
+
+The lesson is one of the most important in this course: in a wireless network, the energy budget must be allocated by role, not by node. A router and a leaf have entirely different duties, and a design that treats them alike will fail at the routers.
+
+HANDS-ON ACTIVITY: DESIGN A TOPOLOGY
+
+Take a real site you know: your department, a farm, a water treatment works, a bridge. Draw the site plan to scale, mark the plausible node positions, and mark the candidate gateway positions with their power and backhaul availability. Then design three topologies for the site: a star with long-range radios, a star with short-range radios and multiple gateways, and a mesh with powered routers. For each, estimate the number of gateways or routers, the energy per node per day, the expected latency, and the single points of failure. Recommend one and justify it in a paragraph. This is exactly the decision a deployment team makes, and doing it on paper first saves weeks in the field.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a mesh network's lifetime tend to be governed by its busiest node rather than its average node? Answer: because relaying concentrates traffic at the nodes with the best connectivity, and those nodes transmit far more often than leaf nodes; since battery life is set by each node's own consumption, the network fails when the first critical router exhausts its battery, regardless of the average.
+
+====================================================================
+MODULE SIX: ENERGY, STORAGE AND HARVESTING
+====================================================================
+
+Energy is the currency of a wireless network, and this module is its accounting. The aim is that you can predict a deployment's lifetime before you build it, and then verify the prediction in service.
+
+Begin with the load. The average current of a node is the sum over its operating states of the current in that state multiplied by the fraction of time spent there. A node that sleeps at two microamperes for ninety-nine point nine per cent of the time, samples and computes at two milliamperes for zero point zero nine per cent, and transmits at thirty milliamperes for zero point zero one per cent has an average current of roughly two point two microamperes plus two plus three, about seven microamperes. That is a factor of four thousand between the sleep current and the transmit current, which is why the sleep current, which seems negligible, is often the dominant term. A poorly chosen regulator with a quiescent current of fifty microamperes would multiply the average current by seven. This is the single most common energy error in student designs.
+
+Then the source. A primary lithium cell has a high energy density and a low self-discharge, and is the best choice for a sealed node that must last years. An alkaline cell is cheap but has poorer low-temperature performance and a higher self-discharge. A lithium-ion or lithium-polymer rechargeable cell has a lower energy density and self-discharge, and its life is limited by charge cycles, but it can be recharged by a harvester. A supercapacitor stores far less energy but survives hundreds of thousands of cycles and delivers high currents, so it is used as a buffer between a harvester and a load, not as the primary store.
+
+Battery models matter for lifetime prediction. A battery's capacity is specified at a particular discharge rate and temperature; at high pulse currents, the delivered capacity is lower, and at low temperatures, the internal resistance rises and the usable capacity falls further. The voltage also falls as the cell discharges, so a node that requires three volts will stop working while the cell still has a third of its energy. For a lifetime prediction, you need the discharge curve, the temperature range, and the pulse current profile. A prediction that assumes nominal capacity at room temperature will overstate the lifetime by a factor of two in a cold climate.
+
+Now harvesting, which is the technology that makes maintenance-free networks possible. Solar is the most mature: a small panel of a few square centimetres gives milliwatts indoors and hundreds of milliwatts outdoors, varying with the day and the season. A node powered by solar needs a store sized to survive the longest expected period without sun, which in a tropical climate with a rainy season might be several days, and a charge controller with maximum power point tracking for larger panels, or a simple diode for small ones. The engineering calculation is an energy balance over the worst period, not the average.
+
+Vibration harvesting uses piezoelectric or electromagnetic converters to turn machine or structural vibration into microwatts to milliwatts. It works well when there is a strong, steady vibration at a frequency the harvester is tuned to, and poorly otherwise, because the harvester is a resonant device and the available power falls sharply off resonance. A harvester tuned to fifty hertz on a machine that runs at varying speed will deliver a fraction of its rated power. This is a frequent cause of disappointment.
+
+Thermal harvesting uses the Seebeck effect across a temperature difference, giving microwatts per kelvin of difference for small modules. It suits applications with a permanent temperature difference, such as a pipe carrying hot fluid in a cooler environment, and it fails when the difference is small.
+
+Radio frequency harvesting is possible but yields microwatts at best in ordinary environments, and should be treated as a curiosity for most applications.
+
+The engineering discipline is to build an energy budget as a table, with columns for every operating state, its current, its duration, and its energy per event, summed over a day. Then compare with the source's daily energy, derated for the worst month. Then add the losses in the harvester, the charge controller and the battery's round-trip efficiency, which is typically eighty to ninety per cent. Then require a margin of at least a factor of two, because the field is not the laboratory.
+
+Finally, the practical design rules that follow from all this. Use the lowest possible supply voltage that your components allow, because switching losses fall with voltage. Use a switching regulator with a very low quiescent current, or better, run the microcontroller directly from the battery within its operating range and avoid a regulator altogether. Turn off the sensor between measurements if it draws significant current; many sensors have a shutdown pin and a start-up time, and the trade between shutdown current and start-up time must be measured. Measure the actual sleep current of your design, because it is almost always higher than the datasheet's sum, due to pull-up resistors, indicators and regulator quiescent currents left in place.
+
+And measure the whole node's current profile with a suitable instrument, ideally one that can capture microampere sleep currents and milliampere pulses in the same recording. A multimeter cannot do this; you need a current probe with a logarithmic or multi-range front end, or a dedicated energy profiler. Without such a measurement you are guessing, and guessing is how nodes die in the field three months before their predicted date.
+
+REAL-LIFE PRACTICAL: THE NODE THAT LASTED THREE WEEKS
+
+A weather node was designed with two AA lithium cells, predicted to last five years. It lasted three weeks. The current profile measurement explained everything. The radio transceiver's datasheet quoted a sleep current of one microampere, but the board's design had left the transceiver's crystal oscillator running continuously, which drew one point two milliamperes. In addition, a status light-emitting diode was fitted with its resistor to the supply and was never turned off, drawing two milliamperes. And a pull-up resistor on a sensor input was connected to a permanently enabled rail. The sum, three point two milliamperes, was four hundred times the design's predicted average.
+
+The fixes were trivial once the measurement had been made: the oscillator was gated, the indicator was moved to a microcontroller pin and flashed only on demand, and the pull-up was moved to a switchable rail. The node's average current fell to eight microamperes and the five-year prediction became realistic.
+
+The lesson is memorable: the datasheet describes the component, not your board. Only measurement describes your board.
+
+HANDS-ON ACTIVITY: THE ENERGY BUDGET AND ITS VERIFICATION
+
+Take a node you have built or a development board you can program. First, write the energy budget: list every state, measure or estimate the current in each, estimate the time per day in each, and compute the average current and the projected lifetime for a stated battery. Second, measure the actual average current by recording the supply current over a full duty cycle with an instrument capable of microampere resolution, or by placing a large capacitor and measuring its voltage decay over a known interval with the node asleep. Third, compare the two numbers and explain the difference. A discrepancy of more than twenty per cent means you have found a hidden load, and finding it is the point of the exercise.
+
+SELF-CHECK FOR MODULE SIX
+
+A node sleeps at three microamperes for ninety-nine point five per cent of the time and transmits at thirty milliamperes for zero point five per cent. What is the average current, and how does it change if the sleep current doubles? Answer: the average is three times zero point nine nine five plus thirty times zero point zero zero five, which is about two point nine nine plus zero point one five, roughly three point one four microamperes. If the sleep current doubles to six microamperes, the average becomes about six point one two microamperes, nearly double, which shows that at very low duty cycles the sleep current dominates entirely.
+====================================================================
+MODULE SEVEN: TIME SYNCHRONISATION AND LOCALISATION
+====================================================================
+
+This module is the metrological core of the course. A wireless network produces values and times, and the value of a measurement is diminished or destroyed if its time is wrong. A structural vibration record with a timestamp error of a second is useless for modal analysis. A power quality event with a timestamp error of a hundred milliseconds cannot be correlated with the event that caused it. A distributed acoustic array with unsynchronised nodes cannot be used for beamforming at all.
+
+Start with the physics of clocks. Every oscillator has a frequency error, usually quoted in parts per million, and a frequency drift with temperature and ageing. A crystal with an error of twenty parts per million gains or loses one point seven seconds a day, about fifty seconds a month. A cheap microcontroller's internal oscillator may be ten times worse. A temperature-compensated crystal oscillator improves this by an order of magnitude, and an oven-controlled oscillator by two orders, at increasing cost and power.
+
+Two clocks will therefore diverge, and synchronisation is the process of measuring and correcting that divergence. The basic exchange is a message from a master to a slave with a timestamp, and a reply, from which the slave estimates both the offset and the propagation delay. If the delays are symmetric, the offset is half the round-trip time minus the known processing time. The difficulty is that in a radio network the delays are not symmetric: the time to access the channel varies, retransmissions add unpredictable delay, and the receive timestamp may be taken after a variable amount of processing. This asymmetry is the fundamental limit on synchronisation accuracy in a wireless network, and it is typically tens of microseconds to a few milliseconds without special measures.
+
+Several techniques improve it. Timestamping in hardware, at the moment the packet's start-of-frame delimiter is detected, removes the operating system's and the stack's variable delay, and is the single most effective improvement. It is what enables the precision time protocol to reach sub-microsecond accuracy over Ethernet and, with care, over Wi-Fi. Correcting for clock rate as well as offset, rather than merely setting the clock, prevents the drift from reappearing immediately; this is called skew correction, and it is essential if sync intervals are long. Estimating the delay asymmetry by measuring it, for example by exchanging messages both ways and comparing, improves accuracy further. And choosing a reference clock with good stability, such as a temperature-compensated oscillator disciplined periodically, reduces the error accumulated between synchronisations.
+
+There is a design decision that matters more than any of these details: what does your measurement actually need? For soil moisture reported hourly, a timestamp accurate to a minute is ample, and a gateway reception time is sufficient. For vibration monitoring, you may need synchronisation to milliseconds across the network, and for distributed arrays, to microseconds. State the requirement in the specification, because the cost of synchronisation rises steeply with accuracy.
+
+Two practical techniques deserve mention. The first is to timestamp on arrival at the gateway and to record the node's own timestamp alongside, so that both are preserved and the analysis can choose. This costs nothing and has saved many datasets. The second is to avoid the problem entirely where possible: if all the information you need is a time difference between channels measured by the same node, sample them simultaneously on that node and the network's synchronisation becomes irrelevant. Architectural choices often remove a metrological problem more cheaply than technical solutions.
+
+Now localisation, which is the spatial counterpart of synchronisation. Many measurements are only useful when you know where the node is, or when you need to know the geometry of an array. There are four families of method.
+
+Received signal strength localisation estimates distance from the received power using a path loss model. Its accuracy is poor, because a variance of six to ten decibels in received power corresponds to a factor of two to three in distance in a cluttered environment. It is adequate for coarse proximity, such as which room a tag is in, and inadequate for metre-level accuracy except in open fields with a well-calibrated model.
+
+Time of arrival measures the propagation delay, which gives distance directly at the speed of light, but requires nanosecond timing for metre accuracy, which is expensive. Time difference of arrival compares arrival times at several receivers, so that a common clock offset cancels, and requires accurate synchronisation but no absolute time. This is the basis of the GPS and of terrestrial systems, and it is what gives metre-level accuracy.
+
+Angle of arrival uses antenna arrays to measure the direction of arrival, and two angles from two known positions give a location. It requires multiple antennas and phase coherence, which is complex for low-power nodes.
+
+Proximity and connectivity methods use which nodes can hear which, and are sufficient for coarse location in dense networks.
+
+Above all of these sits the satellite navigation receiver, which is a remarkable instrument in its own right, giving position to a few metres and time to tens of nanoseconds for a few milliwatts. Where it works, it is the best solution to both localisation and synchronisation, and many field deployments should simply include one. Where it does not, such as indoors or under canopy, you must use one of the other methods or accept coarser accuracy.
+
+There is an important metrological point about localisation: the position estimate has an uncertainty, and that uncertainty propagates into any measurement that depends on position. A strain measurement that assumes a node is at a particular location, when its actual position is uncertain by two metres, has an uncertainty in its geometric factor of the same relative order. In a structural monitoring array, position uncertainty becomes mode shape uncertainty. Document it.
+
+REAL-LIFE PRACTICAL: THE ARRAY THAT COULD NOT BEAMFORM
+
+A research group deployed a sixteen-node acoustic array in a field to localise animal calls. Each node recorded audio continuously at forty-eight kilohertz, with timestamps from its own clock, synchronised by the gateway every ten minutes. The intention was to use time difference of arrival to localise the calls.
+
+The synchronisation interval was far too long, because the crystal's drift made the clocks diverge by about one millisecond in ten minutes, and the required timing accuracy for the array's geometry was tens of microseconds. The team's first analysis produced locations scattered randomly across the field.
+
+The fix was a hardware change: each node was fitted with a GPS receiver providing a pulse-per-second signal, which the nodes used to discipline their clocks and to timestamp their audio. The pulse-per-second gave timing accuracy of about a microsecond, and the localisation then worked, resolving the calls to within a few metres.
+
+Two lessons. First, the requirement should have been computed before the equipment was chosen: the array's geometry and the species of interest determined the necessary timing accuracy, and that accuracy determined the clock architecture. Second, a GPS receiver is not only a position sensor; it is a time reference, and in distributed measurement it is often the simplest route to both.
+
+HANDS-ON ACTIVITY: MEASURE YOUR DRIFT
+
+Take two microcontroller boards with real-time clocks, or two identical nodes. Set them to the same time, then leave them for a day at room temperature, and read both at the end. Record the difference in milliseconds. Then place one in a warm place and one in a cool place for a further day, and record the difference. Compute the frequency error in parts per million from the elapsed time, and the temperature coefficient from the temperature difference. From those numbers, calculate how often you would need to synchronise to keep the timestamps within ten milliseconds, and within one millisecond. Write the calculation in your logbook; it is the basis of every synchronisation plan you will ever write.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why do received signal strength localisation methods have poor accuracy in cluttered environments? Answer: because the received power depends not only on distance but on multipath, shadowing and antenna orientation, with variations of six to ten decibels for a fixed distance, and the path loss model's slope converts such a variation into a large distance uncertainty.
+
+====================================================================
+MODULE EIGHT: RELIABILITY, SECURITY AND COEXISTENCE
+====================================================================
+
+A field network must survive. It must survive packet loss, node failure, power interruptions, interference, weather, animals, vandalism and, increasingly, deliberate attack. This module treats reliability and security as engineering requirements rather than as afterthoughts.
+
+Begin with the reliability of the link, because everything else depends on it. A field link is not a laboratory link: a packet error rate of five per cent is good and one per cent is excellent. The designer's tools are retransmission, forward error correction, and redundancy at the network level.
+
+Retransmission is simple and effective: if an acknowledgement does not arrive, send again. Its cost is energy and latency, and its limitation is that it cannot help a link with no margin at all. Forward error correction adds redundant bits so that the receiver can correct some errors without retransmission; it costs bandwidth and energy in every packet but is efficient when the error rate is moderate and the round trip is long. LoRa's coding rates are an example. For a satellite or a deep-fade link, forward error correction is essential; for a short-range link with a fast acknowledgement, retransmission is usually better.
+
+At the network level, reliability comes from repetition in time and space. Repetition in time is simply sending the same reading in several consecutive reports, or sending a summary at the end of the day. Repetition in space is receiving the same transmission at two gateways, which is free with a star network and a broadcast medium: two gateways within range each forward the packet, and the server deduplicates. This is one of the quiet advantages of long-range star networks, and it means that a single gateway is not necessarily a single point of failure if a second is in range.
+
+Node-level reliability is about what happens when the node's software or hardware misbehaves. A watchdog timer that resets the processor if it stops responding is mandatory. Persistent storage of configuration and calibration, with a known default and a check at start-up, prevents the node from running with wrong coefficients after a battery change. A record of reset reasons and a counter that is reported with each transmission lets you diagnose a node that is resetting repeatedly.
+
+Now security, which deserves more attention than it usually receives in research deployments, because a network that can be spoofed produces false data, and false data is worse than no data.
+
+The threats are concrete. Eavesdropping: anyone within radio range can receive your packets, and if they are unencrypted, they know your measurements and your node identifiers. Spoofing: an attacker can transmit packets that appear to come from a node, injecting false readings. Replay: an attacker can record a valid packet and transmit it later, so that your system records an event that did not happen at that time. Jamming: an attacker can transmit noise and deny service, which for a safety system may itself be the attack. Physical attack: an attacker can take a node apart and extract keys or modify firmware. Denial of sleep: an attacker can force nodes to stay awake, exhausting batteries.
+
+The countermeasures are standard cryptography, and you do not need to invent them. For confidentiality and integrity, use authenticated encryption with a block cipher operating in a suitable mode, typically the advanced encryption standard with a combined counter mode for confidentiality and cipher-based message authentication for integrity, and a nonce built from a counter and an identifier so that replays are rejected. For key management, use a per-device key derived from a root key at manufacture, and rotate keys where the protocol allows. For firmware, verify a signature before installing an update. For physical security, pot the electronics, use a microcontroller with read-out protection, and store keys in a protected area.
+
+The engineering judgement is about proportionality. A soil moisture network for research may reasonably use a network-wide key and accept that a determined attacker with physical access could compromise it; the consequence is false data in a paper. A water utility's billing meter network, or a medical device network, needs per-device keys, hardware protection and an audit trail, because the consequence is financial loss or patient harm. State your threat model, and state what you have done about each threat and what you have consciously accepted. That statement is part of the design document.
+
+Now coexistence, which is the practical face of the radio environment. The unlicensed bands are shared, and your network will meet Wi-Fi, Bluetooth, microwave ovens, other people's sensor networks, and industrial equipment. The tools are: choose a band with less traffic where regulation allows, since sub-gigahertz is usually quieter than two point four gigahertz; use a modulation with processing gain, such as chirp spread spectrum, which tolerates interference better; use frequency agility, changing channel on a schedule or on detection of interference; use duty-cycle limits and polite access so that you are a good neighbour; and measure the noise floor and the packet error rate routinely, so that degradation is detected rather than discovered.
+
+Finally, the reliability of the data path beyond the radio: the gateway, its storage, its backhaul, and the server. Every one of these must be designed for failure. The gateway should buffer locally for weeks, timestamp on arrival, and resynchronise automatically. The server should deduplicate, detect gaps by sequence number, and flag nodes that have gone silent. And the whole system should have a monitoring dashboard that someone actually looks at, because a network that fails silently is discovered months later when someone tries to use the data.
+
+REAL-LIFE PRACTICAL: THE NETWORK THAT WAS TOO TRUSTING
+
+A campus air quality network used unencrypted packets with sequential node identifiers, because the designers considered the data non-sensitive. A student on the same campus, experimenting with a software-defined radio, transmitted packets with valid identifiers and plausible values. The server accepted them, and the published monthly average for one node was corrupted.
+
+Nothing was malicious, and the damage was small, but the incident revealed three weaknesses at once: no integrity check, so any packet was accepted; no replay protection, so old packets could be re-sent; and no detection of implausible values, so a sudden jump to an impossible concentration was recorded without comment.
+
+The fixes were inexpensive: an authenticated encryption layer with per-node keys, a monotonic counter to reject replays, and a server-side plausibility check that flagged any value outside the physical range or any jump exceeding a rate limit. The lesson is that integrity is not only about secrecy. Even where confidentiality does not matter, authenticity and plausibility do, because they are what allow you to say that the data are yours.
+
+HANDS-ON ACTIVITY: A THREAT MODEL AND A PLAUSIBILITY FILTER
+
+For the deployment you designed in Module Five, write a threat model with at least eight entries, covering eavesdropping, spoofing, replay, jamming, physical access, denial of sleep, gateway compromise and backhaul outage. For each, state the likelihood, the consequence, the countermeasure you will adopt, and the residual risk you accept. Then write a plausibility filter in pseudocode for your data stream: value range, rate of change limit, cross-check against neighbouring nodes, and a check for repeated identical values that might indicate a stuck sensor. This code will save you from the most common data corruption in field deployments.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is replay protection necessary even when the data are not confidential? Answer: because without it an attacker or an accident can re-transmit an old, valid packet, causing the system to record a measurement as having occurred at the wrong time, which corrupts time series analysis and could trigger a false alarm; a monotonic counter or timestamp check prevents this.
+
+====================================================================
+MODULE NINE: WIRELESS MEASUREMENT — INTERFACING, DATA REDUCTION AND UNCERTAINTY
+====================================================================
+
+We return to measurement proper. A wireless node is an instrument, and the discipline of EMI 903 to 905 applies, with three additions: the constraints of energy on the analog design, the opportunity of local computation, and the obligation to account for the network in the uncertainty budget.
+
+Start with interfacing. A wireless node's analog front end must be small, cheap and frugal. That usually means a low-power amplifier, a converter integrated in the microcontroller or in a companion chip, and a sensor chosen for low power as well as for accuracy. The trade-offs are often sharper than in a mains-powered instrument: a sensor that draws one milliampere continuously cannot be used in a node with a ten-microampere budget unless it is duty-cycled, and duty cycling changes the measurement, because the sensor must warm up and settle before its reading is valid. The warm-up time becomes part of your timing design, and the settling error becomes part of your uncertainty budget.
+
+There is a useful pattern here: choose a sensor whose physics suits intermittent operation. A thermistor draws nothing and has a small thermal mass, so it can be read in a burst. A resistive gas sensor must be heated continuously, which makes it a poor fit for a battery node. An electrochemical cell is intermittent-friendly. A capacitive humidity sensor is intermittently readable if you wait for its response. Matching the sensor's physics to the node's energy profile is an instrumentation decision, and it is usually made too late.
+
+Now data reduction, which is the great opportunity. Since transmitting is thousands of times more expensive than computing, the node should transmit features rather than samples whenever the application allows. A vibration node can compute a spectral peak or a root-mean-square value rather than sending a waveform. A temperature node can compute a maximum, minimum and mean over an hour rather than sending one hundred and twenty samples. An acoustic node can send the time of arrival of an event and its amplitude. The saving in energy is orders of magnitude, and the saving in backhaul and storage is equally welcome.
+
+The metrological caution is that reduction loses information, and the loss must be analysed. A mean is not the same as the instantaneous value; a spectral peak computed on the node is limited by the node's sampling rate and record length. If you compute a feature on the node, document the algorithm exactly, because another analyst must be able to interpret it. This is the same discipline as documenting a processing chain, which we insisted on in EMI 901.
+
+Now the uncertainty budget, which must include the network. The contributors beyond the sensor are these.
+
+Timestamp uncertainty: the error in the time assigned to the measurement, from clock drift since synchronisation, from latency in the transmission path, and from the resolution of the timestamp. Its effect on the measurement depends on how fast the quantity changes: a timestamp error of one second is irrelevant for soil moisture and fatal for vibration phase.
+
+Loss uncertainty: the effect of missing samples on the statistics you compute. If twenty per cent of samples are lost, and the loss is not random but correlated with the phenomenon, your statistics are biased. A network that loses packets when the process is most active, which happens when interference correlates with plant operation, has a bias that no averaging removes.
+
+Quantisation and compression uncertainty: if the node reduces its data, the reduction introduces its own error, which must be quantified. A feature computed from a subsampled record has a quantifiable error, and the analysis must state it.
+
+Calibration uncertainty and drift: the node's sensor is calibrated at some point and drifts thereafter. Field calibration is expensive, so the drift allowance must be generous, and the calibration interval must be set by measured history rather than by optimism. A useful technique is to include one reference sensor per network, well calibrated and preferably of a different principle, so that the network's drift can be monitored against it.
+
+Spatial uncertainty: the node's location and its representativeness. A soil moisture sensor at ten centimetres depth is not the field's moisture; a temperature sensor on a pole is not the canopy's temperature. This is the largest uncertainty in many environmental networks, and it is a sampling question rather than an instrument question, but it belongs in the statement all the same.
+
+The combination of these into an expanded uncertainty is the same quadrature procedure we learnt in EMI 905, with the addition that some contributors are not independent. Losses caused by interference and timestamp errors caused by retransmissions are correlated, and treating them as independent understates the total. When in doubt, add correlated contributions linearly.
+
+Finally, a word about verification in the field. A wireless network is difficult to verify because you cannot easily take a reference to every node. The practical techniques are: a reference node, periodically compared with the others; a co-located duplicate at a few nodes, to check repeatability; a periodic manual reading by a technician with a portable instrument, which is cheap and surprisingly effective; and cross-checks between measured quantities, such as a water balance between flow in and level change, which detect drift without any external reference.
+
+REAL-LIFE PRACTICAL: THE HUMIDITY NETWORK THAT DRIFTED TOGETHER
+
+A cold store monitoring network of twelve wireless temperature and humidity nodes reported relative humidity with a seasonal pattern that the operators found suspicious: all nodes rose and fell together, including nodes in different rooms with different loads. The pattern looked like weather, which was implausible indoors.
+
+The cause was a shared calibration: all twelve sensors had been calibrated in the same batch against the same saturated salt reference, and that reference had been contaminated, so all twelve read three per cent low at the start and drifted upwards together as the contamination's effect changed with age. The agreement between twelve nodes was not twelve pieces of evidence; it was one piece of evidence repeated.
+
+The fix was to recalibrate against a freshly prepared standard, to add one sensor of a different principle, a chilled mirror hygrometer in the main room, and to introduce the rule that no more than half the sensors in a network may come from one calibration batch. The general principle is one we met in EMI 905: independence is what gives information, and networks are particularly prone to correlated error because they are deployed and calibrated together.
+
+HANDS-ON ACTIVITY: A NETWORK UNCERTAINTY BUDGET
+
+Take the deployment you designed, and write an uncertainty budget for one measured quantity that includes the network. Include at least: sensor accuracy, conditioning and quantisation, calibration uncertainty, drift since calibration, timestamp uncertainty converted into a measurement uncertainty using the rate of change of the quantity, sampling and averaging uncertainty, data loss bias, and spatial representativeness. Combine them, state your assumptions about independence, and report an expanded uncertainty. Then identify the largest contributor and propose a change that would reduce it. In most networks, timestamp and representativeness dominate, which is a lesson in itself.
+
+SELF-CHECK FOR MODULE NINE
+
+Why can data loss bias a result even when a large number of samples remains? Answer: because loss is often correlated with the phenomenon or with the plant's operating state, so the surviving samples are not a random subset; for example, interference during machine operation may lose the very samples that contain the machine's vibration, so the computed statistics describe only the quiet periods.
+====================================================================
+MODULE TEN: CASE STUDY — A FIFTY-NODE WATER QUALITY NETWORK, AND A LABORATORY EXERCISE
+====================================================================
+
+We now design a complete wireless measurement network, and then build a small version of it in the laboratory.
+
+The problem. A water utility needs to monitor sixty distribution points across a city: reservoir levels at six sites, pressure at twenty sites, flow at eight sites, and water quality, meaning turbidity, conductivity and chlorine residual, at twenty-six sites. Readings every fifteen minutes. Data must reach a central server within an hour with at least ninety-five per cent completeness per day. Nodes must run for three years without intervention. Sites are a mixture of elevated tanks, pumping stations and street chambers, with mains power available at about a third of them.
+
+Step one: is wireless justified? At the sites with mains power, a wired solution with a cellular router is straightforward. At the street chambers and remote tanks, cabling is impractical and excavation costs dominate. So the design is hybrid: mains-powered sites use wired sensors with a cellular router; the rest use battery-powered wireless nodes.
+
+Step two: the link budget and technology choice. City distances from a candidate gateway on the water tower to the furthest chamber are up to four kilometres, with buildings in between. A two point four gigahertz system would need many gateways and relay hops; a sub-gigahertz long-range star reaches the whole area from three elevated gateways. We choose a long-range star with a network layer that supports acknowledged uplinks, and we install three gateways on the utility's own tanks, each with mains power and a cellular backhaul, each with local storage for thirty days.
+
+Step three: the node energy budget. The measurement cycle is every fifteen minutes, which is ninety-six cycles a day. In each cycle the node wakes, powers the sensors, waits for the turbidity sensor's settling time of thirty seconds, takes ten readings of each quantity, averages, transmits one packet of about fifty bytes, waits for an acknowledgement, and sleeps. The currents are: sleep, five microamperes; sensors active, fifteen milliamperes for thirty-five seconds; radio transmit, forty milliamperes for one point five seconds; receive, twelve milliamperes for two seconds. The average current works out to about five hundred microamperes, which for a battery of nineteen thousand milliamp-hours gives about four point three years. That meets the three-year requirement with margin, and the dominant term is the sensor warm-up, not the radio. This is a common and instructive result: in slow-sensing applications, the sensors dominate the energy budget, and the radio is not the problem. The design response is to choose faster-settling sensors, or to reduce the number of readings, not to optimise the protocol.
+
+Step four: the metrology. The turbidity and chlorine sensors are the critical ones. The chlorine sensor is an electrochemical cell with a consumable electrolyte, a life of about two years, and a drift of several per cent per month, so the three-year unattended requirement cannot be met for chlorine. The honest engineering answer is either to accept a shorter service interval for those sites, or to use a different measurement, such as oxidation-reduction potential, which is more stable but less specific. This decision is recorded, with its rationale, in the design document. Notice that the network requirement exposed a sensor limitation, which is the correct order of discovery.
+
+Step five: timestamping and synchronisation. Fifteen-minute sampling does not need fine synchronisation, but the correlation of pressure transients with pump events does. A timestamp accuracy of one second is specified, achieved by synchronising each node to the gateway every hour and by timestamping on arrival at the gateway as well. The gateway's own clock is disciplined by the cellular network's time, which is accurate to milliseconds.
+
+Step six: reliability and security. Uplinks are acknowledged with retries, and each packet carries a sequence number so that gaps are detectable. Per-node keys provide authenticated encryption. The gateway stores thirty days locally. The server flags nodes silent for two hours, values outside physical limits, and jumps exceeding a rate limit, and it computes a daily completeness figure per node so that the network's own performance is measured.
+
+Step seven: commissioning and verification. Each node is bench-tested for current profile and sensor accuracy, then installed with a photograph and a recorded location. A manual reading with a portable instrument is taken at each site at installation and used to verify the node's reading. The network's first month is treated as a trial: completeness, latency and battery consumption are measured against prediction, and any node outside tolerance is investigated before the full deployment.
+
+What can go wrong, and what we will see. A node's antenna inside a concrete chamber will lose twenty decibels, so the design specifies an external antenna with a short cable. A turbidity sensor's optical window will foul, producing a slow decline, detected by comparison with the manual readings and by a cleaning schedule. A chlorine cell will deplete, detected by its own internal signal and by a declining slope against the reference. A gateway's backhaul will fail, detected by its local storage and by the server's silence alert. A battery will fail early in a cold chamber, detected by the node's reported supply voltage trend, which is included in every packet.
+
+Notice, finally, what the network produces: not just measurements, but a picture of its own health. Every packet carries the node's supply voltage, its reset count, its sensor status and its sequence number. The operator can see the network as an instrument, and that visibility is what makes a three-year unattended deployment plausible.
+
+REAL-LIFE PRACTICAL: THE COMPLETENESS FIGURE THAT SAVED THE PROJECT
+
+Six months into deployment, the daily completeness report showed that one gateway's nodes had fallen from ninety-nine per cent to eighty-eight per cent. Nothing had failed outright, so no alarm had been raised by conventional monitoring. The cause was a new mobile phone mast installed on a nearby roof, whose transmissions raised the noise floor at the gateway and increased retries. The utility moved the gateway's antenna to the other side of the tank, gaining twelve decibels, and completeness returned to ninety-nine per cent.
+
+The instrument that detected the problem was the completeness figure itself, which is a measurement of the measurement system. Every network should have one, displayed prominently, because a slow degradation in data quality is otherwise invisible until an analysis fails a year later.
+
+HANDS-ON ACTIVITY: A TWO-NODE NETWORK WITH AN UNCERTAINTY STATEMENT
+
+Build the smallest real network: two nodes and one gateway, using any accessible technology, with one node measuring a quantity you can also measure independently, such as temperature or light. Deploy them in two different rooms. Log for a week. Then analyse: the completeness, the latency distribution, the timestamp error against the gateway's clock, the battery consumption against prediction, and the measurement's agreement with your independent instrument. Write an uncertainty budget for the reported quantity that includes the network's contributions, and a short section on what you would change before deploying sixty nodes. This exercise is the rehearsal for a real deployment, and it will teach you more than any amount of reading.
+
+SELF-CHECK FOR MODULE TEN
+
+Why can a sensor's warm-up time dominate a slow-sensing wireless node's energy budget more than the radio? Answer: because the radio transmits for about a second while the sensor may need tens of seconds to settle, and at fifteen milliamperes that settling period consumes far more charge than the transmission; the energy strategy in such nodes is therefore to shorten the settling time or reduce the sampling frequency, rather than to optimise the protocol.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have built the course from the physics outward, and the shape of the argument is worth restating.
+
+We began by asking whether wireless is justified, and described the node's anatomy and its four constraints: energy, range, latency and metrology. We studied propagation, learnt the link budget, and adopted the rule of ten decibels of margin as a minimum and twenty for comfort, with a fade margin on top. We studied modulation and transceivers, and understood why spreading a signal over a wide band and correlating at the receiver buys the sensitivity that produces long range at low data rates. We studied medium access and duty cycling, comparing scheduled and contended access and surveying the practical technology families: Bluetooth Low Energy, Zigbee and its relatives, LoRaWAN, and narrowband cellular. We studied topologies and routing, and learnt that architecture is decided by the question of who needs to talk to whom, and that a star at long range often beats a mesh at short range. We studied energy in detail, with the load budget, the source, the harvester and the rule that the datasheet describes the component while only measurement describes the board. We studied time synchronisation and localisation, and established that in a wireless network time is a measurement that must be specified, synchronised and verified. We studied reliability, security and coexistence, and insisted on a threat model and on plausibility checking. We studied the measurement-specific issues of interfacing, data reduction and network uncertainty. And we designed a fifty-node water quality network with an honest account of what would go wrong.
+
+The one sentence to carry away is this: a wireless network is a measurement system whose transport layer is part of the measurement, so its losses, delays and clock errors belong in your uncertainty budget and in your design, not in a footnote.
+
+For the examination, expect three kinds of question. First, calculation: a link budget with margins; an energy budget with average current and lifetime; a duty-cycle timing calculation; a timestamp drift calculation over a given interval; a path loss estimate from measured received strength. Second, explanation: why duty cycling is necessary; why spreading gives range; why a mesh's lifetime is set by its busiest node; why replay protection matters without confidentiality; why loss biases statistics. Third, design: given a site and a requirement, choose technology, topology, power source and synchronisation, and defend each with numbers. For the design questions, use the seven steps of the case study: justification, link budget, energy budget, metrology, synchronisation, reliability and security, commissioning.
+
+For your own research, I will make one request. Whatever network you build, measure the network itself. Record completeness, latency, sleep current, clock error and battery trend, and report them alongside the science. A thesis that reports soil moisture with three years of data and also reports that the network delivered ninety-eight per cent of scheduled packets with timestamps accurate to two hundred milliseconds has something that a thesis reporting only the moisture does not: proof that the data can be believed.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Acknowledgement: a short return message confirming receipt of a packet.
+
+Backhaul: the link connecting a gateway to the wider network or server.
+
+Chirp spread spectrum: a modulation in which the carrier sweeps in frequency, providing processing gain and long range.
+
+Coexistence: the ability of systems sharing a band to operate without unacceptable mutual interference.
+
+Duty cycle: the fraction of time a device or radio is active.
+
+Energy harvesting: converting ambient energy from light, vibration, heat or radio waves into electrical energy.
+
+Fade margin: the allowance in a link budget for signal variation due to fading and shadowing.
+
+Forward error correction: adding redundancy so that a receiver can correct errors without retransmission.
+
+Gateway: a device that receives node transmissions and forwards them to a server or network.
+
+Hidden node: a node whose transmissions are heard by the receiver but not by another transmitting node, causing collisions.
+
+Link budget: the accounting of transmitted power, gains and losses to determine received power and margin.
+
+Localisation: determining a node's position, by signal strength, timing, angle or proximity.
+
+LoRaWAN: a long-range low-power wide-area network protocol built on chirp spread spectrum.
+
+Low-power listening: a duty-cycling technique in which receivers wake periodically to sample the channel.
+
+Medium access control: the rules determining which node may transmit when.
+
+Mesh: a topology in which nodes relay for one another.
+
+Multipath: reception of a signal by several paths, causing interference and fading.
+
+Node: a self-contained sensing, processing and radio unit in a network.
+
+Path loss: the reduction in signal power between transmitter and receiver, increasing with distance and frequency.
+
+Processing gain: the improvement in signal-to-noise ratio obtained by spreading a signal and correlating at the receiver.
+
+Quiescent current: the current a device draws while idle or in standby.
+
+Received signal strength: the measured power of a received signal, often used as a crude distance indicator.
+
+Retransmission: resending a packet after an acknowledgement fails to arrive.
+
+Skew: the rate difference between two clocks, as distinct from their offset.
+
+Star: a topology in which all nodes communicate directly with a central gateway.
+
+Time division multiple access: a medium access scheme in which nodes transmit in assigned time slots.
+
+Time synchronisation: aligning the clocks of nodes, by offset and rate, so that timestamps are comparable.
+
+Watchdog timer: a timer that resets a processor that fails to signal normal operation.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Perform a link budget for a transmitter at fourteen dBm, antenna gains of two dBi at both ends, one decibel of cable loss total, a path loss of one hundred and ten decibels, and a sensitivity of minus one hundred and twenty-five dBm. State the margin and judge the design.
+
+Model answer. The received power is fourteen plus two plus two minus one minus one hundred and ten, which is minus ninety-three dBm, so the margin is thirty-two decibels. That is comfortable, allowing a twenty-decibel fade margin and leaving twelve decibels of headroom; the design would be acceptable in a cluttered environment.
+
+Question two. Why is the sleep current often the dominant term in a low-duty-cycle node, and what practical steps reduce it?
+
+Model answer. Because at duty cycles below one per cent, the average current is dominated by the current drawn for the remaining ninety-nine per cent of the time, and small leaks multiply into the average. Steps include choosing regulators with microampere quiescent current or none at all, disabling indicator lamps, gating pull-up resistors and sensor supplies, stopping unused oscillators, and measuring the actual board current rather than summing datasheet values.
+
+Question three. Explain how a long preamble enables low-power listening and why it is costly.
+
+Model answer. A receiver wakes periodically and samples the channel; a transmitter that sends a preamble longer than the receiver's wake interval guarantees that every listening receiver hears it. The cost is that the preamble may be many times the packet length, consuming transmit energy at every transmission, which is why strobed preambles and scheduled wake-ups are used instead.
+
+Question four. Why does a mesh network require mains-powered routers in practice?
+
+Model answer. Because relaying concentrates traffic at well-connected nodes, multiplying their transmit time and draining their batteries far faster than leaf nodes; the network's lifetime is set by the first router to fail, so routers must have an energy source that does not depend on the battery budget of the leaves.
+
+Question five. A node's crystal has an accuracy of twenty parts per million. How much time error accumulates in one day, and how often must it be synchronised to keep the timestamp within ten milliseconds?
+
+Model answer. Twenty parts per million of eighty-six thousand four hundred seconds is about one point seven seconds per day. To keep within ten milliseconds, synchronisation must occur every ten milliseconds divided by twenty parts per million, which is five hundred seconds, about eight minutes; a practical design would synchronise more often to allow margin and temperature effects.
+
+Question six. Why is received signal strength a poor basis for accurate localisation?
+
+Model answer. Because received power varies by six to ten decibels at a fixed distance due to multipath and shadowing, and antenna orientation adds further variation; when converted to distance through a path loss model with an exponent of three or more, such variation corresponds to large distance errors of tens of per cent.
+
+Question seven. What is replay protection and why is it needed in a sensor network?
+
+Model answer. It is a mechanism that ensures a valid packet cannot be recorded twice, typically by a monotonic counter or a time window checked by the receiver; it is needed because a recorded packet can be re-transmitted later, causing the system to attribute a measurement to the wrong time, corrupt false alarms, or mask a genuine absence of data.
+
+Question eight. Why can data loss bias a statistical result, and how can the bias be detected?
+
+Model answer. Because loss is often correlated with the process or with the environment, so retained samples are not a random subset of the whole; the bias can be detected by logging which samples were lost and when, comparing statistics computed from complete and incomplete periods, and checking whether loss correlates with other measured variables such as machine operation or signal strength.
+
+Question nine. What is the difference between forward error correction and retransmission, and when is each preferable?
+
+Model answer. Forward error correction adds redundancy so a receiver can correct errors without a return path, costing bandwidth in every packet; retransmission resends only when needed, costing energy and latency but no bandwidth when the link is good. Forward error correction is preferable on long-delay links and where the error rate is moderate and predictable; retransmission is preferable on short-range links with a fast acknowledgement.
+
+Question ten. Explain why a wireless network's uncertainty budget must include timestamp uncertainty, and how its magnitude can be estimated.
+
+Model answer. Because the measurement is only meaningful at its stated time, and any error in that time translates into an error in the measured quantity equal to the rate of change of the quantity multiplied by the time error. Its magnitude is estimated from the clock's drift rate since the last synchronisation, the latency in the transmission path including retries, and the resolution of the timestamp.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Deployment identifier and date.
+Site description with a map, node positions and gateway positions.
+Requirement: quantities, ranges, accuracy, reporting interval, completeness, lifetime.
+Technology chosen, with the link budget and the alternatives rejected.
+Node: sensor, conditioning, converter, processor, radio, antenna type and position, power source.
+Energy budget table: state, current, time share, average current, projected lifetime.
+Synchronisation method, interval, and measured residual timestamp error.
+Data format, packet size, retransmission policy, security measures.
+Commissioning tests: sensor verification against a portable reference, current profile measurement, link margin measured, first packets received.
+Data integrity monitoring: completeness per day, latency distribution, silence alerts, plausibility checks.
+Failure log with dates, symptoms, diagnosis and action.
+One paragraph: what would degrade first, and how would the monitoring detect it?
+Signature and witness.
+
+End of EMI 907.

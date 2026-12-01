@@ -32,6 +32,9 @@ electives are written leaner).
 
 ## Delivery status
 
+**Year 1 complete:** EMI 901–908, all eight courses delivered (127,978 words).
+Year 2 next.
+
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
 | EMI 901 | Advanced Signal Processing | 1 | 15,292 | complete |
@@ -40,8 +43,8 @@ electives are written leaner).
 | EMI 904 | Instrumentation Systems Design | 1 | 15,527 | complete |
 | EMI 905 | Measurement Theory and Techniques | 1 | 16,043 | complete |
 | EMI 906 | Advanced Control Systems | 1 | 16,931 | complete |
-| EMI 907 | Wireless Sensor Networks | 1 | — | pending |
-| EMI 908 | Microelectromechanical Systems (MEMS) | 1 | — | pending |
+| EMI 907 | Wireless Sensor Networks | 1 | 15,904 | complete |
+| EMI 908 | Microelectromechanical Systems (MEMS) | 1 | 15,704 | complete |
 | EMI 909 | Data Acquisition Systems | 2 | — | pending |
 | EMI 910 | Optical Measurement Techniques | 2 | — | pending |
 | EMI 911 | Advanced Electronics and Circuit Design | 2 | — | pending |
