@@ -1,0 +1,587 @@
+EMI 909 — DATA ACQUISITION SYSTEMS
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Data Acquisition Systems. We have spent a year learning how to sense a quantity, condition its signal, convert it to numbers and evaluate the uncertainty of the result. This course is about the apparatus that does all of that, repeatedly, for many channels, at speed, for long periods, and without losing a sample. It is the course where the measurement chain becomes a machine.
+
+Let me begin with a distinction that organises everything that follows. There are two quite different kinds of data acquisition. The first is the instrument: a device that produces a number you trust, calibrated and traceable, one channel, maybe a few, at modest speed, for a reading you will write down or display. The second is the acquisition system: many channels, high speed, long duration, streaming to storage, often unattended, where the engineering problem is not only accuracy but throughput, timing, buffering and data integrity.
+
+Both matter, and they have different failure modes. An instrument fails by being wrong. An acquisition system fails by being wrong, or by losing data, or by being late, or by producing a million numbers that nobody can interpret because the metadata was not recorded. In my experience, the second kind of failure is far more common in research, and it is entirely preventable. A student who records a beautiful vibration dataset but cannot say what the sample rate was, what the anti-alias filter setting was, or which channel was which, has not acquired data; they have acquired noise with structure.
+
+The second organising idea is that a data acquisition system is a timing machine. Every channel's value is meaningless without the instant at which it was taken. In a multiplexed system, channels are sampled at slightly different times, and the difference matters. In a distributed system, the clocks drift. In a system with a buffer, samples arrive in bursts, and if the buffer overflows, samples vanish silently. So we will treat timing with the same seriousness that EMI 907 treated network time, and for the same reason: time is a measurement.
+
+The third idea is that acquisition is where signal integrity meets software. The sample you store has passed through an analogue front end, a multiplexer, a converter, a bus, a driver, an operating system, a buffer and a file system. Each of those can corrupt or lose it, and each must be verified. This course teaches you to verify all of them, and to design so that failure is visible rather than silent.
+
+How to use these lectures. Ten modules. The first defines the system and its specification. The second treats the signal conditioning that sits in front of the converter. The third treats converter architectures and sampling. The fourth treats timing, clocks and triggers, which is where most subtle errors live. The fifth treats buses, throughput and the transport of data. The sixth treats buffering, storage and data integrity. The seventh treats calibration of a multichannel system, including the effects that only appear with many channels. The eighth treats real-time behaviour and determinism. The ninth treats multi-channel and distributed acquisition, including synchronisation and uncertainty. The tenth is a full design case study of a thirty-two-channel system for a bridge test, with a laboratory exercise using the cheapest acquisition hardware you have, which is a computer sound card.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a systematic understanding of data acquisition architecture and specification; to make you competent in selecting and configuring converters, multiplexers and front ends for a stated accuracy and throughput; to teach you timing, triggering and synchronisation so that you can guarantee simultaneity and timestamp accuracy; to develop your ability to design a transport and storage chain that loses nothing and preserves provenance; to give you the skills to calibrate and verify a multichannel system; to prepare you for real-time and deterministic acquisition; and to enable you to design, document and defend a complete acquisition system for a research or industrial measurement.
+
+By the end of the course you should be able to write a verifiable specification for an acquisition system; select converter architecture, resolution and rate for a requirement, and compute the effective resolution including front-end noise; explain multiplexing, settling and crosstalk, and design to avoid them; compute the effect of clock jitter on a measurement and specify a clock accordingly; select a bus and compute the sustained throughput, including overheads; design a buffering and file scheme that guarantees no sample loss and full metadata; perform and document a channel-by-channel calibration of a system, with an uncertainty budget; analyse the real-time behaviour of an acquisition loop, including worst-case latency; design synchronisation for multichannel and distributed systems and state the resulting timestamp uncertainty; and produce a complete acquisition system design with verification tests and a data management plan.
+
+====================================================================
+MODULE ONE: WHAT A DATA ACQUISITION SYSTEM IS
+====================================================================
+
+A data acquisition system converts physical quantities into digital records, with defined timing, defined accuracy, and defined completeness. Those four words are the specification. The quantity is what you measure; the timing is when; the accuracy is how well; the completeness is how much you kept.
+
+Let me set out the architecture in the form you will meet it. At the input, the sensors and their conditioning, which we studied in EMI 903 and EMI 904. Then, in many systems, a multiplexer that connects one channel at a time to a shared amplifier and converter. Then the amplifier with programmable gain, then the anti-alias filter, then the converter. Then the digital side: a controller that sequences the channels, formats the samples with a timestamp, and passes them to a buffer, from which a bus transports them to a host. The host stores them with metadata, and may display and process them.
+
+Two architectural choices dominate everything else, and they should be made first.
+
+The first is multiplexed versus simultaneous. A multiplexed system has one converter shared among many channels, so the channels are sampled at different instants. This is cheap and adequate when the channels vary slowly relative to the scan rate, and it is fatal when they do not: a multiplexed system measuring eight vibration channels cannot give you the phase relationships between them, because each channel is sampled a fraction of a scan later than the last. A simultaneous system has a converter, or at least a sample-and-hold, per channel, so all channels are sampled at the same instant. This is essential for phase-sensitive work: modal analysis, power measurement, impedance measurement, acoustic arrays, and any comparison between channels.
+
+The practical consequence is that you must decide simultaneity from the physics, not from the price list. If your analysis depends on phase differences between channels, you need simultaneity, and no amount of post-processing recovers it. The exceptions are when you can measure the skew and correct for it, which is possible only if the signals are narrowband or if you can interpolate accurately, and even then the correction has an uncertainty.
+
+The second architectural choice is the topology of the digital side: a stand-alone instrument with local storage, a modular system with a backplane, or a host-based system with a bus-connected front end. Each has strengths. The stand-alone instrument is rugged and can run without a computer, which matters in the field. The modular backplane system, in which cards share a common clock and trigger bus, gives excellent synchronisation and channel count, and is the standard for laboratory work. The host-based system is flexible and cheap but depends on the host's reliability, its operating system, and its bus.
+
+Now the specification. A data acquisition system's specification has more dimensions than an instrument's, and I want to give you a checklist that you will use for the rest of your career.
+
+Analogue input: number of channels, input type (single-ended, differential, isolated), ranges, input impedance, maximum input without damage, common-mode voltage range and rejection, sensor excitation or compliance voltage.
+
+Accuracy: resolution in bits and in effective bits, gain error, offset error, non-linearity, noise in microvolts root-mean-square or in least significant bits, channel-to-channel matching, gain drift and offset drift with temperature, and the calibration interval over which these hold.
+
+Dynamic performance: sample rate per channel and aggregate, bandwidth, anti-alias filter characteristic, signal-to-noise ratio and total harmonic distortion at a stated frequency and amplitude, and crosstalk between channels.
+
+Timing: clock accuracy and jitter, channel-to-channel skew, trigger modes and their latency, and for multiple devices, the synchronisation method and its precision.
+
+Data path: bus type, sustained throughput, buffer size, and the mechanism for detecting overflow.
+
+Environmental and practical: operating temperature, power, isolation, and the software's reliability and its support for your operating system.
+
+Every one of these will appear in your design, and a vendor's headline specification will mention perhaps three of them. The discipline is to ask for the rest.
+
+Let me add a warning about a specific and common error: comparing systems by their resolution in bits. A sixteen-bit system with a noisy front end may deliver twelve effective bits, while a fourteen-bit system with a well-designed front end may deliver thirteen. The resolution is a property of the converter; the accuracy is a property of the system. Ask for the noise specification in microvolts, and compute the effective number of bits for your signal amplitude and bandwidth. This is the same argument as in EMI 902 and EMI 904, applied to the acquisition system as a whole.
+
+REAL-LIFE PRACTICAL: THE THIRTY-TWO CHANNEL SYSTEM THAT MEASURED ONE THING
+
+A laboratory bought a thirty-two-channel multiplexed system to measure strains on a bridge during a load test. The channels were scanned in sequence, each scan taking about a millisecond. The test involved a lorry crossing the bridge at thirty kilometres per hour, which produces strain changes with frequency content up to about ten hertz, and the analysis was to compare the strain at different points to identify the load distribution.
+
+The problem appeared when the analysis showed that strains at the far end of the bridge lagged those at the near end by a time that depended on the number of channels scanned rather than on the bridge. The lag was the scan skew: channel thirty-two was sampled thirty-one milliseconds after channel one, which at ten hertz is a third of a cycle. The comparison of amplitudes was valid; the comparison of phases, which the analysis needed, was corrupted.
+
+The remedy was a second acquisition unit with simultaneous sampling for the channels used in the modal analysis, with the multiplexed unit retained for the slow channels such as temperature. The lesson is the first architectural decision in this module: decide simultaneity from the analysis, not from the budget, and be willing to use two systems with different characteristics rather than one system that is wrong for half the job.
+
+HANDS-ON ACTIVITY: SPECIFY A SYSTEM
+
+Choose a measurement you will make in your research. Write the four-part specification: quantities and ranges, timing requirements including simultaneity and sample rate, accuracy with uncertainty, and completeness including duration and acceptable loss. Then derive from it a table of the system's required parameters: channels, input type, resolution in effective bits, per-channel rate, aggregate throughput, skew limit, interface, storage per day, and environmental conditions. Where you cannot yet decide, write down the experiment that would decide it. Keep this table; the rest of the course will fill it in.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does a multiplexed acquisition system fail for phase-sensitive multichannel analysis, even when its accuracy per channel is excellent? Answer: because the channels are sampled at different instants, so the time difference between corresponding samples of two channels introduces a phase shift proportional to frequency; at ten hertz, a skew of ten milliseconds is thirty-six degrees, which corrupts any phase comparison or coherence analysis.
+
+====================================================================
+MODULE TWO: SIGNAL CONDITIONING IN THE ACQUISITION SYSTEM
+====================================================================
+
+The conditioning in front of a converter has one job: present the converter with a signal in its range, with as much of the wanted information and as little of everything else as possible, and do so without adding noise, drift or delay that exceeds the budget. Much of this we have met in EMI 904; here we treat the specific features of multichannel acquisition.
+
+The amplifier's gain must bring the largest expected signal to near full scale without exceeding it, and this is where programmable gain earns its place. A system with several ranges allows each channel to be individually scaled, which is essential when channels measure quantities of very different magnitudes: a strain gauge at two millivolts and a pressure transducer at five volts cannot share a single gain. The gain must be programmable per channel, and the setting must be recorded with the data, because a gain setting that is lost makes the data uninterpretable. This is a general principle: every setting that affects the value must be recorded in the metadata, and the metadata must be inseparably associated with the samples.
+
+The input configuration matters more than students expect. A single-ended input measures each channel relative to a common ground, which is simple and doubles the channel count for a given number of converter inputs, but it is vulnerable to ground potential differences and to common-mode noise. A differential input measures the difference between two wires, rejecting what is common to both, and it is the correct choice for any low-level signal, any long cable, and any environment with ground currents. The common-mode rejection is quoted in decibels and degrades with frequency and with source imbalance, as we discussed in EMI 904.
+
+Isolation is the third essential feature for multichannel systems. Channels that measure different parts of a structure at different potentials, or that connect to instruments with their own grounds, will create ground loops unless isolated. An isolated channel has its own reference, so the loop is broken. The cost is additional complexity, additional drift, and possibly additional noise, and the specification must be checked for the isolation's common-mode voltage range, its transient immunity and its capacitance.
+
+Excitation and sensor support are the fourth. A system intended for strain gauges must provide bridge excitation, ideally ratiometric with the converter's reference, and must allow bridge completion for quarter and half bridges with a switchable completion resistor. A system intended for thermocouples must provide cold junction compensation at the terminal block, with the terminal block isothermal, and must allow the measurement of the cold junction temperature. A system intended for integrated piezoelectric accelerometers must provide a constant current of two to twenty milliamperes for the sensor's internal electronics, and must couple the signal with an alternating-current coupling capacitor of appropriate time constant. Providing all of these in one system is what "universal input" means in a commercial device, and the quality of the implementation is what distinguishes a good device from a checklist.
+
+Filtering is the fifth, and in an acquisition system it has two distinct roles. The first is anti-aliasing, which must be analogue and must precede the sampling, as we established in EMI 901. The second is noise reduction for the display or for the control loop, which is optional and which must be justified by its phase cost. In a multichannel system, the anti-alias filters must be matched across channels, because a mismatch creates a phase difference between channels that corrupts any phase comparison, and because a mismatch in the cut-off creates different group delays. This is another reason why simultaneous sampling and matched filters go together.
+
+Then there is crosstalk, which is the leakage of signal from one channel into another. Its sources are the multiplexer's capacitance, the shared amplifier's settling, printed circuit board coupling, and cable coupling. It is specified in decibels, usually at a stated frequency, and like common-mode rejection it degrades with frequency. In a multiplexed system, a channel following a high-level channel may show a residual of the previous channel if the settling time is inadequate, which produces an error proportional to the difference between channels. This is why the multiplexer's settling is specified, and why you should verify it with a test: apply a full-scale signal to one channel and zero to its neighbours, and examine the neighbours for residual.
+
+Finally, protection. Every acquisition input will eventually see a voltage it was not designed for, whether from a wiring error, a sensor failure or a lightning-induced surge. Series resistors, clamp diodes and transient suppressors are the standard defences, with the trade-offs we discussed in EMI 904. In a multichannel system, protection must be per channel, and the protection components must not introduce channel-to-channel leakage that appears as crosstalk.
+
+REAL-LIFE PRACTICAL: THE THIRTY-SECOND CHANNEL THAT FOLLOWED ITS NEIGHBOUR
+
+A student built a sixteen-channel strain acquisition system using a multiplexer, a single instrumentation amplifier and a single converter, sampling at one thousand samples per second per channel. The records showed an odd pattern: when any channel was loaded strongly, the channel immediately following it in the scan showed a small signal that was a mirror image of the load. The amplitude was about zero point five per cent of the neighbour's.
+
+The cause was the instrumentation amplifier's settling time. The amplifier had been chosen for its low offset drift and its gain bandwidth product, and its output settled to within the converter's resolution in about one point five milliseconds, while the system allowed only one millisecond per channel. The residual from the previous channel therefore contaminated the next.
+
+The fixes were to reduce the scan rate to one channel per two milliseconds, or to choose an amplifier with a faster settling time at the required gain, or to add a sample-and-hold per channel. The student chose the faster amplifier and reduced the gain per stage, using a fixed preamplifier with a lower gain and a programmable second stage. The crosstalk disappeared.
+
+The lesson is that in a multiplexed system the settling time, not the bandwidth, is the limiting specification, and that its effect appears as crosstalk between adjacent channels in the scan. When you see an error that depends on the neighbour rather than on the channel itself, suspect settling.
+
+HANDS-ON ACTIVITY: MEASURE CROSSTALK AND SETTLING
+
+Using any multichannel acquisition system you have, connect a signal generator to channel one and short the other channels to ground. Apply a square wave of several volts at ten hertz to channel one and record all channels. Examine the other channels for residual, especially the channel immediately following in the scan. Compute the crosstalk in decibels. Then increase the scan rate progressively and record the crosstalk at each rate, and identify the rate at which it becomes unacceptable. Finally, replace the square wave with a sine wave at the same amplitude and repeat, to see how the crosstalk depends on the source's rate of change. Record all three results with their conditions.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does crosstalk in a multiplexed system depend on the scan rate? Answer: because each channel's sample is taken after the amplifier has had only the scan interval to settle from the previous channel's level, and if that interval is shorter than the settling time, the residual of the previous level appears in the current sample, so faster scanning leaves less settling time and more crosstalk.
+
+====================================================================
+MODULE THREE: CONVERTER ARCHITECTURES AND SAMPLING IN PRACTICE
+====================================================================
+
+We met converters in EMI 902 and EMI 904; here we compare the architectures as they appear in acquisition systems and treat the practical sampling issues that only arise when many channels and long records are involved.
+
+Successive approximation converters are the general-purpose choice for multichannel systems. They convert in one pass, so they have no latency penalty for multiplexing, they are available from twelve to eighteen bits, they run from kilohertz to megahertz, and they are cheap and low power. Their limitations are that their accuracy depends on the internal digital-to-analogue converter and comparator, that they need a well-settled input at the sampling instant, and that their noise is set by the front end. For a system acquiring many channels at moderate rates with moderate resolution, they are usually the right choice.
+
+Sigma-delta converters are the precision choice. They oversample heavily and shape the quantisation noise out of the band of interest, then filter digitally. They achieve high resolution at low rates, and their digital filters provide inherent anti-aliasing, which is a considerable advantage in a system where analogue filtering per channel is expensive. Their disadvantage for multiplexed systems is their latency: the digital filter needs many samples to settle after a channel change, so a multiplexed sigma-delta system must either wait for settling, which limits the scan rate, or use one converter per channel. This is why high-channel-count precision systems use one sigma-delta converter per channel, or per small group, and why their cost per channel is higher.
+
+Pipeline converters achieve high speed at moderate resolution by converting in stages, with latency of several clock cycles. They are used in oscilloscopes and in radio, and in acquisition systems where speed dominates. Flash converters are the fastest and least accurate, used in very high speed applications.
+
+Then there are the integrated data acquisition systems on a chip, which combine a multiplexer, a programmable gain amplifier, a reference and a converter. These are convenient and inexpensive, and they are the right choice for many student projects and for moderate-performance products. Their limitations are crosstalk within the chip, limited isolation, and specifications that are easy to misread.
+
+Now the practical sampling issues. The first is settling, which we have discussed: in a multiplexed system, the source, the multiplexer, the amplifier and the converter's sampling capacitor all interact, and the time to settle to the required accuracy determines the maximum scan rate. A useful calculation is to add the source's time constant, the amplifier's settling time and the converter's acquisition time, and to require the sum to be less than the scan interval with a margin.
+
+The second is the converter's acquisition time, which is the time during which its sampling capacitor must charge from the source. If the source impedance is high, the charging is slow, and the sample is incomplete, which produces a gain error that depends on the previous channel. The remedy is a buffer amplifier close to the converter, or a lower source impedance, or a longer acquisition time, which is often programmable.
+
+The third is aliasing, which in a multichannel system must be handled per channel, and which is expensive because every channel needs its own analogue filter. This is the strongest argument for sigma-delta converters in precision systems, and for choosing sample rates well above the signal bandwidth so that a simple first-order filter suffices.
+
+The fourth is the effective resolution, which for the whole system is set by the total noise referred to the input, including the sensor's own noise, the amplifier's noise, the reference's noise and the converter's noise. Compute it as we did in EMI 904, and then compute the effective number of bits for your signal's amplitude. A system used at ten per cent of full scale loses more than three bits, as we discussed, so use the gain to fill the range.
+
+The fifth, and the one most often overlooked in long acquisitions, is the interaction between sampling and the quantity's bandwidth. If you sample at ten times the highest frequency of interest, you have ten samples per cycle, which is comfortable. If you sample at two point one times, you have barely two, and your phase estimates and peak detection will be poor. Choose the rate from the analysis you intend to perform, not from the Nyquist limit.
+
+REAL-LIFE PRACTICAL: THE POWER MEASUREMENT THAT WAS THREE PER CENT WRONG
+
+A student measured the power of an electrical load by sampling voltage and current with a multiplexed system at one thousand samples per second per channel, computing the product sample by sample and averaging. The result was consistently three per cent low compared with a calibrated power meter.
+
+Two errors were present. The first was the multiplexer skew: current was sampled half a millisecond after voltage, which at fifty hertz is nine degrees of phase, and the product of two sinusoids with a phase error gives a power error proportional to the cosine of the phase error, which for a load with a power factor of zero point eight was about one per cent. The second was aliasing: the load was a rectifier with a switched-mode supply, whose current contained harmonics well above five hundred hertz, which aliased into the band and corrupted the product.
+
+The fixes were a simultaneous-sampling system for voltage and current, and an analogue anti-alias filter at four hundred hertz on both channels. The error fell to zero point two per cent.
+
+The lesson is that power measurement, like any phase-sensitive measurement, is a test of your acquisition architecture, and that a multiplexed system with insufficient filtering will fail it in a way that looks like a small calibration error.
+
+HANDS-ON ACTIVITY: EFFECTIVE RESOLUTION
+
+Using any acquisition system, apply a sinusoidal signal at about one tenth of full scale and a frequency of about one hundredth of the sample rate. Record ten thousand samples. Compute the signal-to-noise ratio from the spectrum, excluding the fundamental's bins, and from it compute the effective number of bits. Then increase the amplitude to full scale and repeat. Then add an anti-alias filter or reduce the sample rate to demonstrate aliasing of a higher-frequency component. Record the three effective-bit figures and explain each in your logbook. This is the single most informative characterisation of an acquisition system.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is a sigma-delta converter difficult to use in a multiplexed system? Answer: because its digital decimation filter requires many samples to settle after a channel change, so either the scan rate must be reduced to allow settling, or one converter must be provided per channel, which increases cost and complexity.
+====================================================================
+MODULE FOUR: TIMING, CLOCKS, TRIGGERS AND SYNCHRONISATION
+====================================================================
+
+This module is the heart of acquisition engineering, because a sample without a time is not a measurement, and a time with the wrong interval between samples is worse than none.
+
+Begin with the sample clock. It defines the interval between samples, and any error in it scales the apparent frequency of everything you measure. A clock accurate to one hundred parts per million gives a frequency error of one hundred parts per million, which for a fifty-hertz measurement is five thousandths of a hertz. That is usually negligible, but for a long record used to measure a small frequency difference, it matters. The general rule is that the clock's accuracy must be better than the accuracy you require in any frequency you report, by at least a factor of three.
+
+More important than accuracy is jitter, which is the short-term, sample-to-sample variation in the sampling instants. Jitter is a form of noise, and its effect is proportional to the rate of change of the signal: it produces an error of two pi times the frequency times the signal amplitude times the jitter's root-mean-square value. So at low frequencies, jitter is harmless, and at high frequencies it is devastating. A jitter of one nanosecond on a ten-kilohertz signal of one volt produces an error of about sixty-three microvolts, or zero point zero zero six per cent. The same jitter on a ten-megahertz signal produces an error of sixty millivolts, which is six per cent. This is why high-speed digitizers quote jitter in picoseconds and why clock quality matters for radio-frequency measurement.
+
+The practical implications are these. Use a crystal or a dedicated oscillator rather than a processor's divided clock. Keep the clock away from switching supplies, because supply noise modulates the clock's timing. And when you compare two channels, remember that jitter between their sampling instants is a phase error, not only an amplitude error.
+
+Now triggering. A free-running system samples continuously and the record begins wherever it begins. A triggered system begins a record at a defined event, and the trigger's characteristics matter: its source, its slope, its level, its latency, and its jitter.
+
+The sources are several. An external trigger input from another instrument lets you synchronise with an external event, such as a hammer blow or a relay closure. A digital trigger from a pattern of bits lets you start on a logical condition. An analogue trigger with a level and a slope lets you start when the signal crosses a threshold, which is how an oscilloscope pretrigger capture works. A software trigger, initiated by the host, is the least precise because the host's latency is unpredictable; it should be used only where timing accuracy of milliseconds is adequate.
+
+Pretrigger capture is a feature worth understanding. A system with a circular buffer can keep the most recent samples and, when a trigger arrives, include some of them in the record. This is how you capture the beginning of an event that you can only detect after it has started: the trigger fires on the event's onset, and the pretrigger buffer supplies the moments before. In mechanical testing, this is what allows you to see the moment of impact including its approach.
+
+Trigger latency and jitter are the specifications to check. The latency is the delay from the trigger event to the first sample of the record; it can be corrected if it is known, but it usually must be known only approximately. The jitter is the variation in that delay, and it cannot be corrected, so it defines your timing uncertainty. A well-designed digitizer has trigger jitter of tens of picoseconds; a software-triggered system may have jitter of milliseconds.
+
+Now the multi-device problem, which is where acquisition systems become difficult. If you need more channels than one device provides, you must synchronise two devices. The methods, in order of quality, are these.
+
+A shared clock: one device's oscillator drives the other's, so both sample from the same clock edges. This gives the best synchronisation, with skew of the order of the clock distribution's delay, typically a nanosecond or less. It requires a hardware connection and, ideally, a propagation delay correction, and it is the method used by modular systems with a backplane.
+
+A shared trigger with separate clocks: both devices trigger from a common event, but each uses its own oscillator. This gives good start alignment, but the clocks drift relative to each other during the record, so long records develop a growing skew. It is adequate for short records, and it is the common situation with two benchtop instruments.
+
+A timestamped synchronisation over a network: each device timestamps its samples, and the timestamps are synchronised by a protocol such as the precision time protocol or by a GPS pulse per second. This is the method of distributed acquisition, and its accuracy is set by the synchronisation, typically nanoseconds with hardware timestamping and microseconds to milliseconds with software. This is the same problem we met in EMI 907, and the same solutions apply.
+
+The engineering rule is to state the required skew, compare it with the method's capability, and verify it by measurement. You can verify it easily and convincingly: inject the same signal, ideally an impulse or a step, into both devices simultaneously and compare the recorded arrival times. Two devices that appear synchronised may still differ by a sample or more.
+
+Finally, the timestamp itself. Even within a single device, the record needs a time reference, so that it can be related to an external event and to other records. The options are: the host's clock, which is convenient and inaccurate; the device's own clock, which is accurate but unrelated to anything else; a GPS or network time at the start of the record, which is the best compromise; and an external event marker recorded as an extra channel, which is the simplest and often the most useful. A pulse input recorded alongside the data, fed from the same source as the event you care about, converts a timing problem into a data problem, and data problems are easier to solve.
+
+REAL-LIFE PRACTICAL: TWO DIGITIZERS THAT DISAGREED
+
+A laboratory measured the vibration of a beam with two four-channel digitizers, triggered from a common signal and running from their own internal clocks. Each device's clock was accurate to twenty parts per million, and the two differed by thirty parts per million relative to each other. Over a ten-second record, the relative drift was three hundred microseconds, which at two hundred hertz is twenty-two degrees of phase. The modal analysis produced mode shapes that were slightly asymmetric, which the analysts attributed to damping in the support.
+
+The cause was the clock drift. The fix was a clock distribution: one device was configured as master, its clock was output on a connector, and the second was configured to accept an external clock. The phase error disappeared and the mode shapes became symmetric.
+
+Two lessons. First, triggering aligns the start of a record but does not keep it aligned, so a shared trigger without a shared clock is adequate only for records short compared with the drift. Second, an error that appears as a physical asymmetry in a well-understood structure is usually an instrumentation error, and the modal analysis's symmetry was the clue.
+
+HANDS-ON ACTIVITY: MEASURE SKEW AND JITTER
+
+Using a two-channel acquisition system, feed both channels from the same signal generator, with a splitter or with two identical cables, and record a sine wave at a frequency where a phase error would be obvious, such as one kilohertz. Cross-correlate the two channels to estimate the delay between them. Average over many records to obtain a stable estimate, and compute the standard deviation of the delay estimates to estimate the jitter. Then repeat with an impulse applied simultaneously to both channels. Record the measured skew and jitter and compare with the specification. If you have two devices, repeat with a shared trigger and then with a shared clock, and quantify the difference.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does clock jitter cause a larger error at higher signal frequencies? Answer: because jitter displaces the sampling instant by a small time, and the signal changes more during that time when it is changing faster, so the sample error is proportional to the signal's rate of change, which is proportional to both its frequency and its amplitude.
+
+====================================================================
+MODULE FIVE: BUSES, THROUGHPUT AND DATA TRANSPORT
+====================================================================
+
+Having digitised the signal, the system must move it. This module treats the transport as an engineering problem with numbers, because the alternative, which is hoping, produces systems that lose samples only when the experiment matters.
+
+Begin with the arithmetic, because everything follows from it. The raw data rate is the number of channels times the sample rate times the number of bytes per sample. Sixteen channels at fifty thousand samples per second at sixteen bits is sixteen times fifty thousand times two, which is one point six million bytes per second, or about thirteen megabits per second. That is trivial for a modern bus. Now scale it: sixty-four channels at two hundred thousand samples per second at twenty-four bits is sixty-four times two hundred thousand times three, which is thirty-eight million bytes per second, about three hundred megabits per second, which is beyond many buses and requires a careful choice.
+
+Then add overheads. Every transfer has per-packet overhead: headers, acknowledgements, and the gaps between transfers. A bus that is theoretically capable of four hundred and eighty megabits per second may deliver two hundred and eighty in practice, and a bus whose protocol requires acknowledgements may deliver half of that again. So the design rule is to require a sustained throughput of at most half the bus's theoretical maximum, and to measure the achieved rate rather than assuming it.
+
+The main buses, and their characters. Universal serial bus is ubiquitous, cheap and adequate for most laboratory work; its high-speed variants give a few hundred megabits per second in theory and often half that in practice, and its latency is variable because it is scheduled by the host. Ethernet, particularly with the local instrumentation extensions, is excellent for high throughput and long distances, and it benefits from the maturity of networking; its latency is moderate and its timing can be made precise with hardware timestamping. Peripheral component interconnect express is the highest-throughput option and is used in modular systems with a backplane; it is fast, low-latency and reliable, at the cost of being inside a computer. The older modular standards, VXI and PXI, are backplane systems that provide clock and trigger distribution, which is their great virtue for multichannel work. Controller area network and Modbus are slow, robust and deterministic, suited to field instruments rather than to high-speed acquisition.
+
+Two properties matter more than raw bandwidth, and they are often overlooked. The first is determinism: whether the bus guarantees delivery within a bounded time. A bus with unbounded latency forces you to buffer deeply and to accept large jitter in your data's timing. The second is the bus's behaviour when overloaded: whether it back-pressures the acquisition, which may cause dropped samples, or blocks, which may cause overflow. Neither is graceful, so the system must be designed to run well below the limit.
+
+Now the host side, which is where many systems fail in practice. The device sends data to a driver, which copies it to a buffer, from which the application reads it. Each copy costs time and memory bandwidth, and each is an opportunity for a delay. If the application is slow, the buffer fills, and the driver either drops data or blocks the device. A well-designed system uses direct memory access so that the device writes into memory without the processor's involvement, uses buffers that are large relative to the worst-case delay, and uses a mechanism that detects and reports overruns rather than silently discarding data.
+
+The operating system is the other hazard. A general-purpose operating system schedules other tasks, and a process may be descheduled for milliseconds, or tens of milliseconds, or occasionally much longer, for example when a background task writes to a disk or when the system updates. If your acquisition process reads from a buffer, it must have a buffer large enough to survive the longest plausible descheduling. A common rule for laboratory systems is a buffer of one to ten seconds of data, which is cheap in memory and generous in protection.
+
+There is a further subtlety about disk storage. Writing to a solid-state drive or a hard disk involves buffering by the operating system, and the write completes into the buffer rather than to the medium. If the system loses a sample, it is usually not the bus but the storage. Measure the sustained write rate of your storage with your actual file system and your actual record size, because it is often far below the drive's headline rate for small writes, and it degrades as the drive fills.
+
+Finally, the design discipline: instrument the transport. Record the number of samples received, the number lost, the buffer's maximum occupancy, and the time of the longest gap between reads. If those numbers are visible during the experiment, an overload is caught immediately; if they are not, it is discovered months later when the analysis refuses to converge.
+
+REAL-LIFE PRACTICAL: THE FIFO THAT OVERFLOWED AT THE WRONG MOMENT
+
+A student recorded strain on a concrete specimen during a load test to failure, at a high sample rate, streaming to a laptop's solid-state drive. Everything worked in the rehearsal. In the actual test, the record ended abruptly at the moment of failure, with about forty per cent of the expected samples absent.
+
+The cause was twofold. The load test produced a violent event, and the student's analysis software began processing the data in real time on the same laptop, consuming processor time and disk bandwidth. In addition, the drive's write rate fell as it filled, and the file system's buffer was flushed at intervals that coincided with the peak of the event. The device's first-in-first-out buffer, sized for one second, overflowed.
+
+The fixes were: no analysis on the acquisition machine; a file format that writes sequentially in large blocks; a buffer of thirty seconds, which is cheap in memory; a dedicated drive, emptied before the test; and a counter of overruns displayed on the screen during the test, which would have shown the problem in the first ten seconds.
+
+The lesson is that a data acquisition system's reliability is a property of the whole host, not of the device, and that the experiment is exactly when the host is most likely to be doing something else.
+
+HANDS-ON ACTIVITY: MEASURE YOUR THROUGHPUT
+
+Using any acquisition system and any computer, measure the sustained throughput in three ways: through the vendor's software, through your own program reading from the driver, and by writing a known volume of data to disk at the same time as acquiring. Compare the three rates. Then deliberately overload the system by raising the sample rate until samples are lost, and identify the rate at which loss begins. Record the maximum reliable rate, the buffer size that prevented loss, and the warning that the system gave, if any. If it gave none, that is the first thing to fix.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a bus's practical throughput fall well below its theoretical maximum? Answer: because every transfer carries protocol overhead such as headers, acknowledgements and inter-packet gaps, because the host's driver and operating system add delay and copying, and because shared buses contend with other traffic, so the sustained rate is typically half or less of the theoretical peak.
+
+====================================================================
+MODULE SIX: BUFFERING, STORAGE AND DATA INTEGRITY
+====================================================================
+
+This module is about not losing what you have acquired, and about being able to prove that you did not. It is unglamorous and it is the difference between a dataset and a souvenir.
+
+Begin with the buffer architecture. Samples arrive from the device at a steady rate. They must be read by a process whose timing is not steady. Between them sits a buffer, and its size must exceed the product of the worst-case read delay and the sample rate. A first-in-first-out buffer with a counter of its maximum occupancy is the basic building block: the occupancy tells you how close you came to failure, and the counter of overruns tells you whether you failed. Both should be recorded.
+
+Double buffering, which we met in EMI 902, is the standard pattern for the read side: one buffer is filled by the device while the other is processed. Its use requires that the processing of one block completes before the other fills, with margin. Circular buffering is used where the record is continuous and the analysis is streaming.
+
+Then there is the pre-trigger buffer, which is a circular buffer that keeps the most recent samples and dumps them into the record when a trigger occurs, as we discussed. Its depth is a design choice: deep enough to capture the approach to the event, and shallow enough not to consume memory that other buffers need.
+
+Storage involves three decisions. The first is the format. A plain text file is human-readable and bulky, and its parsing is slow and error-prone. A binary file is compact and fast, but it is unreadable without a description. A structured scientific format, such as the hierarchical data format or a vendor's equivalent, stores the data together with its metadata in a self-describing structure, which is what you want for data that must remain interpretable in ten years. The choice matters more than students expect: a thesis's data should be readable by someone else with no explanation, and structured formats make that possible.
+
+The second is the metadata. This is where most research datasets fail. The metadata must include: the identifier of the experiment, the date and time of the start, the sample rate and how it was derived, the number of channels and the mapping from channel index to physical location and quantity, the gain and range and filter settings per channel, the calibration coefficients and their dates, the units, the sensor serial numbers, the environmental conditions, the software version, and the name of the person who acquired the data. All of this should be in the file, not in a notebook, because notebooks get separated from data.
+
+The third is integrity. Files can be corrupted by power loss, by storage failure, by a full disk, and by copying errors. The defences are: write in a format that can be validated; compute a checksum of the data and store it; keep a second copy on a different medium; and verify the copy by comparing checksums. A habit that costs five minutes and has saved many doctoral candidates is to checksum every dataset and to keep the checksum in a separate place from the data.
+
+Now the specific problem of long-duration acquisition. A record that runs for days or weeks will encounter events that a short record does not: an operating system update that reboots the machine, a storage device that fills, a clock that jumps when the network time service corrects it, a power interruption, and a software leak that slowly consumes memory. The design must survive each.
+
+The practices that work are these. Write in a format that appends safely, so that a crash loses at most the last block. Record the sample index in each block, so that gaps are detectable. Write a separate log file with timestamps of start, stop, buffer occupancy and any error, flushed to disk at intervals. Monitor the free space and stop gracefully rather than filling the disk, because a full disk is a corrupted file. Use a real-time operating system or a dedicated acquisition process with high priority, and disable automatic updates during acquisition. And run a watchdog that restarts acquisition automatically after a crash, with the sample index preserved so that the restart is detectable.
+
+Finally, an idea that comes from good laboratory practice and that deserves to be universal: the acquisition should be reproducible from the record. Another person, given your data files and your description, should be able to reconstruct exactly what was measured, when, with what settings, and with what uncertainty. If your files cannot support that, you have recorded values but not a measurement. This is the standard we set in EMI 905, and it applies with full force to a machine that produces millions of numbers.
+
+REAL-LIFE PRACTICAL: THE DATASET WITH NO SAMPLE RATE
+
+A student submitted a thesis chapter containing a spectral analysis of machine vibration. A reviewer asked for the sample rate. The student's notes said "high speed", the software's project file had been overwritten, and the acquisition device's configuration was not saved with the data. The peaks in the spectrum were at frequencies that could have been anywhere within a factor of four.
+
+The chapter had to be rewritten, and the measurements repeated, because the frequency axis could not be established. Nothing was wrong with the hardware or the electronics; the failure was metadata.
+
+The remedy, applied afterwards, was a rule that the acquisition software automatically writes a header with every file, containing the sample rate, the clock source, the channel map, the gain and filter settings, the calibration date, and the operator's name, and that the file is rejected by the analysis software if the header is absent. That rule cost half a day to implement and has prevented a repeat.
+
+HANDS-ON ACTIVITY: BUILD A DATA MANAGEMENT PLAN
+
+For the acquisition you specified in Module One, write a data management plan of two pages. Include: the file format and its justification, the metadata fields that will be written automatically, the channel map, the naming convention, the buffer sizes and the overflow reporting, the checksum and backup procedure, the storage capacity calculation for the full duration, the procedure for a crash or power failure, and the retention and archiving plan. Then implement the metadata header in whatever software you use, and test it by acquiring one short record and reading it back in a fresh session with no notes.
+
+SELF-CHECK FOR MODULE SIX
+
+Why must the sample index be recorded in each block of a long acquisition? Answer: because a crash, a restart or a lost block would otherwise be undetectable, and the record would appear continuous while actually containing a gap; with an index, any discontinuity is visible and can be accounted for in the analysis.
+====================================================================
+MODULE SEVEN: CALIBRATING A MULTICHANNEL ACQUISITION SYSTEM
+====================================================================
+
+An acquisition system is calibrated channel by channel, and the job is bigger than calibrating one instrument. This module treats the procedure, the error sources that appear only with many channels, and the documentation that makes the result defensible.
+
+Begin with what calibration means here, which we established in EMI 905: establishing the relation between the values indicated and the values of a reference, and recording it with an uncertainty. In an acquisition system, the indicated value is a number in a file, and the relation involves the sensor, the conditioning, the gain, the converter and the computation. Calibration can therefore be done at several levels, and you must state which.
+
+A system calibration brings a known signal to the input terminals and records what the file contains. This is the most complete and the most defensible, because it exercises the whole chain including the software. It requires a calibrator or a reference source whose uncertainty is a fraction of the required accuracy, and it produces coefficients that correct gain and offset for each channel.
+
+A component calibration calibrates the converter against its own internal reference, which many devices support as a self-calibration, and separately calibrates the sensors. It is cheaper and it can be done more often, but it misses the gains and offsets introduced by the conditioning and the wiring.
+
+In practice, a good system does both: a periodic full system calibration, and more frequent verification against a check standard at one or two points, with self-calibration of the converter performed automatically at intervals.
+
+Now the procedure, which should be documented well enough that another person can repeat it. Warm the system for the specified period, because thermal equilibrium matters and a system calibrated cold is calibrated for the wrong state. Set the gains and ranges to those used in service, and record them. For each channel, apply a zero signal, which for a bridge means a balance resistor and for a thermocouple means a shorted input at the terminal temperature, and record the reading. Then apply two or more nonzero points spanning the range, ideally including one near full scale, and record. Fit a straight line to the points and compute the sensitivity and offset. Then repeat at a second temperature if the system will operate over a range, and compute the temperature coefficients.
+
+The zero point deserves emphasis because it is where many errors hide. A shorted input does not measure zero if the input has a bias current flowing through its own resistance, or if there is a thermal electromotive force in the wiring, or if the amplifier's offset is present. A copper short across a copper terminal block has a thermal electromotive force of about zero point two microvolts per degree of temperature difference, which is small and measurable. A short through dissimilar metals, such as a soldered joint against a copper terminal, can be much larger. The correct procedure uses a short of the same material as the terminals, at a known temperature, and records the residual as the system's zero error.
+
+Now the errors that appear only with many channels.
+
+The first is channel-to-channel gain mismatch. Each channel has its own amplifier and its own multiplexer path, and their gains differ by a fraction of a per cent. If your analysis compares channels, as in a bridge with multiple gauges or an array of microphones, the mismatch appears as a false difference. The cure is per-channel calibration coefficients, which every serious system supports and which you must verify rather than assume.
+
+The second is multiplexer thermal electromotive force. The multiplexer's switches are made of semiconductor material and metal, and their junctions produce small voltages that vary with temperature and with the switch's history. This appears as an offset that wanders, particularly when the system's temperature changes. The cure is to use a multiplexer with low thermal electromotive force, to allow settling after switching, to make the measurement in a way that reverses the polarity and averages, and to calibrate the zero frequently.
+
+The third is crosstalk and settling, which we have discussed, and which appears as a dependence of one channel's value on another's.
+
+The fourth is common-mode and ground effects, which appear when channels connected to different parts of a structure are sampled by a system with a shared reference. The cure is isolation or differential measurement, and the verification is a test in which a common-mode voltage is applied to all channels and the readings should not change.
+
+The fifth is the reference's drift, which affects all channels identically and therefore is invisible in comparisons between channels. This is the same trap we met in EMI 904: a common error hides behind agreement. The cure is to calibrate against an external reference, not merely to compare channels with each other.
+
+The documentation of the calibration is part of the calibration. For each channel, record the identification, the range and gain, the as-found coefficients, the as-left coefficients, the reference used and its certificate, the temperature and humidity, the date, and the person. Then compute the uncertainty of the calibrated system, using the framework of EMI 905: the reference's uncertainty, the system's noise and resolution, the linearity, the temperature effect over the operating range, the drift over the calibration interval, and the uncertainty of the fit.
+
+Finally, an idea that has become standard in good laboratories: the automated calibration and the calibration history. A system that logs its own calibration coefficients over time gives you the drift rate, which sets the interval, and the pattern of failures, which sets the maintenance. A spreadsheet of ten calibrations is worth more than a certificate from one.
+
+REAL-LIFE PRACTICAL: THE GAUGE THAT READ THREE PER CENT HIGH
+
+A laboratory calibrated a sixteen-channel strain system by applying a simulated gauge resistance to each channel in turn and recording the result. The calibration was perfect. In service, the strains measured on a steel frame disagreed with a finite element model by three per cent, consistently.
+
+The cause was found by calibrating in situ. The system's bridge excitation was derived from the converter's reference, which was ratiometric and correct, but the bridge completion resistors for the quarter-bridge channels had a tolerance of one per cent, and the gauge factor used in the software was the nominal value of two point zero rather than the batch's measured value of two point zero six. The in-situ calibration, performed with a shunt resistor across the actual gauge, captured both effects, because it exercised the real bridge with its real completion resistor and produced a sensitivity that included the actual gauge factor.
+
+The lesson is that a bench calibration using a simulated sensor, and a service calibration using the real sensor, measure different things. The first validates the electronics; the second validates the measurement. A defensible system does both, and states which coefficients apply where.
+
+HANDS-ON ACTIVITY: CALIBRATE TWO CHANNELS
+
+Using any acquisition system, calibrate two channels against a reference source, or against each other using a stable source. Record the zero with a shorted input, then two points across the range. Compute sensitivity and offset for each, and compute the channel-to-channel gain mismatch as a percentage. Then swap the channels' inputs and repeat, which will reveal whether the mismatch is in the electronics or in the source. Then apply a common-mode voltage to both channels and record the change. Write the results as a calibration record with an uncertainty budget, following the template at the end of this course.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why can a common reference drift go undetected in a channel-to-channel comparison? Answer: because the reference's error is identical in every channel, so each channel's reading changes by the same proportion and comparisons between channels are unaffected, while absolute values are all wrong; only a calibration against an external, independent reference can reveal it.
+
+====================================================================
+MODULE EIGHT: REAL-TIME BEHAVIOUR AND DETERMINISTIC ACQUISITION
+====================================================================
+
+An acquisition system is real time if it meets every deadline, every time, including the worst case. This module is about the engineering that makes that true, and about the analysis that proves it.
+
+Begin with the deadline. In an acquisition system, the deadline is normally the requirement that no sample be lost, which means that the buffer must never overflow, which means that the reading process must always complete before the buffer fills. If the buffer holds one second of data and the reading process can be delayed by up to one second, then the system is at the edge; if it can be delayed by two seconds, the system will lose data eventually.
+
+The delays come from several places, and you must enumerate them for your system rather than assume. The processor may be shared with other tasks, and its scheduler may deschedule your process. The operating system may perform background work: writing logs, updating indexes, flushing buffers, running a network stack, updating a clock. The memory subsystem may stall while caches are refreshed. The storage device may take much longer than its average to complete a write, particularly when it performs internal garbage collection. And interrupts from other devices may occupy the processor for longer than expected.
+
+The standard defences are these. Run the acquisition as a dedicated process with the highest priority available. Use an operating system with a real-time scheduler, or a real-time kernel extension, if the delays of a general-purpose system are too large. Give the acquisition a buffer large enough to absorb the worst-case delay with a factor of two or three margin. Use direct memory access so that the data arrives in memory without the processor's intervention. Isolate the acquisition from analysis, from the network, and from any other work. Disable power management, which can slow the processor to save energy at exactly the wrong moment. And measure the worst case, not the average: an average latency of one millisecond with an occasional hundred-millisecond excursion is a system that will fail silently.
+
+The measurement of worst-case behaviour is a discipline in itself. Log the timestamp of every buffer read for hours, and compute the maximum interval between reads, the distribution of intervals, and the count of intervals above a threshold. Then run the system with all other functions active and repeat. Then run it at the extremes of temperature, because some devices slow down when hot. The result is a number you can compare with the buffer's capacity, and from that comparison comes either confidence or a redesign.
+
+For the highest performance, the acquisition logic moves into an FPGA, where the timing is a property of the hardware and is deterministic to the clock cycle. An FPGA can sample, filter, buffer and even compute features with latencies known to nanoseconds, and it does not care what the operating system is doing. Its cost is design effort and flexibility. The intermediate solution is a system-on-chip with a processor and programmable logic, which is now the standard architecture for serious acquisition hardware.
+
+Then there is the question of determinism in the analogue domain, which is often forgotten. A programmable gain amplifier that takes ten milliseconds to settle after a range change introduces a delay; a multiplexer's settling is a delay; an auto-zeroing amplifier has a periodic interruption. These are deterministic but must be accounted for. The worst case is a system that changes gain in the middle of a record because a signal exceeded a range, and the change corrupts the samples around it. The design should either use a range wide enough to avoid changes, or record the change as an event in the data stream so that the affected samples are identifiable.
+
+Finally, the failure behaviour. A deterministic system should fail in a defined way. If the buffer overflows, record the fact, with the sample index at which it occurred, and continue rather than stopping. If the device loses synchronisation, flag the record. If a sensor fails open circuit, record a sentinel value and a status flag, rather than a plausible number. The principle is the one we established in EMI 904: fail visibly, because a visible failure can be handled and a silent one cannot.
+
+REAL-LIFE PRACTICAL: THE ACQUISITION THAT PAUSED FOR A WINDOWS UPDATE
+
+An environmental chamber test ran for fourteen days, acquiring forty channels at ten samples per second and writing to a laboratory computer. The dataset had a gap of eleven minutes in the middle of the seventh day. Nothing in the file indicated a problem; the analysis software simply interpolated across the gap and produced a thermal response that passed through a step change smoothly, which was physically impossible.
+
+The cause was an automatic update that restarted the computer. The software had no restart mechanism, and the gap was discovered only because a supervisor asked about an odd feature in the response.
+
+Three fixes followed. Automatic updates were disabled on acquisition machines. The acquisition software was given a watchdog that restarted it and appended to the same file with a new sample index, so that a restart would be visible as a discontinuity. And the analysis software was changed to reject any file with a gap larger than two sample intervals unless explicitly instructed to interpolate, with the interpolation logged.
+
+The third fix is the important one. Interpolation is a processing step, and like every processing step it must be declared. A gap that is silently bridged is a fabricated measurement.
+
+HANDS-ON ACTIVITY: MEASURE YOUR WORST CASE
+
+Run an acquisition on your computer at a modest rate for one hour, and log the timestamp of every buffer read. Compute the mean and the maximum interval, and plot a histogram of the intervals on a logarithmic axis so that the tail is visible. Then run the same acquisition while copying a large file, while a browser is open, and while the machine is warm. Record the maximum interval in each case. Then compute the buffer size required for a factor of three margin over the worst case you measured, and compare with the buffer you actually use. If your buffer is smaller, you have found a latent failure.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is it insufficient to specify an acquisition system's latency by its average value? Answer: because data loss is caused by the maximum delay, not the average, so a system with a small average and a rare long delay will lose samples occasionally, and the occasional loss is exactly what corrupts a long experiment.
+
+====================================================================
+MODULE NINE: MULTICHANNEL AND DISTRIBUTED ACQUISITION
+====================================================================
+
+We now combine the two difficult cases: many channels, and channels spread over distance. This module assembles the synchronisation, isolation and uncertainty analysis for a system that is larger than one box.
+
+The first issue is channel count growth and its consequences. As channels multiply, the aggregate throughput grows, the power grows, the cabling grows, and the probability that one channel fails grows. A thirty-two-channel system with a one per cent chance per channel of a wiring error has a substantial chance of at least one error, so the commissioning procedure must be systematic: a channel map, a physical label on every cable, a verification that each channel responds to its own stimulus, and a record of the results.
+
+The second issue is signal return and grounding with many channels. A system with thirty-two single-ended inputs referenced to one ground will carry the sum of all the return currents through that ground, and the resulting voltage drops appear as errors in the low-level channels. The standard remedies are differential inputs, isolation per group of channels, and a star arrangement in which each group's return goes to a single point. This is the same discipline as EMI 904, scaled up.
+
+The third issue is synchronisation across distance, which we discussed in Module Four. For distributed acquisition, the options are a shared clock over a cable, a synchronisation protocol with hardware timestamping, or a GPS-disciplined clock at each node. The choice depends on the required skew, and the skew must be computed from the analysis: a modal analysis needs skew small compared with the highest period of interest, divided by perhaps a hundred for a ten-degree phase accuracy.
+
+The fourth issue is the uncertainty of a distributed measurement, which has contributions that a single-box system does not. There is the timestamp uncertainty, which becomes a measurement uncertainty through the rate of change of the quantity, exactly as in EMI 907. There is the difference in calibration between nodes, which does not cancel even if both are calibrated, because their references differ. There is the difference in environmental conditions between nodes, which affects drift. And there is the possibility of data loss at one node but not another, which biases any comparison between them.
+
+Let me express the timestamp contribution formally in words, because it is the one most often omitted. If the quantity changes at a rate of R per second, and the timestamp uncertainty is delta t, then the measurement uncertainty contributed is R times delta t. For a strain record during a load test, the strain may change at a thousand microstrain per second, so a timestamp uncertainty of ten milliseconds contributes ten microstrain, which may be significant against a resolution of one microstrain. This calculation, done at the design stage, tells you whether you need a better clock or a slower-changing quantity.
+
+The fifth issue is the effect of the network on channel synchronisation when the channels are sampled by different devices with their own clocks. We have covered the drift, and the remedy of a shared clock. There is a further subtlety: even with a shared clock at the start, the propagation delay of the clock distribution differs for different nodes, so the sampling instants differ by the cable delays. In a large system, these can be tens of nanoseconds, which matters only for very high frequency work, but they should be estimated and stated rather than assumed to be zero.
+
+The sixth issue is a practical one about distributed systems: the failure of a node. A node that stops transmitting is detectable; a node that transmits stale values is not, unless the values carry a timestamp and a sequence number, which is the lesson of EMI 907. Every record should carry both.
+
+Finally, the design of a distributed acquisition for a structure, which is the classic application. A bridge test with sixty strain gauges, twenty accelerometers and ten displacement transducers, spread over two hundred metres, requires: a channel map that is physically meaningful; local acquisition units placed to minimise cable length; a shared time reference, ideally GPS with a pulse per second; calibration of each channel against a common reference so that cross-channel comparison is valid; and a data management scheme that merges the files into one time-aligned record with full metadata. Each of these is a lesson from a previous module, applied together.
+
+REAL-LIFE PRACTICAL: THE BRIDGE TEST WITH TWO TIME BASES
+
+A bridge load test used four acquisition units, each with its own computer and its own clock, started by hand at the beginning of the test. The strain records from different units could not be aligned to better than a second, which was acceptable for the static load cases but not for the dynamic ones, where the lorry's passage lasted about two seconds.
+
+The team solved the problem retrospectively by using the accelerometer channels' common response to the lorry's approach: the vibration signature appeared on all units, and cross-correlation of the units' signals gave the relative offsets, which were then corrected. This worked because the signals were broadband and the event was strong.
+
+The team then solved it prospectively, for the next test, by adding a GPS-disciplined timing module to each unit, which provided a common time base accurate to a microsecond, and by adding a common trigger line so that all units started on the same event. The retrospective fix had been clever; the prospective fix was engineering.
+
+The lesson is that retrospective alignment is possible when the data are rich, but it is not a design. Design the time base before the test, because the test is expensive and often unrepeatable.
+
+HANDS-ON ACTIVITY: A CHANNEL MAP AND ALIGNMENT TEST
+
+For a multichannel acquisition you can perform, create a channel map: a table with channel number, physical location, quantity, sensor serial number, range, gain, filter, and the person who installed it. Then perform an alignment test by applying a single stimulus that all channels can detect, such as tapping the structure or switching a common load, and verifying that all channels show the response at the expected relative times. Compute the skew between channels from the arrival times. Record the map and the test in your logbook; both will be needed when the data are analysed months later.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does a common reference not make two separately calibrated nodes comparable? Answer: because each node is calibrated against its own reference, and the two references differ by their own uncertainties; the difference does not cancel in a comparison, so the uncertainty of the comparison includes both references' uncertainties, unless both nodes are calibrated against the same reference.
+====================================================================
+MODULE TEN: CASE STUDY — A THIRTY-TWO CHANNEL SYSTEM FOR A BRIDGE TEST, AND A LABORATORY EXERCISE
+====================================================================
+
+We now design a complete acquisition system, and then build up your skills on the cheapest hardware available.
+
+The requirement. A proof load test of a fifty-metre concrete beam in a laboratory and then on site. Sixteen strain gauges on the reinforcement, eight on the concrete surface, four displacement transducers at midspan and supports, and four accelerometers. Record at a sufficient rate for both the static load steps, which last minutes, and the dynamic response to a dropped mass, which lasts a second. Duration: four hours per test, several tests. Absolute strain accuracy of two microstrain, displacement accuracy of zero point one millimetre, and acceleration accuracy of five per cent. Ambient temperature from twenty to forty degrees. Power available on site from a generator.
+
+Step one: decide simultaneity. The dynamic test requires the accelerometers and the midspan strain gauges to be sampled simultaneously, because the phase relationships between them determine the mode shapes. The static channels, which are temperatures and slow displacements, do not. So the architecture is two-fold: a simultaneous-sampling unit for the twelve dynamic channels, and a slower multiplexed unit for the twenty static channels. This decision, made from the analysis rather than the catalogue, saves money and improves both halves.
+
+Step two: choose the rate. The beam's first bending mode is about four hertz and the highest mode of interest is about forty hertz. To resolve the mode shapes with ten per cent amplitude accuracy, the sample rate should be at least ten times the highest frequency, so five hundred samples per second, and one thousand for comfort. The dynamic unit is specified at two thousand samples per second per channel, which gives two thousand samples per cycle at one hertz and fifty at forty hertz, ample for both.
+
+Step three: resolution and accuracy. A strain gauge with a gauge factor of two, an excitation of five volts, and a quarter bridge gives an output of two point five microvolts per microstrain. To resolve two microstrain, the system must resolve five microvolts, and to have margin, one microvolt. A twenty-four-bit converter with a five-volt range has a step of zero point three microvolts, but the front end's noise will dominate; a good low-noise instrumentation amplifier with a gain of a thousand and a noise density of ten nanovolts per root hertz gives, in a hundred-hertz bandwidth, one hundred nanovolts, which is adequate. The design is therefore feasible, and the dominant uncertainty will be the gauge installation and the bridge completion, not the electronics. That is worth knowing early, because it directs effort to the strain gauge bonding procedure rather than to buying a better converter.
+
+Step four: the front end. Each strain channel has its own instrumentation amplifier, its own bridge completion with a precision resistor, and its own anti-alias filter at five hundred hertz, matched across channels within one per cent so that phase differences between channels are small. The channels are grouped eight to a card, with the card's ground isolated from the others, so that ground potential differences along the beam do not create loops.
+
+Step five: timing and triggering. The dynamic unit is triggered by the dropped mass's release switch, with a pretrigger buffer of two seconds so that the approach is captured. The static unit is free-running at ten samples per second. Both units receive a pulse per second from a GPS module and timestamp their records, so that the two datasets can be aligned afterwards. A shared trigger line starts both if the dynamic test occurs during the static record.
+
+Step six: calibration. Each channel is calibrated in the laboratory against a precision resistor network simulating the gauge, at three points across the range, at two temperatures. In addition, each strain channel is calibrated in situ by the shunt method: a known resistor is switched across one arm of the bridge, producing a known simulated strain, and the software's coefficient is adjusted. This catches the completion resistor tolerance and the actual gauge factor. The accelerometers are calibrated against a reference accelerometer on a shaker.
+
+Step seven: data management. Each file contains a header with the test identification, the channel map with physical locations, the sample rate, the gains, the filter settings, the calibration coefficients and dates, the temperature, and the operator. Blocks carry a sample index. A checksum is computed at the end of the file and stored separately. A duplicate is written to a second drive. The acquisition software displays the buffer occupancy and the overrun count during the test, and the operator records both at the end.
+
+Step eight: what will go wrong, and how we will know. A strain gauge will debond; its channel will show a step change that no other channel shows, and a tap test at commissioning will have established each channel's baseline. A cable will be damaged by a worker; the channel will show a saturated or floating reading, and the plausibility check will flag it. The generator will fail and the site power will drop; the acquisition will be on a battery-backed supply, and the uninterruptible supply's event log will record it. The temperature will rise above the calibration range; the records will show it, and the temperature coefficients will allow correction. And the two units' timestamps will be found to differ; the pulse-per-second record will show it, and the alignment will be applied.
+
+Notice how much of this design is not electronics. The dominant uncertainties are mechanical: gauge bonding, gauge factor, and thermal effects. The dominant failure modes are installation and environment. The electronics must be adequate and well calibrated, and then the effort belongs elsewhere. This is the recurring lesson of instrumentation, and it is the one I hope you will carry from this course.
+
+Now the laboratory exercise, using the cheapest acquisition system in your possession.
+
+A computer sound card is an acquisition system: two channels, sixteen or twenty-four bits, forty-four point one or forty-eight thousand samples per second, with an anti-alias filter and a known interface. It has limitations, notably its alternating-current coupling on the input, its fixed range, and its uncertain clock, but it is capable of real characterisation work, and it will teach you the concepts better than any instrument you cannot afford.
+
+The exercise has five parts. First, determine the effective resolution. Generate a one-kilohertz sine at one tenth of full scale, record, compute the spectrum, and compute the signal-to-noise ratio and the effective number of bits. Repeat at full scale. Second, measure the anti-alias filter. Generate a tone at increasing frequency above the Nyquist limit and observe the amplitude of its alias in the recorded spectrum, from which you can infer the filter's attenuation. Third, measure crosstalk by driving the left channel and recording the right. Fourth, measure the clock by recording a reference tone from a signal generator whose frequency is known precisely, and computing the recorded frequency's error; the error is the sound card's clock error, which is often tens of parts per million. Fifth, measure the loopback latency and jitter, using a pulse and cross-correlation.
+
+Then, and this is the important part, write an uncertainty budget for a measurement you make with this system, including the clock uncertainty's effect on any frequency you report, and state the applications for which this system is adequate and those for which it is not. That statement, made honestly with numbers, is the mark of an engineer rather than a user.
+
+REAL-LIFE PRACTICAL: THE SOUND CARD THAT MEASURED A MODE
+
+A student needed to measure the natural frequency of a small cantilever, about two hundred hertz, and had no vibration analyser. He used a laptop sound card with a piezoelectric contact sensor, a simple buffer amplifier, and free software. He excited the beam with a tap, recorded the response, and computed the spectrum. The peak was clear, and repeated taps gave frequencies agreeing to within a tenth of a hertz.
+
+The measurement was possible because the frequency was within the sound card's range, the signal was large enough to use the converter's range, and the parameter of interest was a frequency, for which the sound card's clock error, though present, was common to the excitation and the analysis and therefore cancelled. Had he needed an absolute frequency accuracy better than the clock's error, the measurement would have failed, and he would have needed to measure the clock first.
+
+The lesson is that any acquisition system can produce a good measurement if you know its limitations and choose a quantity that is insensitive to them. That is engineering judgement, and it comes from the discipline of this course.
+
+HANDS-ON ACTIVITY: THE SOUND CARD CHARACTERISATION
+
+Perform the five parts of the sound card exercise and write a two-page report with the effective bits at two amplitudes, the anti-alias attenuation, the crosstalk, the clock error and the latency distribution, each with its method. Conclude with a statement of what this system can and cannot measure, with examples. This report is the practical examination for the course, and it will change the way you look at every acquisition system you meet.
+
+SELF-CHECK FOR MODULE TEN
+
+How can a sound card measure a frequency accurately despite having a clock error of tens of parts per million? Answer: because if the same clock is used both to generate the excitation and to sample the response, or if the frequency is derived from the recorded waveform's own period in samples, the clock's error scales both the signal and the analysis equally and cancels in the ratio.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have built the acquisition system from the specification to the dataset. We began with the definition and the two architectural decisions, simultaneity and topology, that determine everything downstream. We studied conditioning at the system level, with programmable gain, differential inputs, isolation, excitation and matched filters, and the crosstalk that arises from inadequate settling. We compared converter architectures and their interaction with multiplexing, and computed effective resolution for the whole chain. We studied timing in depth: clock accuracy, jitter, triggering, and the four methods of synchronising devices, with the rule that triggering aligns the start but only a shared clock keeps it aligned. We studied buses and throughput, and the discipline of running at half the theoretical rate and instrumenting the transport. We studied buffering, storage and data integrity, with the metadata that makes a dataset a measurement. We studied calibration of a multichannel system, including the errors that hide behind channel agreement. We studied real-time behaviour, with the worst case rather than the average, and the requirement that failures be visible. We studied distributed acquisition, with its synchronisation and its additional uncertainty. And we designed a thirty-two-channel bridge system and characterised a sound card.
+
+The single sentence I would like you to remember is this: a data acquisition system is a timing machine whose output is a dataset, and both the timing and the dataset's provenance must be designed, verified and recorded.
+
+For the examination, expect three kinds of question. First, calculation: aggregate throughput; effective bits from a noise specification; the error caused by jitter at a given frequency; the number of samples per day and the storage required; the timestamp uncertainty's contribution to a measurement; the buffer size needed for a stated delay. Second, explanation: why multiplexing destroys phase information; why sigma-delta converters resist multiplexing; why a shared trigger without a shared clock drifts; why a common reference hides drift; why the worst case and not the average determines loss. Third, design: given a test and a requirement, specify the architecture, the channels, the resolution, the rate, the synchronisation, the storage and the calibration plan, and state the verification tests.
+
+A final word for your research. Your dataset is your evidence. Design it as you would design an instrument, and defend it as you would defend a measurement. A thesis with a well-documented acquisition chain, an honest uncertainty budget and a data management plan is a thesis whose conclusions can be trusted; and the discipline that produces it is exactly the discipline this course has taught.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Acquisition time: the interval during which a converter's input capacitor charges from the source before conversion.
+
+Aliasing: the folding of frequencies above half the sample rate into the recorded band.
+
+Anti-alias filter: an analogue low-pass filter before the sampler that removes content above the Nyquist frequency.
+
+Buffer overflow: the condition in which incoming data exceeds the buffer's capacity and samples are lost.
+
+Channel skew: the time difference between the sampling instants of two channels.
+
+Common-mode rejection ratio: the ratio of differential gain to common-mode gain, in decibels.
+
+Crosstalk: leakage of a signal from one channel into another.
+
+Direct memory access: a mechanism by which a device transfers data to memory without processor involvement.
+
+Effective number of bits: the resolution actually achieved, accounting for noise and distortion.
+
+Jitter: the short-term variation in sampling instants, which causes an error proportional to the signal's rate of change.
+
+Multiplexer: a switch that connects one of several inputs to a shared amplifier or converter.
+
+Nyquist frequency: half the sampling rate.
+
+Overrun: a lost sample due to the acquisition chain being unable to keep up.
+
+Pretrigger: a buffer of samples retained from before a trigger event and included in the record.
+
+Programmable gain amplifier: an amplifier whose gain is set by software, allowing each channel to be scaled.
+
+Sample-and-hold: a circuit that captures a signal at an instant and holds it for conversion.
+
+Settling time: the time for a circuit to reach its final value within a specified tolerance after a change.
+
+Sigma-delta converter: an oversampling converter using noise shaping, offering high resolution at low rates.
+
+Simultaneous sampling: acquisition in which all channels are sampled at the same instant.
+
+Successive approximation converter: a converter that determines the digital value bit by bit in a single pass.
+
+Throughput: the sustained rate at which data can be acquired, transported and stored.
+
+Trigger: an event that starts or marks a record.
+
+Watchdog: a timer that restarts a system that has stopped responding.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. A system has thirty-two channels sampled at twenty-five thousand samples per second at twenty-four bits, with a fifty per cent protocol overhead. Compute the required bus throughput.
+
+Model answer. The raw rate is thirty-two times twenty-five thousand times three bytes, which is two point four million bytes per second, or nineteen point two megabits per second. With fifty per cent overhead the required bus capacity is about thirty-eight megabits per second, so a bus comfortably above that, such as Ethernet or a high-speed universal serial bus, is required, with a design margin of two.
+
+Question two. Explain why a multiplexed system cannot be used for coherence analysis between channels.
+
+Model answer. Because each channel is sampled at a different instant, so the time difference between corresponding samples introduces a phase shift proportional to frequency; coherence and phase estimates then contain an error that depends on the channel's position in the scan, which is indistinguishable from real phase differences at a single frequency but varies with frequency in a way the true system does not.
+
+Question three. A digitizer has a clock jitter of two hundred picoseconds. What error does it cause on a one-kilohertz signal of one volt amplitude, and on a one-megahertz signal?
+
+Model answer. The error is approximately two pi times frequency times amplitude times jitter. At one kilohertz that is two pi times one thousand times one times two hundred picoseconds, about one point two six microvolts. At one megahertz it is about one point two six millivolts, a thousand times larger, showing that jitter matters at high frequency.
+
+Question four. Why must the buffer size be set from the worst-case read delay rather than the average?
+
+Model answer. Because samples are lost when the buffer fills, which occurs at the maximum delay between reads, not at the average; a system designed around the average will overflow whenever an unusually long delay occurs, and long experiments will encounter such delays.
+
+Question five. What metadata must accompany an acquired record, and why?
+
+Model answer. The sample rate and clock source, the channel map with physical location and quantity, the gains, ranges and filter settings, the calibration coefficients and dates, the units, the sensor identities, the environmental conditions, the software version, and the operator. Without them the numbers cannot be interpreted, the frequency axis is undefined, and the uncertainty cannot be evaluated.
+
+Question six. Why does a shared trigger without a shared clock cause drift within a long record?
+
+Model answer. Because the two devices' oscillators differ in frequency, so their sample intervals differ slightly; the records therefore accumulate a growing time offset proportional to the frequency difference and the record duration, which becomes significant for long records even when the start is perfectly aligned.
+
+Question seven. How can you detect a silent gap in an acquisition record?
+
+Model answer. By recording a sample index or counter in each block, and by checking the sequence for discontinuities; additionally by recording timestamps at intervals and checking that the elapsed time matches the sample count, and by a plausibility check on the signal that flags an implausibly smooth transition across the suspected gap.
+
+Question eight. Why does a bench calibration with a simulated sensor not guarantee an accurate field measurement?
+
+Model answer. Because the simulated sensor does not include the actual sensor's characteristics, such as its gauge factor, its completion resistor tolerance, its cable resistance and its thermal behaviour; an in-situ calibration with the real sensor exercises the whole chain and captures those effects.
+
+Question nine. What is the effect of a common reference error on a channel-to-channel comparison, and how is it detected?
+
+Model answer. It affects all channels identically, so comparisons between channels are unaffected while absolute values are wrong, and it is therefore invisible in a comparison; it is detected only by calibrating against an external independent reference, or by comparing with a measurement made by a different method.
+
+Question ten. Why is a distributed acquisition's uncertainty larger than that of a single-box system with the same channels?
+
+Model answer. Because it adds timestamp uncertainty, which becomes a measurement uncertainty through the rate of change; calibration differences between nodes, since each has its own reference; environmental differences, which change drift; and unequal data loss, which biases comparisons between nodes.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record identifier and date.
+Test or experiment identification, and the analysis the data must support.
+System: device, serial number, firmware and software versions.
+Channels: count, map, physical locations, quantities, sensor serial numbers.
+Rates: per-channel rate, aggregate rate, clock source and its accuracy.
+Settings: ranges, gains, filter cut-offs and orders, coupling, excitation.
+Synchronisation: method, measured skew, measured jitter, timestamp source.
+Environment: temperature, humidity, supply, and any unusual conditions.
+Calibration: coefficients, dates, reference used with certificate number.
+Data files: names, sizes, format, checksum, backup location.
+Integrity: buffer occupancy maximum, overrun count, gap count, restart events.
+Anomalies observed, with the action taken.
+One paragraph: what would invalidate this dataset, and how would I detect it now?
+Signature and witness.
+
+End of EMI 909.

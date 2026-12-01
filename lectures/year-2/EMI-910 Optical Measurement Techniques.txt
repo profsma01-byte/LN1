@@ -1,0 +1,622 @@
+EMI 910 — OPTICAL MEASUREMENT TECHNIQUES
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Optical Measurement Techniques. This course introduces the family of measurements that use light, and it is a family of remarkable breadth. Light measures distance by counting wavelengths to a fraction of a millionth of a metre. It measures temperature from a distance of metres without touching the object. It measures the strain of a bridge through a hair-thin fibre. It measures the velocity of a fluid at a point, and the shape of a surface, and the concentration of a gas, and the size of a particle. It does all of these because light carries information in properties that can be measured with extraordinary precision: its intensity, its wavelength, its phase, its polarisation and its time of flight.
+
+The first thing to say is why optical measurement matters so much in instrumentation. There are three reasons, and they recur throughout the course.
+
+The first is non-contact operation. An optical measurement does not load the object, does not disturb its motion, and can be made from a distance. For a rotating shaft, a hot surface, a soft material or a living body, this is decisive. In EMI 903 we insisted that the instrument changes what it measures; an optical method often changes it far less, or not at all.
+
+The second is immunity to electrical interference. Light is not affected by electromagnetic fields, so an optical measurement works in a high-voltage substation, in a microwave environment, in an explosive atmosphere and along a cable route where electrical signals would be corrupted. A fibre optic sensor is, in this respect, the perfect sensor for a hostile electrical environment.
+
+The third is precision. The wavelength of light is a natural ruler of extraordinary stability, since it is fixed by atomic physics and reproducible anywhere in the world. Interferometry exploits this to measure displacement with a resolution of nanometres over metres, which is a relative precision of one part in ten to the nine. No mechanical or electrical technique matches this, and it is the reason optical methods define the metre itself.
+
+The counterbalancing difficulties are equally real, and they organise the course. Optics is alignment-sensitive: a measurement can fail because a lens moved by a micrometre. It is sensitive to the environment: temperature changes the refractive index of air, which changes every interferometric measurement; dust and moisture degrade windows and fibres. It is often expensive. And it produces data in forms that require careful interpretation, such as interference fringes, speckle patterns and spectra, which is where the signal processing of EMI 901 and EMI 902 becomes essential.
+
+One more introductory point. Optical measurement is a field where the instrument and the measurement method are often inseparable. In a laser interferometer, the laser, the optics, the detector and the fringe-counting electronics form one instrument, and its accuracy is a property of the whole. In a fibre Bragg grating system, the fibre is the sensor and the interrogator is the instrument. So this course will treat systems, not components, though it will explain the components thoroughly.
+
+How to use these lectures. Ten modules. The first establishes radiometry, photometry and the quantities of light, because you cannot measure light without knowing what quantity you are measuring. The second treats sources and detectors, with their noise. The third treats geometric optical measurement: imaging, triangulation and three-dimensional shape. The fourth treats interferometry, the most precise measurement technique in existence. The fifth treats speckle, holography and electronic speckle pattern interferometry, which give full-field measurement. The sixth treats fibre optic sensing, the technology of structural monitoring. The seventh treats spectroscopy and colour measurement. The eighth treats dimensional and surface metrology by optical means. The ninth treats non-contact temperature and flow measurement. The tenth is a case study in structural monitoring, with practical exercises you can do with a laser pointer and a webcam.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a command of the quantities and units of light and the conversion between radiometric and photometric descriptions; to make you competent in selecting and using sources and detectors, with their noise and their limits; to develop your understanding of imaging, triangulation and three-dimensional measurement; to teach you interferometry, from fringe counting to phase shifting, with its uncertainties; to introduce full-field optical methods and fibre optic sensing; to give you working knowledge of spectroscopy and colour measurement; to cover optical dimensional and surface metrology, and non-contact temperature and flow measurement; and to prepare you to design, calibrate and defend an optical measurement system.
+
+By the end of the course you should be able to distinguish radiometric from photometric quantities and convert between them; compute the signal and noise of a detector, including shot noise and the noise equivalent power, and compare with a requirement; design an imaging or triangulation measurement and calibrate a camera; explain and apply interferometric measurement, including fringe counting, phase shifting and heterodyne detection, with an uncertainty budget that includes air refractive index; describe electronic speckle pattern interferometry and its use in full-field strain and vibration measurement; specify a fibre Bragg grating sensing system and explain its cross-sensitivity to temperature and strain; interpret absorption and emission spectra and measure colour; select a technique for dimensional or surface measurement with an appropriate uncertainty; explain non-contact temperature measurement and its dependence on emissivity; describe particle image velocimetry and laser Doppler velocimetry; and produce a complete optical measurement design with calibration and validation.
+
+====================================================================
+MODULE ONE: THE QUANTITIES OF LIGHT
+====================================================================
+
+Before measuring light, we must be precise about what we are measuring, and here the field offers two parallel vocabularies that are easy to confuse. The radiometric vocabulary describes light as physical power. The photometric vocabulary describes it as the human eye perceives it. Both are legitimate, and confusing them produces errors of orders of magnitude.
+
+Begin with the radiometric quantities. Radiant flux, measured in watts, is the total optical power. Irradiance, in watts per square metre, is the power falling on a surface per unit area, and it is what a solar cell or a detector measures when it faces the source. Radiance, in watts per square metre per steradian, is the power per unit area per unit solid angle leaving or arriving at a surface, and it is the quantity that is conserved through an optical system, which makes it the fundamental quantity for imaging. Radiant intensity, in watts per steradian, is the power per unit solid angle from a source, and it is what a laser's specification usually means.
+
+Now the photometric quantities, which are the same ideas weighted by the eye's sensitivity. Luminous flux, in lumens, is radiant flux weighted by the luminosity function, which peaks at five hundred and fifty-five nanometres in daylight vision and falls to zero in the ultraviolet and the infrared. Illuminance, in lux, is luminous flux per unit area, and it is what a light meter measures; a well-lit office is a few hundred lux, and direct sunlight is about one hundred thousand lux. Luminance, in candelas per square metre, is the brightness of a surface as seen by the eye. Luminous intensity, in candelas, is flux per solid angle.
+
+The bridge between the two vocabularies is the luminous efficacy of radiation, in lumens per watt, which depends on the spectrum. At the peak of the eye's sensitivity, one watt of monochromatic light at five hundred and fifty-five nanometres corresponds to six hundred and eighty-three lumens, which is the definition used in the SI. For white light, the efficacy is lower, about two hundred and fifty to three hundred lumens per watt for a good white light-emitting diode. This is why a lamp's efficiency is quoted in lumens per watt, and why comparing a laser's power in watts with a lamp's in lumens is meaningless without the spectrum.
+
+The practical rule is this: use radiometric quantities when you are measuring light with a detector, because detectors respond to power, not to the eye. Use photometric quantities when the measurement's purpose is human vision: lighting design, display brightness, safety of visible radiation. When a specification mixes them, convert, and state the spectrum you assumed.
+
+Now the description of light as a wave, because much of this course depends on it. Light has a wavelength, typically four hundred to seven hundred nanometres for visible light, and much wider ranges for ultraviolet and infrared. Its frequency is the speed of light divided by the wavelength, which for five hundred nanometres is six hundred terahertz. Its phase tells you where in the cycle the wave is at a given point, and it is phase that interferometry measures. Its polarisation describes the orientation of the electric field, which matters in ellipsometry, in stress measurement and in liquid crystal displays.
+
+Two properties of light are used constantly in measurement, and both deserve to be stated precisely.
+
+The first is coherence. A coherent source, such as a laser, has a wave whose phase is predictable over a long distance, called the coherence length. An incoherent source, such as a lamp or a light-emitting diode, has a phase that randomises within a few wavelengths. Interference requires coherence, so interferometry uses lasers, or filtered extended sources in special configurations. The coherence length is related to the spectral width: a narrow-linewidth laser has a long coherence length, and a broad-spectrum source has a short one. For a white-light interferometer, the short coherence length is an advantage, because the interference fringes appear only where the path difference is nearly zero, which is the basis of the technique we will meet in Module Eight.
+
+The second is diffraction, which sets the ultimate limit on imaging resolution. When light passes an aperture, it spreads, and the smallest spot a lens can form has a diameter of about one point two two times the wavelength times the focal ratio, or equivalently about the wavelength divided by the numerical aperture. For visible light and a good microscope objective, this is a few hundred nanometres. This means an optical measurement cannot resolve features smaller than about half a wavelength by direct imaging, a limit that has driven the development of interferometric, confocal and near-field techniques. When a specification claims sub-wavelength resolution from a conventional image, be sceptical, and ask what assumption is being made.
+
+One more quantity belongs here, because it appears in every optical measurement: the signal-to-noise ratio of the detection. We will treat it properly in Module Two, but the principle is worth stating now. Detecting light means counting photons, and counting is subject to the statistics of discrete events, which gives a noise of the square root of the number counted. So a measurement of a thousand photons has a three per cent uncertainty from counting alone, and a million photons have a tenth of a per cent. This is the shot noise limit, it is fundamental, and it is the analogue of the counting statistics we met in EMI 905.
+
+REAL-LIFE PRACTICAL: THE SOLAR PANEL TEST THAT CONFUSED WATTS AND LUX
+
+A technician evaluated a small solar panel for a wireless node, using a light meter that read in lux. The panel's datasheet was in watts per square metre of irradiance. The technician compared the two numbers directly and concluded that the panel's output was far below expectation.
+
+The error was the conversion. A lux reading describes the light as the eye sees it, weighted towards the visible, while a solar panel responds to the whole spectrum, including the near infrared where a large part of sunlight's energy lies. For sunlight, roughly one hundred thousand lux corresponds to about one thousand watts per square metre, but the ratio is not a constant: it depends on the spectrum. Under a light-emitting diode lamp, the ratio is different again, so a panel under an artificial lamp produces far less power than the lux reading suggests.
+
+The lesson is that every optical measurement begins with a statement of the quantity and the spectrum, and that photometric and radiometric units are not interchangeable. When you specify a light source for a measurement, specify its spectrum and its radiometric power, and when you measure light with a detector, ensure the detector's spectral response matches the quantity you intend.
+
+HANDS-ON ACTIVITY: MEASURE AND COMPARE TWO QUANTITIES
+
+Using a phone's light meter application, or a cheap lux meter, measure the illuminance in several places: under a fluorescent lamp, under an incandescent lamp, in daylight through a window, and outdoors. Record the lux values, and note the colour of the light in each case. Then, using a photodiode and a multimeter, measure the photocurrent in the same places and record it. Note that the ratio of photocurrent to lux is not constant across the four conditions, and explain why: the spectra differ, and the photodiode's responsivity extends into the infrared where the lux weighting is nearly zero. Write the four pairs of numbers and your explanation in your logbook.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is radiance described as the fundamental quantity for imaging systems? Answer: because radiance is conserved through an ideal optical system, so the brightness of an image is related to the object's radiance by the system's numerical aperture and magnification, independent of the details of the intervening optics; this makes it the natural quantity for computing image signal and therefore for designing an imaging measurement.
+
+====================================================================
+MODULE TWO: LIGHT SOURCES AND DETECTORS
+====================================================================
+
+A measurement of light is a measurement of a source or of a sample, made with a detector, and the performance of the whole is limited by both. This module treats the sources and detectors you will use, with their noise and their specifications.
+
+Sources come in three families, distinguished by their coherence and their spectrum.
+
+Thermal sources, such as incandescent lamps and blackbody radiators, emit a broad continuous spectrum whose shape follows Planck's law. They are incoherent, their output drifts with age and temperature, and they are inefficient, but they are cheap and broad, which makes them useful for absorption spectroscopy. Their brightness temperature is well defined, which is why a calibrated tungsten lamp can serve as a reference.
+
+Light-emitting diodes emit a relatively narrow band, typically twenty to fifty nanometres wide, at a wavelength set by the semiconductor's bandgap. They are efficient, long-lived, stable, and available from the ultraviolet to the infrared. Their output varies with drive current and with temperature, so a measurement that requires stability must either control these or monitor the output with a reference detector. For many optical measurements, a light-emitting diode with a stabilised current and a monitored output is an excellent source, and it is far cheaper and safer than a laser.
+
+Lasers emit coherent, narrow-linewidth, highly directional light. Diode lasers are cheap, small and efficient, but their wavelength varies with temperature and current, which matters for interferometry and spectroscopy. Solid-state and gas lasers offer better stability and coherence at higher cost and size. Fibre lasers offer high power and excellent beam quality. Whatever the type, a laser's specification includes its power, its wavelength and its stability, its linewidth, its beam diameter and divergence, its polarisation, and its noise. The last of these, relative intensity noise, is the fractional fluctuation of output power, expressed in decibels per hertz or as a density, and it sets the limit on measurements that use intensity, as distinct from interferometric measurements, which depend on phase and are largely immune to intensity noise if the detection is balanced.
+
+The choice of source follows the measurement. For interferometry, a narrow-linewidth laser with a coherence length longer than the path difference. For spectroscopy, a broad source with a known spectrum, or a tunable narrow source. For imaging, uniform illumination with a controlled spectrum, often a light-emitting diode array. For triangulation, a small, bright spot, often a diode laser with a cylindrical lens to form a line.
+
+Now detectors, which convert light to current or voltage. Their specifications are the key to the whole design.
+
+Responsivity is the output per unit input, in amperes per watt or volts per watt, and it depends on wavelength. A silicon photodiode peaks in the near infrared at about zero point six amperes per watt, and falls to zero beyond about one thousand one hundred nanometres. An indium gallium arsenide detector covers the telecom bands around one thousand five hundred and fifty nanometres. A germanium or lead sulphide detector covers the short-wave infrared. For the mid and long infrared, where thermal imaging lives, the detectors are cooled photon detectors or microbolometers that respond to heat.
+
+The noise equivalent power is the optical power that produces a signal equal to the detector's noise in a one-hertz bandwidth, in watts per root hertz. Its inverse, the detectivity, is normalised for area and bandwidth and given the symbol D-star, which allows detectors of different sizes to be compared. These figures tell you the smallest signal you can detect, and they are the analogue of the noise density we used for accelerometers in EMI 908.
+
+The noise of a detector has three main contributions. Shot noise arises from the discreteness of photons and of the resulting charge carriers; its current noise density is the square root of twice the electronic charge times the current. Thermal, or Johnson, noise arises from the resistance of the detector and its load; its current noise density is the square root of four times Boltzmann's constant times temperature divided by the resistance. And one-over-f noise arises from the detector's material and its contacts, and dominates at low frequencies, which is why optical measurements are often modulated and detected synchronously, to move the signal away from the flicker region.
+
+There is a fourth noise source that is not the detector's but the measurement's: background light. A detector measuring a weak signal in a lit room receives an overwhelming background, and the shot noise of that background may exceed the signal itself. The remedies are to modulate the signal and detect only the modulated component, to use filters that pass only the signal's wavelength, to use apertures that restrict the field of view, and to work in the dark or in a light-tight enclosure.
+
+Now the detector families in outline. Photodiodes are the workhorse: fast, linear over many decades, and available in a wide range of sizes and materials. Their sensitivity is excellent, their speed is limited by their capacitance and their transit time, and their dynamic range is limited by their dark current. Photomultipliers multiply the photoelectron by a dynode chain, achieving gains of a million and single-photon sensitivity, at the cost of size, high voltage and fragility. Avalanche photodiodes multiply internally, with gains of a hundred or so and excess noise that grows with the gain. Thermal detectors, including thermopiles, pyroelectric detectors and microbolometers, absorb light and measure the resulting temperature rise; they are slow and broadband, and they work at room temperature across the infrared. And array detectors, including charge-coupled devices and complementary metal-oxide-semiconductor sensors, make imaging possible; their specifications are the pixel size, the quantum efficiency, the full well capacity, the read noise and the dark current.
+
+The engineering discipline with detectors is to compute the signal current you expect, the noise currents from each source, and the resulting signal-to-noise ratio, exactly as we computed noise for an amplifier in EMI 904. Then compare with the requirement. If the signal-to-noise ratio is inadequate, the options are to collect more light, to integrate longer, to reduce the noise by cooling or by selection, or to change the measurement principle.
+
+Finally, a word about the readout circuit, because the detector is only as good as its amplifier. A photodiode is best read with a transimpedance amplifier, whose feedback resistor sets the gain and whose capacitance and the photodiode's capacitance set the bandwidth and the stability. The amplifier's own voltage and current noise contribute, and the design trade-offs are exactly those of EMI 904. A photodiode with a large area has a large capacitance, which limits bandwidth and increases noise, so there is an optimum detector size for a given measurement, and it is not always the largest.
+
+REAL-LIFE PRACTICAL: THE PHOTODIODE THAT MEASURED THE LIGHTING, NOT THE SAMPLE
+
+A student built an absorption measurement: a light-emitting diode illuminated a cuvette, and a photodiode measured the transmitted light. The absorbance was computed from the ratio of transmitted to incident intensity. The results were erratic and drifted with the time of day.
+
+The cause was the room lighting. The photodiode's responsivity extended to the near infrared, and the incandescent lamps in the laboratory emitted strongly there, as did daylight through a window. The detector was therefore measuring a mixture of the transmitted light and the background, and as the sun moved and the lamps were switched, the background changed.
+
+The fixes were simple and instructive: an opaque enclosure around the optical path, a bandpass filter that passed the diode's wavelength and blocked the rest, and a measurement protocol in which the light-emitting diode was modulated at one kilohertz and the detector's signal was demodulated synchronously, so that only the modulated component was measured. The last fix alone would have solved the problem, and it is the standard technique in optical instrumentation.
+
+HANDS-ON ACTIVITY: MEASURE A DETECTOR'S NOISE
+
+Connect a photodiode to a transimpedance amplifier, or use a light-to-voltage converter integrated circuit. With the detector in complete darkness, record the output for ten seconds at a high sample rate, and compute its root-mean-square noise and its spectrum. Identify the one-over-f region at low frequency and the flat region at high frequency. Then illuminate the detector with a steady lamp and repeat, and observe the increase in noise from shot noise and from the lamp's own fluctuations. Then modulate the lamp electronically at one kilohertz, and confirm that the signal appears at one kilohertz while the low-frequency noise remains. Write the spectra in your logbook and explain the two regions.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a large-area photodiode have a poorer bandwidth and a higher noise than a small one? Answer: because its capacitance is larger, which reduces the transimpedance amplifier's bandwidth and increases its noise gain, and because its dark current and junction area are larger, increasing shot and thermal noise, so a large area collects more light but at a cost in speed and noise.
+
+====================================================================
+MODULE THREE: GEOMETRIC OPTICAL MEASUREMENT — IMAGING, TRIANGULATION AND SHAPE
+====================================================================
+
+Much optical measurement is geometric: light travels in straight lines, and the geometry of its path encodes a distance, an angle or a position. This module treats the techniques, from the camera to the three-dimensional scanner.
+
+Begin with the camera as a measuring instrument. A camera is a lens that forms an image on a detector array, and the relation between a point in the world and its image is a projection. For measurement, the camera must be calibrated: its focal length and principal point must be found, and its lens distortion must be characterised, because a lens that is not perfectly rectilinear bends straight lines and shifts points. The calibration uses a target with known features, typically a chequerboard, photographed in many orientations, and a mathematical model is fitted. This is standard practice in computer vision, and free software exists. Without calibration, a camera is a picture-taking device; with it, a camera is a measuring instrument.
+
+The calibration has two parts: the intrinsic parameters, which describe the camera itself, and the extrinsic parameters, which describe its position and orientation in the world. A single camera can measure angles precisely but distances only if it knows the scale of the object. Two cameras, forming a stereo pair, can measure distances by triangulation without knowing the scale, because the baseline between them provides it.
+
+Triangulation is the principle behind a great many optical sensors. A laser projects a spot or a line onto a surface, and a camera views it from a different angle. The position of the spot in the camera's image, together with the known geometry of the laser and camera, gives the distance to the surface. This is the principle of the laser displacement sensor, of the laser line scanner used for three-dimensional reconstruction, and of the structured light systems that project a pattern of fringes or dots and compute a full-field depth map.
+
+The uncertainty of triangulation depends on the geometry in a way that is worth understanding. The sensitivity of the measured angle to a change in distance is greatest when the baseline is large relative to the distance and when the triangulation angle is near ninety degrees, but a large angle also creates shadows and occlusions. Practical systems use a baseline chosen from the working distance, and their accuracy is typically a fraction of a per cent of the distance for a well-designed sensor. For a short range, such as a hundred millimetres, a micron is achievable; for a metre, a hundred microns.
+
+Structured light extends the principle to full-field measurement. A projector casts a pattern of stripes onto the object, and a camera observes the deformation of the stripes. Because each stripe can be identified, the geometry of the surface is recovered from the phase of the stripe pattern, and a full three-dimensional point cloud is produced in a fraction of a second. The technique's accuracy is set by the stripe period, the calibration and the object's surface properties: a shiny or transparent surface destroys the pattern, which is why matte spray is used in practice.
+
+Photogrammetry takes a different route, using multiple photographs of a target with coded markers from different angles, and solving for both the camera positions and the three-dimensional coordinates of the markers. Its accuracy is excellent over large objects, because errors scale with the object's size rather than with the camera's, and it is used in shipbuilding, in aerospace and in structural monitoring. Its limitation is that it measures discrete markers, not continuous surfaces, and that it requires careful photography.
+
+For dimensional measurement in manufacturing, the machine vision approach dominates: a camera with a telecentric lens and a backlight produces a silhouette of a part, and the part's dimensions are measured in pixels. The telecentric lens is essential because it removes the perspective effect, so that magnification is constant across the field, which is what makes the measurement independent of the part's distance. Calibration is with a target of known dimensions, and the uncertainty is typically a few micrometres for a field of a few centimetres.
+
+The uncertainty of any geometric optical measurement has several contributions that must be budgeted. The calibration's uncertainty, the pixel resolution, the sub-pixel interpolation's performance, the object's edge definition and lighting, the lens distortion's residual, the object's orientation, thermal expansion of the object and of the scale, and the depth of field. In practice, edge detection is often the dominant term, because the edge of a real part is not perfectly sharp and its apparent position depends on lighting and focus. This is why the same part measured on two machines can differ by several times the pixel size.
+
+REAL-LIFE PRACTICAL: THE SHAFT THAT WAS MEASURED TWICE
+
+A manufacturer measured the diameter of a machined shaft with a laser scan micrometer, which measures by projecting a beam and detecting the shadow's edges. The measurement agreed with a micrometer caliper to within two micrometres in the workshop. In the inspection laboratory, a machine vision system measured the same shaft and obtained a diameter twenty micrometres larger.
+
+The difference came from the edge definition. The scan micrometer's shadow edge is defined by the beam's diffraction and by the detection threshold, which the instrument is calibrated to interpret; the vision system's edge was detected by a sub-pixel algorithm whose threshold was set by the lighting, and the shaft's surface finish produced a bright rim that shifted the apparent edge outward. Neither instrument was wrong; they were measuring slightly different definitions of the edge.
+
+The remedy was to define the measurand in the drawing and the procedure: the diameter was defined by the scan micrometer's method, and the vision system was calibrated against it with the same surface finish. This is a measurement-theory lesson from EMI 905, encountered in an optics laboratory: an operational definition is part of the measurement.
+
+HANDS-ON ACTIVITY: CALIBRATE A CAMERA AND MEASURE
+
+Using a webcam or a phone camera and a printed chequerboard, calibrate the camera with free software. Record the focal length in pixels, the principal point and the distortion coefficients. Then photograph an object of known size at a known distance, and measure its size in pixels. Convert to millimetres using the calibration and compute the error. Then repeat at three different distances, and observe how the perspective changes the apparent size. Finally, photograph a ruler at a slight angle and confirm that the distortion correction straightens it. Write the calibration parameters and the measurement errors in your logbook.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a telecentric lens improve dimensional measurement? Answer: because it collects only rays parallel to the optical axis, so magnification does not depend on the object's distance from the lens, which removes the perspective error that would otherwise make a measurement depend on the object's position within the field of view.
+====================================================================
+MODULE FOUR: INTERFEROMETRY
+====================================================================
+
+Interferometry is the most precise measurement technique available to engineering, and its principle is simple enough to state in a sentence. When two waves of the same frequency are combined, their relative phase determines whether they reinforce or cancel, and the phase depends on the difference in the paths they travelled. Measure the intensity of the combination, and you have measured the path difference to a fraction of a wavelength.
+
+The classic configuration is the Michelson interferometer. A beam from a laser strikes a beam splitter and divides into two. One beam travels to a fixed mirror and returns; the other travels to a moving mirror and returns. They recombine at the beam splitter and fall on a detector. As the moving mirror moves, the path difference changes and the detector's intensity oscillates between maximum and minimum, producing fringes.
+
+One fringe, that is, one complete cycle from maximum through minimum to maximum, corresponds to a change in path difference of one wavelength, which for a helium-neon laser at six hundred and thirty-two point eight nanometres is six hundred and thirty-two point eight nanometres of mirror movement counted twice, so three hundred and sixteen point four nanometres of displacement. This factor of two is the first thing to get right, and it is a common error in student work.
+
+To measure displacement over a range, the fringes are counted, and the count is converted to distance. The electronics must detect the fringes reliably, which requires that the intensity not fall below a threshold and that the motion not be so fast that fringes are missed between samples. A common solution is quadrature detection, in which two detectors see fringes a quarter-cycle apart, so that the direction of motion is known and interpolation between fringes is possible. With interpolation to one thousandth of a fringe, a commercial laser interferometer resolves a fraction of a nanometre.
+
+The accuracy, as distinct from the resolution, depends on the wavelength. If the laser's vacuum wavelength is known to one part in ten to the eight, as a stabilised laser's is, then the measurement's scale is known to that accuracy. But the wavelength in air is shorter than in vacuum, by the refractive index, and the refractive index of air depends on temperature, pressure, humidity and carbon dioxide concentration. Its sensitivity is about one part in ten to the six per degree Celsius, and about three parts in ten to the seven per millibar. So an uncompensated interferometer in a laboratory that varies by one degree has a scale error of one part in a million, which for a one-metre measurement is one micrometre. This is why precision interferometers measure the air's temperature, pressure and humidity and compute the refractive index, using a formula such as the Edlen equation, and why the air's refractive index is often the dominant uncertainty in a long measurement.
+
+This is a beautiful example of a general lesson: the most precise instrument in the world is limited not by its optics but by the medium it measures through, and the medium must be measured too.
+
+Phase shifting interferometry is the second great technique, and it is used where the object's shape or the surface's profile must be measured over an area. Instead of counting fringes as they move past, the interferometer is adjusted in known steps, typically three, four or five, a quarter-wavelength apart, and an image is captured at each step. From the set of images, the phase at every pixel is computed by an arctangent, which gives the surface height at every point. The technique is fast, precise and full-field, and it is the basis of optical surface profilers and of the measurement of optical components. Its limitation is the ambiguity of phase: a step taller than half a wavelength between adjacent pixels is ambiguous, which is why two-wavelength or white-light techniques are used for rougher surfaces.
+
+Heterodyne interferometry avoids the ambiguity of static fringes by making the two beams differ in frequency slightly, typically by a few megahertz, using an acousto-optic modulator. The interference then produces a beat at the difference frequency, and the object's motion appears as a phase shift of the beat. Measuring the phase with an electronic phase meter gives extraordinary resolution and a natural immunity to intensity fluctuations. This is the technique inside the most precise commercial displacement interferometers, and it is a fine example of how mixing optics with radio-frequency techniques produces a better instrument than either alone.
+
+White light or low-coherence interferometry uses a broad-spectrum source, so that interference occurs only when the path difference is within the coherence length, which is a few micrometres. The result is a fringe packet that appears as the path difference passes through zero, and its position gives the measurement unambiguously. Scanning the reference mirror and finding the peak of the fringe envelope gives an absolute measurement of distance, independent of the phase ambiguity, which is how optical coherence tomography images the retina and how white-light interferometers measure rough surfaces with nanometre precision.
+
+Fizeau and Twyman-Green interferometers are used for testing optical surfaces and for measuring flatness. In the Fizeau configuration, a reference flat is placed close to the surface under test, and the fringes show the deviation between them. In the Twyman-Green, the reference is a mirror in one arm. Both produce a fringe pattern whose shape is a contour map of the surface's deviation, at half-wavelength intervals, and both are the standard tools of optical fabrication.
+
+Now the practicalities of interferometry, which decide whether it works in an ordinary laboratory.
+
+Vibration is the enemy. A fringe corresponds to a quarter of a micrometre of motion, so a building's vibration is enormous compared with the signal. The remedies are a stable optical table with pneumatic isolation, common-path configurations such as the Fizeau in which both beams travel nearly the same path so that vibration affects both equally, and short exposure times with pulsed lasers. The student who first tries interferometry on a desk will see fringes dancing and will learn the value of isolation immediately.
+
+Alignment is the second practicality. The beams must overlap to within a fraction of a fringe, and the angles must be small. A useful technique is to use the return beams themselves as alignment aids, and to build the interferometer on a rigid base with kinematic mounts that can be adjusted and then locked.
+
+Finally, the light source. The laser must have a coherence length greater than the largest path difference. A multi-longitudinal-mode laser's coherence length is the round-trip cavity length, which must be longer than the path difference; a single-frequency laser is better but costlier. The laser's polarisation must be controlled, because many beam splitters are polarisation-dependent, and polarisation changes can cause fringe contrast to vanish.
+
+REAL-LIFE PRACTICAL: THE INTERFEROMETER THAT MEASURED THE TABLE
+
+A student set up a Michelson interferometer to measure the thermal expansion of a small aluminium bar. The fringes were clear and counting worked. The measured expansion was an order of magnitude larger than the handbook value for aluminium, and varied from day to day.
+
+The cause was that the interferometer's reference mirror was mounted on the same optical table as the test, and the table itself expanded and contracted with the laboratory's temperature, which changed by two degrees over a day and by more when the air conditioning cycled. The measurement had become a measurement of the table.
+
+The fix was to mount the reference mirror on a low-expansion material, to measure the air's temperature and pressure for refractive index correction, and to insulate the region and wait for thermal equilibrium before measuring. The result then agreed with the handbook within ten per cent, and the residual was explained by the bar's own thermal lag.
+
+The lesson is the one I keep repeating in different forms: an interferometer measures the path difference, and everything in the path is part of the measurement. The instrument's mount, the air, and the building are all in the interferometer.
+
+HANDS-ON ACTIVITY: FRINGES WITH A LASER POINTER
+
+You can build a Michelson interferometer with a laser pointer, two microscope slides as a beam splitter and a mirror, a lens, and a white card. Or, more simply, use a glass slide held at a slight angle in front of a laser pointer, so that the reflections from its front and back surfaces interfere, and project the result onto a wall; you will see fringes whose spacing depends on the slide's angle and thickness. Then press gently on the slide, or warm it with your hand, and watch the fringes move. Count the fringes as the slide warms, and estimate the change in thickness using the refractive index of glass and the wavelength of the laser, which is typically six hundred and fifty nanometres for a red pointer. Record the count and the estimate, and explain in your logbook why the fringes move in one direction when you press and the other when you heat.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does one fringe in a Michelson interferometer correspond to half a wavelength of mirror movement? Answer: because the beam travels to the moving mirror and back, so a movement of the mirror by a distance d changes that arm's path by twice d; one full fringe corresponds to a path change of one wavelength, so the mirror moves by half a wavelength.
+
+====================================================================
+MODULE FIVE: SPECKLE, HOLOGRAPHY AND FULL-FIELD OPTICAL METHODS
+====================================================================
+
+The techniques in this module give measurements over a whole surface at once, which is a different kind of information from the point measurements of the last module. They are used for detecting cracks, measuring strain fields, and visualising vibration modes, and they are among the most striking demonstrations of what light can measure.
+
+Begin with speckle, which is both an annoyance and a tool. When coherent light illuminates a rough surface, each point scatters light with a random phase, and the scattered waves interfere, producing a grainy pattern of bright and dark spots called speckle. The speckle pattern is not noise; it is a deterministic function of the surface's microstructure and the illumination and viewing geometry. If the surface moves, the speckle pattern moves with it; if the surface deforms, the pattern deforms.
+
+This is the basis of speckle photography and of digital image correlation, which is arguably the most widely used full-field measurement technique in experimental mechanics. A random pattern is applied to the specimen, either by its natural texture, by spraying paint, or by a printed pattern. A camera records the surface before and after deformation, and the displacement field is computed by correlating small patches between the two images. The technique requires only a camera, a light source and software, and it gives a dense displacement field with sub-pixel accuracy, from which strain is computed by differentiation.
+
+The engineering details decide the accuracy. The speckle or pattern size must be a few pixels, so that a patch contains several features. The camera must be well focused and calibrated, and the lens distortion must be corrected. The correlation must handle large displacements by a coarse-to-fine search. And the strain computation by differentiation amplifies noise, which is why the displacement field is usually smoothed or fitted, and why the strain's uncertainty is larger than the displacement's. A well-executed measurement gives strains to a few tens of microstrain, which is comparable with strain gauges, but over a whole field and without contact.
+
+Electronic speckle pattern interferometry, usually called ESPI or shearography in its variants, uses the interference of a reference beam with the light scattered from the object. The object's surface appears covered in speckle, and the speckle pattern interferes with the reference to produce a speckled fringe pattern. When the object deforms, the fringes shift, and the difference between the two speckle patterns shows a pattern of correlation fringes whose spacing is proportional to the displacement gradient.
+
+ESPI is used in three ways. For static deformation, it shows the out-of-plane displacement field. For vibration, it can be operated in a time-averaged mode, in which a vibrating object produces a fringe pattern whose bright fringes correspond to the nodal lines of the mode, giving a full-field picture of the mode shape without any scanning. And for strain, a shearographic configuration measures the derivative of the displacement directly, which is what strain is.
+
+The great advantage of these techniques is that they are non-contact, full-field and sensitive to sub-micrometre displacements, which makes them ideal for detecting defects: a delamination in a composite, a crack in a weld, or a disbond in a bonded joint, when the object is stressed slightly, produces a local anomaly in the fringe pattern that is immediately visible. This is the basis of shearographic non-destructive testing, which is used in aerospace and in composite manufacturing, and which connects to EMI 919.
+
+Holography is the ancestor of these techniques and is worth understanding for its own sake. A hologram records both the amplitude and the phase of the light scattered from an object, by interfering it with a reference beam. Reconstructing with the reference beam reproduces the object's wavefront, and hence a three-dimensional image. In holographic interferometry, two exposures of the object, before and after a deformation, are recorded on the same plate, and their interference produces fringes that contour the displacement. This is the same physics as ESPI, with photographic film instead of a camera, and it is the reason ESPI is sometimes called electronic holography.
+
+Digital holography replaces the film with a digital sensor and reconstructs the wavefront numerically, which allows quantitative phase measurement at every pixel and makes possible digital holographic microscopy, in which cells and particles are imaged and measured in three dimensions.
+
+The practical difficulties of all these methods are similar. Vibration isolation is needed, because the sensitivity is a fraction of a wavelength. The laser must be coherent over the path difference. The optics must be stable, and the object must not move more than a fraction of a wavelength during the exposure, which is why pulsed lasers are used for vibrating or moving objects. And the interpretation requires care, because the fringes measure a displacement component in a particular direction, determined by the illumination and viewing geometry, and the geometry must be known and documented.
+
+REAL-LIFE PRACTICAL: THE COMPOSITE PANEL THAT HID A DISBOND
+
+A composite panel for an aircraft component was inspected visually and found to be sound. A shearographic inspection, with the panel heated gently by a lamp for a few seconds, revealed a circular fringe anomaly about fifty millimetres across, which corresponded to a disbond between the skin and the core. The disbond was confirmed by ultrasonic inspection and by destructive sectioning.
+
+The physics of the detection is instructive. The gentle heating expanded the trapped air in the disbonded region more than the surrounding bonded material, so the surface bulged by a fraction of a micrometre. This tiny bulge produced a local change in the surface slope, which shearography measures directly. A displacement of a tenth of a micrometre is a tiny fraction of the panel's thickness, yet it was detected unambiguously.
+
+The lesson is that optical methods detect what mechanical methods cannot reach, and that their sensitivity is such that the stimulus applied to the object must be chosen carefully: too little and nothing appears, too much and the whole field is fringed. The art of these techniques is in the excitation as much as in the optics.
+
+HANDS-ON ACTIVITY: DIGITAL IMAGE CORRELATION WITH A PHONE
+
+Photograph a sheet of paper or a piece of foam with a speckled pattern, or use a banknote, which has fine printed texture. Fix the camera rigidly and the specimen firmly. Take a photograph, then compress or stretch the specimen slightly by hand or with a clamp, and take a second photograph. Using free digital image correlation software, compute the displacement field between the two images. Identify the region of greatest displacement and the direction. Then take three photographs at increasing deformation and compute the strain between successive pairs. Record the fields and explain in your logbook which parts of the field you trust and which are affected by lighting or focus.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does shearography detect disbonds more readily than a direct out-of-plane displacement measurement? Answer: because a disbond under slight pressure or thermal expansion produces a local bulge whose displacement gradient is concentrated at its edges, and shearography measures the gradient directly, so it responds strongly to the edge of the bulge while being insensitive to rigid-body motion and to large-scale deformation of the whole component.
+
+====================================================================
+MODULE SIX: FIBRE OPTIC SENSING
+====================================================================
+
+Fibre optic sensing deserves a module of its own because it has become the dominant technology for monitoring large structures, and because it illustrates an important principle: a sensor can be distributed along a path rather than located at a point.
+
+The simplest fibre sensor is the intensity-based one, in which a perturbation changes the transmitted or reflected power. These are cheap and simple, but their accuracy is limited by source fluctuations, connector losses and fibre bending, which is why they are used for presence detection rather than for measurement.
+
+The important technology is the fibre Bragg grating. A grating is a periodic modulation of the refractive index in the fibre's core, written by exposing the fibre to an interference pattern of ultraviolet light. It reflects a narrow band of wavelengths centred on the Bragg wavelength, which is twice the product of the effective refractive index and the grating period. When the fibre is strained, the period lengthens and the refractive index changes, so the Bragg wavelength shifts. When the temperature changes, both the period and the index change, and the wavelength shifts again.
+
+The sensitivity is about one point two picometres per microstrain, and about ten picometres per degree Celsius at fifteen hundred and fifty nanometres. This means a strain resolution of one microstrain requires a wavelength measurement to about one picometre, which is entirely feasible with a good interrogator. And it means that a temperature change of one degree produces a shift equivalent to about eight microstrain, which is the cross-sensitivity problem: a single grating cannot distinguish strain from temperature.
+
+The solutions to cross-sensitivity are several and worth knowing. Use a second grating that is isolated from strain, so that it measures temperature only, and subtract. Use a grating written in a fibre that is not bonded to the structure, placed alongside. Use two gratings with different sensitivities, or a single grating measured in two polarisation modes. Or accept the cross-sensitivity and measure the temperature independently with a thermocouple or a second fibre. Every practical system chooses one of these, and states it.
+
+Interrogation is the other half of the system. The Bragg wavelength must be measured precisely, and there are several methods. A tunable laser sweeps across the band and records the reflection as a function of wavelength; this is accurate and can address many gratings with different nominal wavelengths along one fibre, which is wavelength division multiplexing. An arrayed waveguide grating or a diffraction grating spectrometer disperses the light onto a detector array, which is fast and parallel. An edge filter converts a wavelength shift into an intensity change, which is cheap and adequate for a single grating. And a radio-frequency modulation method measures the grating's group delay, which converts the shift into a phase measurement.
+
+The multiplexing capability is what makes fibre sensing transformative. A single fibre can carry dozens of gratings, each with a different nominal wavelength, so that one cable through a structure gives dozens of strain measurements. Alternatively, the same nominal wavelength can be used in multiple fibres interrogated by a switch. For a bridge, a pipeline or an aircraft wing, this means hundreds of measurement points with one cable route and one instrument.
+
+Distributed sensing goes further, using the fibre itself as the sensor without any gratings. In optical time domain reflectometry, a short pulse is launched and the backscattered light is measured against time, so each time bin corresponds to a position along the fibre. Rayleigh scattering gives a signature that is sensitive to strain and temperature at every point; Raman scattering gives a temperature measurement that is insensitive to strain; and Brillouin scattering gives both strain and temperature, with a frequency shift that depends on both.
+
+The performance figures are impressive: a distributed acoustic sensor can measure strain at every metre along ten kilometres of fibre, at kilohertz rates, which is used for pipeline intrusion detection, for perimeter security and for seismic surveying. A distributed temperature sensor can measure temperature at every metre along thirty kilometres, with a resolution of a tenth of a degree and a spatial resolution of a metre, which is used for pipeline leak detection and for power cable monitoring.
+
+The trade-offs are the usual ones. Spatial resolution and range trade against each other, because a longer pulse gives a stronger signal but a coarser spatial resolution. Measurement time trades against noise, because averaging improves the signal-to-noise ratio as the square root of the number of averages, exactly as in EMI 901. And the cross-sensitivity between strain and temperature is present in Rayleigh and Brillouin sensing, requiring a dual-wavelength or a Raman measurement to separate them.
+
+For the instrumentation engineer, three points matter. First, the fibre is both the sensor and the cable, so installation is critical: a fibre bonded to a structure measures the structure's strain only if the bond is good, and a loose fibre measures nothing. Second, the interrogator is a precision optical instrument whose calibration and stability determine the measurement, and it must be calibrated against a reference, typically a known wavelength standard. Third, the system's uncertainty must include the cross-sensitivity and the bond's behaviour, which is often the largest term.
+
+REAL-LIFE PRACTICAL: THE PIPELINE THAT TOLD ON ITSELF
+
+A water pipeline of twenty kilometres was instrumented with a distributed acoustic sensing fibre in a duct alongside the pipe. The system detected a leak within a week of commissioning. The signature was a broadband acoustic emission at a fixed position, lasting minutes, which the system localised to within ten metres. Excavation found a joint failure.
+
+The physics of the detection is simple: escaping water produces turbulence and noise, which couples through the soil to the duct and strains the fibre locally. The distributed sensor measures the strain at every metre, and the position is computed from the time of flight of the backscattered light.
+
+Two engineering details made the difference between a demonstration and a working system. First, the fibre was in a dedicated duct rather than bonded to the pipe, which protected it and allowed replacement. Second, the system's software learned the normal acoustic pattern over a week before enabling alarms, which eliminated false alarms from traffic and pumps. Neither detail is optical; both were essential.
+
+HANDS-ON ACTIVITY: STRAIN A FIBRE AND WATCH A SPECTRUM
+
+If you can borrow a fibre Bragg grating and an interrogator, bond the grating to a thin strip of metal or plastic and bend the strip while recording the reflected spectrum. Record the Bragg wavelength at several curvatures, and compute the strain sensitivity in picometres per microstrain by estimating the surface strain from the curvature. If no equipment is available, obtain a published spectrum of a grating and compute its sensitivity from the shift between two recorded spectra, and explain in your logbook how the cross-sensitivity to temperature would be separated in a real installation.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is the cross-sensitivity of a fibre Bragg grating to temperature a problem, and what are two ways to handle it? Answer: because a temperature change shifts the Bragg wavelength by an amount equivalent to several microstrain, so a single grating cannot tell whether its shift came from strain or temperature; the remedies are to use a second, strain-isolated grating as a temperature reference and subtract its shift, or to measure temperature independently with another sensor, or to use two gratings of different sensitivity.
+====================================================================
+MODULE SEVEN: SPECTROSCOPY AND COLOUR MEASUREMENT
+====================================================================
+
+Spectroscopy measures how a sample interacts with light as a function of wavelength, and from that interaction it deduces composition, concentration and structure. It is the analytical technique most used in chemistry, in environmental monitoring, in pharmaceuticals and increasingly in agriculture, and it is an optical measurement with all the discipline we have built.
+
+Begin with absorption, because it is the simplest and most used. When light passes through a sample, some wavelengths are absorbed according to the sample's molecular structure, and the transmitted intensity at each wavelength follows the Beer-Lambert law: the absorbance is proportional to the concentration, the path length and the molar absorptivity at that wavelength. Absorbance is defined as the logarithm to base ten of the ratio of incident to transmitted intensity, which makes the relationship linear in concentration, which is convenient for analysis.
+
+The law's limitations matter in practice. It assumes monochromatic light, so a broad source with a broad detector response produces a non-linear calibration. It assumes the sample is homogeneous and non-scattering. It assumes no chemical interaction between the absorbing species. And it fails at high concentrations, where the absorptivity changes with the molecular environment. Every quantitative absorbance measurement should therefore be calibrated with standards spanning the range, and the calibration's linearity should be verified rather than assumed.
+
+The instrument for absorption is a spectrophotometer, which consists of a source, a monochromator or a filter to select wavelength, a sample cell, a reference cell, and a detector. The measurement is a ratio of the transmitted intensity to the incident intensity, which is why the reference measurement is essential: it removes the source's spectrum, the optics' transmission and the detector's response from the result.
+
+The monochromator is the dispersive element, and it is usually a diffraction grating, which disperses the wavelengths spatially. Its specification is its spectral bandwidth, typically one to ten nanometres, its stray light, which limits the absorbance range, and its wavelength accuracy. A common and serious error is to use a bandwidth so wide that the sample's narrow absorption peak is averaged with the surrounding wavelengths, which underestimates the peak's height and makes the quantitative result wrong.
+
+Fourier transform infrared spectroscopy takes a different route, using a Michelson interferometer with a moving mirror to encode the spectrum in the interferogram, which is then transformed by a computer. The technique is fast, has excellent wavelength accuracy because it uses a laser to track the mirror, and covers a wide range at once. It is the standard for infrared analysis, where the molecular fingerprint region gives strong identification.
+
+Emission spectroscopy measures the light emitted by a sample, either after excitation by heat, by a flame, by a discharge or by a laser. It identifies elements by their characteristic emission lines and measures concentrations in plasma, flame and spark sources. Its sensitivity is high and its selectivity is excellent for elements, which is why atomic emission is a standard method in metallurgy and in environmental analysis.
+
+Fluorescence spectroscopy measures the light emitted by molecules after absorbing light at a shorter wavelength. Fluorescence is sensitive, sometimes to single molecules, and it is used in biological assays, in water-quality monitoring of dissolved organic matter, and in imaging. Its practical problems are quenching, in which other molecules reduce the fluorescence, photobleaching, in which the fluorophore is destroyed by the excitation light, and the inner filter effect, in which high concentration absorbs the emitted light before it leaves the sample.
+
+Raman spectroscopy measures the inelastic scattering of laser light, in which a small fraction of the photons exchange energy with molecular vibrations. The frequency shift of the scattered light identifies the molecules, and because it uses a visible or near-infrared laser and needs no sample preparation, it is used for rapid identification of materials, for process monitoring and for in situ analysis. Its difficulty is the weakness of the signal compared with the elastic scattering, which requires careful rejection of the laser's wavelength using a notch filter, and an intense laser.
+
+Now colour measurement, which is a different kind of spectroscopy, because its purpose is to quantify human perception. Perceived colour depends on three things: the spectrum of the light source, the spectrum of the object's reflectance, and the spectral response of the observer's three cone types. The Commission Internationale de l'Eclairage defined a system in which the observer's response is represented by three colour matching functions, and any spectrum is converted into three tristimulus values, from which chromaticity coordinates are computed.
+
+The convention of a two-degree standard observer and a range of standard illuminants, of which the daylight illuminant at six thousand five hundred kelvin is the most common, allows colours to be specified and communicated. The result is a chromaticity diagram in which white is near the centre and spectral colours lie on the boundary.
+
+The practical problem is that chromaticity does not fully describe perceived colour, because two colours with the same chromaticity can appear different because of their brightness or their spectrum. Various uniform colour spaces were developed to make perceived differences measurable, of which the most used in industry is the CIE L-star a-star b-star system, and the difference between two colours is expressed as a distance, delta E. A delta E of about one is a difference that a trained observer can just detect, and industrial tolerances are often two or three.
+
+The instruments are colorimeters, which use three filters approximating the observer's response, and spectrophotometers, which measure the spectrum and compute the tristimulus values numerically. The spectrophotometer is more accurate and more flexible, because it can compute under any illuminant. The measurement geometry matters, because the appearance of a surface depends on how it is illuminated and viewed; the standard geometries include forty-five degrees illumination with zero degrees viewing, and diffuse illumination with zero degrees viewing. Metallic and pearlescent surfaces, which change appearance with angle, require multi-angle measurement, and textiles require attention to texture.
+
+The uncertainty of a colour measurement includes the instrument's accuracy, the repeatability of the sample's placement, the sample's own non-uniformity, the choice of illuminant and observer, and the temperature and ageing of the source. For quality control, the calibration is against a certified reference tile, and the instrument's stability is checked at intervals with the same tile.
+
+REAL-LIFE PRACTICAL: THE WATER QUALITY MEASUREMENT THAT DEPENDED ON WAVELENGTH
+
+A laboratory measured nitrate in water by absorption at two hundred and twenty nanometres, using a fixed-wavelength photometer with a filter. The results agreed with a reference laboratory for clean samples but read high in samples with high organic content.
+
+The cause was the spectral bandwidth and the interfering absorption. Organic matter absorbs strongly at two hundred and twenty nanometres too, so the measurement included both species. The reference laboratory used a spectrophotometer that measured at several wavelengths and applied a correction using the absorbance at a longer wavelength where nitrate does not absorb but organic matter does.
+
+The fix was to use a spectrophotometer rather than a filter photometer, and to apply the two-wavelength correction. The lesson is general in absorption measurement: specificity is bought with spectral resolution and with multiple wavelengths, and a single-wavelength measurement is only valid when the sample's composition is known and constant, which in environmental analysis it never is.
+
+HANDS-ON ACTIVITY: AN ABSORPTION MEASUREMENT WITH A PHONE
+
+Using a phone camera or a webcam, a white light source (a phone torch or a lamp) and a set of coloured liquids, make an absorption measurement. Prepare a series of dilutions of a strongly coloured liquid, such as tea, coffee or food colouring, in clear glasses of equal path length. Photograph all the glasses against a uniform white background with the light source behind them, keeping the camera and lighting fixed. Extract the pixel values for each glass, compute the relative transmission and the absorbance, and plot absorbance against concentration. Check whether the relation is linear, and if not, explain why: the path length may differ, the illumination may not be uniform, or the camera's response may not be linear. Write the plot and the explanation in your logbook.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does a wide spectral bandwidth cause a quantitative absorption measurement to underestimate a narrow absorption peak? Answer: because the measured absorbance is an average over the band, and the narrow peak's high absorbance is diluted by the lower absorbance of the wavelengths either side, so the result is lower than the true peak absorbance and the concentration is underestimated.
+
+====================================================================
+MODULE EIGHT: OPTICAL DIMENSIONAL AND SURFACE METROLOGY
+====================================================================
+
+Manufacturing lives on dimensions and surfaces, and optical methods have become dominant because they are fast, non-contact and capable of measuring surfaces that a probe would damage. This module covers the techniques and, importantly, their uncertainties.
+
+Begin with the distinction between a dimension and a profile. A dimension is a distance between two features, such as a diameter or a length; a profile is the shape of a surface, such as its roughness or its form. Optical methods serve both, with different instruments.
+
+For dimensions, the techniques we met in Module Three apply: machine vision with telecentric optics, laser triangulation, and laser interferometry for the highest accuracy. A further technique is the laser scan micrometer, in which a beam sweeps across the object and a detector measures the shadow's duration, giving a diameter measurement with high speed and good accuracy. And there is the optical comparator, which projects a magnified silhouette of the part onto a screen for the operator to compare with a drawing, a technique that seems old-fashioned but remains efficient for complex profiles.
+
+For surfaces, the techniques divide by the roughness scale. A surface that is optically smooth, with roughness much less than a wavelength, can be measured by interferometry: phase shifting for smooth surfaces, white-light interferometry for rougher ones, and coherence scanning for rough surfaces with steps. The result is a height map with nanometre vertical resolution and optical lateral resolution, and the field of view is typically a fraction of a millimetre to a few millimetres.
+
+A surface that is rougher is measured by focus variation, in which the instrument scans vertically and determines the height at which each point is best focused, or by confocal microscopy, in which a pinhole rejects light from out-of-focus regions so that only the in-focus plane contributes. Confocal instruments achieve sub-micrometre lateral resolution and nanometre vertical resolution, and they are used for measuring surface texture, for measuring micro-optics, and for measuring the wear of surfaces.
+
+For larger fields and rougher surfaces, laser triangulation scanners and structured light scanners produce point clouds, and their vertical resolution is typically micrometres to tens of micrometres.
+
+Now the roughness parameters, because a surface measurement's value depends on the parameters chosen. The most common is the arithmetic mean roughness, R-a, which is the average absolute deviation of the profile from its mean line. Others include the root-mean-square roughness, the maximum peak-to-valley height, the skewness and the kurtosis, and the spacing parameters. The values depend on the cutoff wavelength used to separate roughness from waviness, so a specification that quotes R-a without a cutoff is incomplete, and a measurement that does not state the cutoff cannot be compared with another.
+
+This is a metrological point of general importance: a surface parameter is defined by a procedure, including the filtering, and results from different procedures are not comparable. In EMI 905 we called such quantities operationally defined, and roughness is a clear example.
+
+The optical measurement of a surface has its own pitfalls. A surface that is transparent or highly reflective produces multiple reflections and spurious heights. A surface with steep slopes exceeds the numerical aperture of the objective, so light does not return and the measurement has gaps. A surface with different materials has different reflectance, which changes the apparent position of the edge. And the instrument's calibration, usually against a step height standard certified to a few nanometres, sets the scale's uncertainty.
+
+Ellipsometry deserves a mention, because it measures films rather than surfaces. It measures the change in polarisation of light reflected from a sample, from which the thickness and refractive index of a thin film are computed. It is exquisitely sensitive, able to measure films of a nanometre, and it is the standard method in semiconductor manufacturing for measuring oxide thicknesses. Its interpretation requires a model of the film stack, which is its main practical difficulty: the measurement gives polarisation angles, and the film parameters come from fitting a model, so the result is only as good as the model.
+
+Then there is the optical measurement of thickness for materials in motion, such as plastic film, glass and paper, which is done by measuring the reflection from the front and back surfaces, or by measuring the absorption at a wavelength where the material absorbs, or by measuring the interference between the two surfaces' reflections. These are used continuously in production lines, and their accuracy is typically a fraction of a per cent of the thickness.
+
+Finally, the machine vision gauging systems used in production: a camera with a telecentric lens, a structured backlight, and software that measures dimensions against a calibrated scale. Their accuracy is typically a few micrometres, their speed is thousands of parts per hour, and their advantage is that they measure many features at once. Their uncertainty is dominated by the edge definition and by the calibration, and their verification is by measuring a certified artefact at intervals during production.
+
+REAL-LIFE PRACTICAL: TWO PROFILOMETERS, TWO ANSWERS
+
+A supplier and a customer disputed the roughness of a machined surface. Both used optical profilometers of reputable manufacture, and their R-a values differed by twenty per cent. Both instruments were calibrated against step height standards and both were working correctly.
+
+The investigation found three differences in the procedure: the sampling length, the cutoff wavelength used to separate roughness from waviness, and the lateral resolution. The supplier's instrument used a smaller field of view with a finer lateral resolution, which captured fine scratches that the customer's instrument averaged out, and a longer cutoff, which included some waviness as roughness.
+
+Once the procedure was standardised, with the same cutoff and the same sampling length, the two instruments agreed to within three per cent, which was within their combined uncertainty. The lesson is that a surface parameter is defined by a procedure, and that a specification must state the cutoff and the sampling length, which is exactly the position taken by the relevant standards.
+
+HANDS-ON ACTIVITY: MEASURE A SURFACE AT THREE SCALES
+
+Choose a surface with visible texture, such as a brushed metal plate, a coin, or a piece of paper. Photograph it with a phone at three magnifications, using a simple magnifier for the higher ones, with oblique lighting to reveal the texture. Then, if you can borrow a profilometer or an atomic force microscope, measure the same surface and obtain its R-a with a stated cutoff. Compare what you can see in the photographs with the measured parameter, and write a paragraph explaining why a single number cannot describe a surface that has structure at several scales. This is a lesson not only in optics but in measurement theory.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must a roughness specification state the cutoff wavelength as well as the parameter? Answer: because the measured roughness depends on the spatial wavelengths included, so a long cutoff includes waviness and gives a larger value, while a short cutoff includes only fine texture and gives a smaller one; without the cutoff, two measurements of the same surface can differ by tens of per cent while both being correct by their own definitions.
+
+====================================================================
+MODULE NINE: NON-CONTACT TEMPERATURE AND FLOW MEASUREMENT
+====================================================================
+
+Two optical measurements deserve their own module because they answer questions that contact methods cannot: how hot is something I cannot touch, and how fast is a fluid moving? Both are widely used and both are widely misused, and this module aims to make you a careful user.
+
+Begin with radiation thermometry, also called pyrometry. Every object above absolute zero emits electromagnetic radiation, and the spectrum and total power follow Planck's law and the Stefan-Boltzmann law. The total power emitted per unit area is proportional to the fourth power of absolute temperature times the emissivity, and the spectral distribution peaks at a wavelength inversely proportional to temperature, which is Wien's displacement law.
+
+The practical consequence is that the measurement of emitted radiation gives temperature, provided the emissivity is known. And there is the difficulty: emissivity depends on the material, the surface finish, the temperature, the wavelength and the viewing angle. A polished metal may have an emissivity of zero point zero five, while a blackened surface may approach one. An error in emissivity translates directly into an error in temperature: at a true temperature of five hundred kelvin, an emissivity assumed to be zero point nine but actually zero point eight produces a temperature error of about thirty kelvin, because the fourth-root relationship reduces the error but not enough.
+
+There are several ways to deal with this, and they define the instrument classes. A total radiation pyrometer measures across a broad band and its reading depends strongly on emissivity. A narrow-band pyrometer, typically at a wavelength near one micrometre or in the mid-infrared, reduces the effect of wavelength-dependent emissivity and is standard for industrial use. A ratio or two-colour pyrometer measures at two wavelengths and takes their ratio, which cancels the emissivity if it is the same at both wavelengths, which is often nearly true for grey bodies but not for all materials. And an emissivity-independent method uses a contact sensor or a cavity to make the object behave as a blackbody, which is the principle of the blackbody cavity used to calibrate pyrometers and of the thermowell used in furnaces.
+
+The other problems of radiation thermometry are those of any optical measurement with a background: the reflected radiation from the surroundings is included in what the instrument sees, so a shiny object in a hot environment reads as hotter than it is. The remedies are to shield the object from the surroundings, to use a wavelength where the background is weak, and to measure the background separately.
+
+Now thermal cameras, which are arrays of infrared detectors forming an image of temperature. Their specifications include the spectral band, the thermal sensitivity or noise equivalent temperature difference, typically thirty to fifty millikelvin for an uncooled microbolometer, the spatial resolution in milliradians per pixel, the temperature range, and the accuracy, which is typically one to two per cent of reading plus an offset. Their great value is the full-field picture, which reveals hot spots and thermal gradients that a point sensor would miss; their great danger is that the picture looks authoritative while depending on emissivity, distance, atmospheric transmission and reflected temperature, all of which the software must be told.
+
+The professional practice is to set the instrument's parameters explicitly: emissivity for the material and wavelength, the reflected apparent temperature, the distance, the humidity and the atmospheric temperature. Then, for critical measurements, to verify with a contact sensor at one point. A thermal image with default parameters is a picture, not a measurement.
+
+Now flow measurement by optical methods, which gives velocity fields without inserting anything into the flow.
+
+Particle image velocimetry illuminates a plane in the flow with a laser sheet, and a camera records two images a short known time apart. Tracer particles, which must follow the flow faithfully, appear as pairs of spots, and cross-correlation of small regions between the two images gives the displacement, and hence the velocity, at every point. The technique is the standard for experimental fluid mechanics, and its accuracy depends on the particle's ability to follow the flow, on the time interval chosen so that displacements are a few pixels, on the laser sheet's thickness and uniformity, and on the calibration of the imaging geometry.
+
+Laser Doppler velocimetry takes a different route, measuring the frequency of the light scattered by particles moving through an interference pattern formed by two crossing laser beams. The frequency is proportional to the velocity component perpendicular to the fringes, and the measurement is essentially a frequency measurement, which is precise. It measures at a point rather than over a field, and it requires that particles be present, so it is used in seeded flows and in transparent fluids.
+
+Both techniques need tracers, and the tracer's behaviour is the dominant uncertainty in many measurements. A particle much denser than the fluid will not follow rapid changes in velocity, so it measures a filtered version of the flow. The Stokes number quantifies this: a small Stokes number means the particle follows faithfully, and a large one means it does not. Reporting a velocity measured with large particles without discussing the Stokes number is a common weakness in student work.
+
+A third optical flow technique is particle tracking, which follows individual particles through three dimensions using multiple cameras, giving Lagrangian trajectories. It is used for turbulence research and for studying mixing.
+
+REAL-LIFE PRACTICAL: THE THERMAL CAMERA THAT MEASURED THE CEILING
+
+A maintenance team used a thermal camera to find overheating electrical joints in a distribution board. Several joints appeared hot, and the team scheduled a shutdown. Before the shutdown, an electrician measured one of the joints with a contact thermometer and found it only slightly warm.
+
+The thermal image had been taken with default settings, and the apparent hot spots were reflections: the shiny metal of the busbars reflected the radiation of a warm fluorescent fitting above, and the camera, with an emissivity set for a painted surface, interpreted the reflection as a hot joint. With the emissivity corrected for the shiny metal and with the reflected temperature set, and with the board viewed from an angle that avoided the reflection, the joints appeared normal.
+
+The lesson is that a thermal camera measures apparent radiance, from which temperature is inferred with assumptions, and that shiny surfaces reflect. A thermal survey is a valid technique only when the assumptions are made explicitly and, ideally, checked with a contact measurement at a representative point.
+
+HANDS-ON ACTIVITY: EMISSIVITY AND REFLECTION
+
+Using a thermal camera, if you can borrow one, or a non-contact infrared thermometer, measure the temperature of four surfaces at the same true temperature: polished metal, black tape, white paper and a rough dark plastic. Compare the readings and compute the apparent emissivity of each by assuming the true temperature is the same. Then place a piece of aluminium foil near a warm object and observe how the foil appears to change temperature depending on what it reflects. Write the apparent emissivities and the explanation in your logbook. If no thermal instrument is available, perform the same experiment in the visible with a shiny surface and a lamp, and reason by analogy.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does a two-colour pyrometer reduce sensitivity to emissivity? Answer: because it measures the ratio of the emitted radiation at two wavelengths, and if the emissivity is the same at both wavelengths, it cancels in the ratio, leaving a quantity that depends mainly on temperature; the method fails when the emissivity varies significantly between the two wavelengths.
+
+====================================================================
+MODULE TEN: CASE STUDY — STRUCTURAL MONITORING, AND PRACTICAL EXERCISES
+====================================================================
+
+We now assemble the course into a design, and then into experiments you can perform.
+
+The problem. A fifty-metre steel truss bridge must be monitored for two years to verify a fatigue assessment. The measurements are: strain at twenty critical members, with a resolution of five microstrain and an accuracy of twenty microstrain; the displacement of midspan with an accuracy of half a millimetre; the ambient temperature; and the vibration of three members in the band from zero point two to fifty hertz.
+
+Step one: decide the techniques. The strain measurement is the interesting decision. Strain gauges are accurate and cheap, but twenty of them require twenty cables, a lot of bonding, and protection from weather. Fibre Bragg gratings give strain at many points on one fibre, with excellent resolution, and the fibre can be routed in a single duct; but they require an interrogator, and their cross-sensitivity to temperature must be handled. For a two-year installation on a bridge, the fibre solution is usually superior because of the cabling, the multiplexing capability and the immunity to electromagnetic interference, and because the members are accessible for bonding.
+
+The displacement is measured by a laser triangulation sensor at midspan, with a reference target on the deck, or by a vision system tracking a target, or by a total station for slow changes. For dynamic displacement of half a millimetre under traffic, a laser triangulation sensor with a range of a metre and a resolution of tens of micrometres is adequate, and it is non-contact, which matters over a live carriageway.
+
+The vibration is measured by accelerometers, which is a MEMS or piezoelectric choice, as we discussed in EMI 908, and these can share the acquisition system.
+
+Step two: the fibre design. A single fibre in a duct along the truss, with twenty gratings, each with a different nominal wavelength spanning about ten nanometres, interrogated by a swept-laser interrogator with a wavelength accuracy of one picometre. Two additional gratings are mounted in a strain-free tube to measure temperature, so that the cross-sensitivity can be separated. The fibre is bonded with an adhesive chosen for its creep resistance and its temperature range, and the bond is verified by a load test.
+
+Step three: the uncertainty. For strain, the contributions are: the interrogator's wavelength accuracy, which at one picometre is about zero point eight microstrain; the temperature compensation's residual, which depends on the temperature measurement's accuracy; the adhesive's creep and the fibre's strain transfer, which can be a few per cent and is the dominant term; and the reference calibration. The result is a few microstrain, which comfortably meets the twenty-microstrain requirement, with the bond as the dominant uncertainty, which means that the effort belongs in the bonding procedure and its verification, not in a better interrogator.
+
+For displacement, the contributions are: the sensor's linearity and resolution, the target's reflectivity and the surface's angle, the air's refractive index, which varies with temperature by about one part in ten to the six per degree, and the reference's stability. At a two-metre range, the refractive index effect is a few micrometres per degree, which is small compared with the half-millimetre requirement.
+
+Step four: environmental protection. The fibre duct is sealed and drained, and the interrogator is housed in an enclosure with a sunshade and a heater to keep it within its operating range in cold weather. The laser displacement sensor is mounted on a rigid bracket with a rain shield and a window heater, because a wet window blocks the beam. The accelerometers are mounted with studs on prepared pads, with their cables clamped.
+
+Step five: verification. The strain system is verified by a load test in which a known lorry passes and the measured strains are compared with a finite element model; the agreement to within ten per cent validates the whole chain. The displacement sensor is verified against a total station at several positions. The fibre's temperature compensation is verified by comparing the strain-free gratings with thermocouples over a day.
+
+Step six: what will happen. A fibre will break or a bond will fail; the affected gratings will show a step or a loss of signal, and the interrogator's spectrum will show it. A window will become fouled; the displacement's signal strength will fall, which is a recorded diagnostic. The temperature compensation will drift; the comparison with the thermocouples will reveal it. And someone will park a lorry in front of the displacement sensor; the data will show an implausible constant value, which the plausibility check will flag.
+
+Now the practical exercises, which require only a laser pointer, a webcam and patience.
+
+Exercise one: diffraction. Shine a laser pointer through a narrow slit formed by two razor blades or two pieces of card, and project the pattern onto a wall. Measure the spacing of the diffraction minima at a known distance, and compute the slit width using the wavelength. This measures a dimension of tens of micrometres with equipment costing a few dollars, and it teaches the wave nature of light directly.
+
+Exercise two: photometry. Use a webcam or a phone camera with a diffuser to measure the brightness of several light sources, and compare with a lux meter. Note the non-linearity and the automatic gain, and explain why a camera without manual control is a poor photometer.
+
+Exercise three: fringe counting. Using the glass slide or Michelson arrangement from Module Four, count fringes while heating or pressing the sample, and compute the displacement or thickness change. This is the fundamental measurement of interferometry, done by hand.
+
+Exercise four: triangulation. Mount a laser pointer and a camera on a rigid base, with a known separation, and measure the distance to a wall by the position of the spot in the image. Calibrate with two known distances, then measure a third and check the error.
+
+Exercise five: image correlation. Perform the digital image correlation exercise from Module Five.
+
+Write all five up as a single laboratory report, with a theory section for each, the results, the uncertainty, and one paragraph of reflection on which technique you found most and least reliable, and why.
+
+REAL-LIFE PRACTICAL: THE MONITORING SYSTEM THAT SURVIVED
+
+The bridge system described above was installed and ran for two years. During that time, one fibre bond failed after eighteen months, detected by a step change in one grating's strain that no adjacent grating showed and no load event explained. The displacement sensor's window was cleaned quarterly after the signal strength fell by half. The temperature compensation was verified annually.
+
+The dataset that resulted supported the fatigue assessment, and its credibility rested on three things: the dominant uncertainty, the bond, had been characterised by a load test at installation; the failures were detected and documented; and the whole chain had been verified against an independent model. None of the three was optical; all three were metrological.
+
+The lesson, and the last one of this course: optics gives you extraordinary sensitivity, and metrology gives you the right to claim it.
+
+HANDS-ON ACTIVITY: THE FIVE EXERCISES
+
+Perform the five exercises described above and write the combined report. Include, for each, the measured quantity, the method, the result, and the uncertainty. Then write a closing paragraph on which measurement you would trust in a thesis, and what you would need to do to make the others trustworthy.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is the strain transfer through the adhesive often the dominant uncertainty in a surface-bonded fibre sensor? Answer: because the fibre measures its own strain, not the structure's, and the adhesive layer and the protective coating between them introduce shear lag, creep and temperature-dependent stiffness, so the fraction of the structure's strain that reaches the fibre is uncertain by a few per cent and drifts with time.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have surveyed the optical measurement family, and the survey has a shape. We began with the quantities of light, insisting that radiometric and photometric descriptions are different and that the spectrum must always be stated. We studied sources and detectors with their noise, and established that shot noise, Johnson noise and one-over-f noise set the floor, and that background light is often the largest problem. We studied geometric measurement, with camera calibration, triangulation and structured light, and the operational definition of an edge. We studied interferometry, the most precise technique available, and learnt that its limit is often the refractive index of air and the stability of the mount. We studied speckle, digital image correlation, ESPI and shearography, which give full-field measurement and detect what point methods miss. We studied fibre optic sensing, with its multiplexing, its cross-sensitivity and its dominant uncertainty, the bond. We studied spectroscopy and colour, where specificity is bought with spectral resolution. We studied dimensional and surface metrology, where the parameter is defined by the procedure. We studied non-contact temperature and flow, where the measurement's validity rests on an assumption about emissivity or about tracer particles. And we designed a structural monitoring system and characterised the simplest optical instruments by hand.
+
+The single sentence I would like you to remember: an optical measurement is a measurement of light after it has interacted with your object, so every element in the light's path, including the air, the window, the bond and the surface, is part of the instrument.
+
+For the examination, expect three kinds of question. First, physical: why does one fringe correspond to half a wavelength; why does emissivity cause a temperature error; why does the refractive index of air matter; how does a Bragg grating respond to strain; why does a telecentric lens help. Second, quantitative: compute a fringe count to a displacement; compute a signal-to-noise ratio from a detector's responsivity and noise; compute a triangulation distance; compute a Bragg wavelength shift from a strain; compute a strain from a strain gauge or fibre reading. Third, design: choose a technique for a stated task, justify it against alternatives, and state its calibration, its uncertainty and its failure modes.
+
+For your research, one practical suggestion: whatever optical measurement you make, characterise the instrument before you characterise the object. Calibrate the camera, measure the detector's noise, verify the interrogator against a reference, and record the air's temperature and pressure. Half an hour of instrument characterisation turns a plausible number into a defensible one, and it is the difference between a demonstration and a measurement.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Absorbance: the logarithm to base ten of the ratio of incident to transmitted intensity.
+
+Beer-Lambert law: the proportionality of absorbance to concentration and path length.
+
+Bragg wavelength: the wavelength reflected by a fibre grating, shifted by strain and temperature.
+
+Coherence length: the distance over which a source's phase remains predictable.
+
+Confocal microscopy: imaging in which a pinhole rejects out-of-focus light, giving optical sectioning.
+
+Digital image correlation: computing displacement fields by correlating image patches before and after deformation.
+
+Emissivity: the ratio of a surface's emitted radiation to that of a blackbody at the same temperature.
+
+ESPI: electronic speckle pattern interferometry, a full-field interference technique using speckle.
+
+Fibre Bragg grating: a periodic refractive index structure in a fibre, acting as a wavelength-selective reflector.
+
+Fizeau interferometer: an interferometer using a reference flat close to the test surface.
+
+Fluorescence: emission of light at a longer wavelength after absorption.
+
+Fringe: one cycle of interference, corresponding to a path difference of one wavelength.
+
+Heterodyne interferometry: interferometry in which the two beams differ in frequency, producing a beat whose phase is measured.
+
+Interferometry: measurement by combining waves and observing their interference.
+
+Irradiance: optical power per unit area.
+
+Laser Doppler velocimetry: velocity measurement from the frequency of light scattered by moving particles.
+
+Luminance: luminous intensity per unit area, describing perceived brightness.
+
+Luminous flux: radiant flux weighted by the eye's sensitivity, in lumens.
+
+Michelson interferometer: a two-beam interferometer with a beam splitter and two mirrors.
+
+Noise equivalent power: the optical power producing a signal equal to the detector's noise.
+
+Particle image velocimetry: velocity field measurement by correlating images of tracer particles.
+
+Phase shifting interferometry: surface measurement by recording images at known phase steps and computing phase by arctangent.
+
+Photometric: describing light as perceived by the human eye.
+
+Pyrometry: temperature measurement from emitted radiation.
+
+Radiance: power per unit area per unit solid angle, conserved through optical systems.
+
+Radiometric: describing light as physical power.
+
+Roughness: the fine-scale deviation of a surface from its mean, defined with a stated cutoff.
+
+Shearography: an interferometric technique measuring displacement gradients, used for defect detection.
+
+Shot noise: noise arising from the discrete nature of photons and charge carriers.
+
+Speckle: the granular interference pattern formed by coherent light scattered from a rough surface.
+
+Transimpedance amplifier: a current-to-voltage converter used to read photodiodes.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. A Michelson interferometer with a helium-neon laser at six hundred and thirty-two point eight nanometres counts one thousand fringes as a mirror moves. What is the displacement?
+
+Model answer. One fringe corresponds to a path change of one wavelength, which corresponds to a mirror movement of half a wavelength, three hundred and sixteen point four nanometres. One thousand fringes therefore correspond to three hundred and sixteen point four micrometres.
+
+Question two. Why does the refractive index of air limit the accuracy of a long interferometric measurement, and how is it handled?
+
+Model answer. Because the wavelength in air is the vacuum wavelength divided by the refractive index, and the index changes with temperature by about one part in ten to the six per degree, with pressure and humidity also contributing; over a metre, one degree gives about a micrometre of scale error. It is handled by measuring the air's temperature, pressure and humidity and computing the index with a standard formula, or by measuring a reference path in the same air.
+
+Question three. A photodiode has a responsivity of zero point five amperes per watt and receives one microwatt. What is the signal current, and what is the shot noise current density?
+
+Model answer. The signal current is zero point five microamperes. The shot noise current density is the square root of twice the electronic charge times the current, which is the square root of two times one point six times ten to the minus nineteen times zero point five times ten to the minus six, about the square root of one point six times ten to the minus twenty-five, roughly four times ten to the minus thirteen amperes per root hertz, or zero point four picoamperes per root hertz.
+
+Question four. Why is a fibre Bragg grating's response to strain inseparable from its response to temperature?
+
+Model answer. Because both strain and temperature change the grating period and the effective refractive index, and both effects combine into a single measurable quantity, the Bragg wavelength, so one measurement of one wavelength cannot separate two unknowns; a second independent measurement, such as a strain-free grating or a thermocouple, is required.
+
+Question five. Explain how a triangulation sensor measures distance and what limits its accuracy.
+
+Model answer. A laser projects a spot onto the surface and a camera at a known baseline observes it; the spot's image position depends on the distance through the known geometry, so the distance is computed from the image position. Its accuracy is limited by the baseline and the triangulation angle, the camera's calibration and pixel resolution, the spot's size and the surface's reflectivity and roughness.
+
+Question six. Why does a thermal camera's reading depend on the object's emissivity and on reflected radiation?
+
+Model answer. Because the camera measures apparent radiance, and the radiance leaving a surface is the sum of its own emission, which is proportional to emissivity, and the radiation it reflects from its surroundings; the camera's software converts radiance to temperature using an assumed emissivity and an assumed reflected temperature, so errors in either give temperature errors.
+
+Question seven. What is the difference between a surface's roughness and its waviness, and why does the cutoff matter?
+
+Model answer. Roughness is the fine-scale deviation and waviness is the longer-scale undulation; they are separated by a spatial wavelength cutoff, so the measured roughness parameter depends on where the cutoff is placed, and a specification without a cutoff cannot be reproduced or compared.
+
+Question eight. Why does particle image velocimetry require the tracer particles to be small, and what happens if they are not?
+
+Model answer. Because a particle must follow the fluid's accelerations for its motion to represent the flow, which requires a small Stokes number; a large particle lags the flow, so the measured velocity is a filtered version of the true velocity, underestimating rapid fluctuations and biasing turbulence statistics.
+
+Question nine. Why is digital image correlation's strain uncertainty larger than its displacement uncertainty?
+
+Model answer. Because strain is computed by differentiating the displacement field, and differentiation amplifies noise at short spatial wavelengths, so a displacement uncertainty of a hundredth of a pixel over a patch becomes a strain uncertainty that grows as the patch size decreases and the noise increases.
+
+Question ten. Why does a camera need calibration before it can measure dimensions?
+
+Model answer. Because its focal length, principal point and lens distortion are unknown and vary between units, and without them the mapping from image pixels to world dimensions is undefined; calibration with a known target determines these parameters so that pixel measurements can be converted to dimensions with a stated uncertainty.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The quantity measured and the technique used, with the reason for the choice.
+Optical layout sketch, with component positions, distances and angles.
+Source: type, wavelength, power, coherence length, stability.
+Detector: type, responsivity, area, bandwidth, noise equivalent power.
+Optics: lenses, filters, apertures, windows, and their transmission.
+Calibration: reference used, its certificate, and the calibration procedure.
+Environmental conditions: temperature, pressure, humidity, vibration, ambient light.
+Raw data files and their locations.
+Processing: the steps applied, with parameters, from raw to result.
+Uncertainty budget with each contribution and the combined value.
+Result, with units and significant figures.
+One paragraph: which element in the light path most limits this measurement, and how would I improve it?
+Signature and witness.
+
+End of EMI 910.
