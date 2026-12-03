@@ -1,0 +1,861 @@
+====================================================================
+EMI 913: CALIBRATION AND STANDARDS IN MEASUREMENT
+Year Two, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Calibration and Standards in Measurement. This is, in a sense, the conscience of the whole programme. Everything else we have studied, from signal processing to sensors to embedded firmware, produces numbers. This course asks a harder question: why should anyone believe those numbers, and how do we prove that they are what we say they are?
+
+You have already met the idea of uncertainty in EMI 905, Measurement Theory and Techniques, and you have met the arithmetic of the error budget in EMI 909 and EMI 911. Here we take that idea and follow it outwards, into the institutional world: national laboratories, accreditation bodies, legal metrology, documentary standards. We follow it inwards too, into the practical craft of the calibration bench: how to use a reference standard, how to write a procedure, how to produce a certificate that another engineer can defend.
+
+There is a phrase I want you to hold in mind for the whole course, and it comes from the international vocabulary of metrology. A measurement result is complete only when it is accompanied by a statement of its uncertainty. Not "the temperature is twenty-three degrees", but "the temperature is twenty-three point zero degrees, with an expanded uncertainty of zero point one degrees, with a coverage factor of two". Everything else in this course is machinery for making that second sentence true.
+
+This course is therefore partly technical and partly institutional, and you must be comfortable with both. A researcher who can compute an uncertainty but cannot explain where their reference thermometer's calibration came from has not closed the loop. A laboratory that has a beautiful certificate but cannot reproduce its own measurements has documentation without competence.
+
+HOW TO USE THESE NOTES
+
+The notes are written to be heard as well as read. Read them aloud if you can, preferably slowly enough that the arithmetic has time to settle. Each module ends with a practical example, an activity, and a self-check question; do the activities, because calibration is a craft and reading about it is not the same as doing it.
+
+You will need a few things: a digital multimeter whose calibration status you can check, a thermometer, a set of standard resistors if your laboratory has them, and access to the internet for the databases of national laboratories and accreditation bodies. A calculator is essential, and a spreadsheet is helpful for the uncertainty budgets.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course examines the scientific, institutional and practical foundations of calibration. It begins with the concept of metrological traceability and the international system of units, continues through the quantum standards that realise the base units, and then treats the practical work of the calibration laboratory: reference standards, specification analysis, calibration procedures, interval optimisation, uncertainty evaluation and the calibration certificate. It closes with the standards framework, including accreditation, legal metrology and documentary standards, and with a complete case study of a calibration programme.
+
+AIMS
+
+To give the student the ability to establish and defend the traceability of any measurement they make; to evaluate the uncertainty of a calibration; to design a calibration procedure and a calibration interval; to read instrument specifications critically; and to work within the relevant international standards.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Explain the meaning of metrological traceability and construct a traceability chain for a given measured quantity, identifying each link and its uncertainty contribution.
+
+Two. Describe how each base unit of the International System of Units is realised, and explain why the redefinition of the base units in 2019 made the system more fundamental rather than less.
+
+Three. Distinguish calibration from verification, adjustment, maintenance and testing, and explain the legal and technical consequences of the distinction.
+
+Four. Analyse a manufacturer's specification and extract the quantities that matter in a stated application, identifying the conditions under which each applies.
+
+Five. Design a calibration procedure for a given instrument, including the points, the sequence, the environmental conditions and the acceptance criteria.
+
+Six. Prepare a complete uncertainty budget for a calibration, identify the dominant terms, and state the result correctly with its coverage factor.
+
+Seven. Optimise a calibration interval using data on observed drift and on the consequences of an out-of-tolerance finding.
+
+Eight. Write a calibration certificate that meets the requirements of the relevant standard and that another laboratory can use.
+
+Nine. Describe the institutional framework of metrology, from the international bureau through the national institutes to the accredited laboratory, and explain the role of key comparisons.
+
+Ten. Explain the requirements of the principal documentary standards affecting instrument calibration and use, including the quality standard for testing and calibration laboratories, the international vocabulary, the guide to uncertainty, and the legal metrology framework.
+
+====================================================================
+MODULE ONE: WHY CALIBRATION, AND WHAT TRACEABILITY MEANS
+====================================================================
+
+Let us start with a distinction that is often blurred in everyday speech and that must be sharp. Calibration is not adjustment. Calibration is the set of operations that establishes, under specified conditions, the relation between the values indicated by an instrument and the values realised by a reference standard. It produces information: the relationship, and the uncertainty of that relationship. Adjustment is a set of operations that alters the instrument so that its indication corresponds to the reference. Adjustment is therefore an intervention, and calibration is an observation.
+
+Why does the distinction matter? Because a calibration that is followed by an adjustment produces two states: the as-found state and the as-left state. If you adjust without recording the as-found readings, you have destroyed the evidence of how the instrument has drifted, and you have lost the ability to say whether the measurements it made before the calibration were valid. This is not a pedantic point. Entire batches of product have been condemned, and entire research programmes questioned, because an instrument was adjusted and the as-found data were not recorded.
+
+So the first rule of the calibration bench is: record before you touch. The as-found readings are as valuable as the as-left ones, and sometimes more valuable.
+
+Now, traceability. The formal definition in the international vocabulary runs roughly like this: the property of a measurement result whereby the result can be related to a reference through a documented unbroken chain of calibrations, each contributing to the measurement uncertainty. I want to break that definition into its parts, because every part does work.
+
+"A property of a measurement result." Traceability is not a property of an instrument, and not a property of a laboratory, and not a property of a certificate. It is a property of a particular number. This is why a certificate that says "traceable to a national standard" without saying which quantity, at which values, with which uncertainty, is almost worthless. Something is traceable; a bare piece of paper is not.
+
+"A documented unbroken chain of calibrations." Each link is a calibration: the working instrument against the reference standard, the reference standard against the laboratory's higher standard, that standard against the national standard, and the national standard against the definition of the unit. Each link must be documented, which means a certificate or a report identifying the objects, the conditions, the values, the uncertainty, the date and the people.
+
+"Each contributing to the measurement uncertainty." This is the part that turns the chain from a story into an engineering argument. If any link's uncertainty is unknown, the chain is broken as a quantitative claim. And the uncertainty grows as you go down the chain, which is why you cannot calibrate a laboratory thermometer against another laboratory thermometer and claim traceability: the second thermometer's uncertainty includes the first one's, and you have gained nothing.
+
+"Related to a reference." The reference is, in the end, a realisation of a unit of the International System, or a conventional quantity agreed by convention, such as the calibration of a hardness block or a colour standard.
+
+Let me give you the shape of a chain for a simple case. You measure temperature in a fermenter with a thermocouple and a transmitter. The transmitter was calibrated last year against a dry-block calibrator. The dry-block calibrator's insert was calibrated against a standard platinum resistance thermometer. The platinum thermometer was calibrated at the fixed points of the international temperature scale by a national laboratory. The national laboratory's fixed-point cells were themselves compared internationally, and their realisation of the scale is tied to the definition of the kelvin. That is five links, and each has an uncertainty and a certificate, and each certificate has a date, and each date has an interval.
+
+Now, the practical question that every laboratory faces: how good does each link need to be? The classical rule of thumb is the four-to-one rule, or the test uncertainty ratio. If you are calibrating an instrument whose tolerance is T, and your calibration's uncertainty is U, then U should be no more than one quarter of T. The reason is that the decision about conformity is made by comparing the measured error with the tolerance, and if the uncertainty is a large fraction of the tolerance, decisions become ambiguous near the limits.
+
+The four-to-one rule is a rule of thumb and not a law, and modern practice prefers an explicit decision rule, as we shall see in Module Seven. But it remains a useful planning heuristic: it tells you immediately that a calibrator with an uncertainty of a quarter of the instrument's tolerance will do, and that one with a tenth is comfortable.
+
+There is a further subtlety: traceability is specific to a quantity, a range and a set of conditions. A certificate for a thermometer at twenty degrees does not establish traceability at two hundred degrees. A certificate for a pressure gauge over the range from zero to ten bar does not cover the range from ten to twenty. And a certificate at twenty degrees ambient does not establish the behaviour at forty. When you use a certificate, you must check that its range and conditions cover your use, and if they do not, the uncovered part is a calibration gap.
+
+Finally, let me address the commonest abuse of the word in research. A student writes in a paper: "the sensor was calibrated using a standard method". This tells the reader nothing. What the reader needs is: what reference, with what uncertainty, traced to what, on what date, and what the resulting uncertainty of the measurement is. A paper that cannot answer those questions has a measurement that cannot be defended, and reviewers in metrology-adjacent fields increasingly ask.
+
+REAL-LIFE PRACTICAL: THE CERTIFICATE THAT COVERED NOTHING
+
+A laboratory bought a precision thermometer and received a certificate stating an uncertainty of ten millikelvin, traceable to a national institute. The laboratory used the thermometer to calibrate bath controllers in the range from sixty to eighty degrees.
+
+Two years later, an audit asked a simple question: does the certificate cover that range? It did not. The certificate covered the range from zero to fifty degrees, because that was the range the manufacturer had chosen for the standard product. Above fifty degrees, the thermometer's behaviour was uncharacterised, and its uncertainty was unknown.
+
+The laboratory had to recalibrate over the required range, and in the meantime had to treat two years of bath calibrations as having an unknown uncertainty. The cost was modest; the reputational cost was not, because the affected measurements were in a regulated product.
+
+The lesson: always read the range and the conditions on a certificate, not just the headline uncertainty.
+
+HANDS-ON ACTIVITY: DRAW YOUR OWN CHAIN
+
+Take an instrument you actually use, and construct its traceability chain in full. For each link, record: the object, the quantity and range, the reference used, the uncertainty stated, the date, the certificate number and the issuing laboratory. Draw the chain as a diagram with the uncertainties written beside each arrow. Then identify the weakest link, meaning the one that contributes most to the total uncertainty, and compute the total uncertainty as the root-sum-square of the links, assuming independence for a first estimate. Finally, write one paragraph explaining what would have to change for the total uncertainty to halve.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is the as-found reading at least as important as the as-left reading? Answer: because the as-found reading documents the instrument's behaviour before adjustment, which tells you its drift and therefore whether the measurements made since the last calibration were valid; the as-left reading only tells you the state after the correction, which is the state you would expect anyway.
+
+====================================================================
+MODULE TWO: THE INTERNATIONAL SYSTEM OF UNITS AND ITS REALISATION
+====================================================================
+
+The International System of Units has seven base units: the second, the metre, the kilogram, the ampere, the kelvin, the mole and the candela. Every other unit is derived from them. In 2019 the definitions of four of them changed in a way that is worth understanding, because it shows what a unit definition is for.
+
+Before 2019, the kilogram was defined as the mass of a particular platinum-iridium cylinder kept near Paris. That was a definition by artefact, and it had two problems. First, the artefact could change, by cleaning or by contamination, and nobody would know. Second, the definition was not accessible: to realise a mass you had to have a copy of the artefact, and copies drifted relative to the original.
+
+Since 2019, the kilogram is defined by fixing the numerical value of the Planck constant. This sounds abstract, and it is, but the consequence is concrete: any laboratory with a sufficiently good experiment can realise a mass from the definition itself, without an artefact. The realisation is the Kibble balance, in which a mass is weighed and then moved in a magnetic field, and the electrical measurements, made with quantum standards, determine the mass. The uncertainty of the best Kibble balances is now a few parts in a hundred million, comparable to the artefact they replaced.
+
+The ampere is now defined by fixing the elementary charge. The kelvin is defined by fixing the Boltzmann constant. The mole is defined by fixing the Avogadro constant. The second has always been defined by a physical phenomenon, the caesium hyperfine transition, and the metre by the speed of light. The candela is defined by a fixed luminous efficacy.
+
+The seven definitions therefore now share a structure: each fixes the numerical value of a fundamental constant. This is sometimes called the "constants-based" system, and its virtue is universality: the units are defined by nature, not by objects, so they are available to anyone, anywhere, at any time, in principle.
+
+In principle, but not in practice, because realising a unit is an experiment. This is where the national metrology institutes come in, and their work is worth knowing because it explains the uncertainties at the top of your chain.
+
+The second is realised by caesium fountains. Atoms of caesium are launched upwards, pass through a microwave cavity twice, and their transition probability is measured as a function of the microwave frequency. The resonance gives the frequency, and the best fountains are uncertain by a few parts in a hundred trillion. Optical clocks, based on transitions in strontium or ytterbium at hundreds of terahertz, are now better still, and the second's definition is expected to change to an optical transition in due course.
+
+The metre is realised by measuring the time of flight of light, using the defined speed, so a metre is a fraction of a second of light travel. Practically, laser interferometry with a stabilised laser realises the metre, with uncertainties at the level of parts in a hundred million for a good laboratory.
+
+The volt and the ohm, though derived units, have their own quantum realisations, and these matter hugely for electrical calibration. The volt is realised through the Josephson effect: a junction driven at a microwave frequency produces a voltage that is an exact multiple of the frequency divided by twice the elementary charge. The ohm is realised through the quantum Hall effect: a two-dimensional electron gas in a strong magnetic field has a Hall resistance that is exactly the von Klitzing constant divided by an integer. Both give uncertainties of parts in a billion or better, which is why electrical metrology is the most precise branch of the field.
+
+Temperature is realised through the international temperature scale, which is a set of fixed points and interpolating instruments agreed by convention. The fixed points are the triple points and freezing points of pure substances: the triple point of water at zero point zero one degrees, the freezing point of tin at two hundred and thirty-one point nine three degrees, the freezing point of gold at one thousand and sixty-four point one eight degrees, and others. Between the fixed points, a standard platinum resistance thermometer interpolates by a defined equation. Above about a thousand degrees, radiation thermometry is used, tied to the freezing point of a metal. The scale is a convention, which is to say it is not the thermodynamic temperature exactly, but it is reproducible, and its differences from thermodynamic temperature are known and small.
+
+Pressure is realised by primary standards: piston gauges, in which a known mass on a known area generates a pressure, and mercury manometers, and more recently optical techniques. Mass is realised by the Kibble balance or by comparison with it, and by the artefact copies that are now calibrated against it. Flow is realised by gravimetric or volumetric methods, weighing or collecting the fluid over a measured time. Humidity is realised by the dew-point or frost-point method, and by the saturated salt solutions that give known relative humidities.
+
+Why does a student of instrumentation need to know all this? Because it tells you where the uncertainties come from and why they differ so much between quantities. An electrical calibration can be traceable with an uncertainty of a few parts per million. A temperature calibration at a fixed point can be uncertain by a millikelvin, which is a few parts per million at room temperature but a much smaller relative uncertainty at high temperature. A flow calibration is often uncertain at a few tenths of a per cent. And a humidity calibration is often uncertain at one or two per cent relative humidity. The differences are not arbitrary; they reflect the difficulty of realising each quantity.
+
+There is also a practical lesson about the difference between a definition and a realisation, and it applies at every level. Your instrument is not calibrated against the definition; it is calibrated against a realisation, with its own uncertainty, and that uncertainty enters your chain. The chain's top is not perfect, and a good uncertainty budget acknowledges it.
+
+REAL-LIFE PRACTICAL: THE VOLT THAT MOVED
+
+Before 1990, the realisation of the volt in different countries differed slightly, because each laboratory used its own value for the Josephson constant. The differences were of the order of a part per million, which sounds small until you consider that it affected every electrical calibration in the world.
+
+In 1990, an international agreement adopted conventional values for the Josephson and von Klitzing constants, so that all laboratories would realise the volt and the ohm consistently. The change required every laboratory to adjust its standards by a known amount, and instruments calibrated before and after the change had to be reconciled.
+
+The episode is a good reminder that even the most precise branch of metrology depends on international agreement, and that agreement can change. When it does, the change is documented, and that documentation is part of your traceability. If you are working with data that spans such a change, you must know about it.
+
+HANDS-ON ACTIVITY: TRACE A UNIT TO ITS DEFINITION
+
+Choose one quantity you measure. Write out, in your own words, the definition of its unit and the way the unit is realised at the top of the chain. Then find the national institute's published uncertainty for that realisation, and compare it with the uncertainty of your own measurement. Compute the ratio, which tells you how much of your uncertainty budget is due to the foundation. Then explain, in one paragraph, why the ratio is what it is.
+
+For a second exercise, find the international temperature scale document and locate the fixed points and the interpolation equations. Then work out which fixed points bracket your working range, and what that implies for your uncertainty.
+
+SELF-CHECK FOR MODULE TWO
+
+Why did the 2019 redefinition of the base units make the system more fundamental? Answer: because each unit is now defined by fixing the numerical value of a fundamental constant of nature rather than by an artefact or a material property, so the definitions are universal and any sufficiently capable laboratory can realise them independently, which removes the dependence on a single object that could drift undetected.
+
+====================================================================
+MODULE THREE: THE INSTITUTIONAL FRAMEWORK
+====================================================================
+
+Traceability is a technical property, but it is delivered by an institutional structure, and you need to know the structure to navigate it. There are four levels, and I will describe them from the top.
+
+At the top is the International Bureau of Weights and Measures, known by its French initials as the BIPM, near Paris. It is the custodian of the system of units, it organises the international comparisons that demonstrate equivalence between national standards, and it maintains the databases of calibration and measurement capabilities. It does not calibrate your instrument.
+
+Below it, in a sense beside it, is the General Conference on Weights and Measures, which has the authority to change the definitions, and the International Committee, which supervises the bureau. These bodies meet rarely and decide rarely, and their decisions are consequential precisely because they are rare.
+
+Then come the national metrology institutes, one or more per country: the National Institute of Standards and Technology in the United States, the National Physical Laboratory in the United Kingdom, the Physikalisch-Technische Bundesanstalt in Germany, and equivalents in most countries. These institutes realise the units, maintain the national standards, and calibrate the highest-level standards in industry and in other laboratories. Their uncertainties are stated in the calibration and measurement capability tables, and those tables are the reference for what is achievable in each quantity and range.
+
+Then come the accredited calibration laboratories, which calibrate industrial instruments. They are accredited to the international standard for testing and calibration laboratories, which is ISO/IEC 17025. Accreditation means that an independent body has assessed the laboratory's competence, its traceability, its procedures, its uncertainty budgets and its quality system, and has found them adequate. The scope of accreditation lists the quantities, the ranges and the best uncertainties the laboratory is accredited to deliver, and that scope is the document you should read before commissioning a calibration.
+
+Then, at the bottom from the metrological point of view but at the top from yours, is your own instrument, calibrated by whoever is convenient.
+
+The key mechanism that holds this structure together is the mutual recognition arrangement, under which the institutes recognise each other's calibration certificates, supported by a programme of key comparisons. A key comparison is an organised measurement of the same artefact by many institutes, with the results analysed centrally. If the results agree within their uncertainties, the institutes' capabilities are demonstrated as equivalent. If one disagrees, that is a finding, and it is published.
+
+The published results of key comparisons are worth looking at once in your life, because they show metrology as it really is: a set of laboratories whose agreement is demonstrated by measurement, with a scatter that is usually consistent with the claimed uncertainties and occasionally not. The occasional disagreement is a reminder that the top of the chain is made by people.
+
+Accreditation deserves a little more detail, since you may seek it. The standard, ISO/IEC 17025, requires a quality management system, and it requires technical competence. The quality side covers document control, records, complaints, nonconforming work, internal audits and management review. The technical side covers personnel competence, accommodation and environmental conditions, equipment and its calibration, metrological traceability, methods and their validation, sampling, handling of items, and the reporting of results including uncertainty.
+
+Two clauses are worth remembering because they are the ones most often found deficient. The first is the requirement that the laboratory have a procedure for estimating uncertainty, and apply it to all calibrations. The second is the requirement that the laboratory ensure that equipment is calibrated before use, and that the calibration status is checked and recorded.
+
+The assessment is performed by an accreditation body, which is itself assessed by an international organisation of accreditation bodies. The resulting certificate carries a symbol, and that symbol is a claim about competence that has been independently examined.
+
+Now, the distinction between accreditation and certification. Certification to a quality management standard such as ISO 9001 is a claim that an organisation's processes are managed; it says nothing about technical competence to make a particular measurement. Accreditation to ISO/IEC 17025 is a claim about competence for specific measurements. Conflating the two is a common and expensive mistake: a supplier who says "we are ISO 9001 certified" has told you about their management, not their metrology.
+
+A further distinction is between a calibration certificate and a test report. A calibration certificate states the measured relation and its uncertainty, and does not usually state conformity with a specification. A test report may state conformity, and when it does, it must state the decision rule used, because conformity depends on whether you account for uncertainty in the decision. A statement of conformity that ignores uncertainty is ambiguous near the limits, and that ambiguity has legal consequences.
+
+Finally, the international vocabulary of metrology, known as the VIM, is the document that defines the terms we have been using: measurement, measurand, calibration, verification, traceability, uncertainty, error, correction, adjustment, and many others. It is worth reading the entries for the terms you use, because the words are used loosely in industry and precisely in metrology, and the difference causes disputes. The classic example is the word "accuracy", which in the vocabulary is a qualitative concept, not a number. You may say that an instrument is accurate; you may not say that its accuracy is zero point one per cent. What you mean is its maximum permissible error, or its uncertainty, and you should say so.
+
+REAL-LIFE PRACTICAL: THE SUPPLIER WHO WAS CERTIFIED BUT NOT COMPETENT
+
+An engineering firm required its pressure transmitters to be calibrated annually and asked a supplier for evidence of competence. The supplier produced an ISO 9001 certificate and a calibration certificate with the statement "traceable to national standards".
+
+The firm's quality manager, who had taken a course in metrology, asked two further questions: what is the scope of your accreditation, and what is the uncertainty of the calibration at our working pressure? The supplier had no accreditation, and the uncertainty on the certificate was a single figure quoted for the whole range, copied from the manufacturer's specification rather than evaluated.
+
+The firm changed supplier. The cost of the change was small; the cost of a systematic error in the transmitters' calibration, had it gone unnoticed, would have been a product recall.
+
+The lesson: ask for the scope and the uncertainty, not for the certificate. A certificate is a document; a scope is a capability.
+
+HANDS-ON ACTIVITY: READ A SCOPE
+
+Find the accreditation scope of a calibration laboratory in your region, from the accreditation body's website. Identify: the quantities covered, the ranges, the best uncertainty for each, and the standards against which the accreditation is granted. Then find a national institute's calibration and measurement capability for the same quantity and range, and compare the two uncertainties. Compute the ratio, and explain what it implies for a laboratory that needs a calibration at that level.
+
+SELF-CHECK FOR MODULE THREE
+
+What is the difference between ISO 9001 certification and ISO/IEC 17025 accreditation? Answer: ISO 9001 certifies that an organisation manages its processes according to a quality standard, while ISO/IEC 17025 accreditation is an independent assessment of technical competence to perform specific calibrations or tests, evidenced by a scope that lists the quantities, ranges and uncertainties for which competence has been demonstrated.
+====================================================================
+MODULE FOUR: REFERENCE STANDARDS AND THEIR CARE
+====================================================================
+
+A reference standard is the physical thing against which you calibrate, and its quality sets the ceiling of your laboratory's capability. This module surveys the main types, their characteristics, and the practices that keep them trustworthy.
+
+Begin with electrical standards, which are the most precise and the most instructive.
+
+The standard resistor is the workhorse. It is a carefully made resistor, often of a manganin or Evanohm alloy chosen for a low temperature coefficient and low thermal electromotive force against copper, mounted in an oil bath or a temperature-controlled enclosure, with four terminals so that the lead resistance does not enter the measurement. Its value is stated at a reference temperature, usually twenty degrees or twenty-three degrees, with a temperature coefficient that allows the value at another temperature to be computed. Its stability is a few parts per million per year for a good one, and its calibration uncertainty can be a few parts per million or better at a national institute.
+
+The standard cell, historically the Weston cadmium cell, has been almost entirely replaced, because it is fragile, temperature-sensitive and easily damaged by current. The modern voltage standard in most laboratories is a solid-state reference based on a Zener diode, packaged in an oven with a controlled temperature, or a more elaborate array. A good Zener reference is stable at a few tenths of a part per million per year, and its value is characterised as a function of temperature and of the oven's set point. The best modern instruments use arrays of Josephson junctions, programmable at the level of the quantum standard, which brings the national laboratory's capability onto the bench at a price.
+
+The standard capacitor and the standard inductor are used for impedance calibration, and their values depend on frequency and on stray capacitance, so their certificates state the frequency and the configuration. The standard capacitor is often a fused-silica or air-dielectric construction, chosen for stability, and its loss is small and specified.
+
+The current shunt is a four-terminal resistor used to measure current by measuring the voltage across it, and its calibration must be at the current of use, because the self-heating changes the resistance. This is a point that catches people: a shunt calibrated at one ampere and used at a hundred amperes will have a different resistance.
+
+Then temperature standards. The standard platinum resistance thermometer is the interpolating instrument of the international temperature scale over the range from about fourteen kelvin to about nine hundred and sixty degrees. It is a coil of high-purity platinum in a protective sheath, with four leads, and its resistance at the water triple point, together with ratios at other fixed points, defines its calibration. It is fragile and expensive, and its handling requires care, but its stability is extraordinary, a few millikelvin per year.
+
+The fixed-point cell is the primary standard for temperature in many laboratories. It contains a small crucible of a very pure substance, whose melting or freezing plateau provides a known temperature. The water triple point cell is the most common and the most important, because it defines the base of the scale at zero point zero one degrees, and its realisation requires meticulous technique: the cell must be frozen in a particular way, and the thermometer well must be filled with a melt that has been properly prepared.
+
+The thermocouple, which is a secondary standard at best, is used as a working standard because it is cheap and robust, and it must be calibrated against a platinum resistance thermometer or at fixed points. Its drift is significant, especially at high temperature, and its calibration interval is usually short.
+
+Then pressure standards. The dead-weight tester or piston gauge is the primary standard: a piston of known area floats in a cylinder, loaded with known masses, generating a pressure that is the weight divided by the effective area. The effective area depends on pressure, through the elastic distortion of the piston and cylinder, so the certificate gives an equation, not a number. And the pressure must be corrected for the local gravity, for the buoyancy of the air on the masses, and for the height difference between the gauge and the piston.
+
+Those corrections are not optional. The local value of gravity varies by about half a per cent across the Earth's surface, and using the standard value introduces an error of that order. The buoyancy correction is smaller, a few parts in ten thousand, but it is systematic and it matters for a good budget. The height correction is a fluid-column effect: a column of oil or water of one metre corresponds to a substantial pressure, and if your gauge is below the piston, the pressure at the gauge is larger.
+
+The digital pressure calibrator, which uses a silicon or quartz resonator, is now the practical working standard in most laboratories. Its stability is good, its resolution is high, and its portability is excellent, and it must be calibrated against a piston gauge or a national standard at intervals.
+
+Then mass standards. The kilogram is realised by the Kibble balance at the top, and in industry by sets of stainless steel or, for the best work, platinum-iridium or silicon artefacts. Their calibration is by subdivision: a set of weights is compared against the national standard and against each other in a hierarchy, so that the uncertainty grows as the weights get smaller or larger. The comparisons must account for buoyancy, which depends on the air density and on the density of the weight, and a one-kilogram steel weight changes its apparent mass by about a milligram when the atmospheric pressure changes by a few per cent. For work at the milligram level, that is significant.
+
+Then flow standards, which are usually gravimetric or volumetric. A prover is a calibrated volume, and a flow calibration consists of passing a fluid through the meter and into a prover over a measured time, or of weighing it on a scale. The uncertainty depends on the volume or mass, the time, the fluid's density and its thermal expansion, and on the stability of the flow.
+
+Then humidity standards, which are the most difficult of the common quantities. The dew-point hygrometer measures the temperature at which condensation begins, and it is the primary instrument. The saturated salt solution provides a known relative humidity in a sealed enclosure, and the standard salts cover the range from about eleven per cent to about ninety-seven per cent. The salt method is limited by the equilibration time, which can be hours, and by the purity of the salt and the water.
+
+Then optical and radiometric standards: the standard lamp, the integrating sphere, the reference detector, and the standard material of known reflectance. Their calibrations are usually by comparison against a national standard, and their stability varies widely: a tungsten lamp's output depends on its age and its voltage, so it must be operated at a carefully controlled current and replaced on a schedule.
+
+Now the practices that keep standards trustworthy, which are as important as the choice.
+
+The first is storage and handling. A standard resistor is kept in a controlled environment and handled with gloves to avoid contamination. A standard cell must never be short-circuited or loaded. A platinum resistance thermometer must not be bent or vibrated. A piston gauge must be kept clean and its piston protected. These are not fussiness; a damaged standard is a silent source of error.
+
+The second is check standards and interim checks. Between formal calibrations, you compare the standard against a stable check standard, or against an internal artefact, and you record the comparison. If the check shows a change beyond the expected drift, the standard is sent for calibration early. This practice is what makes a long calibration interval defensible, because it provides the evidence that the standard did not change.
+
+The third is the calibration interval itself, chosen by the procedure in Module Six.
+
+The fourth is documentation of every use: which standard, which certificate, which date, which environmental conditions. When a measurement is later questioned, this record is what allows the traceability to be reconstructed.
+
+The fifth is the separation of the standard from the work. A standard that is used daily as a working instrument ceases to be a standard, because it will be damaged and its drift will be unmonitored. Good laboratories keep their standards for calibration only, and use working instruments calibrated against them.
+
+Finally, the concept of a hierarchy within the laboratory, which mirrors the national hierarchy in miniature. The reference standard is calibrated by the national institute or an accredited laboratory. The working standards are calibrated against the reference standard. The instruments in use are calibrated against the working standards. Each level has its own uncertainty, and the total is the root-sum-square of the levels.
+
+REAL-LIFE PRACTICAL: THE WEIGHT THAT WEIGHED A MILLIGRAM TOO MUCH
+
+A laboratory's mass calibration used a set of stainless steel weights. Over several years, the one-kilogram weight's calibrated value drifted upwards by about a milligram, and the drift was put down to measurement noise.
+
+An investigation found that the weight was being handled with bare hands, and that a film of oil and skin residue had accumulated on it. The film weighed about a milligram. Cleaning it, following the recommended procedure, restored the value, and handling with gloves and forceps kept it stable thereafter.
+
+The lesson is that mass standards are susceptible to the environment in the most literal way. A fingerprint is a calibration error.
+
+HANDS-ON ACTIVITY: CHARACTERISE A STANDARD
+
+Take any standard available to you, such as a reference resistor, a standard weight or a precision thermometer. Find its certificate and record: the value, the uncertainty, the conditions, the calibration date and the recommended interval. Then measure it repeatedly against a working instrument over at least a week, recording the environmental conditions. Plot the values against time and against temperature. Compute the standard deviation of the repeated measurements and compare it with the certificate's uncertainty. Then write a recommendation for the calibration interval, with your reasoning.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why must a current shunt's calibration state the current at which it was performed? Answer: because the shunt's resistance changes with its own self-heating, which depends on the square of the current, so a shunt calibrated at one ampere and used at a much higher current has a different effective resistance and introduces an error that the calibration does not cover.
+
+====================================================================
+MODULE FIVE: READING INSTRUMENT SPECIFICATIONS
+====================================================================
+
+Before you can calibrate an instrument, you must know what it claims. This module teaches you to read a specification the way a sceptical engineer reads it.
+
+The first distinction is between resolution and accuracy, and it is the one most often abused in marketing. Resolution is the smallest change the instrument can display, and it is a property of the display and the converter. Accuracy is a statement about how close the indication is to the true value, and it is usually expressed as an error limit. An instrument with a resolution of one microvolt may have an accuracy of ten microvolts plus two digits, which means its resolution is finer than its accuracy and the last digits are decoration.
+
+A useful rule: the number of meaningful digits is set by the accuracy, not by the display. If the specification says zero point zero one per cent of reading plus two digits, then at a reading of one volt, the error limit is a hundred microvolts plus two digits, which is about two hundred microvolts, or zero point zero two per cent. The extra digits beyond that are not information.
+
+The second distinction is between the forms of error specification, which matter more than the headline figure.
+
+The "per cent of reading" term scales with the value, so it represents a gain error. The "per cent of range" or "per cent of full scale" term is constant across the range, so it represents an offset or a resolution limit. The "plus digits" term is a count of the least significant digit, which represents the quantisation and the noise floor. A specification that combines all three is more honest than one that quotes a single figure.
+
+Here is why the difference matters. An instrument specified as zero point zero one per cent of full scale on a ten-volt range has an error limit of one millivolt at any reading, which at a reading of ten millivolts is ten per cent. An instrument specified as zero point zero two per cent of reading plus two microvolts has an error limit of four microvolts at ten millivolts, which is far better. The headline figures, zero point zero one per cent and zero point zero two per cent, suggest the opposite of the truth. So always convert the specification to an absolute error at your working point.
+
+The third is the distinction between the terms that describe different behaviours. Let me list them with their meanings.
+
+Sensitivity is the change in indication per unit change in the input, and it is the slope of the response. It says nothing about the offset.
+
+Linearity is the closeness of the response to a straight line, usually expressed as a deviation over the range as a percentage of full scale. It is meaningless without a statement of which straight line: the terminal-based line, the best-fit line, or the line through zero. The differences can be a factor of two.
+
+Hysteresis is the difference between the indication obtained by increasing the input and that obtained by decreasing it, at the same input value. It is caused by mechanical friction, magnetic effects or thermal lag, and it is why calibration procedures go up and then down.
+
+Zero error and span error are the offset and the gain error, and the pair matters because adjustments are usually provided for each. A calibration that finds only a zero error is corrected by a zero adjustment, and a calibration that finds only a span error is corrected by a gain adjustment. If both are present at different points, the instrument may need a linearity correction, which is a computation rather than an adjustment.
+
+Stability, or drift, is the change of the indication over time with the input and the environment held constant. It is usually specified per year, and it is the quantity that determines the calibration interval. It may be specified as a percentage of reading per year, and it may be a "typical" value, in which case it is not guaranteed.
+
+Temperature coefficient is the change of the indication per degree of ambient temperature change, and it may be specified over a stated range, and it may be zero within a "compensated" range and non-zero outside it. A specification that says "zero point zero zero one per cent per degree, outside twenty to twenty-five degrees" tells you that inside that band, the error is included in the base specification, and outside it, you must add the term.
+
+Warm-up time is the time after power-on before the specification applies, and it is often an hour for a precision instrument. Using an instrument before warm-up is a common source of error, and it is a favourite finding of auditors.
+
+Common-mode rejection and series-mode rejection describe how well the instrument rejects voltages that appear on both input terminals, or that appear in series with the signal. They matter for low-level measurements and are specified at a particular imbalance and frequency.
+
+Input impedance matters for voltage measurement, because a finite impedance loads the source. It matters for current measurement too, because the burden voltage may disturb the circuit.
+
+Resolution, again, is distinct from accuracy, and the number of digits is a marketing quantity. The effective number of bits, or the noise-free resolution, is the honest measure, and it is often several bits lower than the display suggests.
+
+Now, the "typical" and "maximum" distinction. A maximum specification is guaranteed for every unit; a typical specification is a statement about the distribution, and a particular unit may be worse. When you design a system to meet a requirement, you must use maximum values, and when you compare instruments, you should compare like with like. A datasheet that mixes the two without saying so is a datasheet to distrust.
+
+Then the conditions. Specifications apply over a stated temperature range, humidity range, supply voltage range and time since calibration. Outside those conditions, the specification is not a specification but a hope. And a specification may be stated for a particular configuration, such as a particular filter setting or a particular integration time, and the noise will be worse in a faster mode.
+
+Let me give you the method for reading a specification, which you can apply to any instrument.
+
+Step one: identify the quantity, the range and the conditions of the specification you need. Write them down.
+
+Step two: extract every term that applies, converting each to an absolute error at your working point.
+
+Step three: add the terms that are independent, in the worst case by direct addition, or in the statistical case by root-sum-square if you have grounds to treat them as independent and random.
+
+Step four: add the environmental terms for your actual conditions, including the temperature difference from the calibration temperature.
+
+Step five: add the drift term for the time since the last calibration, and the calibration uncertainty of the instrument itself.
+
+Step six: consider the measurement chain, not just the instrument: the sensor, the leads, the amplifier and the converter all contribute.
+
+The result is a number, and that number is the instrument's contribution to your uncertainty. If it is comparable to your requirement, the instrument is marginal, and you should say so.
+
+There is one more concept worth introducing here, because it recurs: the specification is not the uncertainty. The specification is the manufacturer's limit on the error under stated conditions. The uncertainty of a particular measurement includes that limit, distributed in some way that you must assume, plus the drift, plus the calibration, plus the environment. A common and defensible approach is to treat a maximum specification as a rectangular distribution, whose standard uncertainty is the limit divided by the square root of three, but only if you have no better information. If the manufacturer provides a typical distribution, use it. If you have your own calibration data, use that instead, because your data describe your instrument.
+
+REAL-LIFE PRACTICAL: THE METER THAT WAS BETTER ON PAPER
+
+A laboratory compared two multimeters. Meter A was specified as zero point zero zero five per cent of reading plus three digits. Meter B was specified as zero point zero one per cent of reading plus two digits. On the headline, meter A was better.
+
+The laboratory's application was measuring thermocouple outputs of about ten millivolts on the hundred-millivolt range. Meter A, at a reading of ten millivolts, had an error limit of zero point five microvolts plus three digits, and its resolution on that range was one microvolt, so three digits was three microvolts, giving three point five microvolts. Meter B had an error limit of one microvolt plus two digits, and its resolution was zero point one microvolts, so two digits was zero point two microvolts, giving one point two microvolts.
+
+Meter B was three times better at the working point, and it was the one purchased. The headline specification had been misleading, as it usually is.
+
+The lesson: convert the specification to an absolute error at your working point before comparing.
+
+HANDS-ON ACTIVITY: DECONSTRUCT A SPECIFICATION
+
+Take the datasheet of any instrument you have. For three different working points within its range, compute the total error limit from every applicable term, including the temperature coefficient for a ten-degree excursion from the calibration temperature and the one-year drift. Present the results as a table, with the dominant term identified for each point. Then write a short paragraph on the conditions under which the instrument would not meet a stated requirement of your own choosing.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why can a specification of "zero point zero one per cent of full scale" be worse than "zero point zero two per cent of reading" at small readings? Answer: because the full-scale term is a constant absolute error across the range, so at a small reading it becomes a large relative error, whereas the reading term scales with the value and becomes small when the value is small.
+
+====================================================================
+MODULE SIX: CALIBRATION PROCEDURES AND INTERVALS
+====================================================================
+
+A calibration procedure is a document that lets another competent person reproduce your calibration and obtain the same result within the stated uncertainty. This module describes how to write one, and then how to decide how often to run it.
+
+Begin with the planning questions, which the procedure must answer.
+
+What is the measurand, and what is the range? The measurand must be defined precisely: for a thermometer, is it the temperature of the sensor's sensing element, or of the medium around the sheath? For a pressure gauge, is it the gauge pressure or the absolute? These distinctions change the procedure.
+
+What reference will be used, and is its range and uncertainty adequate? The rule of the quarter: the reference's uncertainty should be no more than a quarter of the instrument's tolerance, or the decision rule must account for the difference.
+
+How many points, and where? The answer depends on the instrument. A linear instrument needs at least five points across the range, plus a zero check. A non-linear instrument, such as a thermocouple or a capacitive humidity sensor, needs enough points to characterise the curve, which may be ten or twenty. A multi-range instrument needs points on each range.
+
+Should the points be ascending, descending or both? Both, if hysteresis is to be measured, which it should be for any instrument with a mechanical or thermal element. The procedure is usually: ascend through the points, descend through them, and repeat the ascent, so that the hysteresis and the repeatability are both visible.
+
+How long should the instrument settle at each point? Long enough for the reading to be stable, which must be defined, usually as a change of less than a stated amount over a stated time. This is the settling criterion, and it must be in the procedure. For a temperature calibration, the settling time may be ten minutes; for an electrical one, a second.
+
+What are the environmental conditions, and how are they recorded? The temperature, the humidity, the supply voltage and the time since power-on all affect the result. The procedure must state the limits, and the record must show the actual values.
+
+What is the acceptance criterion? For a calibration, the criterion may be that the error is within the manufacturer's specification, which is a conformity statement, or simply that the error is measured and reported, with no criterion. The choice affects the decision rule and the certificate's wording.
+
+What is recorded? The as-found and as-left readings, the reference's values and certificate, the environmental conditions, the operator, the date, and any anomalies.
+
+Now, the techniques that improve the quality of the result.
+
+The first is the bracketing of the reference against the instrument, and vice versa. For a comparison calibration, measure the reference, then the instrument, then the reference again. If the reference's two readings agree, the environment was stable during the measurement; if not, the measurement is suspect. This is a simple and powerful check, and it costs little.
+
+The second is the use of a check standard, a stable instrument carried through the procedure to detect a change in the set-up. It is particularly valuable when the procedure is complex.
+
+The third is randomisation of the order of points, which reduces the effect of a monotonic drift in the environment. For a calibration with many points, measuring them always in ascending order confounds the drift with the response. Randomising, or repeating in a different order, breaks the confounding.
+
+The fourth is the correction of every systematic effect that is known: the lead resistance, the self-heating, the buoyancy, the local gravity, the height difference, the cold junction. A procedure that ignores a known correction is not a calibration but a comparison with an unknown bias.
+
+The fifth is the treatment of the readings: the mean of repeated readings, the standard deviation, and the identification of outliers, with a stated rule for rejecting them. Rejecting an outlier because it is inconvenient is fraud; rejecting it because it fails a stated statistical test is method.
+
+Now the as-found and as-left logic. The procedure should specify three stages. First, the as-found calibration, with no adjustment, which measures the instrument as it has been in service. Second, the adjustment, if the as-found result is outside the acceptance criterion or if the customer requests it. Third, the as-left calibration, which confirms the result of the adjustment. The certificate reports both, and the as-found result is what drives the interval analysis.
+
+Then the reporting of the result. A calibration certificate should contain: the identification of the item, the identification of the reference and its certificate, the method, the conditions, the results as a table of reference value, indicated value, error and uncertainty, the uncertainty statement with its coverage factor, the date, the place, and the statement of conformity if any, with the decision rule. It should not contain a claim of traceability without the chain, and it should not contain a statement of conformity without the decision rule.
+
+Now, calibration intervals, which are a commercial and technical decision of real consequence.
+
+The starting point is the manufacturer's recommendation, which is usually conservative and generic. From there, the interval should be based on evidence: the observed drift of your instruments, the consequences of an out-of-tolerance finding, and the cost of calibration relative to the cost of failure.
+
+The standard method for the drift-based interval is the following. Record the as-found error at each calibration. Assume the error drifts linearly, or at least monotonically, between calibrations. Compute the drift rate as the change in error per unit time, and take the largest plausible rate from your data. Then the interval that keeps the error within the tolerance with a stated probability is the tolerance divided by the drift rate, adjusted for the uncertainty of the drift estimate and for the calibration's own uncertainty.
+
+For example: an instrument with a tolerance of zero point one per cent has been drifting at zero point zero two per cent per year, with a worst observed rate of zero point zero three per cent per year. The interval that keeps the error within tolerance, allowing for the worst rate and a margin, is the tolerance minus the initial error, divided by the worst rate. If the initial error is negligible and we allow half the tolerance for drift, the interval is zero point zero five per cent divided by zero point zero three per cent per year, which is about twenty months. The laboratory might choose twelve months for safety, or eighteen with an interim check.
+
+The standard framework for this is published by the international laboratory accreditation cooperation, and it offers several methods: the simple "calendar" method, the "control chart" method, the "drift" method, and the "response to out-of-tolerance" method, in which the interval is shortened when a unit is found out of tolerance, and lengthened after a run of satisfactory results. The last method is the most practical for a laboratory with many instruments.
+
+The control chart method deserves a mention because it is the most informative. Plot the as-found error of each calibration against time, with the tolerance limits and the drift trend. If the points are stable, the interval can be extended. If they trend, the interval should be shortened or the cause investigated. A control chart of calibration results is one of the most useful management tools a laboratory can have, because it turns a schedule into a feedback loop.
+
+Then the consequences. An out-of-tolerance finding at calibration means that the instrument may have been out of tolerance for some part of the interval since the last calibration. The laboratory must then consider the impact on the measurements made in that period: which results are affected, whether they need to be repeated or re-evaluated, and who must be informed. This is the "retrospective risk" analysis, and it is a formal requirement in accredited laboratories. It is also a matter of integrity: an out-of-tolerance finding that is quietly adjusted away without considering its history is a failure of the whole purpose of calibration.
+
+Finally, the interval for standards as opposed to working instruments. A standard's interval should be short relative to its drift, because the standard's error propagates into every calibration that uses it. A common practice is to calibrate the reference standard annually and to check it quarterly against a check standard, so that a drift is caught within a quarter.
+
+REAL-LIFE PRACTICAL: THE INTERVAL THAT WAS TOO LONG
+
+A manufacturer calibrated its production test instruments annually. One year, a power supply's voltage reference drifted beyond tolerance six months after its calibration, and three thousand units were tested with an incorrect stimulus before the next calibration found the drift.
+
+The company analysed its calibration records and found that this was not the first time; the drift had been growing for three years, and the annual interval had been adequate only because the earlier drifts were smaller. The fix was to introduce a short interim verification of the key parameter at monthly intervals, using a check standard, and to review the interval annually on the evidence of the records.
+
+The cost of the interim checks was a few hours per month. The cost of the recall was substantial, and the cost to the company's reputation was larger.
+
+The lesson: the calibration interval is a risk decision, and it should be based on the drift you observe, not on the interval your supplier recommends.
+
+HANDS-ON ACTIVITY: WRITE A PROCEDURE
+
+Write a complete calibration procedure for one instrument, following the structure above: scope, references, environmental conditions, points and sequence, settling criteria, readings and records, acceptance criteria, uncertainty statement, and reporting. Then run it on an instrument, and write the certificate that the procedure implies. Then examine your own certificate critically: could another laboratory reproduce your calibration from it? If not, the procedure is incomplete.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does a calibration procedure measure the points in both ascending and descending order? Answer: because the difference between the two directions reveals the instrument's hysteresis, which is a systematic error that a single-direction calibration would not detect and that affects the instrument's performance in service.
+====================================================================
+MODULE SEVEN: UNCERTAINTY IN CALIBRATION AND THE CERTIFICATE
+====================================================================
+
+We have met the arithmetic of uncertainty in EMI 905; here we apply it to the calibration process itself, where the question is not "what is the uncertainty of my measurement?" but "what is the uncertainty of the correction I am about to apply, and how do I state it?"
+
+Begin with the structure of a calibration result. A calibration produces, for each point, a correction or a pair of values: the reference's value, which is our best estimate of the true value, and the instrument's indication. The correction is the reference minus the indication, and it is applied to future readings. The uncertainty of the correction is what the certificate must state.
+
+That uncertainty comes from several sources, and the standard approach is to enumerate them and combine them. Let me give the canonical list for a comparison calibration.
+
+The first is the reference's calibration uncertainty, taken from its certificate, divided by the coverage factor if the certificate states an expanded uncertainty, so that it becomes a standard uncertainty. This is usually the largest term, and it is the reason a laboratory's capability is limited by its standards.
+
+The second is the reference's drift since its calibration, which is estimated from the manufacturer's specification or from the laboratory's own history of as-found results. Its distribution is often assumed rectangular over the maximum drift, giving a standard uncertainty of the limit divided by the square root of three.
+
+The third is the reference's resolution, which gives a rectangular distribution of half a least significant digit.
+
+The fourth is the repeatability of the instrument's readings, which is a Type A term: the standard deviation of repeated readings, divided by the square root of the number of readings, or the standard deviation of a single reading if a single reading is used.
+
+The fifth is the resolution of the instrument under calibration, which is a rectangular distribution of half a digit.
+
+The sixth is the effect of the environment: the temperature coefficient of the reference and of the instrument, multiplied by the deviation of the ambient temperature from the calibration temperature. This term is easy to forget and can dominate for an instrument with a poor temperature coefficient in an uncontrolled room.
+
+The seventh is the effect of the measurement set-up: lead resistance, thermal electromotive forces, loading, parasitic capacitance, the height difference in a pressure system, the buoyancy in a mass comparison. Each must be estimated, and a bound must be put on it.
+
+The eighth is the uncertainty of the correction's application: rounding, interpolation between points, the model's adequacy. If the correction is fitted with a polynomial, the fit's residuals are a term.
+
+Once the list is complete, each term is expressed as a standard uncertainty in the units of the measurand, and the combined standard uncertainty is the root-sum-square, provided the terms are independent. If some are correlated, the covariance must be included, and this happens more often than people think: for example, the same reference thermometer used at several points gives correlated uncertainties across the points, and the same environmental measurement affects several terms.
+
+The expanded uncertainty is the combined standard uncertainty multiplied by a coverage factor, usually two, which corresponds to a level of confidence of about ninety-five per cent for a normal distribution. The certificate must state the coverage factor and, ideally, the effective degrees of freedom.
+
+Then the sensitivity analysis, which is the part that turns a budget from a formality into a design tool. Compute the contribution of each term as a fraction of the total variance. The largest contributor is where improvement pays; the small ones can be aggregated and, if their total is negligible, replaced by a single "other" term. A budget in which the reference dominates is normal and good; a budget in which the environment or the repeatability dominates suggests the laboratory's conditions or technique need attention.
+
+Let me work a small example, because the arithmetic is easier to follow with numbers.
+
+A laboratory calibrates a digital thermometer at fifty degrees using a dry-block calibrator whose insert contains a standard platinum resistance thermometer. The reference's calibration uncertainty is twenty millikelvin, expanded with a coverage factor of two, so ten millikelvin standard. Its drift since calibration is specified as thirty millikelvin per year maximum, and it was calibrated six months ago, so the maximum drift is fifteen millikelvin, rectangular, giving eight point seven millikelvin standard. The reference's resolution is one millikelvin, giving zero point three millikelvin. The dry block's axial uniformity is specified as fifty millikelvin over the insert's depth, and the sensor's position within it is uncertain, so we take twenty-five millikelvin as a bound, rectangular, giving fourteen millikelvin standard. The stability of the block over the measurement is twenty millikelvin, rectangular, giving eleven point five millikelvin. The instrument under calibration has a repeatability of ten millikelvin, standard deviation of the mean of three readings being six millikelvin. Its resolution is ten millikelvin, giving two point nine millikelvin.
+
+Squaring and summing: ten squared is a hundred; eight point seven squared is seventy-six; zero point three squared is negligible; fourteen squared is a hundred and ninety-six; eleven point five squared is a hundred and thirty-two; six squared is thirty-six; two point nine squared is eight. The sum is about four hundred and forty-eight, whose square root is about twenty-one millikelvin. The expanded uncertainty with a coverage factor of two is about forty-two millikelvin.
+
+The dominant terms are the block's uniformity and stability, not the reference. That is a useful finding: improving the reference would not improve the calibration much; improving the block's control and the sensor's positioning would.
+
+Now, the calibration certificate, which is the deliverable. Its required content, under the international standard for calibration laboratories, includes: a title; the name and address of the laboratory; the identification of the certificate; the customer; the identification of the item, including its condition; the date of receipt and of calibration; the place of calibration; the method, by reference; the results with units; the uncertainty and how it was obtained; the traceability statement; the statement of conformity, if any, with its decision rule; and the signature and the date.
+
+Two clauses deserve emphasis. First, the certificate must not contain any recommendation or opinion unless it is clearly identified as such, and a laboratory that "recommends recalibration in twelve months" without evidence is exceeding its role. Second, a certificate must not state conformity unless the decision rule is stated, because conformity depends on whether the uncertainty is included in the decision.
+
+The decision rule question is worth a paragraph. Suppose an instrument's error is measured as eighty microvolts and the tolerance is a hundred. The measurement's uncertainty is thirty. Is the instrument conforming? If the decision ignores uncertainty, yes. If the decision requires that the whole uncertainty interval be within tolerance, the upper bound is a hundred and ten, which exceeds the tolerance, so the instrument is not conforming. If the decision accepts when the measured value is within tolerance and the uncertainty interval straddles the limit, the answer is "conforming, with a risk of false acceptance". All three are defensible, and they give different answers, which is why the rule must be stated.
+
+The commonest rules are: simple acceptance, which ignores uncertainty and is used when the uncertainty is small compared with the tolerance; guard-banding, which requires the measured value to lie within the tolerance reduced by the uncertainty, giving a conservative decision; and shared risk, in which the tolerance is widened by a fraction of the uncertainty. The choice is a commercial and sometimes a legal decision, and the laboratory should agree it with the customer.
+
+Finally, the correction and its use. When a certificate gives a correction, the user must apply it correctly, with the sign convention stated. The commonest error is applying the correction with the wrong sign, which doubles the error. The second commonest is applying a correction at a point where it was not measured, by extrapolation, which is unjustified. The third is applying a correction without adding its uncertainty to the measurement's uncertainty, which is a failure to propagate.
+
+A useful discipline is to keep a small "corrections register" for each instrument, with the correction, its uncertainty, the date, and the range over which it applies, and to review it at each calibration.
+
+REAL-LIFE PRACTICAL: THE BUDGET THAT CHANGED THE DESIGN
+
+A laboratory was calibrating clamp meters and could not meet the requirement of an uncertainty of one per cent of reading. Its budget showed that the reference, a precision shunt, contributed only a fifth of the variance, and that the dominant term was the positioning of the clamp's jaws around the conductor, which the operator varied between measurements.
+
+The laboratory built a fixture that held the conductor in a fixed position and guided the jaws, and it specified the conductor's diameter. The repeatability term fell by a factor of four, the total uncertainty fell by a factor of two, and the requirement was met without any new reference standard.
+
+The lesson: the budget tells you where to spend. Often the answer is technique, not equipment.
+
+HANDS-ON ACTIVITY: BUILD AND DEFEND A BUDGET
+
+Prepare a complete uncertainty budget for one calibration you can perform. List every term, its estimate, its distribution, its divisor and its standard uncertainty. Compute the combined and expanded uncertainty. Identify the three largest contributors and write, for each, one sentence on how it could be reduced and at what cost. Then write the uncertainty statement as it would appear on a certificate, with the coverage factor and its meaning.
+
+Then, as a second exercise, take a certificate you have received and check whether it complies with the content list above. Note every omission, and consider what the omission prevents you from doing.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why must a statement of conformity state the decision rule? Answer: because near the tolerance limit the decision depends on whether and how the measurement's uncertainty is accounted for, so without the rule the same measured value could be judged conforming or not, and the statement would be ambiguous and potentially misleading.
+
+====================================================================
+MODULE EIGHT: TRACEABILITY FOR EACH QUANTITY
+====================================================================
+
+The principles of the previous modules apply to every quantity, but each quantity has its own practical pitfalls. This module goes through the main ones, with the corrections and mistakes that are specific to each.
+
+TEMPERATURE
+
+The chain runs from the fixed points and the standard platinum resistance thermometer down through the working standards to the instrument in use. The pitfalls are these.
+
+Self-heating. A resistance thermometer is measured with an excitation current, and that current heats the sensor. The error is the power dissipated divided by the thermal resistance to the environment, and for a thermometer in still air it can be tens of millikelvin. The remedy is a low excitation current, or a measurement at two currents with extrapolation to zero, which is the standard technique for a good standard.
+
+Immersion depth. A sensor immersed insufficiently in a medium conducts heat along its stem, and the reading is pulled towards the ambient. The required depth depends on the stem's conduction and the medium's heat transfer; in a liquid, twenty times the stem diameter is a common rule, and in air, much more. The remedy is adequate depth, or a correction determined empirically.
+
+Response time. A sensor in a changing environment lags, and a reading taken before equilibrium is wrong by an amount that depends on the rate of change and the time constant. The remedy is a settled criterion, and the recognition that a fast-changing process cannot be measured accurately with a slow sensor.
+
+The cold junction. A thermocouple's voltage depends on the difference between the measuring junction and the reference junction, so the reference junction's temperature must be known. Modern instruments compensate electronically, and the compensation's accuracy is a term in the budget. An ice-point reference is the classical method, and it requires distilled water, crushed ice and good drainage.
+
+Radiation. A sensor in a furnace or in sunlight exchanges radiation with its surroundings, and its reading can be far from the gas temperature. A radiation shield is the remedy, and a bare thermocouple in a flame is a different measurement from a shielded one.
+
+Conduction along leads. A thin thermocouple in a hot gas conducts heat along its wires to the cooler wall, and reads low. The remedy is a fine wire and a longer immersion.
+
+PRESSURE
+
+The chain runs from the piston gauge through the working standard to the instrument. The pitfalls are these.
+
+The reference plane. Pressure varies with height in a fluid, and a pressure measurement is only defined at a stated plane. The height correction between the gauge and the piston, or between the gauge and the process tapping, is often the largest correction in a low-pressure calibration.
+
+The local gravity. The force on a piston gauge's mass depends on the local gravitational acceleration, which must be measured or interpolated for the site. Using the standard value of nine point eight zero six six five metres per second squared where the local value is nine point seven nine gives an error of about a fifth of a per cent.
+
+Buoyancy. The mass on a piston gauge is buoyed by the air, so the effective force is the mass times the difference between the mass's density and the air's, divided by the mass's density. For steel masses, the correction is about one part in eight thousand, and it is systematic.
+
+Temperature. The piston's effective area changes with temperature, through the thermal expansion of the piston and cylinder, and the certificate gives the coefficient. The fluid's density and viscosity also change, and the latter affects the fall rate and hence the clearance.
+
+Gauge versus absolute. A gauge pressure is relative to the ambient, and the ambient's absolute value must be added for an absolute pressure, which requires a barometer whose uncertainty enters the budget.
+
+Differential pressure. A differential measurement's uncertainty is dominated by the common-mode rejection of the sensor, and by the zero offset, which can be large relative to the differential.
+
+MASS
+
+The chain runs from the national standard through the weight set. The pitfalls are the buoyancy, which we have met; the surface condition, including contamination and oxidation; the density, which must be known for the buoyancy correction; and the handling, which must be by gloves and forceps. A further subtlety is the convention of "conventional mass", which is the mass that a weight of density eight thousand kilograms per cubic metre would have to balance it in air of density one point two kilograms per cubic metre; most weights are calibrated in conventional mass, and comparing a weight of unusual density requires the conversion.
+
+ELECTRICAL
+
+The chain runs from the quantum standards through the Zener references and standard resistors. The pitfalls are the temperature, because even a good standard resistor has a coefficient of a few parts per million per degree and its certificate states the value at a reference temperature; the power coefficient, because self-heating changes the value; the thermal electromotive force, which arises wherever dissimilar metals meet and which can be microvolts in a circuit measuring microvolts; the lead resistance, which is why four-terminal connections are used; the loading, because a voltmeter's input impedance forms a divider with the source; and the settling time, because a high-resistance circuit with capacitance takes time to settle.
+
+The thermal electromotive force deserves emphasis because it is the classic error of low-level electrical measurement. A copper-to-copper junction produces no voltage, but a copper-to-solder-to-copper junction does, and a temperature difference of a degree across it produces a few microvolts. The remedies are to keep junctions isothermal, to use low-thermal-electromotive-force terminals, to reverse the connections and average, and to allow the system to reach thermal equilibrium before measuring.
+
+FLOW
+
+The chain runs from a gravimetric or volumetric primary standard through the working meter. The pitfalls are the fluid's properties, because the density, the viscosity and the compressibility all affect the result; the temperature, because the fluid's volume changes and the meter's dimensions change; the profile, because a meter calibrated with a fully developed profile and installed after a bend will read differently, which is why straight lengths of pipe are specified; and the pulsation, because a positive displacement meter and a turbine meter respond differently to pulsating flow.
+
+HUMIDITY
+
+The chain runs from the dew-point standard through the working hygrometer. The pitfalls are the temperature, because relative humidity depends on both the moisture content and the temperature, so a temperature error of a tenth of a degree is a relative humidity error of about zero point six per cent at room temperature; the equilibration time, which can be hours; the contamination, because a salt or a polymer sensor's calibration is destroyed by solvents and by prolonged exposure to high humidity; and the definition, because relative humidity over water and over ice differ below zero.
+
+OPTICAL RADIATION
+
+The chain runs from the cryogenic radiometer through the reference detectors and lamps. The pitfalls are the geometry, because the inverse-square law and the aperture areas determine the irradiance; the spectral mismatch, because a detector's responsivity varies with wavelength and a broadband measurement requires the spectrum; the stray light, which is the dominant error in a spectroradiometer; and the ageing of lamps, which requires careful seasoning and current control.
+
+TIME AND FREQUENCY
+
+The chain runs from the caesium fountain through the global navigation satellite system signals and the transfer standards. The pitfalls are the propagation delay in the transfer, which the satellite system corrects but with residual uncertainty; the oscillator's ageing, which is a slow monotonic drift; and the temperature dependence, which for a quartz oscillator is significant and for an oven-controlled one is small.
+
+MECHANICAL DIMENSIONS
+
+The chain runs from the laser interferometer through the gauge blocks. The pitfalls are the temperature, because steel expands by about eleven parts per million per degree, so a gauge block at twenty-one degrees when calibrated at twenty has an error of eleven parts per million of its length; the wringing film, because gauge blocks are wrung together with a film of oil whose thickness is a fraction of a micrometre; the elastic deformation under the measuring force; and the alignment, because a gauge block measured with a slight tilt reads longer.
+
+This tour could continue, but the pattern is clear: every quantity has its own physics, and that physics appears as corrections or as uncertainty terms, and the competent metrologist knows which corrections are non-negligible for the accuracy being claimed. The general rule is to derive the correction from first principles, estimate its magnitude before deciding whether to neglect it, and document the decision.
+
+REAL-LIFE PRACTICAL: THE TWENTY-METRE HEIGHT CORRECTION
+
+A brewery's pressure transmitters were calibrated on the roof, next to the compressed air supply, and installed in the cellar twenty metres below. The calibration was excellent, with an uncertainty of a tenth of a per cent, and the installed performance was out by about two per cent.
+
+The cause was the fluid column: the connecting tube was filled with water, and twenty metres of water is about two bar, which was a substantial fraction of the measured pressure. The transmitters were measuring the pressure at the tapping plus the column, and the column's height had never been considered.
+
+The fix was to calibrate at the point of use, or to apply the column's correction, and to document the tapping's elevation. The lesson is the one from Module Six: the measurand must be defined at a stated point, and a calibration at a different point is a different measurement.
+
+HANDS-ON ACTIVITY: FIND THE DOMINANT CORRECTION
+
+Choose a quantity you measure. Derive, from first principles, the magnitude of every correction that could apply: self-heating, lead resistance, buoyancy, height, temperature expansion, cold junction, and so on. For each, compute the numerical size at your accuracy level. Then rank them, identify the ones that matter, and write the procedure that applies them. This exercise is often surprising, because the correction that matters is rarely the one people expect.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a pressure measurement meaningless without a stated reference plane? Answer: because the pressure in a fluid varies with height by the product of density, gravity and height, so a gauge at one elevation measures a different pressure from a gauge at another, and without the reference plane the reading cannot be converted to the pressure at the point of interest.
+====================================================================
+MODULE NINE: LEGAL METROLOGY AND DOCUMENTARY STANDARDS
+====================================================================
+
+Not all measurement is private. When a measurement determines a price, a dose, a tax, a pollution limit or a safety margin, the state takes an interest, and the interest is expressed in law. This module describes that framework and the documentary standards that govern laboratories and instruments.
+
+Begin with legal metrology, which is the part of metrology concerned with measurements that have legal consequences. Its concerns are the instruments: their approval, their verification, their use and their supervision.
+
+The international organisation for legal metrology publishes international recommendations, which many countries adopt into their national regulations. These cover instruments such as non-automatic weighing instruments, fuel dispensers, electricity meters, water meters, gas meters, taximeters, and measuring instruments for medical and for environmental use. Each recommendation specifies the metrological requirements, the technical requirements, the test procedures and the marking.
+
+The pattern of regulation has three stages. The first is type approval, in which a representative instrument is tested against the requirements and, if it passes, the type is approved. The second is initial verification, in which each instrument of the approved type is tested before it is placed in service. The third is subsequent verification, in which instruments in service are periodically tested, either by the authority or by an approved body.
+
+Two concepts from legal metrology are useful even outside it. The first is the maximum permissible error, which is the legal limit on the instrument's error, and which is graded by the instrument's class and its range. The second is the influence quantity, which is an environmental or operating condition whose effect on the instrument must be within a stated limit. A legal instrument's specification therefore has the form: within the maximum permissible error, over the stated influence quantities, with the stated tests.
+
+In the European Union, the Measuring Instruments Directive provides a framework in which instruments may be placed on the market with a conformity assessment, and the national authorities supervise their use. Equivalent frameworks exist in most countries, and the details differ, but the structure is similar.
+
+Now the documentary standards, which govern the laboratory and the instrument rather than the legal trade.
+
+The first, and the one you must know, is the general requirements for the competence of testing and calibration laboratories, which is ISO/IEC 17025. We met its structure in Module Three. Its requirements that bear most directly on calibration are: the estimation of uncertainty for all calibrations; the traceability of measurement results; the validity of results, including the use of reference materials and quality control; the reporting of results; and the control of records. A laboratory that complies with this standard has a defensible answer to the question "why should I believe your number?"
+
+The second is the international vocabulary of metrology, which we met, and the guide to the expression of uncertainty in measurement, which is the basis of the uncertainty methods in Module Seven.
+
+The third is the quality management standard, ISO 9001, which is about the management of processes and is not a metrological standard, as we discussed.
+
+The fourth group is the standards for instrument safety. The general safety standard for electrical measuring and laboratory equipment is IEC 61010, which specifies requirements for insulation, creepage and clearance distances, temperature limits, protection against electric shock, and marking. A laboratory instrument that does not meet it is a hazard, and a design that ignores it will fail a safety assessment. The related standards cover particular categories, such as equipment for measurement with sensors, and equipment for laboratory use.
+
+The fifth group is the standards for electromagnetic compatibility. The generic standards and the product-family standard for electrical equipment for measurement, control and laboratory use, IEC 61326, specify the immunity levels that an instrument must withstand and the emission limits it must respect. An instrument that meets neither will misbehave in a real electromagnetic environment, and the misbehaviour is often in the measurement, not in an obvious failure.
+
+The sixth group is the standards for environmental testing, which specify the tests for temperature, humidity, vibration, shock, ingress protection and corrosion. They are the basis for the "environmental conditions" that a specification claims, and a specification that cites no standard is a claim without a test.
+
+The seventh is the standards for software in measuring instruments, which increasingly require a documented development process, a risk analysis and evidence of the software's fitness for purpose. For a research instrument, the full framework is excessive, but the principle, which is that software affecting a measurement must be specified, verified and controlled, is not.
+
+The eighth, and one that is easy to overlook, is the calibration of the reference materials and the certified reference materials used in chemical and biological measurement. A certified reference material carries a certificate with a value and an uncertainty, and its use is the chemical equivalent of a traceable standard.
+
+Let me add a practical point about the use of standards in research. A doctoral student is not obliged to comply with ISO/IEC 17025, but is obliged to be able to defend the measurements. The standards are the codification of what a defence looks like. Reading the relevant clauses, and adopting the practices that fit the work, is the efficient path: you get the benefit of decades of accumulated practice without the full documentation burden.
+
+There is also a regulatory dimension to research that is worth stating. If the measurements support a regulatory submission, a clinical trial, a product safety assessment or an environmental permit, then the standards are not optional, and the laboratory's accreditation status may be a condition of acceptance. Discovering this after the work is done is expensive, so the question "who will use this number, and what will they require?" should be asked at the start of the project.
+
+REAL-LIFE PRACTICAL: THE FUEL DISPENSER AND THE MILLILITRE
+
+A fuel retailer's dispensers were verified annually, and one dispenser was found delivering five millilitres less per litre than indicated, an error of half a per cent, which is at the edge of the legal limit.
+
+The cause was a worn component in the meter, and the finding was routine. But the case illustrates the legal framework's purpose: the maximum permissible error protects the buyer, the verification protects the framework, and the traceability of the verification's standard protects the whole system. If the standard used to verify the dispenser were itself wrong, the protection would be illusory.
+
+The lesson: legal metrology is a chain of trust, and every link in it must be calibrated.
+
+HANDS-ON ACTIVITY: MAP THE STANDARDS
+
+For a measurement you make, list every standard that applies or could apply: the vocabulary, the uncertainty guide, the laboratory competence standard, the instrument safety standard, the electromagnetic compatibility standard, the environmental test standards, and any sector-specific regulation. For each, find its scope clause and write one sentence on what it requires of you. Then assess your current practice against each, and list the three gaps that matter most.
+
+SELF-CHECK FOR MODULE NINE
+
+What is the difference between type approval and verification in legal metrology? Answer: type approval is a test of a representative instrument to establish that the design meets the requirements, and verification is a test of an individual instrument to establish that it conforms, either before it is placed in service or periodically while it is in use.
+
+====================================================================
+MODULE TEN: CASE STUDY — BUILDING A CALIBRATION PROGRAMME, AND LABORATORY EXERCISES
+====================================================================
+
+We now assemble everything into a programme, and then set you exercises.
+
+THE SITUATION
+
+A research institute has a laboratory with forty instruments in regular use: ten thermometers, eight pressure gauges and transmitters, six electronic balances, five multimeters, four humidity sensors, three flow meters, two spectrophotometers and two timing devices. The institute has no calibration programme: instruments are calibrated when someone remembers, by whichever external laboratory is convenient, and the records are in a filing cabinet.
+
+A grant requires the institute to demonstrate traceability of its measurements within a year. Your task is to build the programme.
+
+STEP ONE: THE INVENTORY
+
+List every instrument, with its identifier, its quantity, its range, its accuracy requirement for its actual use, its current calibration status, and its criticality. Criticality is the consequence of an undetected error: an instrument used for a published measurement or a regulatory submission is critical; an instrument used for a rough indication is not.
+
+The inventory immediately reveals the scale of the problem: some instruments have no records at all, some were calibrated years ago, and some are used outside the range for which they were calibrated.
+
+STEP TWO: THE REQUIREMENTS
+
+For each instrument, derive the required uncertainty from its use, not from its specification. This is the single most important step and the one most often skipped. An instrument whose readings feed a published result at one per cent needs a calibration uncertainty of a quarter of that, or a stated decision rule that accounts for the difference. An instrument used for a qualitative indication needs almost nothing.
+
+The requirement should be written as a number, with its justification, and it becomes the acceptance criterion for the calibration.
+
+STEP THREE: THE HIERARCHY
+
+Decide who calibrates what. The institute needs an internal reference standard for each quantity it uses heavily, calibrated annually by an accredited external laboratory, and working standards calibrated against it. For quantities used rarely, an external calibration of the instrument itself is simpler.
+
+For temperature, an internal dry-block calibrator with a platinum resistance thermometer insert is the natural choice, because it covers the range and allows quick calibrations. For pressure, a digital pressure calibrator. For mass, a set of working weights calibrated against an accredited set. For electrical quantities, the multimeters can be sent out annually, or an internal calibrator can be used.
+
+The hierarchy must be drawn, with uncertainties at each level, to confirm that each level is adequate for the one below it.
+
+STEP FOUR: THE PROCEDURES
+
+Write a procedure for each quantity, following the structure of Module Six. The procedures must specify the reference, the points, the sequence, the settling, the environment, the records and the acceptance criteria. They must be short enough to be used and detailed enough to be reproduced.
+
+A useful discipline: a procedure that cannot be executed by a competent colleague without asking you a question is not finished.
+
+STEP FIVE: THE BUDGETS
+
+For each procedure, prepare an uncertainty budget, following Module Seven. The budget determines whether the requirement of Step Two can be met. If it cannot, either the requirement must be relaxed, or the reference must be improved, or the procedure must be changed to reduce the dominant term.
+
+The budgets are also the evidence for the institute's competence, and they should be reviewed annually.
+
+STEP SIX: THE INTERVALS
+
+Set the initial interval for each instrument from the manufacturer's recommendation and the criticality, and set a plan for revising it from the observed drift. Record the as-found results from the first cycle, because they are the baseline for the drift analysis. Build a simple database or spreadsheet that plots the as-found error against time for each instrument.
+
+STEP SEVEN: THE CHECK STANDARDS
+
+Introduce a check standard for each quantity, used between formal calibrations. For temperature, a stable thermometer checked monthly in the dry block. For mass, a check weight. For electrical, a stable reference measured monthly. Record the checks, and define a rule for action when a check exceeds its limit.
+
+STEP EIGHT: THE RECORDS
+
+Design the record system. Each calibration produces a certificate and a record in the database. Each instrument has a file with its history. Each check standard has its log. The record system must allow the answer to three questions: what is the instrument's current status, what was its as-found error at the last calibration, and which measurements used this instrument since then.
+
+STEP NINE: THE COMPETENCE
+
+Calibration is a skill, and the staff must be trained and their competence assessed. The programme should include a training record, an observation of each person performing each procedure, and a periodic re-assessment. For the doctoral student, this is the same discipline as a laboratory notebook: it is what makes the work reproducible.
+
+STEP TEN: THE REVIEW
+
+The programme needs an annual review: the intervals, the budgets, the out-of-tolerance findings, the check standard results, the audit findings and the corrective actions. The review is what turns a set of documents into a system that improves.
+
+WHAT WILL GO WRONG
+
+Expect these failures. The inventory will be incomplete, so add a rule that no instrument enters service without being added. The procedures will be followed for the first month and then abandoned, so make them short and make the records part of the work. The budgets will be copied from a textbook and not match the actual set-up, so revise them after the first real calibration. The out-of-tolerance findings will be treated as a nuisance rather than a risk, so write the retrospective risk analysis into the procedure. And the intervals will never be revised, so put the review in the calendar.
+
+THE MEASURE OF SUCCESS
+
+The programme is a success when a reviewer can pick any published number, ask for its traceability, and receive an answer within an hour: the instrument, its certificate, the reference's certificate, the national institute's certificate, the chain of uncertainties, and the uncertainty statement of the final result. That is the standard to aim for, and it is achievable in a year.
+
+Now the laboratory exercises.
+
+Exercise one: the traceability chain. Construct the chain for your own most important measurement, with every uncertainty, as in the Module One activity. Present it as a diagram and a table.
+
+Exercise two: the specification analysis. Take three instruments and compute their absolute error limits at three working points, as in Module Five. Identify which instrument is best for your application and justify the choice.
+
+Exercise three: the calibration. Perform a calibration of one instrument against one reference, with as-found and as-left results, ascending and descending points, and a complete uncertainty budget. Write the certificate.
+
+Exercise four: the interval. Using your own repeated measurements or published data, estimate a drift rate and compute a calibration interval. State the assumptions and the risk.
+
+Exercise five: the out-of-tolerance analysis. Suppose an instrument is found out of tolerance by twice the limit. Identify which measurements since the last calibration are affected, what you would do about each, and whom you would inform. Write a one-page retrospective risk assessment.
+
+Exercise six: the comparison. Compare two instruments measuring the same stable quantity over a week, and analyse the difference statistically. Does the difference lie within the combined uncertainties? What does the answer tell you about one or both instruments?
+
+REAL-LIFE PRACTICAL: THE PROGRAMME THAT FOUND ITSELF
+
+An institute built a programme exactly as described, over eighteen months. The first inventory found sixty-one instruments rather than the forty that had been assumed, and eleven of them were being used outside their calibrated range.
+
+The first cycle of calibrations found four instruments out of tolerance. The retrospective analysis showed that one of them had affected a published result, which was corrected in an erratum, and three had affected only internal work, which was repeated.
+
+The programme's greatest benefit was not the certificates but the inventory and the record system, because for the first time the institute could answer, with evidence, what it had measured and with what. The grant's requirement was met, and the institute's next grant application included the programme as evidence of capability.
+
+The lesson: the value of a calibration programme is mostly in the questions it forces you to answer about your own measurements.
+
+HANDS-ON ACTIVITY: THE PROGRAMME DOCUMENT
+
+Write a ten-page calibration programme for a laboratory of your choice, real or imagined, with at least ten instruments of four quantities. Include the inventory, the requirements, the hierarchy with uncertainties, the procedures in outline, the budgets for the two most important, the intervals with their basis, the check standards, the record system, the competence plan and the review. This document is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is the requirement derived from the instrument's use rather than from its specification? Answer: because the specification describes what the instrument can do, whereas the requirement describes what the measurement needs, and calibrating to the specification may be either wasteful, if the use is undemanding, or inadequate, if the use is demanding and the specification was not written for it.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have followed the number outwards to the definition of the unit and inwards to the certificate on the bench. We began with the distinction between calibration and adjustment, and with the definition of traceability, whose every clause does work. We studied the International System of Units and its realisation, including the quantum standards and the constants-based definition of 2019. We studied the institutional framework, from the international bureau to the accredited laboratory, and the mechanism of key comparisons that demonstrates equivalence. We studied reference standards and their care, from standard resistors to fixed-point cells to piston gauges, with the corrections that each requires. We studied the reading of specifications, converting headline figures into absolute errors at a working point. We studied calibration procedures, the as-found and as-left logic, and the optimisation of intervals from observed drift. We studied the uncertainty budget for a calibration and the certificate that states it, including the decision rule for conformity. We studied the pitfalls specific to each quantity. And we built a calibration programme for a laboratory, ten steps from inventory to review.
+
+The single sentence I would like you to remember: a measurement result is complete only when it carries an uncertainty, and that uncertainty is complete only when it is traceable through a documented chain to a realisation of the unit.
+
+For the examination, expect three kinds of question. First, computational: prepare an uncertainty budget from a list of contributions; compute an expanded uncertainty; convert a specification to an absolute error at a working point; compute a calibration interval from a drift rate; compute a correction for a height difference, a buoyancy or a self-heating. Second, interpretative: given a certificate, identify its omissions; given a specification, identify the conditions that limit it; given two instruments, choose between them for a stated use. Third, design and defence: write a procedure for a stated instrument; design a programme for a stated laboratory; defend a traceability claim against an auditor's questions.
+
+A final word. The habit this course is trying to build is a particular kind of scepticism: not the scepticism that doubts everything, but the scepticism that knows exactly what it would take to be convinced. When someone tells you a number, ask for its uncertainty; when they give the uncertainty, ask for its traceability; when they give the traceability, ask for the range and the conditions; and when they have given all of that, you can begin to think about the physics. That habit will serve you in every measurement you ever make, and it is, in the end, what distinguishes a metrologist from a person with an instrument.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Accreditation: independent assessment of a laboratory's competence for specific calibrations or tests, against a published standard.
+
+Adjustment: the set of operations that brings an instrument to a state of performing as intended, distinct from calibration.
+
+As-found result: the calibration result obtained before any adjustment.
+
+As-left result: the calibration result obtained after adjustment.
+
+Calibration: the set of operations that establishes the relation between the values indicated by an instrument and the values realised by a reference, under specified conditions.
+
+Calibration and measurement capability: the best uncertainty a laboratory can deliver for a quantity and range, as published in its scope.
+
+Check standard: a stable artefact used between formal calibrations to detect a change in a measurement system.
+
+Correction: the value added algebraically to an uncorrected result to compensate for a known systematic effect.
+
+Coverage factor: the multiplier applied to a combined standard uncertainty to obtain an expanded uncertainty.
+
+Decision rule: the documented rule by which a measured value is judged to conform or not to a specification.
+
+Drift: the change of an instrument's indication over time with the input and conditions held constant.
+
+Expanded uncertainty: the combined standard uncertainty multiplied by a coverage factor, defining an interval with a stated level of confidence.
+
+Fixed point: a reproducible temperature defined by a phase transition of a pure substance, used in the international temperature scale.
+
+Hysteresis: the difference between indications obtained by increasing and by decreasing the input at the same value.
+
+Influence quantity: a quantity, other than the measurand, that affects the measurement result.
+
+Key comparison: an organised international measurement of the same artefact by several institutes, used to demonstrate the equivalence of their standards.
+
+Maximum permissible error: the legal or specified limit on the error of an instrument.
+
+Metrological traceability: the property of a measurement result whereby it can be related to a reference through a documented unbroken chain of calibrations, each contributing to the uncertainty.
+
+Primary standard: a standard whose value is established without reference to another standard of the same quantity.
+
+Reference standard: a standard used to calibrate other standards or instruments, usually of the highest accuracy available in a laboratory.
+
+Test uncertainty ratio: the ratio of the instrument's tolerance to the calibration's uncertainty, used to judge the adequacy of a calibration.
+
+Type approval: the examination of a representative instrument to establish that its design meets specified requirements.
+
+Uncertainty budget: a tabular statement of every contribution to the uncertainty of a measurement, with its estimate, distribution and standard uncertainty.
+
+Verification: the provision of objective evidence that a given item fulfils specified requirements.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish calibration from adjustment, and explain why the distinction matters in a laboratory record.
+
+Model answer. Calibration establishes the relation between the instrument's indication and a reference and produces the error and its uncertainty, without altering the instrument; adjustment alters the instrument so that it indicates correctly. The distinction matters because adjustment destroys the evidence of the instrument's previous state, so without a recorded as-found calibration the drift cannot be established and the validity of measurements made before the calibration cannot be assessed.
+
+Question two. State the four elements of metrological traceability and explain why each is necessary.
+
+Model answer. The four elements are an unbroken chain of calibrations, each with stated uncertainty, documented, and linked to a reference that is a realisation of a unit or a conventional quantity. The chain is necessary to connect the result to the definition; the uncertainty is necessary to make the chain quantitative; the documentation is necessary to allow verification; and the reference is necessary to anchor the chain to something independent of the laboratory.
+
+Question three. A thermometer's certificate states an uncertainty of zero point two degrees over the range from zero to one hundred degrees, and the instrument is used at a hundred and fifty degrees. What is the problem?
+
+Model answer. The certificate does not cover the range of use, so above one hundred degrees the thermometer has no established traceability and its uncertainty is unknown; the calibration must be extended to the required range, or a different instrument must be used.
+
+Question four. Explain why the 2019 redefinition of the kilogram was desirable.
+
+Model answer. Because the kilogram was previously defined by a material artefact that could change undetected and that had to be copied to be used; defining it by the Planck constant allows any sufficiently capable laboratory to realise a mass from the definition, removes the dependence on a single object, and makes the definition consistent with the other base units, which are also defined by constants.
+
+Question five. An instrument is specified as zero point zero two per cent of range plus one digit, on a ten-volt range with a one-microvolt resolution. Compute the error limit at a reading of twenty millivolts.
+
+Model answer. Zero point zero two per cent of ten volts is two millivolts; one digit at one microvolt is one microvolt; the total is about two point zero zero one millivolts, which at a reading of twenty millivolts is ten per cent. This shows that the instrument is unusable for that measurement.
+
+Question six. What is the purpose of a check standard, and what does an out-of-limit check require?
+
+Model answer. It detects a change in the measurement system between formal calibrations, so that a drift or a fault is found early; an out-of-limit check requires the system to be investigated, its measurements since the last good check to be regarded as suspect, and the cause to be found and corrected before further use.
+
+Question seven. Explain why the dominant uncertainty term in many calibrations is not the reference standard.
+
+Model answer. Because the reference's uncertainty is usually only a small part of the total, while terms such as the stability and uniformity of the calibration environment, the repeatability of the instrument, the positioning of the sensor and the resolution contribute more; improving the reference therefore yields little, whereas improving the technique yields much.
+
+Question eight. Why must a certificate state the coverage factor?
+
+Model answer. Because the expanded uncertainty's meaning depends on the multiplier; the same numerical interval corresponds to different levels of confidence with different coverage factors, so without the factor the statement cannot be interpreted.
+
+Question nine. What is the retrospective risk analysis after an out-of-tolerance finding, and why is it required?
+
+Model answer. It is the analysis of which measurements made since the last calibration may have been affected by the instrument's error, and what must be done about them, such as repeating, correcting or notifying; it is required because the purpose of calibration is to assure the validity of results, and an out-of-tolerance finding that is not traced back leaves invalid results in use.
+
+Question ten. Why is ISO 9001 certification not evidence of calibration competence?
+
+Model answer. Because ISO 9001 addresses the management of processes and not the technical competence to perform specific measurements; evidence of competence requires accreditation to the laboratory competence standard, with a scope listing the quantities, ranges and uncertainties for which competence has been assessed.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Instrument identification: description, manufacturer, model, serial number, institute identifier.
+Quantity, range and the requirement derived from use, with its justification.
+Reference standard used, with its certificate number, its uncertainty and its calibration date.
+Environment during calibration: temperature, humidity, supply, warm-up time.
+Procedure reference, with the points, the sequence and the settling criterion.
+As-found results: reference value, indication, error, uncertainty.
+Adjustment performed, if any, with the change made.
+As-left results, with verification at an independent point.
+Uncertainty budget summary: dominant terms, combined and expanded uncertainty, coverage factor.
+Conformity statement, if any, with the decision rule.
+Traceability chain summary, with the weakest link identified.
+Anomalies, deviations from the procedure and their effect.
+Signature and reviewer.
+
+End of EMI 913.
