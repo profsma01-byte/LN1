@@ -33,7 +33,7 @@ electives are written leaner).
 ## Delivery status
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
-Year 2 underway: EMI 909–913 delivered (79,286 words).
+Year 2 underway: EMI 909–914 delivered (98,021 words).
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
@@ -50,7 +50,7 @@ Year 2 underway: EMI 909–913 delivered (79,286 words).
 | EMI 911 | Advanced Electronics and Circuit Design | 2 | 15,979 | complete |
 | EMI 912 | Embedded Systems for Measurement | 2 | 14,980 | complete |
 | EMI 913 | Calibration and Standards in Measurement | 2 | 17,728 | complete |
-| EMI 914 | Statistical Methods for Measurement | 2 | — | pending |
+| EMI 914 | Statistical Methods for Measurement | 2 | 18,735 | complete |
 | EMI 915 | Biomedical Instrumentation | 2 | — | pending |
 | EMI 916 | Smart Sensors and IoT | 2 | — | pending |
 | EMI 917 | Machine Learning in Instrumentation | 3 | — | pending |

@@ -1,0 +1,840 @@
+====================================================================
+EMI 914: STATISTICAL METHODS FOR MEASUREMENT
+Year Two, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Statistical Methods for Measurement. This course exists because of a fact that every experimentalist meets within the first week of real work: repeat the same measurement and you will not get the same number. Sometimes the differences are in the last digit, sometimes in the second. Either way, the variation is real, it is information, and it must be described rather than ignored.
+
+There is a temptation, especially in engineering, to treat statistics as a box of tests to be applied at the end of a project in order to satisfy a reviewer. That is the wrong way to use it, and it produces the familiar pathology of the misplaced p-value. Statistics is better understood as the language in which we talk about variation: how much there is, where it comes from, whether a difference is larger than the variation can explain, and how confident we can be in a conclusion.
+
+You have already met parts of this material. In EMI 905 we treated the error model and the elementary uncertainty budget. In EMI 913 we built uncertainty budgets for calibrations and used coverage factors. In EMI 901 we met the statistics of noise and estimation. Here we go systematically: the description of data, the distributions that arise in measurement, the propagation of uncertainty, the estimation of intervals, the testing of hypotheses, the fitting of calibration curves, the design of experiments, and the monitoring of processes over time.
+
+The course is deliberately practical. Every method is introduced with the physical situation that produces it, then the mathematics, then a worked example with numbers you can check, then a warning about the way the method is commonly misused. By the end you should be able to look at a dataset from an instrument and say something defensible about it, and to look at a statistical claim in a paper and see whether it holds.
+
+HOW TO USE THESE NOTES
+
+Read them aloud. Work the numeric examples with a calculator or a spreadsheet as you go, because the arithmetic is where the understanding settles. The exercises at the end of each module are short and are designed to be done; the activities are longer and build towards the practical examination.
+
+You will need a spreadsheet and, ideally, a scripting environment such as Python or R with a statistics library. You do not need advanced mathematics, but you do need to be comfortable with square roots, sums of squares, and the idea of a distribution function. If a formula looks frightening, read it as a sentence: "the sum of the squared deviations divided by the number of degrees of freedom" is a sentence, not an incantation.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course develops the statistical foundations of measurement science: the description and modelling of variation, the probability distributions relevant to instruments, the propagation of uncertainty including correlations, the estimation of confidence intervals, hypothesis testing and its pitfalls, regression and calibration curves with their uncertainties, the design of experiments and sampling plans, and the statistical monitoring of measurement processes over time.
+
+AIMS
+
+To give the student the ability to describe measurement data honestly; to choose an appropriate model of variation; to propagate uncertainty correctly, including for correlated inputs and for non-linear models; to design experiments and sampling plans that can answer the question asked; and to monitor and control a measurement process statistically.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Summarise a set of measurements with appropriate statistics, distinguishing the standard deviation of the observations from the standard uncertainty of the mean, and explaining the role of degrees of freedom.
+
+Two. Identify which probability distribution describes a given source of variation, and justify the choice from the physics of the source.
+
+Three. Apply the law of propagation of uncertainty to a measurement model, including sensitivity coefficients, correlated inputs and the treatment of non-linearity, and verify the result by Monte Carlo simulation.
+
+Four. Compute and interpret confidence intervals for a mean, a variance, a proportion and a derived quantity, and state their assumptions.
+
+Five. Perform and interpret hypothesis tests, including the comparison of two means, of two variances, of a set of means by analysis of variance, and of a distribution by a goodness-of-fit test, while stating the risks of both kinds of error.
+
+Six. Fit a calibration curve by least squares, check the assumptions, compute the uncertainty of an unknown concentration or quantity obtained from the curve, and explain why the naive inversion understates the uncertainty.
+
+Seven. Design an experiment with replication, randomisation and blocking, and analyse a factorial design including interactions.
+
+Eight. Construct a sampling plan and an acceptance sampling scheme, and compute the operating characteristic.
+
+Nine. Analyse a measurement time series for autocorrelation and for noise type, and construct control charts with appropriate limits, including charts for drift detection.
+
+Ten. Write a statistical analysis section for a paper or a report that another analyst could reproduce, including the software, the version and the choices made.
+
+====================================================================
+MODULE ONE: VARIATION, DATA AND THE MEASUREMENT MODEL
+====================================================================
+
+Let us begin with the anatomy of variation, because different kinds of variation require different treatments.
+
+The first kind is repeatability variation: the scatter you see when the same instrument measures the same thing repeatedly, with everything else held as constant as you can. It arises from noise in the sensor, the electronics and the environment, and from the finite resolution of the converter. It is random in the short term and it is characterised by a standard deviation.
+
+The second kind is reproducibility variation: the scatter you see when the measurement is repeated with a changed condition, such as a different operator, a different instrument, a different day, a different laboratory. It is usually larger than the repeatability, and the difference is itself informative, because it tells you how much of your uncertainty comes from the things you change between measurements.
+
+The third kind is drift: a slow change with time, which is not random but is not a simple function either. It is the enemy of long experiments, and it is why we randomise the order of measurements, as we shall see in Module Eight.
+
+The fourth kind is a systematic effect: a bias that is constant within a set of measurements but differs between sets. It is not visible in the scatter of a single set, which is why a small repeatability can coexist with a large error.
+
+The fifth kind is a blunder, or gross error: a mistake, such as a misread scale, a wrong unit, a transcription error. Blunders are not part of the distribution, and treating them statistically is a category error, though detecting them statistically is legitimate.
+
+The measurement model is the device that organises these. Write the measurand Y as a function of the input quantities: Y equals f of X one, X two, and so on, up to X N. The inputs are the quantities actually measured, or the quantities known from other sources, such as calibration certificates or reference values. The function is the measurement equation, and writing it down is the single most important step in a defensible analysis, because it forces you to name every input and to say how they combine.
+
+For a simple example, consider the measurement of the resistance of a resistor by the four-terminal method: the resistance is the voltage across it divided by the current through it. The inputs are the voltage, the current, the calibration corrections for each, and the temperature at which the measurement is made. The model is a ratio, and the uncertainty of a ratio has a standard form, which we shall derive in Module Four.
+
+For a second example, consider a temperature measured with a thermocouple: the temperature is the inverse of the reference function applied to the measured electromotive force, plus the correction for the cold junction, plus the correction from the calibration certificate. The model is a chain of functions, and each link has an uncertainty.
+
+Data types matter too, and they determine which statistics are legitimate. Continuous data, such as a voltage, can be summarised by a mean and a standard deviation. Counted data, such as the number of particles detected in an interval, follow a distribution of their own and should not be summarised by a mean of counts without care. Ordinal data, such as a ranking of surface quality by an inspector, cannot be averaged meaningfully at all. And categorical data, such as pass or fail, requires proportions and their intervals.
+
+A frequent error in measurement science is to average ordinal or categorical data. An inspector's rating of one to five is not a number in the sense that a voltage is; the average of three and five is not four unless the scale is known to be linear, which it usually is not. If you must summarise such data, use the median or the mode, and report the distribution.
+
+Sample and population. The population is the set of all possible measurements you could make; the sample is the finite set you did make. Every statistic computed from a sample is an estimate, with its own uncertainty, and the whole of inferential statistics is the discipline of quantifying that uncertainty. The mean of ten readings is not the true value; it is an estimate whose uncertainty is smaller than the scatter of the ten readings by a factor of the square root of ten, under assumptions we shall examine.
+
+Independence. Two observations are independent if knowing one tells you nothing about the other. Independence is the assumption behind almost every formula in this course, and it is violated more often than people realise. Ten readings taken in quick succession from a drifting instrument are not independent. Two instruments calibrated against the same reference have correlated errors. Replicates from the same batch share the batch's bias. When independence fails, the formulas overstate the information content, which means they understate the uncertainty, and the error is always in the optimistic direction.
+
+The remedy is to think about the physical source of each observation before applying a formula. If ten readings share a source of variation, they constitute one effective observation of that source, not ten.
+
+Finally, the distinction between precision and accuracy, which the vocabulary of metrology has formalised. Precision is the closeness of agreement between repeated indications; it is what the standard deviation measures. Accuracy is the closeness of agreement between the indication and the true value; it involves the bias. An instrument can be precise and inaccurate, which is the dangerous case, because the small scatter invites confidence in a wrong number. And an instrument can be accurate but imprecise, which is merely inefficient.
+
+REAL-LIFE PRACTICAL: THE TEN READINGS THAT WERE ONE
+
+A student measured the output of a strain gauge bridge ten times in quick succession, computed the mean and the standard deviation of the mean, and reported an uncertainty of two microvolts on a signal of a hundred microvolts. The impression was of an excellent measurement.
+
+A supervisor asked how the readings were taken. They were taken by a data logger at one-second intervals, and the amplifier had a time constant of ten seconds, and the bridge's supply had a slow drift. The ten readings were therefore not ten independent observations of the same quantity: they were one observation of a slowly varying signal, sampled ten times.
+
+The correct treatment was to average the readings to reduce the white noise, but to estimate the uncertainty from the drift of the mean over a longer period, or from the observed autocorrelation, giving an uncertainty of about ten microvolts rather than two.
+
+The lesson: the formula for the standard error assumes independence, and independence must be established from the physics, not assumed from the format of the data.
+
+HANDS-ON ACTIVITY: ANATOMY OF YOUR OWN VARIATION
+
+Take an instrument and a stable source. Make twenty readings under nominally identical conditions, then twenty more with the instrument re-zeroed between each, then twenty more on a different day. For each set, compute the mean, the standard deviation and the standard deviation of the mean. Compare the three variances, and attribute them: how much is repeatability, how much comes from the zeroing, and how much from the day? Then write the measurement model for this quantity, naming every input, and note which of the three variances belongs to which input.
+
+SELF-CHECK FOR MODULE ONE
+
+Why must the measurement model be written down before the uncertainty is evaluated? Answer: because the model identifies every input quantity and the function that combines them, and without it the uncertainty analysis has no defined set of contributions and no way to check that any have been omitted; it is the specification of the problem.
+
+====================================================================
+MODULE TWO: DESCRIBING DATA
+====================================================================
+
+This module is about summarising a set of numbers honestly and compactly.
+
+The mean, or arithmetic average, is the sum divided by the count. It is the best estimate of the centre of a symmetric distribution, and it is the value that minimises the sum of squared deviations. Its weakness is its sensitivity to extreme values: a single blunder can move it arbitrarily far.
+
+The median is the middle value when the data are ordered. It is the best estimate of the centre for a skewed distribution, and it is robust to extremes: to move it you must move half the data.
+
+The trimmed mean is the mean after discarding a stated fraction from each end, and it is a compromise: more efficient than the median for near-normal data, more robust than the mean.
+
+The mode is the most frequent value, and it is mainly useful for discrete or categorical data, though it appears in mixture problems.
+
+For a symmetric distribution, these agree; for a skewed one, they diverge, and the divergence is itself informative. If the mean exceeds the median substantially, the distribution has a long upper tail, which may indicate a physical process that produces occasional large values, such as a particle count or a lognormal particle size.
+
+The variance is the average of the squared deviations from the mean, and the standard deviation is its square root, which has the same units as the data. The reason for squaring is that it makes the measure independent of sign and differentiable, and the reason it is the right measure for so many purposes is that independent sources of variation add in the variance.
+
+There are two formulas for the sample variance, and the difference is the degrees of freedom. If the mean is known independently, the denominator is the number of observations. If the mean is estimated from the same data, the denominator is the number of observations minus one. The reason is that the deviations from the estimated mean are constrained to sum to zero, so only one fewer than the number of observations carries independent information. This is the first appearance of a concept that runs through the whole course, and it is worth stating plainly: every estimated quantity consumes one degree of freedom.
+
+The standard deviation of the observations, often called the standard deviation of the sample, describes the spread of individual observations. The standard error, or standard deviation of the mean, is that divided by the square root of the number of observations. These are different quantities and they answer different questions: the first describes how variable a single reading is, the second describes how well the mean is known. Confusing them is one of the commonest errors in the literature, and it is usually in the direction of overstating precision, because the standard error is smaller.
+
+With few observations, the standard deviation itself is uncertain, and the uncertainty of the standard deviation is approximately the standard deviation divided by the square root of twice the degrees of freedom. For ten observations, that is about twenty-four per cent, which is why an uncertainty estimated from ten readings should not be quoted to three significant figures.
+
+Degrees of freedom deserve a little more attention because they are so often mishandled. The degrees of freedom associated with an uncertainty estimate is a measure of how well that estimate is known. For a standard deviation from n independent observations about an estimated mean, it is n minus one. For a Type B uncertainty taken from a manufacturer's specification and assumed rectangular, it is effectively infinite, because the assumption is not based on a finite sample. For a combined uncertainty, the effective degrees of freedom is given by the Welch-Satterthwaite formula, which we shall meet in Module Four.
+
+The histogram is the graphical summary: divide the range into bins and count the observations in each. Its shape suggests the distribution, and its shape is sensitive to the bin width, so it should be drawn with several widths before conclusions are drawn. A histogram of thirty observations cannot distinguish a normal from a slightly skewed distribution, and claiming otherwise is over-reading.
+
+The box plot summarises the median, the quartiles and the extremes, and it is excellent for comparing several datasets at once. The whiskers usually extend to one and a half times the interquartile range, and points beyond are plotted individually as possible outliers. It is a poor substitute for a histogram when the distribution's shape matters, because it hides bimodality.
+
+Robust statistics are those whose value is not much affected by a few extreme observations. The median, the interquartile range and the median absolute deviation are the basic ones. The last is the median of the absolute deviations from the median, and when multiplied by about one point four eight three it estimates the standard deviation of a normal distribution robustly. Robust methods are appropriate when the data may contain blunders or when the distribution is heavy-tailed, which is common in measurement because occasional large disturbances occur.
+
+Outliers deserve a careful treatment. An observation that is far from the rest may be a blunder, a genuine extreme of a heavy-tailed distribution, or a sign that the process changed during the measurement. The correct response is to investigate the cause physically, not to apply a rejection rule mechanically. If a cause is found, such as a loose connection, the observation may be excluded with the reason recorded. If no cause is found, the observation should be retained and the analysis should use a method robust to it, or should be reported with and without it. The classical tests, such as Grubbs' test, provide a formal criterion, but they assume normality, and their power with small samples is low. Reporting both analyses is the honest course.
+
+A further descriptive tool is the empirical cumulative distribution function, which plots the fraction of observations below each value. It is the natural way to compare a sample with a theoretical distribution, and it is the basis of the goodness-of-fit tests of Module Six.
+
+Finally, significant figures and rounding. Report a mean to the precision justified by its uncertainty, usually one or two significant figures in the uncertainty and the mean rounded to the same decimal place. Report the standard deviation with one or two significant figures, never more, because the estimate itself is uncertain by tens of per cent. And carry full precision in intermediate calculations, rounding only at the end, because rounding errors accumulate.
+
+REAL-LIFE PRACTICAL: THE ERROR BAR THAT WAS THE WRONG ERROR BAR
+
+A published paper reported a sensor's response as a mean with an error bar, and a reader attempted to reproduce the experiment. The reader's values fell consistently outside the published error bars, and correspondence followed.
+
+The published error bar turned out to be the standard deviation of the observations, which describes the spread of individual readings, not the uncertainty of the mean. The mean of a hundred readings would have an uncertainty ten times smaller, and the reader's mean was well within that.
+
+The paper had not said which quantity the bar represented, and the ambiguity, combined with the choice of the larger quantity, made the result look less precise than it was, and made an agreeing measurement look discrepant.
+
+The lesson: state explicitly whether an error bar is a standard deviation, a standard error, or an expanded uncertainty, and never leave the reader to guess.
+
+HANDS-ON ACTIVITY: SUMMARISE HONESTLY
+
+Take a dataset of at least fifty measurements, either your own or from a published source. Compute: the mean, the median, the trimmed mean at ten per cent, the standard deviation, the interquartile range, the standard error and the robust standard deviation from the median absolute deviation. Draw a histogram at three bin widths and a box plot. Then write a one-page summary that reports the appropriate statistics for the distribution's shape, states the number of observations and the degrees of freedom, and explains why the mean and the median differ or agree.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the sample variance use n minus one in the denominator when the mean is estimated from the same data? Answer: because the deviations from the estimated mean are constrained to sum to zero, so only n minus one of them are independent, and dividing by n would underestimate the population variance on average.
+
+====================================================================
+MODULE THREE: DISTRIBUTIONS IN MEASUREMENT
+====================================================================
+
+Each source of variation has a distribution, and the choice of distribution is a physical judgement, not a mathematical convenience. This module surveys the ones that matter and says where each comes from.
+
+The normal, or Gaussian, distribution is the familiar bell curve, defined by a mean and a standard deviation. Its importance comes from the central limit theorem: the sum of many independent influences, none of which dominates, tends to be normally distributed, whatever the distributions of the influences. Since most measurement noise is the sum of many small independent effects, the normal distribution is the default for repeatability.
+
+Two properties of the normal distribution are worth remembering. First, about sixty-eight per cent of values lie within one standard deviation of the mean, about ninety-five per cent within two, and about ninety-nine point seven per cent within three. Second, it extends to infinity, so a normal distribution predicts nonzero probability of arbitrarily large deviations, which is unphysical for a bounded quantity. In practice the tails matter, and the normal distribution understates the frequency of large errors when a heavy-tailed source is present.
+
+The rectangular, or uniform, distribution describes a quantity known only to lie within limits, with no reason to prefer any value inside. It arises constantly in measurement: a manufacturer's specification that the error is within a stated limit, a rounding to the nearest digit, a temperature that is known to be between twenty and twenty-five degrees, a digital display whose last digit is uncertain. Its standard deviation is the width of the interval divided by the square root of twelve, which for a half-width a is a divided by the square root of three. This last expression, half-width over root three, is the single most-used formula in uncertainty evaluation, and it is worth memorising.
+
+The triangular distribution arises when two rectangular distributions of equal width are combined, or when a quantity is the sum or difference of two uniformly distributed quantities. Its standard deviation is the half-width divided by the square root of six. It appears in the analysis of tolerance stacks and in some calibration situations.
+
+The Student's t distribution is the distribution of the mean of a small sample from a normal population, standardised by the sample's own standard deviation. It has heavier tails than the normal, and it approaches the normal as the degrees of freedom increase. It is the basis of the confidence intervals of Module Five and the tests of Module Six, and its use is the reason small samples are analysable at all. The practical consequence is that with few observations, the interval for the mean is wider than the normal theory would suggest, by a factor that is substantial: for three observations, the factor is about four point three compared with two for a large sample.
+
+The chi-squared distribution describes the distribution of a sum of squared standard normal variables, and it is the basis for intervals on a variance and for goodness-of-fit tests. Its use in measurement is to answer the question "how well do I know my standard deviation?", which matters when the standard deviation is a significant part of an uncertainty budget.
+
+The F distribution is the ratio of two scaled chi-squared variables, and it is the basis for comparing variances, which is the basis of analysis of variance.
+
+The binomial distribution describes the number of successes in a fixed number of independent trials, each with the same probability. It arises in measurement when a detector counts events with an efficiency, when a test classifies items as pass or fail, and when a sampling plan accepts or rejects a lot. Its standard deviation is the square root of n p q, where q is one minus p, and the relative uncertainty of a proportion is largest when the proportion is near one half and smallest when it is near zero or one.
+
+The Poisson distribution describes the number of events in a fixed interval when the events are independent and the rate is constant, and it arises in photon counting, in nuclear counting, in particle detection and in the counting of defects. Its defining property is that the variance equals the mean, so the relative standard deviation of a count is one over the square root of the count. This single fact governs the design of counting experiments: to achieve a one per cent relative uncertainty you need ten thousand counts, and to achieve zero point one per cent you need a million. The lesson is expensive and is learned by every student who ever tried to measure a weak source quickly.
+
+The exponential distribution describes the interval between Poisson events, and the related distribution describes the time to failure of a component with a constant failure rate. It appears in reliability, which is part of instrument engineering, and in the analysis of dead times and waiting times.
+
+The lognormal distribution describes a quantity that is the product of many positive influences, and it arises in particle sizes, in concentrations near a detection limit, and in the distribution of multiplicative errors. Its logarithm is normal, which is why the analysis is often done on the logarithms.
+
+The Weibull distribution describes lifetimes with a failure rate that changes with age, and it is the standard in reliability engineering.
+
+The arcsine distribution and the distributions of ratios and of extreme values appear less often, but the ratio distribution deserves a mention: the ratio of two normal variables has heavy tails and an undefined mean when the denominator can approach zero, which is why a measurement that divides by a small noisy quantity is dangerous. The remedy is to avoid such divisions, or to analyse the ratio by simulation.
+
+Now the central limit theorem, stated carefully because it is often overstated. The sum of independent random variables with finite variance tends to a normal distribution as the number of terms increases, and the convergence is fast for symmetric terms and slow for skewed ones. It does not say that any dataset of thirty or more is normal, which is a common misreading. It says that a sum of many small effects is approximately normal, and it says nothing about a single effect that dominates.
+
+The practical consequence for measurement is this: repeatability noise, being a sum of many small effects, is usually approximately normal, and the mean of a sample from it is approximately normal even when the sample is small. But a single systematic effect, such as an uncorrected calibration bias, is not normal; it is better described by a rectangular distribution over its possible range. Mixing the two is exactly what the uncertainty budget does, and the mixture is why the distribution of the total error is often not normal even when each component is simple.
+
+A further distribution deserves attention because it is the one you will meet in calibration: the distribution of the difference between two independent normal quantities, which is normal with a variance equal to the sum of the variances. This is the basis of the comparison of two measurements, and the basis of the statement that two results agree if their difference is consistent with zero given its uncertainty.
+
+Finally, a word on why the choice of distribution matters numerically. A rectangular distribution with a half-width of one has a standard deviation of zero point five eight; a normal distribution with the same ninety-five per cent interval has a standard deviation of about zero point five one; a triangular has zero point four one. Choosing the wrong distribution changes the standard uncertainty by tens of per cent, which is usually smaller than the uncertainty of the uncertainty, but it matters when a budget is dominated by one term. The discipline is to justify the choice from the physics of the source and to state it.
+
+REAL-LIFE PRACTICAL: THE COUNTING EXPERIMENT THAT NEEDED MORE TIME
+
+A student measured a weak fluorescence signal by photon counting and obtained a hundred and twenty counts in a ten-second integration, with a background of a hundred counts. The signal was therefore twenty counts, with a standard uncertainty of the square root of two hundred and twenty, about fifteen, because the difference of two Poisson counts has a variance equal to the sum of the variances.
+
+The relative uncertainty of the signal was therefore seventy-five per cent. To reduce it to ten per cent, the student needed about fifty times more counts, which meant fifty times the integration time, or a brighter source, or a better background rejection.
+
+The student had assumed that the relative uncertainty would be the square root of a hundred and twenty, about nine per cent, and had designed the experiment around that assumption. The difference between nine per cent and seventy-five per cent was the difference between a publishable result and a null one.
+
+The lesson: in counting, the variance of a difference is the sum of the variances, and the background counts against you twice.
+
+HANDS-ON ACTIVITY: IDENTIFY THE DISTRIBUTIONS
+
+For five sources of variation in a measurement of your own, identify the distribution and justify the choice from the physics: repeatability noise, a rounding, a manufacturer's tolerance, an operator's reading of a dial, a count of events. For each, compute the standard uncertainty using the appropriate divisor. Then combine them by root-sum-square and compare with a Monte Carlo simulation in which you draw each from its assumed distribution. Report the difference and explain it.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the standard uncertainty of a quantity known only to lie within plus or minus a limit equal to the limit divided by the square root of three? Answer: because the appropriate model is a rectangular distribution of half-width a, whose variance is a squared divided by three, so its standard deviation, which is the standard uncertainty, is a divided by the square root of three.
+====================================================================
+MODULE FOUR: PROPAGATING UNCERTAINTY
+====================================================================
+
+We now come to the central technical method of the course, the law of propagation of uncertainty, and to its limits and its alternatives.
+
+The measurement model is Y equals f of X one through X N. We have estimates x one through x N of the inputs, each with a standard uncertainty u of x i, and we have the estimate y of the output, equal to f of the x i. The question is: what is the standard uncertainty of y?
+
+For a function that is approximately linear over the range of the input uncertainties, the answer is the root-sum-square of the contributions, each contribution being the sensitivity coefficient times the input's standard uncertainty. The sensitivity coefficient is the partial derivative of f with respect to that input, evaluated at the estimates. In words: how much does the output change per unit change in this input?
+
+This is the law of propagation of uncertainty, sometimes called the root-sum-square law, and its logic is worth stating because it explains everything else. If the output is a linear combination of the inputs, its variance is the weighted sum of the input variances, with the weights being the squares of the sensitivity coefficients. If the inputs are independent, there are no cross terms, and the result is the root-sum-square. If they are correlated, there are cross terms, which we shall treat shortly.
+
+The sensitivity coefficient can be computed three ways. Analytically, by differentiating the function, which is exact and preferable when the derivative is simple. Numerically, by computing the function at the estimate plus a small increment and at the estimate minus a small increment, and dividing the difference by twice the increment, which is exact enough when the increment is chosen sensibly and which is the practical method for a complicated function. And experimentally, by changing the input deliberately and observing the output, which is the method of the calibration itself and which has the advantage of capturing effects the model omits.
+
+Let me work three examples that cover most of the cases you will meet.
+
+The first is a sum or difference. If the output is the difference of two inputs, the sensitivity coefficients are plus one and minus one, so the standard uncertainty is the root-sum-square of the two standard uncertainties. The relative uncertainty is not the root-sum-square of the relative uncertainties, because the difference may be much smaller than either input; this is the classic case of a small difference of large quantities, in which the relative uncertainty explodes. The physical lesson is to measure the difference directly where possible, rather than by subtracting two large numbers.
+
+The second is a product or quotient. If the output is the product of two inputs, the relative standard uncertainty of the output is the root-sum-square of the relative standard uncertainties of the inputs, provided they are independent. For a quotient, the same rule holds, with a sign change that disappears when squared. This is why relative uncertainties are convenient for multiplicative models, and why the resistance example of Module One has a relative uncertainty that is the root-sum-square of the relative uncertainties of voltage and current.
+
+The third is a power. If the output is an input raised to a power n, the relative standard uncertainty of the output is n times the relative standard uncertainty of the input. This is why a measurement of a quantity that enters squared, such as a kinetic energy or a power, doubles the relative uncertainty, and why a cubic relationship triples it. It is also why the determination of a quantity from a fitted exponent is so sensitive.
+
+Now correlation, which is the part most often neglected and therefore the part most often wrong.
+
+Two inputs are correlated if their errors tend to move together. The classical measurement example is two voltages measured with the same voltmeter, whose calibration error is common to both. When you take the difference of the two voltages, the common error cancels, and the uncertainty of the difference is smaller than the root-sum-square of the individual uncertainties. If you ignore the correlation, you overstate the uncertainty of the difference; if you assume it cancels completely when it does not, you understate it.
+
+The general formula includes a term for each pair of inputs: twice the product of the sensitivity coefficients, the two standard uncertainties, and the correlation coefficient. The correlation coefficient runs from minus one to plus one, and it is often estimated rather than measured, from knowledge of the shared sources. A common practice is to attribute to each input a set of independent components and a set of shared components, and to compute the covariance from the shared components. This is bookkeeping, but it is the correct bookkeeping.
+
+A simple and useful special case: if two inputs share a completely correlated component with standard uncertainties s one and s two and correlation plus one, the correlated contribution to the output's variance is the square of the sum of the sensitivity-weighted shared uncertainties. For a difference with sensitivities plus one and minus one, the shared contributions subtract, which is the cancellation described above. For a sum, they add, which is the worst case.
+
+The third subject is degrees of freedom and the coverage factor. When the standard uncertainties of the inputs have finite degrees of freedom, the combined standard uncertainty also has finite degrees of freedom, and the appropriate coverage factor is not two but the t value for those degrees of freedom and the chosen level of confidence. The effective degrees of freedom is given by the Welch-Satterthwaite formula, which is the fourth power of the combined standard uncertainty divided by the sum over the inputs of the fourth power of each contribution divided by its degrees of freedom.
+
+The formula looks intimidating and is easy to use. If one contribution dominates and has few degrees of freedom, the effective degrees of freedom approaches that contribution's. If several comparable contributions each have many degrees of freedom, the effective value is large and the coverage factor approaches two. The practical effect is that with a small number of repeated observations and a small dominant term, the expanded uncertainty can be substantially larger than twice the standard uncertainty: for an effective three degrees of freedom, the factor for ninety-five per cent is three point one eight, not two.
+
+A common shortcut in industrial practice is to ignore degrees of freedom and use two, which is acceptable when the standard uncertainties are well known and the dominant terms have many degrees of freedom. When they do not, the shortcut understates the interval, and a reviewer may notice.
+
+Now the limits of the law of propagation, and the alternative.
+
+The law assumes that the function is approximately linear over the range of the input uncertainties, meaning that the output's variation due to each input is small enough that the second derivative does not matter. This fails in several common cases: when the function has a sharp non-linearity, such as a resonance or a threshold; when an input's uncertainty is comparable to the scale over which the function changes; when the output is a difference of nearly equal quantities; and when the function involves a division by a quantity whose uncertainty allows it to approach zero.
+
+The alternative is the Monte Carlo method, which is now the recommended approach in such cases and is easy with a computer. The procedure is: assign to each input a probability distribution, not merely a standard uncertainty; draw a value from each distribution; compute the output; repeat many times, typically a million; and take the distribution of the outputs as the distribution of the measurand. The standard deviation of that distribution is the standard uncertainty, and its percentiles give the coverage interval directly, without any assumption of normality.
+
+The Monte Carlo method has several advantages. It handles non-linearity exactly, because each trial uses the actual function. It handles asymmetric distributions, and it produces asymmetric intervals when the output is asymmetric, which the linear method cannot. It handles correlation if you draw the correlated inputs jointly. And it is verifiable: you can check your implementation against the analytic result for a linear case.
+
+Its disadvantages are the computational cost, which is trivial today, and the need to specify full distributions rather than just standard uncertainties, which requires more judgement. Also, the numerical result has its own sampling error, which falls as the inverse square root of the number of trials, so a million trials gives about zero point one per cent precision on the standard deviation, which is usually enough.
+
+The practical recommendation, and the one in the current international guidance, is to use the law of propagation for linear or mildly non-linear models, and to use Monte Carlo to verify it, or to use Monte Carlo as the primary method when the model is strongly non-linear or the distributions are strongly asymmetric. Using both and comparing is the best practice, because a disagreement is a warning that something in the model or the analysis needs attention.
+
+Let me also mention the treatment of a quantity that appears in the model but whose value and uncertainty are both estimated from data with a fitted model, such as a calibration curve. The law of propagation can be extended by including the fitted parameters as inputs with their covariance matrix, which is the rigorous approach, and which we shall apply in Module Seven.
+
+Finally, a practical discipline for budgets: keep the units consistent, keep a table with one row per input, and compute the contribution of each as a fraction of the total variance. The table is both the calculation and the record, and a budget that cannot be presented as a table is usually a budget that has missed something.
+
+REAL-LIFE PRACTICAL: THE DIFFERENCE THAT WAS PRECISE AND WRONG
+
+A laboratory measured the temperature rise of a component by subtracting the ambient temperature from the component's temperature, both measured with the same thermometer. The individual temperatures had an uncertainty of half a degree, and the laboratory computed the rise's uncertainty as the root-sum-square, zero point seven degrees.
+
+The rise was five degrees, so the relative uncertainty was fourteen per cent, which was disappointing. But the thermometer's calibration error was common to both readings, so it cancelled in the difference, and the true uncertainty of the rise was dominated by the thermometer's short-term repeatability, about zero point one degrees, and by the fact that the two measurements were made at different times.
+
+Conversely, the laboratory also measured a difference between two channels with two different instruments that had been calibrated against the same reference, and it assumed independence, which understated the uncertainty. The two errors were correlated through the shared reference, and the correlation did not cancel because the sensitivities had the same sign in the sum they were computing.
+
+The lesson: correlation is not a mathematical nicety; it decides whether a difference cancels an error or doubles it, and you must know which.
+
+HANDS-ON ACTIVITY: TWO METHODS, ONE RESULT
+
+Take a model with at least four inputs, one of which enters non-linearly, such as the flow through an orifice, which depends on the square root of the differential pressure and linearly on the density. Evaluate the uncertainty by the law of propagation with numerical sensitivity coefficients, and then by Monte Carlo with a million trials. Compare the standard uncertainties and the ninety-five per cent intervals. Then repeat the Monte Carlo with correlated inputs and observe the change. Write a short report explaining any differences, and state which method you would use in a certificate and why.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does ignoring a positive correlation between two inputs usually understate the uncertainty of their sum, and overstate it for their difference? Answer: because the correlated component adds in the sum, so neglecting it omits a contribution to the variance, whereas in the difference the correlated component cancels, so treating the inputs as independent adds a contribution that is not really there.
+
+====================================================================
+MODULE FIVE: ESTIMATION AND CONFIDENCE INTERVALS
+====================================================================
+
+An estimate without an interval is a number without a claim. This module treats the construction and interpretation of intervals.
+
+Begin with the idea of a sampling distribution, which is the foundation of everything that follows. Imagine repeating your whole experiment many times, each time with a fresh set of observations, and computing the statistic each time. The distribution of those statistics is the sampling distribution. Its standard deviation is the standard error, and its shape determines the interval.
+
+For the mean of n independent observations from a normal distribution with unknown standard deviation, the statistic formed by subtracting the true mean and dividing by the standard error follows the t distribution with n minus one degrees of freedom. The confidence interval for the mean is therefore the estimate plus or minus the t value times the standard error. The t value depends on the degrees of freedom and the chosen level: for ninety-five per cent and ten degrees of freedom it is two point two three; for a hundred degrees it is one point nine eight; for infinite degrees it is one point nine six.
+
+The interpretation of a confidence interval is subtle and is commonly stated wrongly. A ninety-five per cent confidence interval does not mean that there is a ninety-five per cent probability that the true value lies within this particular interval, at least not in the frequentist framework, because the true value is fixed and the interval is random. It means that if the procedure were repeated many times, ninety-five per cent of the intervals so constructed would contain the true value. The practical difference is small, and the Bayesian interpretation, in which the interval does have a probability interpretation given a prior, is often what people mean. But you should know which you are claiming, and in a metrological context the interval is usually presented as a coverage interval with a stated level of confidence, which is close to the frequency interpretation.
+
+For a variance, the interval is based on the chi-squared distribution: the ratio of the sample variance times the degrees of freedom to the true variance follows chi-squared. The interval is asymmetric, because the distribution is asymmetric, and for small samples it is wide. With ten observations, a ninety-five per cent interval for the standard deviation spans roughly from zero point seven to one point seven times the estimate, which is why an uncertainty estimated from ten readings is itself uncertain by tens of per cent.
+
+For a proportion, the interval is based on the binomial distribution. The simple normal approximation, the estimate plus or minus one point nine six times the square root of p q over n, fails when the proportion is near zero or one, or when n is small. The exact method, based on the binomial, or the Wilson score method, is preferred. For zero successes in twenty trials, the exact ninety-five per cent interval for the proportion runs from zero to about sixteen per cent, which is a useful corrective to the naive statement that the failure rate is zero.
+
+For a count, the interval is based on the Poisson distribution. For a count N, the standard uncertainty is the square root of N, and the interval for large N is approximately N plus or minus one point nine six root N, but for small counts the exact interval is asymmetric: for zero counts, the ninety-five per cent upper limit on the true mean is about three.
+
+For a derived quantity, the interval can be obtained by propagating the standard uncertainty and applying a coverage factor, or by Monte Carlo, or by the bootstrap.
+
+The bootstrap deserves a paragraph because it is easy to use and surprisingly general. The idea is to resample the data with replacement many times, computing the statistic each time, and to take the distribution of the computed statistics as an estimate of the sampling distribution. It requires no distributional assumption and it works for statistics whose analytic distribution is unknown, such as a ratio, a median, or the parameters of a fitted model. Its limitation is that it assumes the sample is representative, so it cannot rescue a biased sample, and it is less reliable for extreme quantiles with small samples.
+
+Now the distinction between a confidence interval and a coverage interval, which matters in metrology. A confidence interval is a statement about a parameter, constructed from data with a stated long-run property. A coverage interval is a statement about the distribution of the measurand given everything known, and it is the quantity that the uncertainty framework produces. In practice they are computed similarly and are often numerically close, but the report should use the vocabulary of the framework it is using.
+
+For an asymmetric distribution, the coverage interval should be asymmetric, and the uncertainty should be stated as an interval rather than as a single number with a factor. This happens in counting with few counts, in ratios, and in quantities near a detection limit. Reporting a symmetric interval in such cases misrepresents the knowledge.
+
+Then there is the question of how many observations are enough. The answer depends on the purpose. For estimating a mean with a relative uncertainty of ten per cent when the observations have a relative standard deviation of thirty per cent, you need about nine observations. For estimating a standard deviation to ten per cent, you need about fifty degrees of freedom. For detecting a difference of one standard deviation between two groups at ninety-five per cent confidence with eighty per cent power, you need about sixteen per group. These are the kinds of calculations that a power analysis performs, and doing them before the experiment is the difference between a study that can answer its question and one that cannot.
+
+A related practice is the sequential or adaptive design, in which the number of observations is not fixed in advance but is determined by a rule as the data accumulate. Sequential designs can be much more efficient, but they require the rule to be pre-specified, because choosing when to stop by looking at the data and stopping when the result is significant inflates the false positive rate.
+
+Finally, the reporting: state the estimate, the standard uncertainty and the coverage factor, or state the interval and its level of confidence. State the number of observations and the degrees of freedom. State the method, and if you used a bootstrap, state the number of resamples. State the software and its version if the result depends on numerical optimisation. And state the assumptions, because an interval is only as good as its assumptions.
+
+REAL-LIFE PRACTICAL: THE ZERO FAILURES
+
+A reliability test ran twenty units for a thousand hours with no failures, and the report stated a failure rate of zero. A customer asked for the upper confidence limit, and the answer was surprising: with zero failures in twenty units of a thousand hours, the ninety-five per cent upper limit on the failure rate corresponds to about three failures per twenty thousand unit-hours, which is a hundred and fifty failures per million hours.
+
+The report's statement of zero was arithmetically true and practically misleading, because it suggested a capability that the evidence did not support. The customer's reliability requirement was fifty per group, so the test had not demonstrated compliance, and more units or more hours were needed.
+
+The lesson: for count and proportion data, the interval is often the important part of the answer, and for zero counts it is entirely determined by the sample size.
+
+HANDS-ON ACTIVITY: INTERVALS FOR REAL DATA
+
+Take three datasets: a set of repeated measurements of a stable quantity, a set of counts from a detector, and a set of pass or fail results from a test. For each, compute the appropriate interval at ninety-five per cent, by the exact or the t method as appropriate, and also by the bootstrap. Then compute the interval for the ratio of two of the measured quantities, which has no simple analytic form, and compare the bootstrap result with the Monte Carlo result from your model. Report the intervals and the assumptions.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a ninety-five per cent confidence interval for a standard deviation estimated from ten observations span such a wide range? Answer: because the sampling distribution of a variance is chi-squared, which is strongly skewed for small degrees of freedom, so the interval is asymmetric and wide; with ten observations the standard deviation could plausibly be seventy per cent of the estimate or seventy per cent higher again.
+
+====================================================================
+MODULE SIX: HYPOTHESIS TESTING, COMPARISON AND ANALYSIS OF VARIANCE
+====================================================================
+
+Testing is the part of statistics that is most used and most abused. This module covers the standard tests, their logic and assumptions, and the practices that keep them honest.
+
+The logic of a significance test is as follows. State a null hypothesis, usually that there is no effect or no difference. Choose a test statistic whose distribution is known under the null hypothesis. Compute the statistic from the data. Compute the probability, under the null hypothesis, of obtaining a statistic at least as extreme as the observed one. That probability is the p-value. If it is below a pre-chosen threshold, reject the null hypothesis in favour of the alternative.
+
+Two errors are possible. Rejecting a true null hypothesis is a type one error, and its probability is set by the threshold, conventionally five per cent. Failing to reject a false null hypothesis is a type two error, and its probability depends on the size of the true effect and the sample size. The power of a test is one minus the type two error probability, and it is the probability of detecting an effect of a given size.
+
+The asymmetry between the two errors is worth understanding. The test controls the type one error by construction, but it says nothing about the type two error unless a power analysis is done. This is why "not significant" is not the same as "no effect": a small study with low power will fail to detect a real effect, and reporting the absence of significance as evidence of absence is one of the commonest statistical errors in the literature.
+
+The p-value itself is commonly misinterpreted. It is not the probability that the null hypothesis is true. It is not the probability that the result is due to chance. It is the probability of the data, or data more extreme, given the null hypothesis. A p-value of zero point zero five does not mean a five per cent chance of error; with a prior probability of the hypothesis of one in ten, a p-value of zero point zero five can correspond to a substantial posterior probability that the null is true, which is the point made by the well-known argument about the base rate of true hypotheses in a field.
+
+The practical disciplines that follow are these. State the hypothesis and the analysis plan before looking at the data. Report effect sizes with intervals, not only p-values. Report the number of observations and the power. Do not test many hypotheses and report only the significant ones, which is p-hacking, and which inflates the false positive rate in proportion to the number of tests. If many tests are unavoidable, correct for multiplicity, using a method such as the Bonferroni correction, which divides the threshold by the number of tests, or the false discovery rate, which is more powerful and more appropriate for screening.
+
+Now the standard tests.
+
+The one-sample t test compares the mean of a set of observations with a hypothesised value, using the t statistic. It assumes independence and approximate normality, and it is robust to mild non-normality in moderate samples because the mean's sampling distribution approaches normal.
+
+The two-sample t test compares the means of two independent groups. There are two versions: the pooled version, which assumes equal variances, and the Welch version, which does not and which adjusts the degrees of freedom. The Welch version is the safer default, because it performs almost as well when the variances are equal and much better when they are not.
+
+The paired t test compares the means of paired observations, such as before and after, or two instruments measuring the same items. It is much more powerful than the unpaired test when the pairing accounts for a large source of variation, which is the whole point of pairing. The classic metrological application is a comparison of two instruments over a set of artefacts, where the artefacts' values vary widely and the instrument difference is small: the unpaired test would be swamped by the artefact variation, and the paired test isolates the difference.
+
+The F test compares two variances, and it is the basis of the analysis of variance. It assumes normality and independence, and it is sensitive to non-normality, so it should be used with care and preferably with a robust alternative when the distributions are heavy-tailed.
+
+The chi-squared goodness-of-fit test compares an observed frequency distribution with an expected one. It is used to test whether data are consistent with a distribution, and its power depends on the binning, which is a weakness: the result can change with the choice of bins. The Kolmogorov-Smirnov test avoids binning by comparing cumulative distributions, and it is generally preferable for continuous data, though it is less sensitive to discrepancies in the tails.
+
+The test of a correlation coefficient, and the regression tests of Module Seven, complete the basic set.
+
+The analysis of variance deserves a fuller treatment, because it is the workhorse of designed experiments. The idea is to partition the total variation in the data into components attributable to identified sources, and to compare the component due to a factor with the component due to residual variation. If the ratio is large, the factor has an effect.
+
+In the one-way case, there are k groups, each with its own mean, and the question is whether the group means differ. The total sum of squares is partitioned into the between-group sum of squares and the within-group sum of squares. The between-group mean square is the between sum divided by k minus one, and the within-group mean square is the within sum divided by the total number of observations minus k. Their ratio is the F statistic, and a large value indicates that the group means differ beyond what the within-group variation would explain.
+
+The assumptions are independence, normality of the residuals, and equality of variances. They should be checked, with a plot of residuals against fitted values and a normal probability plot, and with a test for equal variances. When the variances are unequal, a Welch version of the analysis is available, or a transformation of the data may help.
+
+The result of a significant analysis of variance says that at least one group differs, not which. To find which, post hoc comparisons are needed, with a multiplicity correction: the Tukey method for all pairwise comparisons, the Dunnett method for comparisons against a control, and the Bonferroni method as a general fallback.
+
+The two-way case adds a second factor and, crucially, the interaction. An interaction means that the effect of one factor depends on the level of the other, and it is often the most interesting result. In measurement, an interaction between temperature and instrument type means that the instruments differ in their temperature sensitivity, which is exactly the kind of finding a comparison study should produce.
+
+A caution about the analysis of variance in measurement comparisons: the design must be balanced or the analysis must account for the imbalance, and the randomisation must be genuine. An unbalanced design analysed as if balanced gives biased estimates of the variance components.
+
+Finally, equivalence testing, which is the appropriate framework for a comparison of measurements. The null hypothesis of a standard test is that there is no difference, and failing to reject it is not evidence of equivalence. Equivalence testing reverses the hypotheses: the null is that the difference exceeds a stated limit, and rejecting it demonstrates that the difference is within the limit. In metrology, the natural limit is derived from the uncertainties of the two results, which is what the comparison of two measurements by their difference and combined uncertainty does. That comparison, which is the everyday tool of the metrologist, is a form of equivalence test, and stating it as such clarifies what is being claimed.
+
+REAL-LIFE PRACTICAL: THE TWENTY TESTS THAT FOUND ONE
+
+A student compared two instruments on twenty artefacts and computed a t test for each artefact. One of the twenty tests gave a p-value of zero point zero four, and the student reported that the instruments differed significantly for that artefact.
+
+With twenty independent tests at a five per cent threshold, the probability of at least one false positive is about sixty-four per cent. The finding was therefore entirely consistent with chance, and a correction for multiplicity would have removed it.
+
+The correct analysis was a paired comparison across all artefacts, giving a single difference with its uncertainty, and an equivalence statement against the instruments' combined uncertainties. That analysis found no difference, and it was more informative than the twenty separate tests.
+
+The lesson: many tests on the same data produce false positives at a predictable rate, and the remedy is a single well-designed analysis or an explicit correction.
+
+HANDS-ON ACTIVITY: COMPARE TWO INSTRUMENTS PROPERLY
+
+Take two instruments measuring the same twenty artefacts or samples, or simulate such data. Perform: a paired t test, a regression of one instrument's readings on the other's, a Bland-Altman analysis of the differences against the means, and an equivalence test against a limit derived from the combined uncertainties. Then check the assumptions with residual plots. Write a one-page comparison that reports the difference with its interval, states whether the instruments are equivalent within the stated limit, and explains why the paired analysis is more informative than twenty separate tests.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a non-significant result not evidence that two instruments agree? Answer: because the test's power depends on the sample size and the size of the difference, so a small study with low power will fail to detect a real difference; demonstrating agreement requires either a powerful test or, better, an equivalence test that rejects the hypothesis that the difference exceeds a stated limit.
+====================================================================
+MODULE SEVEN: REGRESSION AND CALIBRATION CURVES
+====================================================================
+
+Every instrument that does not measure its quantity directly relies on a curve, and the uncertainty of the curve is a part of the uncertainty of every reading. This module treats the fitting of calibration curves, the checking of the fit, and the correct propagation of the fit's uncertainty to an unknown.
+
+Begin with the straight line. We have n pairs of observations, the reference value x and the instrument's indication y. We assume the model that y equals a plus b x, plus an error, and we estimate a and b by the method of least squares, which chooses the values that minimise the sum of squared vertical deviations.
+
+The formulas are worth knowing in structure even if the software computes them. The slope is the sum of the products of the deviations of x and y from their means, divided by the sum of the squared deviations of x. The intercept is the mean of y minus the slope times the mean of x. The residuals are the differences between the observed and the fitted values, and the residual standard deviation is the square root of the sum of squared residuals divided by n minus two, because two parameters have been estimated and therefore two degrees of freedom consumed.
+
+The assumptions are these. The x values are known without error, or at least with error negligible compared with the scatter in y. The errors in y are independent. The errors in y have constant variance, which is homoscedasticity. And the relationship is linear, or linear enough.
+
+Each assumption can fail, and each failure has a diagnostic and a remedy.
+
+If the x values have error comparable to the y scatter, the least squares fit is biased towards a shallower slope, a phenomenon called attenuation. The remedy is orthogonal distance regression, also called errors-in-variables regression, which accounts for the errors in both coordinates, or the use of a reference whose uncertainty is small.
+
+If the errors in y are not independent, the diagnostics are a pattern in the residuals against the order of measurement. The remedy is to identify the cause, such as drift, and to remove it, or to model it.
+
+If the variance in y changes with x, the residuals fan out. This is common in measurement, because an instrument's noise often scales with its reading, or because a concentration's uncertainty is proportional to its value. The remedy is weighted least squares, with weights inversely proportional to the variance at each point, or a transformation such as the logarithm, which stabilises the variance but changes the model.
+
+If the relationship is not linear, the residuals show curvature. The remedy is a higher-order model, a transformation, or a physically-motivated function. And here is a warning that deserves emphasis: a polynomial can fit almost any curve with enough terms, and a high-order polynomial fitted to a smooth physical relation will oscillate wildly between the calibration points and behave catastrophically outside them. Use the smallest model that fits, and prefer a model derived from the physics, such as the Steinhart-Hart equation for a thermistor or the four-parameter logistic for an immunoassay, because such a model extrapolates far more safely.
+
+The coefficient of determination, the R-squared, is the fraction of the variation in y explained by the model. It is widely reported and widely misinterpreted. Adding any term to a model increases R-squared, so it cannot be used to choose between models of different complexity; the adjusted R-squared, which penalises for the number of terms, is better. A high R-squared does not mean the model is correct: a curved relation fitted by a straight line over a narrow range can have an R-squared of zero point nine nine and still be systematically wrong at the ends. And a low R-squared in a calibration is often not a problem, because calibration data are usually chosen to span the range and the scatter may be small relative to the span.
+
+The correct diagnostic is the residual plot, and the correct question is whether the residuals are consistent with the assumed error model. A plot of residuals against fitted values should look like a random band of constant width. A plot against the order of measurement should show no trend. A normal probability plot of the residuals should be approximately straight, unless the error model is not normal.
+
+Now, the uncertainty of a prediction from the curve, which is the heart of the module.
+
+Suppose we have a new indication y nought, and we want the corresponding reference value x nought. The naive approach is to invert the fitted line: x nought equals y nought minus a, all divided by b. This gives a point estimate. But its uncertainty is not simply the uncertainty of y nought divided by b, because the fitted parameters a and b are themselves uncertain, and their uncertainty contributes.
+
+The correct approach is to invert the confidence band. The uncertainty of the predicted x has two components: the uncertainty of the reading itself, and the uncertainty of the fitted line at that point. The second depends on the distance of the point from the centroid of the calibration data, and it grows as you move away from the centre, which is why extrapolation is dangerous and why the ends of a calibration range have larger uncertainty than the middle.
+
+For the simple straight line with constant variance, there is a closed formula for the standard uncertainty of an x obtained from a single y reading, and it includes the residual standard deviation, the number of calibration points, the slope, and the squared distance of the reading from the mean of the calibration's y values. The formula is worth deriving once for the understanding, and using thereafter from software.
+
+The practical consequences are three. First, the uncertainty of a result near the ends of the calibration range is larger than in the middle, often by a factor of two or more, and reporting a single uncertainty for the whole range is a compromise that should be stated. Second, the uncertainty depends on the number of calibration points and on how well they span the range, so a calibration with many points near the centre and few at the ends gives a poor uncertainty at the ends. Third, the uncertainty of the fitted line is dominated by the residual scatter, so improving the reference standard may not help if the instrument's own noise dominates.
+
+A second practical consequence is that a calibration curve's uncertainty must be included in the uncertainty of every measurement made with it, which is a term that is frequently omitted. The omission is systematic, because the same curve is used for all measurements, so it does not average out, and it can be the dominant term in a well-designed instrument.
+
+For a non-linear model, the inversion is done numerically, and the uncertainty is obtained by the Monte Carlo method or by linearising around the solution, or by the delta method. The Monte Carlo method is the most robust: draw parameters from their joint distribution, draw a reading from its distribution, invert for each draw, and take the distribution of the results.
+
+Weighted regression deserves a formal statement, because it is the correct method whenever the variance is not constant. Each observation is given a weight equal to the inverse of its variance, and the fit minimises the weighted sum of squared residuals. The residual standard deviation is then replaced by the chi-squared per degree of freedom, and the test of the fit is whether that quantity is close to one. If it is much larger than one, the assumed variances are too small, or the model is inadequate. If it is much smaller than one, the assumed variances are too large, which is also a finding.
+
+A subtlety of weighted regression: the weights must be known independently of the fit, or estimated iteratively from the residuals. Estimating them from the residuals and then treating them as known understates the uncertainty of the parameters, though the effect is usually small.
+
+Now the treatment of the calibration as a measurement process in its own right. The calibration curve is estimated from a set of standards whose values have uncertainties, and those uncertainties must be propagated. If the standards are certified reference materials, their uncertainties are stated, and they may be correlated if they come from the same dilution series, which is common in analytical chemistry. Ignoring that correlation understates the uncertainty of the curve's parameters.
+
+A further point, on the limit of detection. The limit of detection is the smallest quantity that can be distinguished from a blank with a stated confidence, and it is computed from the standard deviation of the blank or of the low-concentration replicates, and the slope of the calibration curve. The conventional definition is three times the standard deviation of the blank divided by the slope, and the limit of quantification is ten times. These are conventions, and different conventions exist, which is why a reported limit of detection should state the convention used. The important point for a measurement scientist is that near the detection limit, the relative uncertainty is large and asymmetric, and a result reported as "above the limit" or "below the limit" carries information that a numerical value does not.
+
+Finally, the documentation of a calibration curve. A fitted curve should be recorded with: the model, the coefficients with their uncertainties and covariances, the residual standard deviation and the degrees of freedom, the range of validity, the date, the standards used and their certificates, and the software used. Without the covariance, another analyst cannot compute the uncertainty of a future result from the same curve, so the curve is not really documented.
+
+REAL-LIFE PRACTICAL: THE CURVE THAT WAS FINE IN THE MIDDLE
+
+A laboratory calibrated a gas analyser at five concentrations, chosen as zero, twenty, forty, sixty and eighty per cent of the range. Its readings in service were compared with a reference method, and the agreement was good at forty per cent and poor at five per cent.
+
+The cause was the uncertainty of the calibration curve at the low end. The curve's uncertainty was smallest near the centroid of the calibration points, around forty per cent, and grew towards the ends. At five per cent, which was well outside the lowest calibration point, the uncertainty was many times larger.
+
+The remedy was to add calibration points at the low end, and to state the uncertainty as a function of concentration rather than as a single figure. The laboratory's certificate was revised to give an uncertainty at each of several concentrations, which is the honest presentation.
+
+The lesson: a calibration curve's uncertainty is a function of position, and a single figure for the whole range is a simplification that must be qualified.
+
+HANDS-ON ACTIVITY: CALIBRATE AND QUANTIFY
+
+Fit a straight line to a calibration dataset with at least eight points, and compute: the coefficients, their uncertainties, the residual standard deviation, the adjusted R-squared, and the residual plots. Then compute the uncertainty of an unknown at the centre of the range and at each end, using the full formula including the fitted line's uncertainty. Compare these with the naive value obtained by dividing the reading's uncertainty by the slope, and quantify the difference. Then repeat with weighted regression, using weights estimated from replicate readings at each point, and observe how the parameter uncertainties change.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the uncertainty of a value obtained from a calibration curve larger at the ends of the range than in the middle? Answer: because the fitted line's uncertainty grows with the distance from the centroid of the calibration data, through the leverage of the points, so a reading far from the centroid is converted to a value whose uncertainty includes a larger contribution from the uncertain slope and intercept.
+
+====================================================================
+MODULE EIGHT: DESIGN OF EXPERIMENTS AND SAMPLING
+====================================================================
+
+Statistics is often taught as analysis after the fact. This module is about design before the fact, which is where most of the information in an experiment is won or lost.
+
+The three principles of experimental design are replication, randomisation and blocking, and each has a specific purpose.
+
+Replication means making more than one independent observation of each condition. It provides an estimate of the variation, without which no effect can be judged. It also reduces the uncertainty of the condition's mean. A measurement made once cannot be distinguished from one made once with an error.
+
+Randomisation means allocating the order of the runs, and the assignment of experimental units to conditions, by a random process. Its purpose is to prevent systematic effects from being confounded with the effects of interest. If you always measure the first condition in the morning and the second in the afternoon, the difference between conditions is confounded with the difference between morning and afternoon, and no analysis can separate them. Randomisation converts a systematic nuisance into a random contribution, which the analysis can then handle.
+
+Blocking means grouping the experimental units into homogeneous blocks, and comparing conditions within blocks. If the blocks are chosen so that the variation within a block is small, the comparison is more precise. The paired t test of Module Six is the simplest example: each artefact is a block, and the comparison is within it. Blocking is the design principle that saves experiments from being swamped by irrelevant variation.
+
+Now the factorial design, which is the efficient way to study several factors at once.
+
+In a two-level factorial design with k factors, each factor is set at a low and a high level, and every combination is run. With three factors, that is eight runs, and the design estimates the effect of each factor and the interaction between each pair, and the three-way interaction, from those eight runs. The efficiency is remarkable: eight runs give seven independent estimates, whereas one-factor-at-a-time experimentation would need many more runs and would miss the interactions entirely.
+
+The notation is a table of signs. Each column corresponds to a factor or an interaction, and each row to a run, and the entries are plus and minus according to the level or the product of levels. The effect of a column is the average of the responses at the plus level minus the average at the minus level, and its standard error comes from the replication.
+
+The analysis is a regression with the columns as predictors, or an analysis of variance, and the interpretation is a set of effects with intervals. A half-normal plot of the effects, in which the absolute effects are plotted against normal quantiles, is the standard diagnostic: effects that lie on a straight line through the origin are noise, and effects that depart from it are real.
+
+Fractional factorial designs are used when the number of factors is large and the runs must be limited. A half-fraction of a four-factor design has eight runs instead of sixteen, and it estimates the main effects and some interactions, at the cost of confounding the others. The confounding pattern is chosen deliberately by the design's generator, and it must be stated, because an effect that is confounded with another cannot be attributed.
+
+Plackett-Burman designs are screening designs for many factors with few runs, and they estimate main effects with heavy confounding of interactions. They are appropriate for the first stage of a study, when the aim is to identify the few factors that matter, and inappropriate for the final quantification.
+
+Response surface designs, such as the central composite design, are used to find an optimum. They add points at the centre and at the axial extremes to a factorial design, allowing a quadratic model to be fitted and the optimum located. They are the standard tool of formulation and process optimisation.
+
+A caution about all designed experiments: they estimate the effects within the range of the factors studied, and extrapolation is unjustified. And they assume that the response is a smooth function of the factors over that range, which fails at a threshold or a saturation.
+
+Now sampling, which is the other half of design: how many units, chosen how.
+
+A random sample is one in which every unit has an equal chance of selection, and it is the basis of every inference from a sample to a population. A convenience sample, such as the first twenty units off the line, is not random, and its statistics may be biased in ways that no analysis can correct. A systematic sample, taking every tenth unit, is efficient and is random if the starting point is random and the period does not coincide with a cycle in the process; it is the standard method in production.
+
+Stratified sampling divides the population into strata and samples within each, which reduces the variance if the strata are homogeneous. Cluster sampling selects groups rather than individuals, which is convenient when the population is geographically spread, and which increases the variance because units within a cluster are similar.
+
+The sample size question is answered by the precision required and the variation expected, and by the risks of the two kinds of error. For a mean with a required half-width h and a standard deviation s, the size is approximately the square of the t value times s divided by h. For a proportion with a required half-width, the size is the square of the z value times p q divided by the half-width squared. For a comparison of two groups, the size depends on the standardised difference, and tables or software give the answer.
+
+Acceptance sampling is the scheme by which a lot is accepted or rejected on the basis of a sample, and it has its own vocabulary. The acceptable quality level is the fraction defective that the scheme will accept most of the time, and the lot tolerance per cent defective is the fraction it will reject most of the time, with stated probabilities. The operating characteristic curve plots the probability of acceptance against the lot's true fraction defective, and the scheme is specified by two points on it: the producer's risk at the acceptable quality level and the consumer's risk at the lot tolerance.
+
+The lesson of acceptance sampling is that no scheme can distinguish a lot at the acceptable level from one just above it with certainty, so the scheme is a compromise between the costs of inspection and the costs of accepting bad lots. The operating characteristic curve makes the compromise explicit, which is the whole point.
+
+A related and increasingly important topic is the sampling plan for a measurement that destroys the sample, such as a tensile test or a chemical assay. The number of units destroyed is a cost, and the design must balance it against the precision required.
+
+Finally, the pilot study. Before a full experiment, run a small version to estimate the variation, to check that the measurement method works, and to discover the practical problems. The variation estimated in a pilot is what makes the sample size calculation meaningful, and the practical problems discovered are what prevents the full experiment from failing. A pilot study is cheap insurance, and the absence of one is the commonest cause of an experiment that produces data which cannot answer its question.
+
+REAL-LIFE PRACTICAL: THE EXPERIMENT THAT MEASURED THE WEATHER
+
+A student studied the effect of three factors on a sensor's response: supply voltage, ambient temperature and load resistance. The student ran the experiment one factor at a time, over four days, changing the voltage in the morning of the first day, the temperature on the second, and the load on the third, with a repeat on the fourth.
+
+The results showed that the voltage had a large effect, the temperature a small one, and the load none. A reviewer pointed out that the voltage runs had all been done on the first day, when the laboratory was cold, and the temperature runs on the second day, when it was warm. The voltage effect was confounded with the day, and the temperature effect was confounded with the day too.
+
+The student repeated the work as a full factorial design with eight runs, randomised over two days, with two replicates. The analysis showed a voltage effect, a temperature effect, a load effect that had been masked by the confounding, and a voltage-by-temperature interaction that was the most interesting result.
+
+The lesson: randomisation and factorial design are not formalities; they are what makes the effects identifiable.
+
+HANDS-ON ACTIVITY: DESIGN A FACTORIAL
+
+Design a two-level factorial experiment with three factors relevant to one of your measurements, with two replicates and randomised order. Write the design table, run it if you can, and analyse the effects with a half-normal plot and an analysis of variance. Report the effects with intervals, identify the interaction, and write the conclusions with their limitations. If you cannot run the experiment, simulate the responses with a known model and check that your analysis recovers the effects you built in, which is a valuable exercise in itself.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is randomisation necessary if the analysis accounts for the factors? Answer: because the analysis accounts only for the factors you have identified; unknown systematic effects, such as a drift in the environment or a change in the operator, would otherwise be confounded with the factors, and randomisation converts them into random variation that the residual error absorbs.
+====================================================================
+MODULE NINE: TIME SERIES, NOISE AND STATISTICAL PROCESS CONTROL
+====================================================================
+
+Measurements made in sequence are not independent, and the methods of the previous modules, which assume independence, can mislead when applied to a series. This module treats the analysis of measurement time series and the monitoring of a process over time.
+
+Begin with autocorrelation, which is the correlation between a series and a shifted version of itself. Compute it as a function of the lag, and plot it. A series with independent observations has zero autocorrelation at all nonzero lags, up to sampling error. A series from a drifting instrument has a slowly decaying autocorrelation, which is diagnostic of drift. A series from a filtered instrument has an oscillatory autocorrelation, which is diagnostic of the filter's time constant.
+
+The consequence of autocorrelation for inference is severe: the effective number of independent observations is smaller than the count, often much smaller, so the standard error computed as the standard deviation divided by the square root of the count is too small, and the confidence intervals are too narrow. A series of a thousand readings with a correlation time of a hundred samples contains about ten independent observations, not a thousand.
+
+The remedy is to compute the effective sample size from the autocorrelation, or to analyse in the frequency domain, or to average over blocks that are longer than the correlation time and to treat the block averages as the independent observations. The last method is the simplest and is often sufficient: average each block of, say, ten times the correlation time, and analyse the averages.
+
+The power spectral density is the frequency-domain description, and it decomposes the variance by frequency. Its shape identifies the noise types, and this identification is worth learning because the noise type determines how averaging improves the result.
+
+White noise has a flat spectrum, and its variance is independent of frequency. Averaging n independent samples reduces its standard deviation by the square root of n, which is the familiar result, and the improvement continues indefinitely with more samples.
+
+Flicker noise, or one-over-f noise, has a spectrum that falls as the inverse of frequency. It dominates at low frequencies, and it is ubiquitous in electronics, in sensors and in the environment. Averaging reduces its contribution much more slowly, and beyond a certain point, averaging more samples does not help.
+
+Random walk noise has a spectrum that falls as the inverse square of frequency, and it arises from the integration of white noise, as in a drifting offset. Averaging over a longer time does not reduce its contribution at all, because the quantity has actually moved; in fact, the optimum averaging time is finite, and averaging longer makes the estimate worse.
+
+The Allan variance is the standard tool for characterising these noise types, and it is used in frequency standards, in inertial sensors and increasingly in any measurement where stability over time matters. The method is: divide the series into blocks of a given duration, compute the difference between successive block averages, square it, and average over all such differences; then plot the square root of the Allan variance against the block duration on logarithmic axes.
+
+The resulting plot has a characteristic shape. At short durations it falls with a slope of minus one half, which indicates white noise, and the minimum indicates the optimum averaging time. A flat region indicates flicker noise, and a rising region with a slope of plus one half indicates random walk. The minimum of the curve is the stability floor of the measurement, and it is the honest answer to the question "how well can I measure this if I average as long as possible?".
+
+The practical value is considerable. If your instrument's Allan deviation is minimum at a hundred seconds, then averaging for an hour gains nothing and may lose; the design of an experiment should use the optimum averaging time, and the specification of a stability should quote the value at that time.
+
+Now statistical process control, which is the monitoring of a repeated process, such as a production line or a calibration bench, to detect a change.
+
+The basis is the control chart, invented by Shewhart. Plot the measured value against time or sample number, with a centre line at the mean and control limits at three standard deviations. The limits are not specification limits and not tolerance limits; they are the limits of the process's own common-cause variation. A point outside the limits signals a special cause, which is an event worth investigating.
+
+The distinction between common causes and special causes is the conceptual heart of the method. Common causes are the inherent variation of the process, and they are reduced only by changing the process. Special causes are events, such as a worn tool or a miscalibrated instrument, and they are found and removed. Treating common cause variation as special, by adjusting the process in response to every fluctuation, makes the variation worse; this is over-adjustment, or tampering, and it is a classic error in instrument calibration, where an operator adjusts a fine instrument in response to noise and destroys its stability.
+
+The rules for detecting a signal beyond a single point outside the limits include: a run of seven or more points on one side of the centre line; a trend of six or more points in one direction; two of three consecutive points beyond two standard deviations; and a repeating pattern. These rules increase sensitivity to small shifts at the cost of more false alarms, and the choice is a balance of the two error types, as always.
+
+The X-bar and R chart is the classical pair for a process measured in small subgroups: the chart of subgroup means detects shifts in the mean, and the chart of subgroup ranges monitors the variation. The control limits are computed from the average range, using constants that depend on the subgroup size. The reason for using subgroups is that the within-subgroup variation gives an estimate of the process's short-term variation, which is what the limits should be based on.
+
+The cumulative sum chart plots the running sum of the deviations from a target. It is far more sensitive than the Shewhart chart to small persistent shifts, because a small shift accumulates, and it is the standard tool for detecting a drift of a fraction of a standard deviation. The price is that the chart's interpretation depends on a reference value and a decision interval, chosen for the shift size of interest.
+
+The exponentially weighted moving average chart plots a smoothed series, with each point a weighted average of the current and past values, with weights that decay exponentially. It is also sensitive to small shifts, and it is easy to compute and to explain. It is the practical choice for many instrument monitoring applications.
+
+The process capability indices, the Cp and Cpk, compare the specification width with the process's variation, and they are used in manufacturing. They must be interpreted with care, because they assume normality and stability, and because they say nothing about the process's centring unless the Cpk is used. In a measurement context, the analogous quantity is the test uncertainty ratio of Module Four of the previous course, and the same caution applies.
+
+A final and important application: the control chart applied to calibration results. Plot the as-found error of an instrument at each calibration against time, with the tolerance limits and the drift trend. This is the tool that turns a calibration schedule into a feedback loop, as we discussed in EMI 913, and it is one of the most valuable uses of statistics in a laboratory.
+
+REAL-LIFE PRACTICAL: THE AVERAGING THAT MADE IT WORSE
+
+A laboratory measured a slowly varying quantity every second for an hour and averaged the whole hour, obtaining a value with an apparent uncertainty of one part in a thousand.
+
+A repeat of the measurement an hour later gave a value differing by ten parts in a thousand, far outside the claimed uncertainty. The analysis of the series showed a random walk component, whose contribution to the uncertainty of the mean grows with the averaging time rather than shrinking.
+
+The laboratory computed the Allan deviation, which showed a minimum at about two hundred seconds, and thereafter an increase. The correct procedure was to average for two hundred seconds and to repeat the averages several times, treating each as an independent observation of the slowly varying quantity.
+
+The lesson: the square-root-of-n law applies only to white noise, and a measurement with drift or random walk has an optimum averaging time that must be found.
+
+HANDS-ON ACTIVITY: CHARACTERISE A SERIES
+
+Record a measurement series of at least ten thousand samples from an instrument with a stable input. Compute: the mean, the standard deviation, the autocorrelation function, the power spectral density on logarithmic axes, and the Allan deviation against averaging time. Identify the noise types present, locate the optimum averaging time, and estimate the effective number of independent observations. Then compare the uncertainty computed from the effective number with the naive computation, and report the ratio.
+
+SELF-CHECK FOR MODULE NINE
+
+What does the minimum of the Allan deviation curve tell you? Answer: it gives the optimum averaging time and the best achievable stability of the measurement, being the point beyond which the reduction of white noise is balanced by the increase from drift or random walk, so longer averaging does not improve and may worsen the result.
+
+====================================================================
+MODULE TEN: CASE STUDY — AN INTERLABORATORY COMPARISON, AND LABORATORY EXERCISES
+====================================================================
+
+We now assemble the course into a single analysis, and then set the exercises.
+
+THE SITUATION
+
+Five laboratories measure the same artefact, a standard resistor, and report their values with uncertainties. The nominal value is a hundred ohms. The reported values, in ohms with expanded uncertainties at ninety-five per cent, are:
+
+Laboratory A: ninety-nine point nine nine two, plus or minus zero point zero zero eight.
+Laboratory B: ninety-nine point nine nine five, plus or minus zero point zero one two.
+Laboratory C: ninety-nine point nine eight four, plus or minus zero point zero one zero.
+Laboratory D: ninety-nine point nine nine zero, plus or minus zero point zero two zero.
+Laboratory E: ninety-nine point nine nine seven, plus or minus zero point zero zero six.
+
+The question is whether the laboratories agree, and if not, which is discrepant.
+
+STEP ONE: CONVERT TO STANDARD UNCERTAINTIES
+
+Divide each expanded uncertainty by two, giving standard uncertainties of four, six, five, ten and three milliohms respectively.
+
+STEP TWO: THE WEIGHTED MEAN
+
+The best estimate of the artefact's value, if all laboratories are unbiased, is the weighted mean with weights inversely proportional to the variances. The weights are proportional to the inverse squares of the standard uncertainties, which are sixteen, thirty-six, twenty-five, a hundred and nine, giving weights proportional to zero point zero six two five, zero point zero two seven eight, zero point zero four, zero point zero one and zero point one one one. The sum of the weights is about zero point two five two eight. The weighted mean is the sum of the weight times the value, divided by the sum of the weights, which is about ninety-nine point nine nine three ohms.
+
+The standard uncertainty of the weighted mean is one over the square root of the sum of the weights, which is about six point three milliohms, and the expanded uncertainty is about twelve point six milliohms.
+
+STEP THREE: THE NORMALISED DEVIATIONS
+
+For each laboratory, compute the difference from the weighted mean divided by the quadrature sum of its standard uncertainty and the weighted mean's standard uncertainty. The values are:
+
+A: minus one milliohm, divided by the quadrature sum of four and six point three, about seven point five, giving minus zero point one three.
+B: plus two milliohms, divided by the quadrature sum of six and six point three, about eight point seven, giving plus zero point two three.
+C: minus nine milliohms, divided by the quadrature sum of five and six point three, about eight, giving minus one point one two.
+D: minus three milliohms, divided by the quadrature sum of ten and six point three, about eleven point eight, giving minus zero point two five.
+E: plus four milliohms, divided by the quadrature sum of three and six point three, about seven, giving plus zero point five seven.
+
+All the normalised deviations are below two, so no laboratory is discrepant at the ninety-five per cent level. The largest is laboratory C at minus one point one two, which is unremarkable.
+
+STEP FOUR: THE CHI-SQUARED TEST OF CONSISTENCY
+
+Compute the sum of the squares of the normalised deviations, using each laboratory's standard uncertainty alone, which is the standard test of consistency. The deviations from the weighted mean are minus one, plus two, minus nine, minus three and plus four milliohms, and their squares divided by the variances are zero point zero six three, zero point one one one, three point two four, zero point zero nine and one point seven eight. The sum is about five point three, with four degrees of freedom, which is entirely consistent with chance.
+
+So the laboratories agree, and the exercise is a good one because it produces a less dramatic conclusion than students expect. Agreement is the common outcome in a well-run comparison, and recognising it as a result is part of the skill.
+
+STEP FIVE: THE UNCERTAINTY OF THE REFERENCE VALUE
+
+The weighted mean is itself an estimate with an uncertainty, and it can be used as a reference value for the comparison. Its uncertainty, twelve point six milliohms expanded, is larger than laboratory E's, which is a useful observation: the reference value's uncertainty is not the smallest of the participants' but the combination of all, and a laboratory with a very small uncertainty gains nothing from being compared with a less certain reference.
+
+STEP SIX: WHAT IF ONE LABORATORY WERE DISCREPANT
+
+Suppose laboratory C had reported ninety-nine point nine six four instead of ninety-nine point nine eight four, twenty milliohms lower. Its normalised deviation from the weighted mean, recomputed, would be about minus three point five, which is significant at the ninety-five per cent level and beyond. The analysis would then identify C as discrepant, and the follow-up would be a request for C's uncertainty budget and its measurement procedure, since the most likely causes are an understated uncertainty or an uncorrected systematic effect.
+
+Note the logic: the comparison identifies a discrepancy; it does not identify the cause, and it does not prove that C is wrong. It is possible that the majority are wrong together, especially if they share a traceability chain. That possibility is why comparisons are designed to have independent traceability paths where possible.
+
+STEP SEVEN: THE REPORTING
+
+A comparison report should contain: the artefact and its stability; the participants; the values, uncertainties and coverage factors; the reference value and how it was computed; the normalised deviations; the chi-squared test; the conclusion; and the follow-up for discrepant participants. It should also state the assumptions, principally that the participants' uncertainties are complete and independent.
+
+STEP EIGHT: THE LESSONS
+
+First, the comparison tests the uncertainties as much as the values. A laboratory that reports a very small uncertainty and deviates is more likely to be discrepant than one that reports a large uncertainty, because the test is normalised.
+
+Second, the weighted mean is not a truth; it is a consensus. If all participants share a bias, the consensus shares it.
+
+Third, agreement does not prove correctness, but disagreement proves that at least one participant is wrong, which is why comparisons are such a powerful diagnostic.
+
+Now the laboratory exercises.
+
+Exercise one: descriptive statistics. Take a dataset of at least a hundred measurements, compute every statistic in Module Two, and write a summary that justifies the choice of statistics by the distribution's shape.
+
+Exercise two: distribution identification. Take a set of counts, a set of repeatability readings and a set of specification limits, and assign a distribution to each with a physical justification. Compute the standard uncertainties and combine them.
+
+Exercise three: uncertainty propagation. Compute the uncertainty of a derived quantity by the law of propagation and by Monte Carlo, compare, and explain any difference.
+
+Exercise four: interval estimation. Compute confidence intervals for a mean, a variance, a proportion and a ratio, using analytic and bootstrap methods, and compare.
+
+Exercise five: comparison. Compare two instruments or two methods on at least fifteen paired samples, using a paired test, a regression, a Bland-Altman plot and an equivalence test.
+
+Exercise six: calibration curve. Fit, diagnose and use a calibration curve, with the uncertainty of an unknown at the centre and at the ends.
+
+Exercise seven: design. Design and, if possible, run a factorial experiment, and analyse it.
+
+Exercise eight: time series. Characterise a measurement series by autocorrelation, spectral density and the Allan deviation, and determine the optimum averaging time.
+
+Write exercises one to eight up as a single portfolio with a short introduction explaining the measurement problem behind each, and a final section on which method taught you the most and why.
+
+REAL-LIFE PRACTICAL: THE COMPARISON THAT FOUND A BUDGET ERROR
+
+A national comparison of humidity measurements found that one laboratory was discrepant by three times its claimed uncertainty. The laboratory investigated, and found that its uncertainty budget omitted the effect of the chamber's temperature uniformity, which contributed more than all the other terms combined.
+
+The correction brought the laboratory's uncertainty into line with its observations, and its subsequent results were consistent. The comparison had therefore served its highest purpose: not to rank the laboratories, but to reveal a gap in one laboratory's understanding of its own measurement.
+
+The lesson, and the last of this course: a statistical test is most valuable when it tells you something about your measurement that you did not know, and the discipline of stating uncertainties honestly is what makes such a discovery possible.
+
+HANDS-ON ACTIVITY: THE COMPARISON
+
+Conduct a comparison among at least three measurement sets, either from three instruments, three operators or three laboratories, on the same artefact or a set of artefacts. Compute the weighted mean, the normalised deviations, the chi-squared test and the reference value's uncertainty. Write the report in the eight-step structure above, and include a section on the assumptions and their plausibility. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why does a comparison test the uncertainties as much as the values? Answer: because each participant's deviation is normalised by its own uncertainty, so a laboratory that claims a small uncertainty must also achieve a small deviation, and a laboratory with a large uncertainty is unlikely to be flagged even if its value is far from the consensus.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have built a language for variation. We began with its anatomy, distinguishing repeatability, reproducibility, drift, bias and blunder, and with the measurement model that organises them. We described data with means, medians, variances and degrees of freedom, and we learned why the standard deviation of the observations and the standard error of the mean are different quantities. We surveyed the distributions that measurement produces, from the normal through the rectangular to the Poisson, and we tied each to a physical source. We propagated uncertainty by the law of propagation, including correlation and degrees of freedom, and we verified it by Monte Carlo. We constructed confidence and coverage intervals, and we saw why small samples widen them. We tested hypotheses, compared instruments, and analysed variance, with a proper respect for the two kinds of error. We fitted calibration curves, diagnosed them, and propagated their uncertainty to an unknown, which is the calculation most often done wrongly. We designed experiments with replication, randomisation and blocking, and we analysed factorials and sampling plans. We analysed time series for autocorrelation and noise type, and we monitored processes with control charts.
+
+The single sentence I would like you to remember: every number you report should be accompanied by a statement of how much it could be wrong, and that statement should be derived from a model of how the number was produced.
+
+For the examination, expect three kinds of question. First, computational: compute a standard deviation and a standard error; propagate an uncertainty through a ratio or a difference; compute a confidence interval with the t distribution; perform a paired comparison; fit a line and compute the uncertainty of an inverted value; compute the Allan deviation at two averaging times. Second, diagnostic: given a dataset and an analysis, identify what is wrong with the analysis; given a plot, identify the assumption that is violated. Third, design and reporting: design an experiment for a stated question; write the statistical section of a report; critique a published claim.
+
+A final word for your research. The statistical habits that will serve you best are unglamorous: write the model before the analysis, plot the data before the summary, check the assumptions before the test, report intervals rather than bare p-values, and state the software and the version. These habits are what make a result reproducible, and reproducibility is the only currency that a scientific claim ultimately trades in.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Allan variance: a measure of the stability of a series as a function of averaging time, computed from differences of successive block averages, used to identify noise types and the optimum averaging time.
+
+Analysis of variance: a method that partitions total variation into components attributable to identified sources and compares them with residual variation.
+
+Autocorrelation: the correlation between a series and a shifted version of itself, as a function of the lag.
+
+Blocking: the grouping of experimental units into homogeneous sets so that comparisons are made within blocks.
+
+Bootstrap: a resampling method that estimates a statistic's sampling distribution by drawing repeatedly from the observed data.
+
+Central limit theorem: the result that the sum of many independent random influences tends to a normal distribution, whatever their individual distributions.
+
+Confidence interval: an interval constructed from data that contains the parameter with a stated long-run frequency.
+
+Correlation coefficient: a measure between minus one and plus one of the linear association between two quantities.
+
+Coverage factor: the multiplier applied to a standard uncertainty to obtain an expanded uncertainty.
+
+Degrees of freedom: the number of independent pieces of information in a statistic, reduced by one for each estimated quantity.
+
+F distribution: the distribution of the ratio of two scaled chi-squared variables, used to compare variances.
+
+Flicker noise: noise whose spectral density falls in inverse proportion to frequency.
+
+Homoscedasticity: the property that the variance of the errors is constant across the range of the predictor.
+
+Interaction: the situation in which the effect of one factor depends on the level of another.
+
+Least squares: the method of estimating parameters by minimising the sum of squared deviations.
+
+Monte Carlo method: the evaluation of a distribution by repeated random sampling from the input distributions and computation of the model.
+
+Monte Carlo (in uncertainty evaluation): the propagation of distributions by simulation, used instead of linearisation for non-linear models.
+
+p-value: the probability, under the null hypothesis, of obtaining a result at least as extreme as that observed.
+
+Poisson distribution: the distribution of the number of independent events in a fixed interval at a constant rate, whose variance equals its mean.
+
+Power: the probability of rejecting a false null hypothesis.
+
+Random walk: a series formed by accumulating independent increments, whose variance grows with time.
+
+Rectangular distribution: a distribution of constant density over an interval, used for a quantity known only to lie within limits.
+
+Regression: the estimation of the relation between a dependent variable and one or more predictors.
+
+Residual: the difference between an observed value and the value predicted by a fitted model.
+
+Standard error: the standard deviation of an estimator's sampling distribution.
+
+t distribution: the distribution of a standardised mean estimated from a small sample, with heavier tails than the normal.
+
+Type one error: the rejection of a true null hypothesis.
+
+Type two error: the failure to reject a false null hypothesis.
+
+Welch-Satterthwaite formula: the formula giving the effective degrees of freedom of a combined standard uncertainty.
+
+White noise: noise whose spectral density is constant across frequency.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish the standard deviation of the observations from the standard error of the mean, and state when each is appropriate.
+
+Model answer. The standard deviation of the observations describes the spread of individual readings about their mean, and is appropriate when describing the variability of the measurement or when predicting the scatter of a future single reading. The standard error is that divided by the square root of the number of observations, describes how well the mean is determined, and is appropriate whenever the mean is the reported quantity or enters a further calculation.
+
+Question two. Why is the standard uncertainty of a quantity with a rectangular distribution of half-width a equal to a divided by the square root of three?
+
+Model answer. Because the variance of a rectangular distribution over an interval of width two a is a squared divided by three, so its standard deviation, which is the standard uncertainty, is a divided by the square root of three.
+
+Question three. A quantity is the difference of two readings of a hundred millivolts each, with independent standard uncertainties of one millivolt, and the difference is two millivolts. Compute the relative uncertainty of the difference, and comment.
+
+Model answer. The standard uncertainty of the difference is the root-sum-square, one point four one millivolts, and the relative uncertainty of a two-millivolt difference is seventy per cent. The measurement is nearly useless, which illustrates why a small difference of large quantities should be measured directly rather than by subtraction.
+
+Question four. Explain why correlation between two inputs can either increase or decrease the uncertainty of a derived quantity.
+
+Model answer. Because the correlated component of the inputs' errors adds when the sensitivities have the same sign and cancels when they have opposite signs, so for a sum the correlated contribution increases the variance while for a difference it reduces it.
+
+Question five. Why is a non-significant result not proof of equivalence?
+
+Model answer. Because the test's power depends on the sample size and the effect size, so a small or noisy study will fail to detect a real difference; equivalence must be demonstrated by a test that rejects the hypothesis that the difference exceeds a stated limit, which requires adequate power.
+
+Question six. Why does the uncertainty of a value obtained from a calibration curve increase at the ends of the range?
+
+Model answer. Because the uncertainty of the fitted line increases with the distance from the centroid of the calibration points, so the conversion of a reading to a value includes a larger contribution from the uncertain slope and intercept at the extremes.
+
+Question seven. What is the purpose of randomising the order of experimental runs?
+
+Model answer. To prevent systematic effects, such as drift in the environment or a change in the operator, from being confounded with the factors under study, so that such effects appear as random variation that the residual error absorbs rather than as a spurious factor effect.
+
+Question eight. Explain the difference between common-cause and special-cause variation, and the error of tampering.
+
+Model answer. Common-cause variation is the inherent variation of a stable process, while special-cause variation arises from identifiable events; tampering is adjusting the process in response to common-cause variation, which increases the variation rather than reducing it, because the adjustments add a new source of variation.
+
+Question nine. Why does averaging fail to improve a measurement dominated by random walk noise?
+
+Model answer. Because random walk noise is not independent from sample to sample but accumulates, so the quantity has actually moved during the averaging interval and the mean does not converge to a fixed value; the uncertainty of the mean grows with the averaging time rather than shrinking.
+
+Question ten. Why does a comparison of laboratories test their uncertainties as much as their values?
+
+Model answer. Because each deviation is normalised by the participant's own uncertainty, so a participant claiming a small uncertainty must achieve a correspondingly small deviation to avoid being flagged, while a participant claiming a large uncertainty is unlikely to be flagged even with a large deviation.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Measurement problem and the question being asked statistically.
+Measurement model, with every input quantity and the function combining them.
+Data: number of observations, conditions, order, any rejected values with the reason.
+Descriptive statistics: mean, median, standard deviation, standard error, degrees of freedom.
+Distributional assumptions, with the physical justification for each.
+Uncertainty evaluation: the budget table, the dominant term, the combined and expanded uncertainty, the coverage factor.
+Interval statements: the intervals computed and their level of confidence.
+Tests performed: the hypotheses, the statistics, the p-values, the effect sizes and the assumptions checked.
+Model fits: the model, the coefficients with uncertainties, the residual diagnostics, the range of validity.
+Design features: replication, randomisation, blocking, sample size justification.
+Time series analysis, if applicable: autocorrelation, noise type, optimum averaging time.
+Conclusion, with the limitation stated explicitly.
+Software used, with version.
+Signature and reviewer.
+
+End of EMI 914.
