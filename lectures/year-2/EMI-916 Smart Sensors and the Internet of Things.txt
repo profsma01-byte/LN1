@@ -1,0 +1,997 @@
+====================================================================
+EMI 916: SMART SENSORS AND THE INTERNET OF THINGS
+Year Two, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Smart Sensors and the Internet of Things. This is the last course of your second year, and it is the one that puts everything together. You have studied sensors, signal processing, data acquisition, electronics, embedded systems, calibration and statistics. Now we ask: what happens when a sensing element is given a processor, a network connection, and a life of its own in the field, for years, without anyone visiting it?
+
+The phrase "smart sensor" has been used to mean almost anything, from a sensor with a built-in amplifier to a device that runs a neural network. In this course we will use a precise meaning: a smart sensor is a sensing element combined with the signal conditioning, the conversion, the processing and the communication needed to deliver a trustworthy, self-describing measurement to a system, together with the means to verify its own condition. The emphasis on trustworthy and self-describing is deliberate, because those are the properties that distinguish a smart sensor from a sensor with a cable.
+
+The Internet of Things is the extension of that idea to fleets. A thousand smart sensors, deployed across a farm, a factory, a bridge or a city, reporting into a common system, is an Internet of Things deployment. And that extension changes the engineering in ways that are not obvious from the single device. A single sensor's failure is an inconvenience; a fleet's systematic drift is a data-quality catastrophe. A single device's security flaw is a bug; a fleet's shared key is a breach. A single device's clock error is a curiosity; a fleet's unsynchronised clocks make the data unusable for correlation.
+
+So the course has two scales, the node and the network, and I will move between them deliberately. In the first half we make the node trustworthy: conditioning, compensation, fusion, and the architecture of a wireless node. In the second half we make the fleet usable: protocols, interoperability, time, security, edge intelligence, and the unglamorous discipline of deployment and lifecycle.
+
+A word on the hype. You will read claims that the Internet of Things will instrument everything, that data is the new oil, and that artificial intelligence will make sensors unnecessary. Some of this is true and some is marketing. The engineer's task is to decide, for a given measurement, whether the added connectivity buys more than it costs in power, complexity, security risk and maintenance. That decision is an engineering judgement, and it is the skill this course is trying to build. A sensor that reports reliably once a day for ten years is worth more than a sensor that reports every second for a month and then dies.
+
+HOW TO USE THESE NOTES
+
+Read them aloud, and keep asking the two questions that govern the field: what does this device have to do to be believed, and what does this fleet have to do to remain manageable? The activities build a small deployment from parts you can obtain easily: a microcontroller, a radio module, a sensor and a gateway.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the design, deployment and lifecycle of networked sensing systems. It covers the architecture of smart sensors, in-node conditioning, compensation and fusion, the hardware and radio choices for wireless nodes, the network protocols and architectures used in the Internet of Things, interoperability standards and information models, time synchronisation and data quality, security and privacy, edge intelligence, and the practical discipline of deploying and maintaining a fleet.
+
+AIMS
+
+To give the student the ability to design a smart sensor that delivers trustworthy and self-describing measurements; to select the radio, protocol and architecture appropriate to a deployment; to make a fleet interoperable, synchronised, secure and manageable; and to evaluate the engineering and economic trade-offs of connecting a measurement to a network.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Define the functions of a smart sensor and explain, for a stated application, which functions belong in the node and which belong elsewhere.
+
+Two. Design in-node conditioning that compensates for cross-sensitivity, linearises the response, and maintains a calibrated state, with the uncertainty evaluated at the node.
+
+Three. Select a radio technology and a node architecture from the requirements of range, data rate, power, latency and cost, and justify the choice quantitatively with a link budget and an energy budget.
+
+Four. Describe the principal network architectures and application protocols of the Internet of Things, and choose among them for a stated deployment.
+
+Five. Apply the interoperability standards that allow a sensor to be discovered, identified and interpreted by a system that did not build it, including the electronic datasheet concept and information models.
+
+Six. Design the timekeeping and data-quality provisions of a deployment, including synchronisation, timestamping, quality flags, gap handling and provenance.
+
+Seven. Perform a threat analysis for a networked sensing system and apply the controls for device identity, secure boot, key management, secure update and network segmentation.
+
+Eight. Decide, on quantitative grounds, which processing should occur at the edge and which in the cloud, and implement a simple on-node detector within the node's resources.
+
+Nine. Plan a deployment: site survey, radio coverage, power, enclosure, provisioning, monitoring and end-of-life, with the maintenance economics stated.
+
+Ten. Critically evaluate a proposed Internet of Things system, identifying the failure modes that its architecture makes likely and the properties that would make it trustworthy.
+
+====================================================================
+MODULE ONE: FROM SENSOR TO SMART SENSOR
+====================================================================
+
+Let us define the functions, and then ask where each belongs.
+
+The first function is transduction, the conversion of the physical quantity to an electrical signal. This is the sensing element, and it is the only function that must be at the measurement point.
+
+The second is signal conditioning: amplification, filtering, excitation and the conversion to a digital value. This is usually at the node, because the analogue signal is fragile and the digital signal is not.
+
+The third is compensation and linearisation: the correction of the raw reading for the effects of temperature, supply voltage, ageing and non-linearity. This can be at the node or further up, and the choice matters for bandwidth, for network traffic and for the ability to keep the raw data for re-analysis.
+
+The fourth is self-identification: the sensor's description of itself, its type, its serial number, its calibration, its units, its range and its accuracy. This is the function that makes a fleet manageable, and it is the one most often neglected.
+
+The fifth is self-diagnosis: the sensor's assessment of its own health, including its supply, its communication, its sensing element and its calibration's validity.
+
+The sixth is communication: the transfer of the measurement and its metadata to a system.
+
+The seventh, optional, is local decision-making: the sensor's own alarms, thresholds, event detection or classification.
+
+The historical progression is instructive. The first generation was a sensor with an analogue output and a cable, where all the intelligence lived in the receiving instrument. The second added a local amplifier and a standardised output, such as four to twenty milliamperes or zero to ten volts. The third added a digital interface, such as a serial bus, with the calibration held in the sensor. The fourth added a processor, a network connection and self-description, which is the smart sensor. The fifth, which we are entering, adds learning and autonomy, and it is the one whose value is most often overstated.
+
+The decisive question is: where does the calibration live? If the calibration lives in the receiving instrument, then the sensor and the instrument are a matched pair, and replacing either requires a recalibration of the pair. If the calibration lives in the sensor, then the sensor is interchangeable, and the system can be assembled from parts. This is the single design decision that most affects a fleet's maintainability, and it is why the electronic datasheet standards exist.
+
+The electronic datasheet, in the standard known as IEEE 1451, is a small, structured description of the sensor stored in the sensor itself or in a file associated with it. It contains the manufacturer, the model, the serial number, the measurement range, the units, the calibration coefficients and their dates, the accuracy, and the interface's parameters. A system that reads the datasheet can configure itself for the sensor without human intervention, which is what "plug and play" actually means.
+
+The idea is more important than any particular standard. Whether you use the standard format or your own, the discipline is the same: every device must carry a machine-readable description of itself, including its calibration and its provenance, and every system must read that description rather than assume it.
+
+Now the trade-offs of putting intelligence in the node.
+
+The argument for the node is bandwidth and power. A vibration sensor sampling at ten thousand samples per second produces far more data than a radio can transmit within a reasonable energy budget, so the node must reduce the data: compute the spectrum, extract the features, or detect the event, and send only the result. This is the strongest argument, and it is quantitative.
+
+The argument for the node is also latency. A safety function that must act within milliseconds cannot wait for a round trip to a cloud.
+
+The argument against the node is that processing destroys information. A node that reports only a root-mean-square value has thrown away the waveform, and if the analysis later needs a different feature, the data are gone. The remedy is to send raw data at intervals for verification, or to send raw data when an event is detected, which is a good pattern: the node computes a trigger on a reduced representation, and then uploads the buffer around the trigger.
+
+The argument against the node is verification. A computation in a node is hard to verify and hard to update across a fleet, whereas a computation in a gateway or a cloud is centralised, versioned and re-runnable. The remedy is to keep the node's processing simple, deterministic and versioned, and to log its parameters with the data.
+
+The argument against the node is power. Every computation costs energy, and a node that computes extensively may spend more energy than it saves by transmitting less. This must be computed, not assumed, and the energy budget from EMI 912 is the tool.
+
+A reasonable default for many deployments is the following. The node performs the conditioning, the compensation with its own calibration, the conversion, a simple validation, a data reduction for continuous reporting, and a raw-data capture on trigger. The gateway performs the aggregation, the time alignment, the format conversion and the buffering. The cloud performs the storage, the long-term analysis, the model training and the fleet management. This division puts the latency-critical and bandwidth-critical work at the edge, and the flexible and heavy work centrally.
+
+Finally, the concept of the digital twin, which is fashionable and occasionally useful. A digital twin is a model of the physical asset, kept current by the sensor data, and used for prediction. Its value depends entirely on the model's fidelity and on the data's quality; a digital twin fed by uncalibrated sensors is a digital fiction. The engineering discipline is the same as everywhere in this course: establish the measurement's credibility first, and the model second.
+
+REAL-LIFE PRACTICAL: THE SENSOR THAT COULD NOT BE REPLACED
+
+A water utility deployed a thousand pressure sensors, each with its calibration coefficients stored in the receiving data logger rather than in the sensor. The arrangement worked for two years, until the sensors began to fail and were replaced by the maintenance crew.
+
+The crew replaced the sensors with new units and did not update the loggers' coefficients, because the procedure did not require it and the loggers' interface did not prompt for it. The new sensors' readings were interpreted with the old sensors' coefficients, and the resulting errors were up to two per cent, which for a pressure measurement in a distribution network is significant.
+
+The errors were discovered when a hydraulic model's calibration failed, eighteen months later. The data from a thousand sensors over that period were of unknown validity.
+
+The lesson: the calibration must travel with the sensor, and the system must refuse to accept a sensor whose calibration does not match its identity. The electronic datasheet is not a luxury; it is the mechanism that prevents this exact failure.
+
+HANDS-ON ACTIVITY: DRAFT AN ELECTRONIC DATASHEET
+
+Take a sensor you have. Write a complete electronic datasheet for it, in a structured text format such as JSON: manufacturer, model, serial number, quantity, unit, range, resolution, accuracy, calibration coefficients and their date, the calibration reference and its uncertainty, the supply requirements, the interface, and a checksum. Then write a small script that reads the datasheet and converts a raw reading into a calibrated value. Then modify the datasheet to simulate a replaced sensor with different coefficients, and confirm that your script produces different results. Finally, add a validation that refuses the conversion if the serial number does not match a list.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does storing the calibration in the sensor rather than in the receiving instrument improve maintainability? Answer: because it makes the sensor interchangeable, so a replacement carries its own calibration and does not require the receiving system to be reconfigured, which removes a step that is easily forgotten and whose omission produces plausible but wrong readings.
+
+====================================================================
+MODULE TWO: CONDITIONING, COMPENSATION AND FUSION IN THE NODE
+====================================================================
+
+A smart sensor's value lies in the corrections it makes, and this module treats them systematically.
+
+COMPENSATION FOR INFLUENCE QUANTITIES
+
+Most sensing elements respond to more than their intended quantity. A piezoresistive pressure sensor responds to temperature as well as pressure; a capacitive humidity sensor responds to temperature; a strain gauge responds to temperature through its own and the structure's expansion; an electrochemical gas sensor responds to humidity. The unwanted responses are called cross-sensitivities, and the quantities that cause them are influence quantities.
+
+The remedy is a compensation model: the measurement is a function of the raw reading and of the influence quantities, with coefficients determined during calibration. For a pressure sensor with a temperature effect, the model might be the raw pressure plus a coefficient times the temperature difference from the reference, plus a second-order term. The coefficients are determined by calibrating at several temperatures and pressures, and they are stored in the sensor's datasheet.
+
+The quality of the compensation depends on the quality of the influence quantity's measurement. If the temperature is measured with an uncertainty of half a degree, and the pressure's temperature coefficient is a tenth of a per cent per degree, the compensation's residual uncertainty is five parts in a hundred thousand, which is negligible. But if the coefficient is one per cent per degree, the residual is half a per cent, which may dominate. The compensation's uncertainty must be computed and included, not assumed to vanish.
+
+There is also a subtlety in the timing. The sensing element's temperature may differ from the ambient temperature measured by a nearby sensor, because of self-heating, thermal gradients and the enclosure's time constant. The compensation uses the element's temperature, not the ambient's, and the difference is a source of error that is invisible unless it is considered.
+
+LINEARISATION
+
+A sensing element's response is rarely linear, and the linearisation may be done by a polynomial, a lookup table with interpolation, or a physically-motivated function such as a logarithm or an exponential.
+
+The polynomial is simple and flexible, and it is dangerous: a high-order polynomial fitted over a wide range can oscillate, especially near the ends, and its behaviour outside the calibration range is unpredictable. A cubic is usually the practical limit, and the fit's residuals must be checked against the required accuracy.
+
+The lookup table with linear interpolation is robust and transparent: the table's entries are the calibration points, and the interpolation between them is a straight line. Its accuracy depends on the table's density, and its behaviour outside the table is defined by the implementation, which should be to flag the value as out of range rather than to extrapolate silently.
+
+The physically-motivated function is the best when the physics is known: the Steinhart-Hart equation for a thermistor, the Callendar-Van Dusen equation for a platinum resistance thermometer, the four-parameter logistic for an immunoassay, the Beer-Lambert law for an optical absorption. Such a function extrapolates far more safely and has parameters with physical meaning, which allows a sanity check: if a fitted parameter is outside its plausible range, something is wrong.
+
+SELF-CALIBRATION AND SELF-VERIFICATION
+
+A smart sensor can check itself, and there are several levels.
+
+The simplest is a plausibility check: the reading is within the range and within the rate of change expected. A pressure reading that jumps by ten bar in a second is either a real event or a fault, and the system should flag it.
+
+The next is a reference check: the sensor measures a known internal reference and compares the result with the expected value. An electrochemical gas sensor can be checked with a zero-gas or a span gas; a pressure sensor can be checked by venting it to atmosphere, if the installation allows; an optical sensor can be checked with a reference path.
+
+The next is a dual-element comparison: two sensing elements measure the same quantity, and their difference is monitored. This is redundancy, and it detects a failure of one element but not a common-mode error.
+
+The most sophisticated is a continuous parameter tracking: the sensor's own coefficients are monitored for change, using a model of the ageing. This is only possible when the ageing is characterised, which is rare.
+
+The important design principle is that a self-check must be able to fail. A check that always passes is worse than no check, because it creates false confidence. The check must have a defined threshold, a defined action, and a recorded result.
+
+MULTISENSOR FUSION
+
+When several sensors measure related quantities, their combination can be better than any one.
+
+The simplest fusion is redundancy: the mean of two independent sensors has a smaller uncertainty than either, and their difference estimates the failure. The mean should be weighted by the inverse variances, which is the weighted mean of EMI 914.
+
+The next is complementary filtering: two sensors measure the same quantity with different noise and drift characteristics, one good at low frequency and one at high frequency. A classic example is the accelerometer and the gyroscope in an inertial measurement unit: the accelerometer gives a stable long-term reference and is noisy in the short term, and the gyroscope gives a clean short-term rate and drifts in the long term. A complementary filter combines a low-pass version of the first with a high-pass version of the second, using a single crossover frequency, and it is simple enough to run on a microcontroller.
+
+The Kalman filter is the generalisation, and its idea is worth stating without the matrix algebra. It maintains an estimate of the quantity and of the estimate's uncertainty, and at each measurement it predicts the quantity's new value from the model and then corrects the prediction with the measurement, weighting the two by their uncertainties. When the measurement is uncertain, the prediction dominates; when the prediction is uncertain, the measurement dominates. The result is an estimate that is optimal under the assumptions of linearity and Gaussian noise.
+
+The Kalman filter's power is that it makes the uncertainty explicit and propagates it. Its danger is that it assumes a model, and a wrong model gives a confident but wrong estimate. In a field deployment, the model must be simple enough to be valid and the filter's innovations, the differences between the predictions and the measurements, must be monitored, because they reveal model failure.
+
+For a sensor network, fusion extends to spatial information: the temperature at an unmeasured point can be estimated from the neighbouring sensors, using interpolation or a physical model. This is the domain of geostatistics, and the kriging method is the standard, but the simple approach of inverse-distance weighting is often adequate. The key discipline is to report the estimate's uncertainty, which grows with the distance from the sensors.
+
+THE UNCERTAINTY AT THE NODE
+
+The node's output must carry its uncertainty, and the uncertainty is the combination of the sensing element's, the conditioning's, the compensation's residual, the reference's, the ageing's and the calibration's.
+
+This is a practical requirement, not an academic one. A system that receives a value with an uncertainty can weight it, flag it, or compare it with a threshold correctly. A system that receives a bare value must assume something, and the assumption is usually that all values are equally good, which is wrong.
+
+The implementation is straightforward: the electronic datasheet holds the calibration uncertainty, and the node computes the additional terms from its own measurements, such as the temperature deviation, and reports the total. The computation is cheap, and the value is high.
+
+REAL-LIFE PRACTICAL: THE PRESSURE SENSOR THAT DRIFTED WITH THE WEATHER
+
+A set of pressure sensors in a building's air-handling system were compensated for temperature but not for atmospheric pressure, because the design assumed that the duct pressure was a gauge pressure relative to the local atmosphere and that the local atmosphere was constant.
+
+In fact the atmospheric pressure varied by about three per cent over the year, and the sensors' outputs, which were absolute rather than differential, drifted correspondingly. The control system interpreted the drift as a change in the duct's pressure and adjusted the fans, wasting energy.
+
+The remedy was to use differential sensors, or to measure the atmospheric pressure at a reference point and to compensate. The compensation cost one extra sensor for the whole building; the energy waste had cost far more.
+
+The lesson: the influence quantities include the ones you do not think of as varying, and a smart sensor's compensation list should be derived from the physics, not from the datasheet's headline.
+
+HANDS-ON ACTIVITY: BUILD A COMPENSATION MODEL
+
+Take a sensor with a known cross-sensitivity, such as a thermistor used as a humidity sensor's element, or simulate one. Calibrate at three temperatures and five values of the intended quantity, fit a compensation model with a cross term, and compute the residuals. Then validate at intermediate points and compare the residual with the model's predictions. Report the compensation's uncertainty and its dominant term.
+
+SELF-CHECK FOR MODULE TWO
+
+Why must a compensation model's residual uncertainty be computed rather than assumed to be negligible? Answer: because the residual depends on the magnitude of the cross-sensitivity coefficient and on the uncertainty of the influence quantity's measurement, and for a large coefficient it can dominate the sensor's uncertainty budget even when the influence quantity is measured well.
+
+====================================================================
+MODULE THREE: NODE ARCHITECTURE, RADIO AND POWER
+====================================================================
+
+We now design the node: the processor, the radio, the power source and the antenna, with the choice of each justified by the requirements.
+
+THE REQUIREMENTS THAT DRIVE THE CHOICE
+
+The first is the data rate. A temperature logger needs a few bytes per minute; a vibration monitor needs kilobytes per second; a camera needs megabits per second. The required rate, averaged and peak, drives the radio's capability.
+
+The second is the range. A body-worn sensor needs a metre or two; a building sensor needs tens of metres through walls; a field sensor needs kilometres. The range drives the frequency, the power and the antenna.
+
+The third is the latency. A safety interlock needs milliseconds; a soil moisture reading needs hours.
+
+The fourth is the power source. A mains-powered node can be designed without regard to energy; a battery-powered node must be designed around it; an energy-harvesting node must be designed around the harvester's variability.
+
+The fifth is the cost, of the node and of the network. A thousand-node deployment is dominated by the per-node cost, including installation, which is often larger than the hardware.
+
+The sixth is the environment. Temperature, humidity, ingress, vibration, corrosion and electromagnetic interference all constrain the enclosure and the electronics.
+
+THE RADIO TECHNOLOGIES
+
+Let me survey the main options with their characteristics, because the choice is usually decided by two or three of these numbers.
+
+Bluetooth Low Energy operates in the two point four gigahertz band, with a range of tens of metres, a data rate of about a megabit per second at the application level, and a very low energy per bit. It is designed for short-range, low-duty-cycle links, and it is the standard for wearables and for phone-connected sensors. Its mesh variant extends the range at the cost of complexity.
+
+The IEEE 802.15.4 standard, on which Zigbee and Thread are built, operates in the same band or in the sub-gigahertz bands, with a range of tens to hundreds of metres and a data rate of a quarter of a megabit per second. Its mesh capability allows a network to extend across a building, with routers relaying for end devices, at the cost of complexity and of the routers' power.
+
+Wi-Fi operates in the two point four and five gigahertz bands, with ranges of tens of metres, high data rates and relatively high power. It is appropriate for mains-powered nodes and for gateways, and inappropriate for battery-powered field nodes, because the power per bit and the association overhead are both high.
+
+LoRa is a chirp spread spectrum modulation in the sub-gigahertz bands, with ranges of kilometres in rural areas and hundreds of metres to a few kilometres in urban areas, data rates of a few hundred bits per second to tens of kilobits, and an extremely low power consumption for the data sent. Its long range comes from its very narrow effective bandwidth, which makes it sensitive to interference and limits its duty cycle, which in most regions is regulated.
+
+The narrowband Internet of Things, and its cellular relatives, use licensed spectrum, with ranges of kilometres, data rates of tens of kilobits, and a power consumption that is low for the data sent but higher than LoRa's. Their advantage is the operator's managed network and the security of licensed spectrum; their disadvantage is the subscription cost and the dependence on coverage.
+
+The sub-gigahertz proprietary radios, such as those used in many utility meters, offer a good compromise of range, power and cost, at the price of interoperability.
+
+The choice for a given deployment is usually made by eliminating the impossible. If the node is battery-powered and must last years, Wi-Fi is eliminated. If the node must cover kilometres without a cellular subscription, LoRa or a proprietary sub-gigahertz radio is indicated. If the node must send images, Wi-Fi or cellular is required. If the node must interoperate with phones, Bluetooth is indicated.
+
+THE LINK BUDGET
+
+The link budget is the arithmetic that determines whether the radio will work, and it is the same as any other budget: the transmitter's power, plus the antenna gains, minus the path loss, minus the losses in connectors and enclosures, must exceed the receiver's sensitivity by a margin.
+
+The path loss depends on the environment. In free space it grows with the square of the distance and the square of the frequency. In a building it grows faster, because of the absorption and reflection of the walls and the furniture, and the exponent is typically between three and four rather than two. In a field with vegetation, the absorption by foliage adds a loss that grows with the frequency.
+
+The margin must cover the fading, which is the variation of the received signal as objects move and as the multipath interference changes. A margin of ten to twenty decibels is typical for an indoor deployment, and the margin's adequacy must be verified by a site survey, not assumed.
+
+The receiver's sensitivity depends on the data rate: a slower link can use a narrower bandwidth and therefore a lower noise floor, which is why LoRa achieves its range at the cost of data rate. This trade-off, of range against rate, is the fundamental one in radio.
+
+THE ANTENNA
+
+The antenna is the part of the node that is most often compromised and most often the cause of a deployment's failure.
+
+The size of an efficient antenna is a substantial fraction of the wavelength, so at eight hundred and sixty-eight megahertz, a quarter-wave antenna is about eight centimetres, and at two point four gigahertz, about three centimetres. A node that is small compared with the wavelength has a small antenna, and a small antenna is inefficient and its impedance is hard to match.
+
+The antenna must be kept clear of metal and of the body, because both detune it and absorb its power. A node worn on the body loses several decibels compared with one in free space, and a node inside a metal enclosure may lose everything. The design must place the antenna at the enclosure's edge, with a ground plane of adequate size, and it must be tested in the actual mounting.
+
+The polarisation matters: a vertically polarised transmitter and a horizontally polarised receiver lose most of the link. In a deployment where the nodes' orientation is uncontrolled, a diversity scheme or a circular polarisation is used.
+
+THE POWER SOURCE
+
+The battery's chemistry determines its temperature range, its energy density, its self-discharge and its internal resistance. Lithium thionyl chloride has a high energy density and a wide temperature range, and a high internal resistance that limits its pulse current, which is why it is often paired with a capacitor. Lithium manganese dioxide is cheaper and has a lower resistance. Alkaline cells are cheap and have a poor temperature range and a high self-discharge. Rechargeable lithium-ion cells have a high energy density and a limited cycle life, and they require protection against over-discharge and over-charge.
+
+The energy budget, as in EMI 912, is the design tool, and for a field node the budget must include the self-discharge, the temperature derating and the ageing. A node designed for a ten-year life from a battery must have an average current of a few microamperes, which is achievable only with a very low duty cycle and a very efficient radio.
+
+Energy harvesting extends the life or removes the battery, and its sources are light, vibration, temperature difference and radio frequency. Each has a power density that depends on the environment, and each requires a power management circuit that can start from zero, which is a surprisingly hard requirement. The harvester's variability means that the node must be designed to operate on the worst case, or to store energy for the periods when the harvester is idle, which brings back the battery or a supercapacitor.
+
+The supercapacitor stores less energy than a battery but tolerates many more cycles and delivers high current. It is the natural partner for a harvester, and its leakage current, which is often tens of microamperes, must be included in the budget.
+
+THE PROCESSOR
+
+The processor's choice follows from the processing requirement and the power. A simple node needs a microcontroller with a low-power sleep mode, a few peripherals and enough memory for the protocol stack. A node with on-board machine learning needs more memory and a digital signal processor or a neural accelerator. The trade-off is that a more capable processor has a higher sleep current, so the extra capability must be justified by the energy it saves elsewhere.
+
+THE ARCHITECTURE OF THE NODE
+
+A good node architecture separates the sensing, the processing, the communication and the power management, with defined interfaces between them, and with the ability to power down each block independently.
+
+The power management is the most important part in practice. A single regulator with a quiescent current of tens of microamperes will dominate the budget; the design must use regulators with quiescent currents of a few microamperes or less, or switch the regulators off entirely when their loads are idle.
+
+The watchdog and the brown-out detector protect against the failures that a field node will experience: a software hang, and a supply that sags below the processor's minimum. Both add a small current, and both are worth it.
+
+The persistent storage of the configuration, the calibration and the buffered data must survive a power loss, as we discussed in EMI 912, with a self-validating format and a check at start-up.
+
+REAL-LIFE PRACTICAL: THE ANTENNA INSIDE THE METAL BOX
+
+A company deployed two hundred soil moisture sensors in metal enclosures, chosen for durability. The nodes worked on the bench, with the enclosure open, and failed in the field, with the enclosure closed.
+
+The cause was the antenna: it was inside the metal enclosure, which acted as a shield, and the received signal was attenuated by forty decibels. The nodes could not reach the gateway at any distance beyond a few metres, and their retransmissions drained the batteries.
+
+The remedy was a plastic enclosure with an external antenna, and a site survey that measured the received signal strength with the enclosure closed and the node in its installed position.
+
+The lesson: the antenna's environment is part of the radio, and the only valid test is the deployed configuration.
+
+HANDS-ON ACTIVITY: A LINK AND ENERGY BUDGET
+
+For a stated deployment, compute the link budget: transmitter power, antenna gains, path loss at the required distance with an assumed exponent, connector and enclosure losses, receiver sensitivity at the required data rate, and the resulting margin. Then compute the energy budget: the current and duration of each state, the average current, and the life for a stated battery capacity with derating. Then identify which parameter is the binding constraint and how you would relax it. Present the result as two tables and a conclusion.
+
+SELF-CHECK FOR MODULE THREE
+
+Why can a slower radio link achieve a longer range? Answer: because a slower link occupies a narrower bandwidth, so its receiver's noise floor is lower and its sensitivity is better, and the same transmitter power therefore spans a greater path loss, which is why LoRa and similar modulations trade data rate for range.
+====================================================================
+MODULE FOUR: NETWORK ARCHITECTURE AND PROTOCOLS
+====================================================================
+
+A collection of nodes is not a network. This module describes the architectures and the protocols that turn nodes into a system.
+
+THE TOPOLOGIES
+
+In a star topology, every node communicates directly with a central gateway. It is simple, it has a single point of failure, and its range is limited by the furthest node. It is the right choice for a deployment in a defined space with a manageable number of nodes, such as a building floor or a small field site.
+
+In a mesh topology, nodes relay each other's traffic, so the network extends beyond any single link's range and can route around a failed node. The price is complexity: the routing protocol, the added latency of multiple hops, and the energy cost of the relaying nodes, which must be powered more generously than the leaves. Mesh is appropriate when the range is the problem and the nodes can afford the relaying.
+
+In a tree topology, the nodes form a hierarchy with cluster heads that aggregate and forward. It is a compromise between star and mesh, and it is used in some industrial and metering networks.
+
+In a point-to-point topology, each node has a dedicated link, which is appropriate for a small number of high-value sensors, such as a pipeline's strain monitors.
+
+The choice is usually made by the power budget: if the leaves must last years on a battery, they cannot relay, so the topology is star with a well-placed gateway, or a star of stars with powered repeaters.
+
+THE NETWORK STACK
+
+The Internet of Things borrows the layered model of the Internet and adapts it, and the adaptations are the interesting part.
+
+The physical and link layers are provided by the radio standard, such as IEEE 802.15.4 or Bluetooth Low Energy, which define the modulation, the channel access, the addressing and the error detection. These layers determine the range, the rate and the coexistence with other radios in the band.
+
+The adaptation layer, for the standards that use it, allows the link layer's frames to carry Internet Protocol version six packets. The standard is called 6LoWPAN, and its function is header compression: the Internet Protocol's headers are large relative to a small sensor's payload, so the adaptation layer compresses them to a few bytes. Without it, a small frame would be almost entirely overhead.
+
+The network layer is the Internet Protocol, which provides addressing and routing. Its use in sensor networks is a deliberate choice: it makes the nodes addressable by the same infrastructure as the rest of the Internet, at the cost of the header overhead and the complexity of routing over low-power links. The alternative, a proprietary network layer, is simpler and less interoperable.
+
+The transport layer is usually the User Datagram Protocol rather than the Transmission Control Protocol. The reason is that the transmission control protocol's connection setup, acknowledgement and congestion control are expensive in energy and latency, and its reliability is unnecessary when the application has its own retry and its data are periodically refreshed. The user datagram protocol is unreliable, and the application must handle the loss, which is a design decision that must be made consciously.
+
+The application layer is where the Internet of Things diverges most from the web. The web's protocol, the hypertext transfer protocol, is verbose and its request-response pattern is a poor fit for a constrained device. Two alternatives dominate.
+
+The Constrained Application Protocol, known as CoAP, is a lightweight request-response protocol modelled on the web's semantics: it has methods, response codes and resource identifiers, and it runs over the user datagram protocol with its own reliability for confirmable messages. It is the natural choice for a device that exposes resources to be read and written, and it maps to the web's protocol through a proxy.
+
+The Message Queuing Telemetry Transport, known as MQTT, is a publish-subscribe protocol: the devices publish messages to topics, and a broker forwards them to the subscribers. It runs over the transmission control protocol, with a small header and a persistent connection. Its advantages are the decoupling of publishers from subscribers, which allows many consumers of the same data, and its efficiency for frequent small messages. Its disadvantages are the broker's central role and the persistent connection's cost for a battery-powered node, though the sensor-network variant reduces the latter.
+
+A third pattern, which is increasingly common, is the device that posts to an HTTP endpoint. It is simple, universally supported and verbose; it is appropriate for nodes with a generous power budget or a low reporting rate.
+
+THE GATEWAY
+
+The gateway is the bridge between the local radio network and the wider system, and its functions are more numerous than they appear.
+
+It terminates the local protocol, converting the device's frames into the system's formats. It buffers when the uplink is unavailable, which is essential for a deployment with an intermittent backhaul. It can perform the local processing that is too heavy for the node and too latency-critical for the cloud. It manages the local network's keys and the devices' provisioning. And it can act as a protocol translator, presenting the devices as resources in a standard information model.
+
+The gateway is a single point of failure for a star network, and its design must reflect that: a redundant backhaul, a local store that survives a power cut, and a watchdog that recovers it without a site visit. In a deployment of a thousand nodes, a gateway that needs a manual reboot once a month is a full-time job for someone.
+
+EDGE VERSUS CLOUD
+
+The decision of where to process has four dimensions.
+
+Latency: the edge wins, because the round trip to the cloud is tens to hundreds of milliseconds and can be seconds on a congested cellular link.
+
+Bandwidth: the edge wins, because the local processing reduces the volume before transmission.
+
+Cost: the cloud's storage and compute are cheap per unit and scale elastically, whereas the edge's cost is paid per node and is subject to the node's constraints.
+
+Manageability: the cloud wins, because the software is versioned in one place and the updates are applied to all, whereas the edge's software must be deployed to a fleet.
+
+The practical architecture for most deployments is a hybrid: the node does the sensing, the conditioning, the validation and the triggering; the gateway does the aggregation, the time alignment, the local alarms and the buffering; the cloud does the storage, the long-term analysis, the visualisation, the model training and the fleet management. The rule is to put at the edge what must be fast or local, and at the cloud what must be flexible or shared.
+
+THE QUALITY OF SERVICE
+
+A sensor network's traffic is not uniform. An alarm must arrive within a bounded time, a periodic reading within a relaxed one, and a firmware update can take hours.
+
+The protocol must therefore support classes of service, or the application must implement them. The common pattern is to mark the alarm messages with a higher priority, to give them a dedicated queue and a dedicated retry policy, and to ensure that a bulk transfer cannot block them. The implementation is often simpler than the theory: reserve a fraction of the bandwidth for urgent traffic, and never let a configuration change or a firmware download starve the alarms.
+
+REAL-LIFE PRACTICAL: THE MESH THAT ATE ITSELF
+
+A building's lighting controls used a mesh network with battery-powered switches. The mesh worked well in commissioning, with all nodes at full battery.
+
+Six months later, the network became unreliable and the batteries of the switches failed early. The analysis showed that the routing protocol had chosen the switches as relays because they had the best links, and the switches were spending most of their energy forwarding other nodes' traffic.
+
+The remedy was to designate the mains-powered luminaires as the only routers, and to configure the battery-powered switches as non-routing leaves. The network became reliable and the switches' batteries lasted their design life.
+
+The lesson: in a mesh, every node's power budget includes other nodes' traffic, and the topology must be designed with the power sources in mind.
+
+HANDS-ON ACTIVITY: IMPLEMENT TWO PROTOCOLS
+
+Connect a node to a gateway using two protocols: first a publish-subscribe protocol, with a broker on a computer, and second a request-response protocol, with the node exposing a resource. Measure the energy per message, the latency and the overhead for each. Then simulate a network of ten nodes and measure how the broker and the gateway behave as the rate rises. Report which protocol you would choose for three different applications and why.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why do sensor networks often use the user datagram protocol rather than the transmission control protocol? Answer: because the transmission control protocol's connection setup, acknowledgements and congestion control cost energy and latency that a constrained node cannot afford, and its reliability duplicates the application's own retry, so the lighter protocol with application-level reliability is preferred.
+
+====================================================================
+MODULE FIVE: INTEROPERABILITY AND INFORMATION MODELS
+====================================================================
+
+A sensor that only its manufacturer's software can read is a sensor that will be obsolete when the manufacturer's software is. Interoperability is the property that allows a system to use a sensor it did not build, and it has technical and commercial consequences.
+
+Begin with the levels of interoperability, because they are often confused.
+
+The first level is the physical and protocol level: the connector, the voltage, the bus, the radio. Two devices that share this level can exchange bytes.
+
+The second is the syntactic level: the message format, the encoding, the field order. Two devices that share this level can parse each other's messages.
+
+The third is the semantic level: the meaning of the fields, the units, the coordinate systems, the definitions of the quantities. Two devices that share this level can understand each other, and this is the level that most standards address and most implementations neglect.
+
+The fourth is the behavioural level: the sequence of interactions, the state machine, the error handling. Two devices that share this level can cooperate.
+
+THE ELECTRONIC DATASHEET
+
+We met the idea in Module One: the sensor describes itself in a machine-readable form. The standard family that formalises it defines a transducer electronic datasheet with a set of mandatory and optional fields, a set of common data formats, and a mechanism for the datasheet to be read over the interface.
+
+The practical value is in the details. The datasheet must include the units, in a standard vocabulary, because a bare number is ambiguous. It must include the range and the resolution, because a value outside the range is invalid. It must include the calibration's date and reference, because the value's uncertainty depends on them. And it must include a mechanism for the system to detect a change, such as a version number or a checksum, because a datasheet that changes silently is worse than none.
+
+A common failure in practice is a datasheet that is complete at manufacture and never updated, so that a sensor recalibrated in the field carries a stale datasheet. The design must make the datasheet's update part of the calibration procedure, and the system must verify it against the sensor's identity.
+
+INFORMATION MODELS
+
+An information model is a structured description of the objects a system exposes, their properties, their relationships and their operations. It is what allows a client to browse a system without prior knowledge of its implementation.
+
+For industrial systems, the standard is OPC Unified Architecture, which provides a service-oriented architecture with a rich information model, security and a mechanism for companion specifications that define the models for particular domains. Its adoption in the Internet of Things has been extended by the work on time-sensitive networking, which brings deterministic timing to Ethernet and allows closed-loop control over the same infrastructure as the data.
+
+For consumer systems, the standard is Matter, which defines an application layer and a data model for smart home devices, over both Wi-Fi and the low-power mesh, with a common commissioning process. Its purpose is to allow devices from different manufacturers to work with a common controller.
+
+For telecommunications and large-scale deployments, the standards body's machine-to-machine framework defines a common service layer with resource discovery, subscription and notification, and it has been adopted in some national deployments.
+
+For sensor observations specifically, the Open Geospatial Consortium's sensor things model defines a data model of things, sensors, observations, observed properties and features of interest, with a standard interface. It is the most semantically explicit of the common models, and it is a good template even if you do not use the standard.
+
+THE SEMANTIC PROBLEM
+
+The hard part is not the protocol; it is the meaning. Two systems can exchange a number and disagree about what it means.
+
+Consider a temperature. Is it in degrees Celsius or Kelvin? Is it the air temperature, the surface temperature or the sensor's own temperature? Is it an instantaneous value, an average over an interval, or a maximum? Is it corrected for the sensor's calibration, and for the self-heating? Is it at the sensor's location, or interpolated to a grid point?
+
+Each of these questions is a semantic issue, and each has caused real failures. A dataset that mixes air and surface temperatures will show a spurious trend. A dataset that mixes instantaneous and averaged values will show a spurious variance. A dataset whose timestamps are not defined will show spurious correlations.
+
+The remedy is a vocabulary and a discipline. The vocabulary can be a formal ontology, or a controlled list of quantities with their units and their definitions. The discipline is that every data point carries its quantity's identifier, its unit, its time basis and its quality flag, and that the system refuses a value that lacks them.
+
+The units deserve a special mention. A system should use the International System of Units internally, with the conversions at the edges, and it should store the unit with the value rather than assume it. The loss of a Mars orbiter to a unit confusion is the famous example, and the same error occurs in every laboratory that has mixed millimetres and inches in a calibration file.
+
+PLUG AND PLAY
+
+The promise of plug and play is that a new sensor can be connected and used without configuration. The reality requires three things: the sensor identifies itself, the system has a driver or a model for that identity, and the system can validate the sensor's output against its declared properties.
+
+The first is the datasheet. The second is a registry of device types, which the system consults when it sees a new type, and which may be local or remote. The third is a set of checks: the value within the declared range, the units as declared, the rate as declared, and the uncertainty within the declared limit.
+
+Without the third, a system that claims plug and play will accept a faulty device and produce plausible nonsense. With it, the system can reject the device or flag its data, which is what a competent system does.
+
+REAL-LIFE PRACTICAL: THE TWO TEMPERATURES THAT DISAGREED
+
+Two datasets from the same building were combined to study the effect of a ventilation change. One came from the building management system and one from a research deployment of wireless sensors.
+
+The analysis found a systematic difference of about two degrees between the datasets, which was initially attributed to sensor calibration. The investigation found that the management system reported the return-air temperature at the air handling unit, while the research sensors measured the room air at desk height, and that the sensors were shielded from radiant heat while the management system's sensor was not.
+
+Neither dataset was wrong; they measured different quantities. The combination required the definition of the quantity to be made explicit, and a correction or a stratification to account for the difference.
+
+The lesson: the semantic level is where interoperability fails, and the definition of the measurand, which we insisted on in EMI 905, is the foundation of it.
+
+HANDS-ON ACTIVITY: MODEL A SENSOR
+
+Write an information model for one sensor, in a structured format, including: the thing, the sensor, the observed property, the unit, the observation's time and its basis, the quality, the calibration's reference and date, and the location. Then write a client that consumes observations and rejects any that lack the required fields. Finally, take a dataset from another source and map it into your model, recording every semantic decision you had to make. That list of decisions is the most valuable output of the exercise.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is syntactic interoperability insufficient without semantic interoperability? Answer: because two systems can exchange and parse the same message while disagreeing about the meaning of its fields, such as the unit, the time basis or the definition of the measurand, so the numbers are exchanged successfully but the data are not comparable.
+
+====================================================================
+MODULE SIX: TIME, SYNCHRONISATION AND DATA QUALITY
+====================================================================
+
+A sensor network's data are a set of values with times, and if the times are wrong, the values cannot be analysed. This module treats the timekeeping and the quality of the data.
+
+WHY TIME MATTERS
+
+The first reason is correlation. To relate one sensor's reading to another's, you need to know when each was taken, with an accuracy comparable to the timescale of the phenomenon. To study a building's thermal response, an accuracy of a minute is ample; to correlate two vibration sensors, an accuracy of a millisecond is needed; to locate an acoustic event by time difference of arrival, microseconds are needed.
+
+The second reason is aggregation. To compute an hourly average, you must know which readings belong to which hour. A clock error of minutes shifts the boundaries and produces a smoothing of the diurnal cycle.
+
+The third reason is ordering and causality. To reconstruct a sequence of events, such as an alarm and the reading that triggered it, the timestamps must be consistent.
+
+The fourth reason is legal and contractual. A measurement used for billing, for regulatory reporting or for a service level agreement must have a defensible time.
+
+SOURCES OF TIME
+
+The node's own oscillator is the simplest source, and its accuracy is poor: a quartz crystal's frequency varies with temperature by tens of parts per million, so a clock drifts by seconds per day. A temperature-compensated oscillator improves this by an order of magnitude, and an oven-controlled one by two, at a cost in power.
+
+The network's time is a better source if the network provides it. The standard network time protocol synchronises over a packet network, with an accuracy of milliseconds on a local network and worse over the Internet. The precision time protocol achieves microsecond accuracy on a local network by timestamping the packets in the hardware, which requires support in the network's switches.
+
+The satellite navigation systems provide time with an accuracy of tens of nanoseconds, and they are the reference for most infrastructure. Their limitation is that they require a view of the sky, which a node inside a building or under a structure does not have. The receiver's power consumption is also significant, so a battery-powered node cannot keep it running continuously.
+
+The practical architecture is a hierarchy: a gateway with a satellite or network time reference distributes time to the nodes, which maintain it with their own oscillators between synchronisations. The synchronisation interval is chosen from the oscillator's drift and the required accuracy.
+
+THE PRACTICAL DETAILS
+
+The timestamp's meaning must be defined: is it the time the measurement was taken, the time it was queued, or the time it was received? The three can differ by minutes in a store-and-forward network, and the difference matters. The convention is to timestamp at the point of measurement, with the node's clock, and to record the clock's uncertainty and the synchronisation's age.
+
+The clock's accuracy should be reported with the data, as an attribute, because a consumer needs to know whether two readings are simultaneous within a second or within an hour. A data point without a time uncertainty is a data point whose simultaneity is unknown.
+
+The clock's step adjustments must be avoided when it matters, because a step can make timestamps go backwards and can break an ordering. The remedy is to slew the clock, adjusting its rate slowly, and to record any step that is unavoidable.
+
+The time zone and the daylight saving change are a source of errors that are entirely avoidable. Store times in a universal reference, convert to local time only for display, and record the zone when a local time is used.
+
+DATA QUALITY
+
+A quality flag is an attribute of a data point that states its reliability, and the vocabulary should be defined and used consistently.
+
+The common flags are: good, meaning the value passed all the checks; suspect, meaning the value is plausible but something is marginal; bad, meaning the value failed a check and should not be used; and missing, meaning no value was obtained.
+
+The checks that generate the flags are the ones we discussed in EMI 912 and EMI 915: the range check, the rate-of-change check, the stuck-value check, the cross-channel consistency check, the comparison with a redundant sensor, and the sensor's own self-test.
+
+The stuck-value check deserves a mention because it is simple and effective: a sensor whose value has not changed for a suspiciously long time is either measuring a genuinely constant quantity or has failed. The check requires a knowledge of the quantity's natural variability, which is why a statistical characterisation of each channel's normal behaviour is useful.
+
+The gap handling is the other half. A gap in the data is not an error to be hidden; it is a fact to be recorded. The system must record the gap's start, end and cause, and the analysis must account for it. Interpolating across a gap without recording it is a form of fabrication, and it is a serious one in any scientific context.
+
+PROVENANCE AND METADATA
+
+Provenance is the record of how a data point came to be: which sensor, which calibration, which processing, which software version, which corrections. Without it, a data point cannot be reproduced or defended, as we insisted in EMI 913.
+
+The minimum provenance for a sensor network's data is: the device's identity and its datasheet's version, the calibration's reference and date, the raw value and the processed value, the processing's version and parameters, the time and its uncertainty, the quality flag, and the location.
+
+The metadata's storage is a design decision. It can be stored with each value, which is verbose but robust; in a separate table keyed by device and time, which is compact but requires a join; or in the device's record, which is efficient but breaks when the device's calibration changes mid-deployment. The practical solution is a hybrid: the slowly varying metadata in a device table with validity intervals, and the per-value attributes stored with the value.
+
+TIME-SERIES STORAGE
+
+A sensor network produces time-series data, and the storage's design affects the analysis's feasibility.
+
+The storage must support the queries the analysis needs: a range of times for a device, a set of devices at a time, an aggregation over an interval, and a join between series. The column-oriented databases and the dedicated time-series databases are designed for these patterns, and they compress well because consecutive values are similar.
+
+The retention policy is a design decision: the raw data at full resolution for a period, then aggregates for a longer period, then deletion. The policy must be based on the analysis's needs and on the cost of storage, and it must be documented, because a deleted dataset cannot be recovered.
+
+The data's immutability is worth designing for: an append-only store with a recorded correction procedure is more defensible than a store that can be edited silently. A correction should be a new record that supersedes the old, with the reason and the author.
+
+REAL-LIFE PRACTICAL: THE HOUR THAT DID NOT EXIST
+
+A building's energy analysis used data from a network of meters whose gateway synchronised its clock to a network service. On the night of the daylight saving change, the gateway's clock stepped backwards by an hour, and the meters' data for that hour were written with duplicate timestamps.
+
+The analysis, which assumed unique timestamps, silently dropped the duplicates, and the day's consumption was understated by four per cent. The error was found only when the annual total did not reconcile with the utility's bill.
+
+The remedy was to store times in universal time, to record the clock's adjustments, and to make the storage reject duplicate timestamps rather than silently dropping them.
+
+The lesson: time handling is a data-integrity issue, and the failures are silent.
+
+HANDS-ON ACTIVITY: SYNCHRONISE AND QUALIFY
+
+Take two nodes and a gateway. Synchronise the nodes' clocks to the gateway, measure the residual offset by a round-trip method, and record it over a day. Then implement three quality checks: range, stuck value and rate of change, and generate flags for a dataset that you deliberately corrupt. Finally, store the data with all the required provenance fields, and write a query that returns only the good values for a stated interval, with the fraction of missing data.
+
+SELF-CHECK FOR MODULE SIX
+
+Why must a data point carry a statement of its timestamp's uncertainty? Answer: because the simultaneity of two readings, and therefore the validity of any correlation between them, depends on the accuracy of their times, so without the uncertainty the consumer cannot know whether the two readings can be compared at all.
+====================================================================
+MODULE SEVEN: SECURITY AND PRIVACY
+====================================================================
+
+A networked sensor is a computer with an antenna, and it will be attacked. This module treats the threats and the controls, with the emphasis on the design decisions that make the difference.
+
+THE THREAT MODEL
+
+Begin by writing the threat model, which is a structured answer to four questions: what are we protecting, from whom, what can they do, and what would it cost us if they succeeded?
+
+What we protect: the integrity of the measurement, the availability of the service, the confidentiality of the data, and the safety of anything the system controls.
+
+From whom: an opportunist scanning the Internet, a malicious insider, a competitor, a criminal group, or in some contexts a state actor. The realistic threat for most deployments is the opportunist, because the tools are automated and the attacks are indiscriminate, and the consequence is usually not espionage but the disruption of a service or the corruption of data.
+
+What they can do: eavesdrop, inject false data, replay old data, masquerade as a device or as the gateway, deny service, and, if the system controls an actuator, cause a physical action.
+
+What it would cost: a false alarm, a missed alarm, a corrupted dataset, a damaged asset, a safety incident, a regulatory breach or a loss of privacy.
+
+The threat model's output is a set of requirements, and the requirements are what the design satisfies. A design without a threat model satisfies nothing in particular.
+
+THE SPECIFIC THREATS OF SENSOR NETWORKS
+
+The eavesdropping is the easiest: radio is broadcast, so anyone within range can receive it. Encryption is the control, and it is cheap.
+
+The injection of false data is the most damaging: a false temperature reading can trigger a false alarm, and a false pressure reading can cause a control system to act. The control is authentication, which proves that the message came from a device holding a key.
+
+The replay is the subtlest: an attacker records a valid message and sends it again later. The control is a counter or a timestamp within an authenticated message, so that a replay is detected as old or as duplicated.
+
+The masquerade is the attacker pretending to be a device, which requires either the key or an exploitation of the device's software. The controls are key management and secure boot.
+
+The denial of service is the cheapest attack: a jammer, or a flood of messages, can stop a network. The control is limited, and the design should include a degraded mode, in which the node buffers and the system continues with reduced function.
+
+The denial of sleep is specific to battery-powered nodes: an attacker that keeps the node awake drains its battery, and the attack costs the attacker nothing. The control is to limit the node's response to unauthenticated traffic, to rate-limit the receptions, and to design the node so that an awake period is short.
+
+The physical attack is the one most often ignored. A field node is accessible; an attacker can open it, read its memory, and extract its keys. The controls are the physical: tamper detection, potting, and the removal of debug interfaces; and the cryptographic: keys stored in a secure element, and the ability to revoke a compromised device.
+
+THE CONTROLS
+
+Device identity. Every device must have a unique identity, established at manufacture, and a cryptographic key or certificate bound to that identity. The identity must be verifiable by the system without a shared secret that, if leaked, compromises the fleet.
+
+Secure boot. The device must verify the authenticity of its firmware before executing it, using a signature checked against a key stored immutably in the device. Secure boot prevents the persistence of modified firmware, which is the goal of most sophisticated attacks.
+
+Key management. The keys must be generated securely, stored securely, rotated periodically, and revoked when a device is lost or compromised. The practical arrangement is a unique key per device, derived from a secret in a secure element, with the system holding only the public part or a derived verification value. A fleet with a single shared key is a fleet that is compromised entirely by one stolen device, and this is the commonest security failure in the field.
+
+Secure update. The firmware update must be signed, and the device must verify the signature before applying it. The update must be atomic, so that a power failure during the update does not brick the device, and the update must be recoverable, as we discussed in EMI 912. The update channel must be authenticated, so that an attacker cannot push a malicious image.
+
+Transport encryption. The link must be encrypted and authenticated, with a protocol appropriate to the device's resources. The datagram transport layer security and its constrained profile are the standards for the low-power protocols, and the transport layer security is the standard for the higher-powered ones.
+
+Network segmentation. The sensor network should be separated from the corporate and control networks, with a defined boundary and a defined set of allowed flows. Segmentation limits the damage of a compromise and makes the monitoring feasible.
+
+Monitoring and anomaly detection. The system must detect the abnormal: a device sending at an unusual rate, a device with an unusual payload, a device whose clock jumps, a device attempting to reach an unusual destination. The detection is the difference between a compromise that is contained and one that is discovered months later.
+
+PRIVACY
+
+A sensor network measures people whether or not that is its purpose. A occupancy sensor reveals when a room is used and by how many. A smart meter reveals the household's routine with a resolution of seconds, from which the presence, the sleeping pattern and even the television's program can be inferred. A wearable reveals the physiology.
+
+The privacy controls are technical and organisational. The technical ones are the minimisation of the data collected, the aggregation at the earliest point, the differential privacy of the published statistics, the encryption of the stored data and the deletion at the end of the retention period. The organisational ones are the lawful basis for the processing, the transparency to the data subject, the access controls and the audit.
+
+The engineering principle is that the data which are never collected cannot leak. A sensor that reports only the count of people per hour, rather than the continuous presence, is a better privacy design and often a sufficient measurement.
+
+THE REGULATORY CONTEXT
+
+Several jurisdictions now regulate the security of connected devices. The European framework has a cybersecurity act with certification schemes, and a directive on the security of network and information systems that covers essential services. The United Kingdom has a code of practice for consumer Internet of Things security, which has become a legal requirement for certain products, and it requires unique passwords, a published vulnerability disclosure policy and a defined support period. The radio equipment directive's delegated act imposes similar requirements on radio devices sold in Europe.
+
+For a research deployment, the obligations are lighter but not absent, and the good practice is the same. If the deployment involves personal data, the data protection law applies regardless of the research context, with provisions for research that must be understood before the data are collected.
+
+REAL-LIFE PRACTICAL: THE SENSOR THAT JOINED A BOTNET
+
+A campus's environmental sensors were built on a common single-board computer, with a default password and a remote shell exposed to the Internet for maintenance. The design was convenient, and it worked for a year.
+
+A scan found the devices and added them to a botnet, which used them to generate traffic against a third party. The sensors' data were unaffected, and the compromise was discovered only when the network's egress was throttled.
+
+The investigation found three failures: the default password, the exposed service and the absence of any monitoring of egress traffic. The remedy was to remove the exposed service, to place the devices behind a gateway with a defined set of allowed flows, and to monitor the network's behaviour.
+
+The lesson: a sensor network is part of the Internet, with all its hazards, and the convenience of remote access must be paid for with segmentation and monitoring.
+
+HANDS-ON ACTIVITY: A THREAT MODEL AND A CONTROL SET
+
+For a deployment of your choice, write the threat model: the assets, the adversaries, the attack paths and the consequences. Then derive the control set: identity, secure boot, key management, update, encryption, segmentation, monitoring and privacy. For each control, state whether it is implemented in the node, the gateway or the backend, and what it costs in power, money and complexity. Then identify the residual risk that you are accepting, and write it down, because an accepted risk that is documented is a decision, and one that is not is an accident.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is a fleet-wide shared key a serious security weakness? Answer: because the compromise of any single device, which in a field deployment is physically accessible, reveals the key that authenticates every device, so the attacker can impersonate the entire fleet and the remedy requires replacing the key in all of them.
+
+====================================================================
+MODULE EIGHT: EDGE INTELLIGENCE AND ANALYTICS
+====================================================================
+
+The node has a processor, and this module asks what it should compute, with the constraint that the computation costs energy and memory and must be verifiable.
+
+WHAT BELONGS AT THE EDGE
+
+The criteria are the same as in Module Four, and they can be stated as questions. Does the computation reduce the data by more than it costs? Does the result have to be available before a network round trip? Does the computation require data that are only available locally, such as a high-rate waveform? And can the computation be simple enough to be verified and updated?
+
+If the answers are yes, the computation belongs at the edge; if not, it belongs further up. The most defensible edge computations are the ones that are simple, deterministic and physically motivated.
+
+DATA REDUCTION AT THE EDGE
+
+The first and most valuable reduction is statistical: the node computes the mean, the standard deviation, the minimum, the maximum and the count over an interval, and sends those instead of the raw samples. The reduction is enormous, from thousands of samples to a few numbers, and the loss is the waveform's shape.
+
+The second is the feature extraction: for a vibration signal, the root-mean-square, the peak, the crest factor, the kurtosis and the spectral peaks at the machine's characteristic frequencies. These features are the basis of condition monitoring, and they are computed from the waveform with a few hundred multiply-and-accumulate operations, which a microcontroller can do in milliseconds.
+
+The third is the event detection: the node monitors a simple statistic and triggers a full-rate capture when it exceeds a threshold. This pattern, which we met in Module One, gives the reduction of the first with the recoverability of the raw data.
+
+The fourth is the change detection: the node reports only when the value has changed by more than a threshold, which is the pattern used by many environmental sensors. Its risk is that a failed node reporting nothing looks like a stable quantity, so the design must include a heartbeat.
+
+TINY MACHINE LEARNING
+
+The recent availability of small neural networks on microcontrollers has made on-node classification feasible for some problems: the detection of a machine's fault from its vibration, the classification of an activity from an accelerometer, the detection of a spoken keyword.
+
+The constraints are severe: the model must fit in tens or hundreds of kilobytes, the inference must take milliseconds and milliwatts, and the training must be done elsewhere. The practical approach is a small model with a fixed-point arithmetic, quantised to eight bits, with the input a hand-designed feature vector rather than a raw waveform, which reduces the model's size by orders of magnitude.
+
+The risks are the ones of any learned model in a safety-relevant application: the model's behaviour on inputs it has not seen is unknown, its decisions are hard to explain, and its performance degrades as the environment changes. The mitigations are a confidence estimate, a fallback to a simple rule, and a monitoring of the model's outputs against the physical expectations.
+
+DRIFT AND ANOMALY DETECTION
+
+A sensor's calibration drifts, and a smart sensor can detect its own drift if it has a reference.
+
+The simplest method is the comparison with a redundant sensor, which gives a difference whose trend is the drift.
+
+The second is the comparison with a model: the sensor's reading is compared with the value predicted by a physical model from other measurements, and the residual's trend is the drift. For a temperature sensor in a building, the model might predict the sensor's reading from the neighbouring sensors and the ventilation's state.
+
+The third is the statistical process control of the calibration checks, as in EMI 913, applied to the in-service readings.
+
+The fourth is the analysis of the sensor's own parameters, if the sensor exposes them, such as the resistance of a platinum element at a known reference.
+
+The output of any of these methods is a flag, and the flag's design is the hard part: a drift flag that fires on noise is ignored, and one that never fires is useless. The threshold must be derived from the uncertainty, and the flag's rate must be monitored, because a rising rate of flags is itself a signal.
+
+FEDERATED AND DISTRIBUTED LEARNING
+
+The idea of federated learning is that the models are trained across many devices without the data leaving them: each device computes an update from its own data, and a central server aggregates the updates.
+
+For a sensor fleet, the motivation is partly privacy, because the raw data never leave the site, and partly bandwidth, because the updates are smaller than the data. The challenges are the heterogeneity of the devices' data, the unreliability of the connections, and the difficulty of detecting a malicious participant.
+
+For a research deployment, the technique is more often a way to distribute the analysis than a necessity, and its value should be weighed against the simplicity of collecting the data centrally where the governance allows.
+
+THE COMPUTATION'S VERIFICATION
+
+An edge computation's result must be verifiable, and there are three levels.
+
+The first is the specification: the computation's definition, its parameters and its version must be recorded, and the record must travel with the data.
+
+The second is the reproducibility: the same input must give the same output, which requires a deterministic implementation, a defined numerical precision and a defined order of operations. Floating-point arithmetic is not associative, so two implementations of the same formula can differ, and the difference matters at the threshold.
+
+The third is the validation: the computation must be tested against a reference implementation on a set of inputs, including the edge cases, and the test must be repeated when the implementation changes. This is the discipline of EMI 912's testing and EMI 913's verification, applied to a computation rather than an instrument.
+
+REAL-LIFE PRACTICAL: THE CLASSIFIER THAT LEARNED THE WEATHER
+
+A vibration monitor used a small classifier to distinguish a healthy machine from a faulted one. The classifier was trained on data from a summer's operation.
+
+In the winter, the classifier began to report faults at a rate that did not correspond to any maintenance finding. The investigation found that the machine's mounting had stiffened in the cold, changing the vibration's spectrum, and that the classifier had learned the summer's spectrum as the definition of health.
+
+The remedy was to include the temperature as an input to the classifier, and to retrain with data from the full year's range, and to add a monitoring of the classifier's output rate against the maintenance records, so that a distributional change would be visible.
+
+The lesson: a learned model is a calibration, and a calibration is only valid over the conditions in which it was established.
+
+HANDS-ON ACTIVITY: FEATURES AND A CLASSIFIER
+
+Collect accelerometer data from a machine or a model, in two states, such as a fan with and without an imbalance. Extract the time-domain features and the spectral peaks, train a simple classifier, and implement the inference on a microcontroller. Report the model's size, the inference's time and energy, and its accuracy on held-out data. Then test it at a temperature or mounting condition different from the training, and report the degradation.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a hand-designed feature vector preferable to a raw waveform as the input to an on-node classifier? Answer: because the features compress the information into a few numbers, which reduces the model's size, the computation and the memory by orders of magnitude, and they are physically interpretable, which allows the model's behaviour to be checked against expectation.
+====================================================================
+MODULE NINE: DEPLOYMENT, RELIABILITY AND LIFECYCLE
+====================================================================
+
+The gap between a working prototype and a working deployment is larger in this field than in most, because the deployment is where the environment, the maintenance and the economics all arrive at once. This module treats the discipline of putting a fleet in the field and keeping it alive.
+
+THE SITE SURVEY
+
+The survey answers three questions: will the radio work, will the sensors see the quantity, and will the installation survive?
+
+For the radio, the survey measures the signal strength and the quality at a set of candidate positions, with the nodes in their final configuration and their enclosures closed. The measurement is a received signal strength indication and a packet error rate at the candidate gateway's position and at the candidate node's positions. A predictive model can guide the placement, but the measurement is the evidence.
+
+For the sensors, the survey verifies that the intended position measures the intended quantity. A temperature sensor in a location that is heated by the sun, or in the path of a ventilation jet, measures something other than the room's air. The survey should include a temporary installation and a comparison with a reference, because a mispositioned sensor is a systematic error that no amount of processing can remove.
+
+For the installation, the survey assesses the mounting, the access, the cable routes, the power and the environment. The environment includes the temperature range, the humidity, the water, the dust, the vibration, the corrosion and the biological hazards, and the enclosure's protection rating must be chosen against the worst case.
+
+THE ENCLOSURE
+
+The ingress protection rating defines the protection against solids and liquids, and the two digits must be matched to the environment. A rating of sixty-five is dust-tight and protected against water jets, which is appropriate for many outdoor installations; a rating of sixty-eight is protected against immersion, which is appropriate for a buried or a washdown installation.
+
+The enclosure's thermal design is often the limiting factor. An enclosure in the sun reaches temperatures far above the ambient, and the electronics inside may exceed their rating. The remedies are a reflective or a shielded enclosure, a ventilated or a thermally conductive mounting, and the derating of the electronics.
+
+The condensation is the subtlest problem: an enclosure that is sealed and then cooled draws moisture through any imperfection and condenses it inside. The remedies are a desiccant, a breather membrane that equalises pressure without admitting liquid water, and a conformal coating on the electronics.
+
+The antenna's placement, as we discussed, is part of the enclosure's design, and the enclosure's material must be transparent to the radio at the chosen frequency.
+
+PROVISIONING
+
+Provisioning is the process of giving a new device its identity, its keys, its configuration and its place in the system. It is the step where a fleet deployment most often fails, because it is manual, repetitive and error-prone.
+
+The manual approach, in which a technician types a serial number into a system, produces errors at a rate proportional to the number of devices. For a thousand devices, even a one per cent error rate is ten devices that are misidentified, and their data are attributed to the wrong location.
+
+The zero-touch approach, in which the device is manufactured with its identity and keys, and the system discovers it and associates it with a location by a mechanism such as a scan of a code at installation, reduces the error rate to the scanning's reliability.
+
+The location's association is the hard part, because the device does not know where it is. The mechanisms are a scan of the device and the location's code together, a mobile application that associates them, and a proximity-based mechanism, such as a near-field communication tap. Each has a failure mode, and the design must include a verification: the system should check that the device's data are consistent with its declared location, using a physical expectation, such as a temperature that is plausible for the room.
+
+MONITORING THE FLEET
+
+A fleet must be monitored, and the monitoring's measures are the ones that reveal a problem before it becomes a failure.
+
+The first is the reporting rate: each device's actual interval compared with its expected one. A device that has stopped reporting is the commonest failure, and the check is trivial.
+
+The second is the battery or the supply voltage, trended, with an alarm when the projected remaining life falls below the maintenance interval.
+
+The third is the signal quality: the received signal strength, the packet error rate and the retransmission count. A degradation is a warning of a failing antenna, a changing environment or an interference source.
+
+The fourth is the data quality: the fraction of readings flagged, the rate of out-of-range values and the rate of stuck values.
+
+The fifth is the calibration's status: the time since the last verification, and the comparison with the check standards or the redundant sensors.
+
+The sixth is the security's status: the failed authentication attempts, the firmware versions and the last update.
+
+The dashboard that shows these measures, and the alarm that fires when one is out of limit, is the difference between a managed fleet and a collection of devices that someone remembers to check.
+
+MAINTENANCE ECONOMICS
+
+A field deployment's cost is dominated by the site visits, not by the hardware. A visit to replace a battery may cost more than the node, and a visit to a remote site may cost more than a hundred nodes.
+
+The consequence is that the design must minimise the visits: a battery life longer than the maintenance interval, a radio link with a margin that tolerates degradation, an enclosure that survives, and a remote diagnosis that allows the technician to arrive with the right part.
+
+The maintenance interval is a decision that trades the cost of visits against the risk of failure, and it should be computed from the components' failure rates and the consequences, not chosen by habit. The reliability analysis, with the failure modes and their effects, is the tool, and it should be done at the design stage, when the design can still change.
+
+A useful measure is the mean time between failures for the node, and the fraction of the fleet that is unavailable at any time, which is the availability. For a research deployment with a thousand nodes and a one per cent failure per year, ten nodes fail each year, which is manageable; for a deployment where a node's loss means a lost measurement for a regulatory purpose, it is not.
+
+END OF LIFE
+
+The device's end of life must be planned: the data's retention, the device's decommissioning, the keys' revocation, the materials' recycling and the hazardous substances' disposal.
+
+The data's retention is a legal and scientific decision: a dataset that supports a published result should be retained for as long as the result is citable, and a dataset that supports a regulatory submission for as long as the regulation requires. The retention must be documented, and the storage must be maintained, because a dataset that is retained on a medium that is no longer readable is not retained.
+
+The keys' revocation is a security requirement: a decommissioned device that still holds a valid key is a device that can be used to inject data.
+
+And the documentation's retention is a practical one: the calibration records, the firmware versions and the design files must survive the deployment, because they are what allows the data to be understood later. This is the lesson of EMI 913 applied to a fleet: the traceability of a measurement includes the instrument's history, and the history is lost if it is not kept.
+
+REAL-LIFE PRACTICAL: THE DEPLOYMENT THAT LOST ITSELF
+
+A research group deployed three hundred soil moisture sensors in a catchment. The installation was done in a week, by a team of students, with the sensors' positions recorded on paper forms.
+
+The forms were lost in an office move, and the sensors' identities were recorded in the database with a simple sequential index that did not correspond to the installation's order, because the sensors were installed in a different order from the one in which they were provisioned.
+
+The data were usable only as an aggregate, and the spatial analysis, which was the study's purpose, could not be done. A resurvey was performed a year later, but the sensors could not be identified individually in the field, because they were buried and unmarked.
+
+The lesson: the association between a device and its location is part of the measurement, and it must be recorded in a way that survives the people who recorded it.
+
+HANDS-ON ACTIVITY: A DEPLOYMENT PLAN
+
+Write a deployment plan for a twenty-node installation of your choice: the site survey's method, the positions and their justification, the enclosure and mounting, the power source, the provisioning process and its verification, the monitoring's measures and their limits, the maintenance interval with its calculation, and the end-of-life plan. Then identify the three steps in the plan that are most likely to fail and state the control for each.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does the site visit dominate a field deployment's cost? Answer: because the hardware is cheap relative to the labour, travel and access required to visit a remote site, especially when visits must be scheduled and repeated, so a design that reduces the visit frequency or makes each visit decisive, by remote diagnosis, saves more than a design that reduces the hardware's cost.
+
+====================================================================
+MODULE TEN: CASE STUDY — A SMART COLD-CHAIN NETWORK, AND LABORATORY EXERCISES
+====================================================================
+
+We now design a complete networked sensing system, and then set the exercises.
+
+THE REQUIREMENT
+
+A vaccine distribution programme operates forty refrigerated storage units and thirty vehicles. It must monitor the temperature of each unit and vehicle continuously, alarm when the temperature leaves the permitted range for more than a defined period, produce a record that is acceptable to the regulator, and do so with minimal site visits. The programme's staff are not engineers, and the units are spread over a region with intermittent mobile coverage.
+
+Step one: the measurand. The quantity is the air temperature at a defined point in the storage compartment, with a stated accuracy and a stated response time. The definition matters: the air temperature near the door differs from the temperature near the vaccine, and the vaccine's temperature is what matters. The pragmatic approach is a sensor in a thermal buffer that mimics a vaccine vial's thermal mass, placed in the load, with a second sensor for the air.
+
+Step two: the sensor. A digital temperature sensor with a stated accuracy of half a degree, with an individual calibration, is adequate. The sensor's placement and its buffer are the dominant uncertainty, not the sensor itself, which is the recurring lesson of this course.
+
+Step three: the node. A battery-powered node with a local display, a buzzer, a data logger and a mobile-radio modem. The node must buffer at least a month of data, because the coverage is intermittent, and it must store the data in a power-loss-safe format, as we designed in EMI 912.
+
+Step four: the reporting and buffering. The node reports every fifteen minutes when coverage exists, and buffers when it does not, with a backlog that can be uploaded when coverage returns. The reporting interval is a trade-off between the alarm's latency and the energy and data cost. Fifteen minutes meets the alarm requirement if the alarm's definition is a duration of thirty minutes, because the duration can be evaluated at the node.
+
+Step five: the local alarm. The alarm must be evaluated at the node, not at the server, because the server may be unreachable when the alarm occurs. The node's alarm logic is a state machine with a timer, and its state is recorded with each reading, so the record shows the alarm's start and end.
+
+Step six: the uplink. The mobile-radio modem is the natural choice, but its power consumption is significant and its coverage is intermittent, so the node must manage its connection: connect, upload the backlog, disconnect. The protocol is a publish to a broker or a post to an endpoint, with the messages authenticated and encrypted, and with the device's identity in every message.
+
+Step seven: the record. The regulator requires a record that shows the temperature history, the alarms and the calibration. The record must be produced from the stored data, with the calibration's reference and the sensor's identity, and it must be immutable once produced, with the corrections as new records.
+
+Step eight: the security. The device has a unique key, stored in a secure element, with a secure boot and a signed update. The data are encrypted in transit and at rest. The system has a defined retention and a defined access control, because the data identify the units and the programme's operations.
+
+Step nine: the fleet's management. The system monitors the reporting rate, the battery, the signal quality and the data quality, and it alarms on the anomalies. The maintenance interval is derived from the battery's life and the calibration's interval, and the visits are combined: a battery replacement is a calibration verification.
+
+Step ten: the failure analysis. The sensor's drift is detected by comparison with the redundant sensor and with the buffer's thermal model. The communication's loss is handled by the buffering, and the buffering's adequacy is verified by the backlog's maximum observed size. The node's failure is detected by the absence of reports, and the alarm's failure is detected by a test message that the node must answer. The power's failure is detected by the voltage trend. And the data's corruption is detected by the checksums and the record's consistency.
+
+WHAT THIS CASE TEACHES
+
+The measurement is dominated by the sensor's placement and buffer, not by the electronics. The system's value depends on the buffering and the local alarm more than on the reporting interval. The security is a requirement from the regulator and from the data's sensitivity. And the fleet's manageability depends on the identity, the calibration's provenance and the monitoring, which are the three properties that the modular design of this course keeps returning to.
+
+Now the laboratory exercises.
+
+Exercise one: the datasheet. Write an electronic datasheet for a sensor, as in Module One, and a client that consumes it.
+
+Exercise two: the compensation. Build and validate a compensation model with a cross-sensitivity, as in Module Two.
+
+Exercise three: the budgets. Compute a link budget and an energy budget for a stated deployment, as in Module Three.
+
+Exercise four: the protocols. Implement two application protocols and compare them, as in Module Four.
+
+Exercise five: the time. Synchronise two nodes and characterise the residual offset, as in Module Six.
+
+Exercise six: the threat model. Write a threat model and a control set, as in Module Seven.
+
+Exercise seven: the edge. Implement a feature extraction and a classifier on a node, as in Module Eight.
+
+Exercise eight: the plan. Write a deployment plan, as in Module Nine.
+
+Write exercises one to eight up as a portfolio, with an introduction that describes the deployment you have chosen, and a conclusion that states the three properties you would insist on if you were the programme's technical director, and why.
+
+REAL-LIFE PRACTICAL: THE ALARM THAT NOBODY HEARD
+
+A cold-chain network's alarms were evaluated at the server. The server received the data, evaluated the alarm, and sent a message to the duty officer.
+
+A power failure at the data centre took the server offline for four hours. During that period, a storage unit's refrigeration failed, and the temperature rose above the permitted range. The node recorded the excursion faithfully, but no alarm was raised, and the vaccine was administered.
+
+The post-incident review found that the node had the capability to evaluate the alarm locally, and that the design had chosen the server because it was simpler. The simplicity had cost a batch of vaccine, and potentially the trust of the patients.
+
+The lesson: an alarm must be evaluated where it can be delivered, and the design's simplicity must not be purchased with the safety function's availability.
+
+HANDS-ON ACTIVITY: THE SYSTEM DESIGN
+
+Produce a fifteen-page design for a networked sensing system of your choice, covering: the requirement and the measurand's definition; the sensor and its placement; the node's architecture, conditioning and compensation; the radio and the budgets; the protocol and the information model; the time and the data quality; the security and the privacy; the edge processing; the deployment and the lifecycle; and the failure analysis with the detection of each failure. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must the alarm be evaluated at the node rather than at the server in a system with an unreliable backhaul? Answer: because the alarm's purpose is to be delivered when the condition occurs, and the server may be unreachable at that moment, so the local evaluation preserves the safety function, while the server can still receive the alarm's record when the link returns.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have taken a sensing element and given it a processor, a description of itself, a network and a life in the field.
+
+We defined the smart sensor's functions and asked where each belongs, with the calibration's location as the decisive decision. We built the node's conditioning, with the compensation for influence quantities, the linearisation by physically-motivated functions, the self-checks that can fail, and the fusion of redundant and complementary sensors. We surveyed the radios and made the link and energy budgets, and we learned that the antenna's environment is part of the radio. We described the network architectures and the protocols, from the link layer through the constrained application protocols, and we placed the processing between the edge and the cloud by the four criteria of latency, bandwidth, cost and manageability. We treated interoperability at the syntactic and the semantic levels, with the electronic datasheet and the information model, and we insisted that the unit and the definition of the measurand travel with the value. We designed the timekeeping and the data quality, with the timestamp at the point of measurement, the clock's uncertainty, the quality flags and the provenance. We analysed the threats and specified the controls, from identity and secure boot to key management and segmentation, and we noted that privacy is a design property, not a policy. We asked what the edge should compute, and we learned that a learned model is a calibration that is valid only over its training conditions. And we deployed, monitored, maintained and retired a fleet.
+
+The single sentence I would like you to remember: a smart sensor is a sensor that can be believed, and a fleet is a system that can be managed, and both properties come from the same disciplines of self-description, verification and record.
+
+For the examination, expect three kinds of question. First, quantitative: compute a link budget; compute an energy budget and a battery life; compute the compensation's residual uncertainty; compute the communication's overhead; compute the drift of a clock and the synchronisation interval. Second, architectural: given a requirement, choose the radio, the topology, the protocol and the split between edge and cloud, and justify each by the criteria. Third, critical: given a system's description, identify its failure modes, its security weaknesses, its data-quality risks and its lifecycle costs, and state the controls you would insist on.
+
+A final word. The temptation of this field is to be impressed by the technology: the radios, the protocols, the dashboards, the models. The discipline is to remember that the purpose is a trustworthy measurement, delivered where it is needed, for as long as it is needed, at a cost that can be justified. A deployment of a hundred simple sensors that report faithfully for a decade is a greater engineering achievement than a thousand clever ones that fail quietly, and the measures of that achievement are the ones we have studied: the datasheet that describes the device, the budget that proves the link and the life, the flag that admits the doubt, the key that proves the identity, and the record that allows the measurement to be defended.
+
+That is the end of your second year. You have now covered the sensors, the signal chains, the systems, the standards, the statistics and the networks. In your third year we turn to the advanced topics, and to the dissertation, where all of this must come together in a single piece of work that is yours.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Application protocol: the layer of a network stack that defines the messages and the interaction pattern of an application.
+
+Calibration datasheet: a machine-readable record of a sensor's identity, range, units and calibration, carried with the sensor or associated with it.
+
+Complementary filter: a filter that combines a low-frequency-stable and a high-frequency-stable measurement of the same quantity.
+
+Cross-sensitivity: a sensing element's unwanted response to a quantity other than the measurand.
+
+Digital twin: a model of a physical asset kept current by measurement data.
+
+Edge computing: the processing performed at or near the sensing point rather than in a central system.
+
+Electronic datasheet: see calibration datasheet.
+
+Energy budget: the accounting of the charge or energy consumed by each state of a device over a period, used to estimate battery life.
+
+Federated learning: the training of a model across many devices without moving the raw data to a central location.
+
+Gateway: the device that bridges a local sensor network to a wider system, performing protocol conversion, buffering and often local processing.
+
+Information model: a structured description of the objects, properties and operations a system exposes.
+
+Ingress protection rating: the two-digit classification of an enclosure's protection against solids and liquids.
+
+Influence quantity: a quantity other than the measurand that affects the measurement result.
+
+Link budget: the accounting of the transmitted power, the gains, the losses and the receiver sensitivity that determines whether a radio link will close.
+
+Mesh network: a network in which the nodes relay each other's traffic.
+
+
+Provisioning: the process of giving a device its identity, keys, configuration and place in the system.
+
+Publish-subscribe: an interaction pattern in which a device publishes messages to a topic and subscribers receive them through a broker.
+
+Semantic interoperability: the agreement between systems on the meaning of the data, including units, definitions and time bases.
+
+Secure boot: the verification of the firmware's authenticity before it is executed.
+
+Star network: a network in which every node communicates directly with a central gateway.
+
+Time series database: a storage system optimised for values indexed by time, supporting range queries and aggregation.
+
+Zero-touch provisioning: the automatic association of a new device with its identity and configuration without manual data entry.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why should the calibration be stored in the sensor rather than in the receiving system?
+
+Model answer. Because storing it in the sensor makes the sensor interchangeable and ensures that a replacement carries its own calibration, whereas storing it in the receiver creates a dependency between the two that is easily broken by a replacement and whose breakage produces plausible but wrong readings.
+
+Question two. A node must report a pressure to an accuracy of zero point one per cent in an environment from zero to forty degrees. Explain how you would establish whether the compensation's residual is acceptable.
+
+Model answer. Determine the sensing element's temperature coefficient, measure the influence quantity's uncertainty, compute the residual as the product of the coefficient and the uncertainty plus the second-order terms, and compare it with the required one part in a thousand; if the residual is a significant fraction of the requirement, improve the temperature measurement or characterise the coefficient more precisely.
+
+Question three. Why does a slower radio link achieve a longer range?
+
+Model answer. Because a narrower bandwidth lowers the receiver's noise floor for the same noise figure, improving the sensitivity, so the same transmitter power spans a greater path loss; the trade-off is the data rate.
+
+Question four. Compare the publish-subscribe and the request-response patterns for a sensor network.
+
+Model answer. Publish-subscribe decouples the publishers from the subscribers, allows many consumers and is efficient for frequent small messages, at the cost of a broker and a persistent connection; request-response gives direct access to a device's resources and is efficient for occasional reads, at the cost of a connection or a message exchange per read. The choice depends on the rate, the number of consumers and the power budget.
+
+Question five. What is the difference between syntactic and semantic interoperability, and give an example of a failure of each.
+
+Model answer. Syntactic interoperability is agreement on the message format, so that the bytes can be parsed; semantic interoperability is agreement on meaning, so that the values are comparable. A syntactic failure is a message that cannot be parsed because of a different field order; a semantic failure is a temperature in Kelvin interpreted as Celsius, or an air temperature compared with a surface temperature.
+
+Question six. Why should the timestamp be taken at the point of measurement rather than at the point of receipt?
+
+Model answer. Because the network's delay is variable and may be minutes in a store-and-forward system, so a receipt timestamp misrepresents when the quantity was measured and destroys the ability to correlate the reading with others or with an event.
+
+Question seven. Why is a fleet-wide shared key unacceptable, and what is the alternative?
+
+Model answer. Because the compromise of any physically accessible device reveals the key that authenticates the entire fleet; the alternative is a unique key or certificate per device, stored in a secure element and revocable individually.
+
+Question eight. What is the denial-of-sleep attack, and how is it mitigated?
+
+Model answer. It is an attack in which an adversary keeps a battery-powered node awake by sending traffic it responds to, draining its battery at no cost to the attacker; it is mitigated by not responding to unauthenticated traffic, by rate-limiting the receptions and by keeping the awake periods short.
+
+Question nine. Why can an on-node learned classifier fail after a season's change?
+
+Model answer. Because the classifier is a calibration of the relationship between the features and the classes under the conditions of its training data, and a change in the environment or the mounting alters the features, so the learned mapping no longer holds and the classifier's outputs become unreliable without any indication of the change.
+
+Question ten. Why does the site visit dominate a field deployment's cost, and what follows for the design?
+
+Model answer. Because the labour, travel and access cost of a visit exceeds the hardware's cost, so the design should minimise the frequency of visits by extending the battery life and the link margin, and maximise the value of each visit by remote diagnosis that ensures the technician arrives with the right part and the right procedure.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Deployment and purpose, with the measurand defined.
+Node identity, hardware version, firmware version and datasheet version.
+Sensor: type, range, calibration reference and date, placement and its justification.
+Conditioning: compensation coefficients, linearisation model, self-checks and their results.
+Radio: technology, frequency, power, antenna, and the measured link quality at the installed position.
+Power: source, measured current in each state, average current, projected life.
+Protocol and information model: the messages, the units, the time basis and the quality flags.
+Time: the synchronisation source, the interval, the measured residual offset.
+Security: identity, key storage, secure boot, update mechanism and the network's segmentation.
+Data: the storage's format, the retention, the provenance recorded and the gaps observed.
+Edge processing: the computation, its parameters, its version and its validation.
+Fleet monitoring: the measures checked and their limits.
+Failures observed, their causes and the corrective actions.
+Signatures and reviewers.
+
+End of EMI 916. End of Year Two.
