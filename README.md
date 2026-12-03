@@ -33,8 +33,8 @@ electives are written leaner).
 ## Delivery status
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
-**Year 2 complete:** EMI 909–916, all eight courses delivered (132,817 words).
-Programme total so far: 258,397 words across 16 courses. Year 3 (EMI 917–923 and the dissertation) is next.
+**Year 2 complete:** EMI 909–916, all eight courses delivered (132,810 words).
+Programme total so far: 258,390 words across 16 courses. Year 3 (EMI 917–923 and the dissertation) is next.
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
