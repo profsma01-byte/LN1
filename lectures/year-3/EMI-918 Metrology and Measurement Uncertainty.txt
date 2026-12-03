@@ -1,0 +1,1037 @@
+====================================================================
+EMI 918: METROLOGY AND MEASUREMENT UNCERTAINTY
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Metrology and Measurement Uncertainty. You have met uncertainty twice already: in EMI 905, as part of the theory of measurement, and in EMI 913, as part of the practice of calibration. This course goes deeper into both, and it does something the earlier courses did not attempt: it treats uncertainty as a subject in its own right, with its own mathematics, its own decision theory, its own treatment of models, and its own institutional expression.
+
+You may reasonably ask why a third course is needed. The answer is that the first two gave you the vocabulary and the arithmetic for the straightforward cases, and the straightforward cases are not where measurements fail. Measurements fail in the correlated case, where the same reference serves several inputs and the naive root-sum-square is wrong. They fail in the non-linear case, where the sensitivity coefficients change across the range and the linear approximation misleads. They fail at the decision boundary, where a conformity statement is made without a decision rule and the same data support two opposite conclusions. They fail when the quantity is dynamic, when the instrument's bandwidth is part of the measurement and the uncertainty is a function of frequency. They fail when the measurement involves a model, and the model's own inadequacy is a term that nobody has counted. And they fail when the measurement is made by a learned algorithm whose validity decays silently.
+
+Each of these is a subject in this course. The course is therefore the advanced treatment: the full framework of the guide to the expression of uncertainty, its supplement for the cases the framework cannot handle, the decision theory of conformity, the uncertainty of testing and of industry's measurement systems, the uncertainty of dynamic and computational measurement, and the institutional machinery that keeps the whole system honest.
+
+There is a second theme, which I will state at the outset because it governs the course's attitude. Uncertainty is not a confession of weakness. It is the quantity that makes a measurement usable. Without it, you cannot compare two results, you cannot decide conformity, you cannot combine measurements, you cannot design an experiment, and you cannot price a risk. The laboratory that reports a bare number has not made a measurement; it has produced a reading. The uncertainty is what converts the reading into knowledge.
+
+A third theme is that the uncertainty framework is a convention, and like all conventions it has choices embedded in it. The choice of a coverage factor, the choice of a distribution for a quantity known only within limits, the choice between the frequentist and the Bayesian interpretation, the choice of a decision rule: each is a convention, and each must be declared. A result that does not declare its conventions cannot be reproduced, and a result that cannot be reproduced cannot be defended.
+
+HOW TO USE THESE NOTES
+
+This is the most mathematical course of the programme, and the mathematics is not decoration. Work the derivations by hand where they are short, and use software for the long ones, but always check the software against an analytical case you can compute.
+
+You will need a spreadsheet and a scripting environment with a numerical library, and ideally access to the international guidance documents, which are freely available. The activities build towards a complete uncertainty evaluation of a complex quantity, which is the practical examination.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the theory and practice of measurement uncertainty at an advanced level. It covers the framework of the guide to the expression of uncertainty in measurement and its supplement, the modelling of measurement including correlations and non-linearity, decision rules and conformity assessment, uncertainty in testing and industrial measurement systems, reference materials and chemical metrology, dynamic and time-dependent uncertainty, the uncertainty of models and software, and the institutional metrology system.
+
+AIMS
+
+To give the student the ability to construct and defend a complete uncertainty evaluation for a measurement of any complexity; to apply decision rules that are appropriate to the consequence; to recognise the cases in which the standard framework fails and to apply the appropriate alternative; and to understand how uncertainty functions in the institutional, legal and commercial contexts of metrology.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Distinguish error from uncertainty, and explain the roles of the measurement model, the measurand's definition and the conventions of the framework.
+
+Two. Apply the law of propagation of uncertainty in the presence of correlation, non-linearity and finite degrees of freedom, and verify the result by the Monte Carlo method.
+
+Three. Evaluate the validity of a linearised evaluation against a distributional one, and choose the appropriate coverage interval.
+
+Four. Construct a conformity assessment with a stated decision rule, compute the risks of false acceptance and false rejection, and justify the rule from the consequences.
+
+Five. Evaluate the uncertainty of a test method, including the contributions from sampling, homogeneity and the measurement system, and analyse a measurement system by gauge repeatability and reproducibility.
+
+Six. Interpret proficiency testing results, z-scores and degrees of equivalence, and use them to assess a laboratory's performance.
+
+Seven. Evaluate the uncertainty of a dynamic measurement, including the instrument's bandwidth and the deconvolution's amplification of noise.
+
+Eight. Evaluate the uncertainty of a measurement that depends on a model or a learned algorithm, and report it in a way that distinguishes the measurement's uncertainty from the model's inadequacy.
+
+Nine. Describe the institutional metrology system, including calibration and measurement capabilities, key comparisons and the mutual recognition arrangement, and explain how they support a claimed uncertainty.
+
+Ten. Write a complete uncertainty statement and its supporting evaluation for a complex measurement, and defend it under review.
+
+====================================================================
+MODULE ONE: METROLOGICAL THINKING AND THE MEASURAND
+====================================================================
+
+Let us start with the concepts, because the advanced failures are often conceptual rather than mathematical.
+
+ERROR AND UNCERTAINTY
+
+The error of a measurement is the difference between the measured value and the true value. It is a single number, it exists whether or not we know it, and we can never know it exactly, because we do not know the true value.
+
+The uncertainty of a measurement is a parameter that characterises the dispersion of the values that could reasonably be attributed to the measurand. It is a statement about what we do not know, expressed as a range, and it is estimated from everything we do know about the measurement's imperfections.
+
+The distinction is not pedantic; it changes the whole attitude. An error-centred approach asks "how wrong is this number?", which cannot be answered. An uncertainty-centred approach asks "what is the range within which the value plausibly lies, and what is the evidence for that range?", which can be answered, and whose answer can be improved by better evidence.
+
+A consequence is that the classical distinction between systematic and random errors is replaced, in the modern framework, by a distinction between the ways the uncertainty is evaluated. An uncertainty evaluated by the statistical analysis of repeated observations is called Type A; one evaluated by any other means, such as a specification, a certificate or a physical model, is called Type B. The distinction is about the method of evaluation, not about the nature of the effect, and this is important because the same physical effect can be evaluated either way.
+
+I have seen the older language used to justify a serious mistake: the treatment of a systematic effect as a fixed bias to be corrected, and therefore to be ignored in the uncertainty. That is wrong. A correction reduces the expected error but does not eliminate the uncertainty about the correction's adequacy, and that uncertainty must be counted.
+
+THE MEASURAND'S DEFINITION
+
+The measurand is the quantity to be measured, and its definition is part of the measurement.
+
+Consider a temperature. Is it the temperature of the air at a point, the average over a volume, the temperature of the sensor's element, or the temperature the object would have if it were in equilibrium? Each is a different measurand, and each requires a different instrument and a different uncertainty evaluation.
+
+Consider a pressure. Is it absolute, gauge or differential? At what reference plane? In what fluid? At what temperature?
+
+Consider a concentration. Is it mass per volume, mole fraction, or mass fraction? On a dry or a wet basis? At what conditions?
+
+The definition's inadequacy is a component of the uncertainty, and it is often the largest. A thermometer that measures its own element's temperature with a resolution of a millikelvin, placed in air whose temperature varies by a degree across the room, has an uncertainty dominated by the definition, and no improvement in the thermometer will reduce it.
+
+The international vocabulary formalises this through the concept of the measurand's definition, and the practical discipline is to write the definition down, in physical terms, before selecting the instrument. A definition that cannot be written down is a definition that has not been thought through.
+
+THE MEASUREMENT MODEL
+
+The measurement model is the functional relation between the measurand and the input quantities: the measurand equals a function of the inputs. It is the central object of the framework, because everything else follows from it.
+
+The inputs are of several kinds. Some are the quantities actually measured, such as a voltage or a mass. Some are the quantities obtained from other sources, such as a calibration certificate's correction or a reference material's certified value. Some are the influence quantities, such as the ambient temperature, which affect the relation between the indicated and the true value. And some are the quantities that define the measurement's conditions, such as the time or the position.
+
+The model's construction is a matter of physical judgement. It should include every input whose variation affects the result by more than a negligible fraction of the total uncertainty, and it should exclude those that do not. The judgement is iterative: a first model, a first evaluation, the identification of the dominant terms, and a refinement.
+
+A useful test of the model's completeness is the thought experiment: if this input changed by its plausible amount, would the result change by more than a tenth of the uncertainty? If yes, the input belongs in the model.
+
+THE CONVENTIONS
+
+Three conventions should be declared in every evaluation, because they affect the numbers.
+
+The first is the distribution assigned to each input whose uncertainty is evaluated by a Type B method. A quantity known only to lie within limits is usually assigned a rectangular distribution, giving a standard uncertainty of the limit divided by the square root of three. A quantity known to lie within limits with a greater likelihood near the centre is assigned a triangular or a normal distribution. The choice changes the standard uncertainty by tens of per cent.
+
+The second is the coverage factor and its interpretation. A factor of two is conventional for a level of confidence of about ninety-five per cent when the output is approximately normal. When the effective degrees of freedom are few, or the distribution is not normal, the factor must be computed or the interval obtained by the Monte Carlo method.
+
+The third is the treatment of the measurand's definition's ambiguity. If the definition allows a range, the range's half-width is an input with a rectangular distribution, and it is often dominant.
+
+THE SCOPE OF THIS COURSE VERSUS THE PRACTICE OF CALIBRATION
+
+It may help to distinguish this course from EMI 913. There, we asked how to calibrate an instrument, how to write the certificate and how to set the interval. Here, we ask what the uncertainty means, how to compute it when the standard formula fails, and how to use it in a decision.
+
+In calibration, the model is usually simple: the reference's value plus corrections, with a handful of terms. In research and in testing, the model may have dozens of inputs, correlations, non-linearities and a dynamic response. The methods of this course are what those cases require.
+
+REAL-LIFE PRACTICAL: THE TEMPERATURE NOBODY HAD DEFINED
+
+A laboratory was commissioned to measure the temperature distribution in a large cold store, and the contract required an uncertainty of half a degree.
+
+The laboratory bought a calibrated thermometer with an uncertainty of fifty millikelvin and deployed it at a hundred points. The client rejected the report, because the readings at a point varied by several degrees between visits, and the laboratory could not explain why.
+
+The cause was the definition: the "temperature of the cold store" at a point is not a well-defined quantity in a space with convection, door openings and stacked produce. The variation was real, not instrumental, and the uncertainty of the *definition* dominated.
+
+The remedy was to redefine the measurand: the time-averaged temperature at each point over a stated interval, with the averaging time and the sampling's period specified, and to add the temporal variability as an explicit uncertainty component. The client accepted the report because the measurand was now defined and the variability was quantified rather than hidden.
+
+The lesson: the definition of the measurand is the first and most important component of the uncertainty, and a measurement whose definition is vague cannot be rescued by a better instrument.
+
+HANDS-ON ACTIVITY: DEFINE, MODEL, DECLARE
+
+Take a measurement you make. Write the measurand's definition in one sentence that a stranger could apply. Then write the measurement model, naming every input including the influence quantities and the definition's ambiguity. Then declare the three conventions: the distributions you will assign, the coverage factor you will use, and how you will handle the definition's ambiguity. Finally, identify the input that you expect to dominate, and write down why. Compare your prediction with the evaluation you will do in Module Two.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is the Type A and Type B distinction about the method of evaluation rather than the nature of the effect? Answer: because the same physical effect can be evaluated either by the statistical analysis of repeated observations or by other means such as a specification or a model, and the framework classifies the evaluation, not the effect, so a systematic effect evaluated statistically is a Type A evaluation.
+
+====================================================================
+MODULE TWO: THE FRAMEWORK IN DEPTH
+====================================================================
+
+We now develop the mathematics, with attention to the cases where the simple form fails.
+
+THE LAW OF PROPAGATION
+
+The measurand Y is a function of the inputs X one to X N. The estimate y is the function evaluated at the estimates x i. The combined standard uncertainty u of y is the root-sum-square of the products of the sensitivity coefficients c i, the partial derivatives of the function with respect to each input, and the standard uncertainties u of x i, plus the covariance terms.
+
+In symbols, the variance of y is the sum over i of c i squared times u i squared, plus twice the sum over pairs i less than j of c i c j u i u j r i j, where r i j is the correlation coefficient between the inputs.
+
+The formula's assumption is linearity: the function must be approximately linear over the range of the inputs' uncertainty. The assumption's violation is the subject of Module Three.
+
+THE SENSITIVITY COEFFICIENTS
+
+The derivatives can be obtained analytically, numerically or experimentally, as we discussed in EMI 914, and each method has its use.
+
+The analytical method is exact and reveals the structure: for a product, the sensitivity is the other factor; for a quotient, it is the reciprocal; for a power, it is the power times the ratio. The structure tells you which inputs matter, often before any numbers are inserted.
+
+The numerical method computes the function at the estimate plus and minus a small increment and divides the difference by twice the increment. The increment must be chosen carefully: too small, and the subtraction's rounding dominates; too large, and the non-linearity contaminates the estimate. A practical rule is to use an increment of about a thousandth of the input's standard uncertainty, and to check the result with a second increment.
+
+The experimental method varies the input physically and observes the output. It captures effects the model omits, which is its advantage and its danger: an effect it captures may be an artefact of the experiment rather than a property of the measurement.
+
+THE TREATMENT OF CORRELATION
+
+Correlation is the most commonly neglected term and the one most likely to change the conclusion.
+
+The sources of correlation are: a shared reference standard, a shared instrument, a shared calibration, a shared environmental measurement, a shared correction, and a shared assumption. In a laboratory, the shared reference is the dominant source, and it makes the uncertainties of all measurements made with that reference correlated.
+
+The correlation coefficient's estimate is often difficult, and the practical approach is the component decomposition: each input's uncertainty is decomposed into independent components and shared components, and the covariance is computed from the shared components' product. For two measurements made with the same reference, the shared component is the reference's uncertainty, and the correlation coefficient is the ratio of the shared component's variance to the total.
+
+The effect on a derived quantity can be dramatic. Consider a difference of two measurements made with the same instrument: the shared component cancels, and the difference's uncertainty can be much smaller than the root-sum-square. Now consider a sum: the shared component adds, and the sum's uncertainty can be much larger.
+
+The practical consequence is that the evaluation must state the correlation's structure, and the certificate must state which measurements share which references. A laboratory that reports uncertainties without the correlation structure has reported numbers that cannot be combined, which defeats a large part of the purpose.
+
+DEGREES OF FREEDOM AND THE COVERAGE FACTOR
+
+The combined standard uncertainty has an effective number of degrees of freedom, given by the Welch-Satterthwaite formula: the fourth power of the combined standard uncertainty divided by the sum over the inputs of the fourth power of each contribution divided by that input's degrees of freedom.
+
+The formula's logic is that the degrees of freedom of the output are dominated by the contributions that are large and poorly known. A contribution from a Type B evaluation with an assumed rectangular distribution is usually assigned infinite degrees of freedom, because it is not based on a finite sample; a contribution from a small number of repeated observations has few.
+
+The coverage factor for a stated level of confidence is the t value for the effective degrees of freedom, or two when the degrees are large. The difference matters for small experiments: with an effective three degrees of freedom, the factor for ninety-five per cent is three point one eight.
+
+A subtlety: treating a Type B contribution as having infinite degrees of freedom is a convention that can understate the interval when the distribution's assignment is uncertain. Some practitioners assign a finite number of degrees to a Type B term to reflect that uncertainty, and the choice should be declared.
+
+NON-LINEARITY AND THE FAILURE OF THE LINEAR FORM
+
+The law of propagation fails when the function's second derivative matters over the range of the inputs' uncertainty. The cases are these.
+
+A strongly curved function, such as an exponential or a resonance, where the output's variation is asymmetric.
+
+A difference of nearly equal quantities, where the output is small and the relative uncertainty is large.
+
+A quotient whose denominator can approach zero, where the output's distribution is heavy-tailed and its variance may not exist.
+
+A function with a threshold or a saturation, where the output's variation is clipped.
+
+In these cases, the linear form gives an uncertainty that may be wrong in magnitude and certainly wrong in shape, because the output's distribution is asymmetric. The correct approach is the propagation of distributions.
+
+THE PROPAGATION OF DISTRIBUTIONS
+
+The Monte Carlo method, which we met in EMI 914, is the framework's answer. The procedure: assign a distribution to each input, draw a value from each, compute the output, repeat many times, and take the resulting distribution as the estimate of the output's distribution.
+
+The advantages are that the method handles any degree of non-linearity, any distribution shape and any correlation, provided the joint distribution can be sampled. The result is a full distribution, from which any interval can be computed, and the intervals are asymmetric when the output is asymmetric.
+
+The practical details matter. The number of trials must be sufficient for the required precision: the numerical tolerance on the standard uncertainty falls as the inverse square root of the trials, so a million trials give about a tenth of a per cent, which is adequate for most purposes and insufficient for some. The sampling must respect the correlation, which requires a joint distribution, usually a multivariate normal or a copula. The random number generator's seed should be recorded, so that the result is reproducible, and the convergence should be checked by repeating with a different seed.
+
+The adaptive procedure, defined in the supplement to the guide, adjusts the number of trials until the results are stable within a stated numerical tolerance, and it is the recommended practice because it removes the arbitrariness of choosing the number of trials.
+
+VALIDATING ONE METHOD AGAINST THE OTHER
+
+The recommended practice is to evaluate by the linear method and by the Monte Carlo method, and to compare.
+
+The comparison's criteria are the numerical tolerance: if the difference between the two estimates of the standard uncertainty is small compared with the tolerance, and the coverage interval's endpoints agree within the tolerance, the linear method is adequate. If not, the Monte Carlo result is the one to report, because it requires fewer assumptions.
+
+The comparison is also a check on the implementation: an error in the derivatives or in the model will usually show as a discrepancy, which is why the comparison is worth the effort even when the linear method is expected to be adequate.
+
+REAL-LIFE PRACTICAL: THE RATIO THAT HAD NO VARIANCE
+
+A student measured a small attenuation by taking the ratio of two voltages, one of which was near zero because the signal was weak. The linear method gave a combined standard uncertainty, and the student reported it.
+
+A reviewer asked for a Monte Carlo evaluation. The simulation showed that the ratio's distribution was heavy-tailed, with a substantial probability of a large value when the denominator was near zero, and that the distribution's variance was much larger than the linear method's estimate, and in some simulations undefined.
+
+The physical reason was that the measurement's design allowed the denominator to approach zero, and the correct remedy was to redesign the measurement rather than to report a large uncertainty: a stronger signal, a different method, or a bound on the denominator's range.
+
+The lesson: the linear method's failure is a signal that the measurement's design is fragile, and the remedy is often in the design rather than in the analysis.
+
+HANDS-ON ACTIVITY: LINEAR, MONTE CARLO, AND THE DIFFERENCE
+
+Take a model with at least four inputs, one of which enters non-linearly and one of which is correlated with another. Evaluate the uncertainty: by the linear method with analytical derivatives; by the linear method with numerical derivatives; and by Monte Carlo with a million trials, with the correlation included. Compare the standard uncertainties and the coverage intervals. Then repeat the Monte Carlo with the correlation removed and observe the change. Report which method you would use and why, and state the numerical tolerance of your comparison.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the law of propagation fail for a difference of nearly equal quantities? Answer: because the output is small while the sensitivities remain of order one, so the output's relative uncertainty is large, and the function's second-order behaviour over the inputs' uncertainty ranges is significant relative to the output, making the linear approximation invalid and the output's distribution asymmetric.
+
+====================================================================
+MODULE THREE: MODELLING, AND THE MISTAKES THAT RECUR
+====================================================================
+
+This module is a catalogue of the errors that appear in real uncertainty evaluations, with their diagnoses and remedies. It is the most useful module of the course for the practitioner.
+
+MISTAKE ONE: DOUBLE COUNTING
+
+The same effect is included twice, once as a correction and once as an uncertainty, or twice under different names.
+
+The common forms are: a temperature correction applied, and the temperature's uncertainty also included as a term, when the correction's residual is what should be included; the resolution of a display included twice, once as the resolution and once as the repeatability that the resolution causes; and a reference's uncertainty included both directly and inside another input that was calibrated against it.
+
+The diagnosis is a budget in which one term seems implausibly large or in which the terms are not independent in a way the arithmetic assumes.
+
+The remedy is the rule: for each effect, decide whether it is corrected or not. If corrected, include the uncertainty of the correction. If not corrected, include the effect as a rectangular or normal contribution over its plausible range. Never both.
+
+MISTAKE TWO: THE LIMITS TREATED AS A STANDARD DEVIATION
+
+A manufacturer's specification of plus or minus one millivolt is a limit, not a standard deviation. Treating it as a standard deviation overstates the uncertainty by a factor of the square root of three, and treating it as a three-sigma limit understates it by a factor of three.
+
+The diagnosis is a budget in which the reference or the specification's term is suspiciously round and suspiciously aligned with a datasheet's headline.
+
+The remedy is to state the distribution's assumption for every Type B term and to compute the divisor accordingly.
+
+MISTAKE THREE: THE MISSING INFLUENCE QUANTITY
+
+The ambient temperature, the supply voltage, the humidity, the vibration, the position: each affects the result, and each is often omitted because the instrument's specification already includes it.
+
+The subtleties are these. If the specification's limit is stated over a temperature range, and the measurement is made within that range, the temperature's effect is inside the limit and should not be added separately, unless the measurement's conditions are at the range's edge and the specification's limit is not the one at that condition. If the specification is stated at a reference temperature, the effect outside it must be added.
+
+The diagnosis is a budget whose total is smaller than the manufacturer's specification, which is a warning that something has been omitted.
+
+The remedy is to read the specification's conditions and to state the conditions of the measurement.
+
+MISTAKE FOUR: THE UNCORRELATED ASSUMPTION
+
+Two inputs share a reference, and the budget treats them as independent. The result is an overestimate for a difference and an underestimate for a sum.
+
+The diagnosis is a budget in which two inputs were calibrated against the same standard and no correlation term appears.
+
+The remedy is the component decomposition and the covariance term.
+
+MISTAKE FIVE: THE WRONG DEGREES OF FREEDOM
+
+A Type A term from three repeated observations is given infinite degrees of freedom, or a Type B term is given the degrees of freedom of the sample size. The coverage factor is then wrong.
+
+The diagnosis is a budget whose degrees of freedom are not traceable to the observations.
+
+The remedy is the Welch-Satterthwaite formula, applied with each term's degrees of freedom stated.
+
+MISTAKE SIX: THE IGNORED DEFINITION
+
+The measurand's definition is vague, and the vagueness is not counted.
+
+The diagnosis is a result whose uncertainty is much smaller than the variation between repeated measurements by different operators or in different conditions.
+
+The remedy is to define the measurand and to include the definition's ambiguity as a term.
+
+MISTAKE SEVEN: THE MODEL'S INADEQUACY
+
+The measurement depends on a model whose form is an approximation, and the approximation's error is not counted.
+
+The diagnosis is a residual structure in the calibration's residuals, or a discrepancy with an independent method that is larger than the claimed uncertainty.
+
+The remedy is Module Eight, but the principle is here: a model's inadequacy is a component of the uncertainty, and it must be estimated by comparison with an independent realisation, or by the spread among plausible models.
+
+MISTAKE EIGHT: THE UNCERTAINTY OF THE UNCERTAINTY
+
+The uncertainty is reported to four significant figures, implying a knowledge that does not exist. The standard uncertainty from a handful of observations is itself uncertain by tens of per cent, as we met in EMI 914.
+
+The diagnosis is a certificate with more digits in the uncertainty than in the value.
+
+The remedy is the reporting convention: one or two significant figures in the uncertainty, the value rounded to the same decimal place, and the degrees of freedom stated.
+
+MISTAKE NINE: THE HIDDEN ASSUMPTION OF INDEPENDENCE IN TIME
+
+Repeated observations taken in quick succession are treated as independent, and the standard error is understated. We met this in EMI 914; here it appears as a budget term whose value is too small.
+
+The diagnosis is an uncertainty smaller than the instrument's own noise specification, or a repeatability that does not match the observed scatter over a longer period.
+
+The remedy is the autocorrelation analysis and the use of the effective number of observations.
+
+MISTAKE TEN: THE SOFTWARE'S BLACK BOX
+
+The evaluation is performed by software whose algorithm is unknown, and the software's own contribution is not considered.
+
+The diagnosis is a budget that cannot be reproduced by hand.
+
+The remedy is to verify the software against an analytical case, to record the software's version, and to state the algorithm it implements. This is the discipline of EMI 913's certificate and of EMI 917's reproducibility, applied to the uncertainty's computation itself.
+
+A CHECKLIST
+
+Let me give you a checklist that catches most of these.
+
+Is the measurand defined in one sentence? Is the model written out, with every input named and its role stated? Is every Type B term's distribution declared, with its divisor? Is every correlation identified, with its source and its estimate? Are the degrees of freedom stated for every term, and the Welch-Satterthwaite formula applied? Is the linearity's validity checked, by comparison with Monte Carlo? Is the model's inadequacy estimated? Is the total compared with the instrument's specification, and if it is smaller, why? Are the software and its version recorded? Is the result reported with one or two significant figures in the uncertainty, the degrees of freedom, the coverage factor and the level of confidence?
+
+A budget that passes this checklist is a budget that can be defended, and the checklist takes ten minutes.
+
+REAL-LIFE PRACTICAL: THE BUDGET THAT WAS SMALLER THAN THE DATASHEET
+
+A laboratory evaluated the uncertainty of a pressure measurement and obtained a combined standard uncertainty of a tenth of a per cent, which was half the manufacturer's specification for the instrument.
+
+The reviewer asked the obvious question: how can the measurement be more accurate than the instrument? The answer was that the budget had omitted the instrument's own non-linearity and hysteresis, which were inside the specification's limit and were not corrected. The laboratory had counted the reference, the resolution and the repeatability, and had assumed the instrument's specification was an upper bound that did not need to be counted.
+
+The corrected budget included the specification's limit as a rectangular contribution, and the combined uncertainty rose to a quarter of a per cent, which was consistent and defensible.
+
+The lesson: a budget smaller than the instrument's specification is a red flag, and the specification's terms must be accounted for unless they are independently established.
+
+HANDS-ON ACTIVITY: AUDIT A BUDGET
+
+Take an uncertainty budget from a paper, a report or a certificate, and audit it against the checklist. Identify every mistake present, quantify the effect of correcting each, and write the corrected budget. Then write a paragraph on which mistake was the most consequential and why. This exercise is the fastest way to internalise the catalogue.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is a combined uncertainty smaller than the instrument's specification a warning sign? Answer: because the specification already includes the instrument's non-linearity, hysteresis, drift and environmental effects as limits, so a budget that omits them will be too small, unless those effects have been independently characterised and shown to be smaller for this instrument.
+====================================================================
+MODULE FOUR: CONFORMITY ASSESSMENT AND DECISION RULES
+====================================================================
+
+Most measurements are made to support a decision: does this conform, is this within the limit, may this be released. This module treats the logic of that decision, which is where uncertainty becomes consequential.
+
+THE STRUCTURE OF A CONFORMITY DECISION
+
+A conformity decision compares a measured value with a specification limit. The specification is a requirement, expressed as an upper limit, a lower limit, or a tolerance interval. The measured value has an uncertainty. The decision is pass or fail, or in more elaborate schemes, pass, fail or indeterminate.
+
+The central fact is that near the limit, the uncertainty makes the decision uncertain: the true value may be on either side. The decision rule is the documented procedure that resolves this, and its absence is the commonest defect in conformity statements.
+
+THE FOUR RULES
+
+The simple acceptance rule, also called the binary rule with no guard band, accepts if the measured value is within the limit, ignoring the uncertainty. Its appeal is simplicity and its consequence is a risk of false acceptance proportional to the uncertainty: an item whose true value is just outside the limit has a substantial chance of being measured inside it.
+
+The guard-banded rule, also called the conservative rule, accepts only if the measured value plus the uncertainty is within the limit. Its consequence is that items near the limit are rejected even when they are probably conforming, which is a risk of false rejection borne by the producer.
+
+The shared-risk rule, in which the acceptance limit is widened or narrowed by a fraction of the uncertainty, allocates the risk between the parties. The fraction is negotiated, and the decision rule states it.
+
+The statistical or probabilistic rule computes, from the measured value and its uncertainty, the probability that the true value is within the limit, and accepts if that probability exceeds a stated level. It requires an assumption about the distribution, and it produces a decision that is explicitly probabilistic.
+
+The international guidance on decision rules recognises the first three as the principal options and provides the framework for choosing among them, including the calculation of the risks.
+
+THE RISKS
+
+The risk of false acceptance, sometimes called the consumer's risk, is the probability that an item outside the limit is accepted. The risk of false rejection, the producer's risk, is the probability that an item inside the limit is rejected.
+
+Both can be computed from the measured value's distribution and the decision rule. For a measured value with a normal distribution and a standard uncertainty u, and a simple acceptance at a limit L, the probability of false acceptance for an item whose true value is at the limit is one half, and for an item at the limit plus one u it is about sixteen per cent, and at the limit plus two u about two point three per cent.
+
+That first figure deserves emphasis: an item exactly at the limit has a fifty per cent chance of being accepted under simple acceptance. This is not a defect of the rule; it is the consequence of ignoring the uncertainty, and it is why the rule must be chosen deliberately.
+
+For a guard band of the expanded uncertainty, the probability of false acceptance for an item at the limit falls to about two point five per cent, and the probability of false rejection for an item at the limit minus the expanded uncertainty rises to about ninety-seven per cent. The guard band's width trades the two risks.
+
+GLOBAL VERSUS SPECIFIC RISK
+
+The risk can be stated globally or specifically.
+
+The global risk is the probability that a decision is wrong across the population of items, including those far from the limit. Since most items are usually well inside the limits, the global risk is small even when the specific risk near the limit is large. A manufacturer that reports a global risk of one per cent may be concealing that near the limit the decisions are a coin toss.
+
+The specific risk is the probability of a wrong decision for an item whose true value is at a stated distance from the limit. It is the relevant quantity for the item in question and for a regulator concerned with the limit.
+
+The guidance recommends reporting the specific risk, and the student should be alert to a global risk quoted as though it were specific.
+
+THE INSTRUMENT'S ROLE
+
+The decision rule's adequacy depends on the measurement's uncertainty relative to the tolerance. The classical rule of thumb, which we met in EMI 913, is the test uncertainty ratio of four to one: the uncertainty should be no more than a quarter of the tolerance. At that ratio, the simple acceptance rule produces a specific risk near the limit of a few per cent, which is often acceptable.
+
+At a ratio of one to one, the uncertainty equals the tolerance, and no rule can produce a reliable decision: the measurement cannot distinguish conforming from non-conforming items, and the honest conclusion is that the measurement is not fit for the decision.
+
+The ratio should therefore be computed at the design stage, and the instrument chosen to achieve it, which is the arithmetic that connects this module to EMI 904's instrument specification.
+
+THE STANDARDS
+
+The international standard on the geometrical product specification's decision rules, ISO 14253-1, establishes the framework for the acceptance and rejection of workpieces, with the default rule being the guard band of the expanded uncertainty in the absence of an agreement to the contrary. Its companion documents cover the converse cases and the measurement uncertainty's role.
+
+The international laboratory accreditation cooperation's guidance on decision rules provides the framework for testing and calibration laboratories, including the requirement that the decision rule be agreed with the customer and stated in the report.
+
+The legal metrology framework, which we met in EMI 913, has its own rules, and they are usually guard-banded, because the consequence of a false acceptance is a consumer's loss.
+
+THE PRACTICAL PROCEDURE
+
+Write the decision rule before the measurement, because it determines the instrument, the uncertainty and the acceptance criterion. State the limit, the rule, the uncertainty and the risks. Apply the rule to the measured value and the uncertainty, and report the decision with the rule's statement. If the rule produces an indeterminate result, report it as such rather than forcing it into pass or fail.
+
+An indeterminate band is not a weakness; it is an honest representation of the evidence. A laboratory that forces every result into pass or fail is a laboratory that has hidden its uncertainty in a decision.
+
+REAL-LIFE PRACTICAL: THE BATCH THAT PASSED AND FAILED
+
+A contract required a component's dimension to be within a tolerance of fifty micrometres, and the supplier's inspection used a coordinate measuring machine with an uncertainty of twenty-five micrometres, giving a ratio of two to one.
+
+The supplier used simple acceptance, and the components near the limit were accepted. The customer's incoming inspection used a more accurate instrument with an uncertainty of five micrometres, also with simple acceptance, and rejected a proportion of the same components.
+
+Both parties were applying defensible rules, and the dispute was about the rule, not the measurement. The contract had not stated the decision rule, and the two parties' rules differed.
+
+The resolution was to agree a rule, with a guard band of the expanded uncertainty, and to require the supplier's instrument to achieve a ratio of four to one, which required an upgrade. The rejection rate fell and the dispute ended.
+
+The lesson: the decision rule is part of the specification, and a specification without it is incomplete.
+
+HANDS-ON ACTIVITY: DECISION RISKS
+
+Take a tolerance and a measurement uncertainty, and compute: the probability of false acceptance and of false rejection for simple acceptance, for a guard band of the expanded uncertainty, and for a shared-risk rule with a stated fraction. Present the results as a table of risks against the true value's position relative to the limit. Then choose the rule for three scenarios: a safety-critical dimension, a high-value component, and a low-value commodity, and justify each choice by the consequences.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does an item exactly at the specification limit have a fifty per cent chance of acceptance under simple acceptance? Answer: because the measured value's distribution is centred on the true value, which is at the limit, so half of the possible measurements fall inside the limit and half outside, and the rule accepts exactly those that fall inside.
+
+====================================================================
+MODULE FIVE: UNCERTAINTY IN TESTING AND INDUSTRIAL MEASUREMENT
+====================================================================
+
+The calibration laboratory's uncertainty is relatively easy: the reference is a standard, the conditions are controlled, and the model is simple. The testing laboratory's and the factory's are harder, because the measurement is embedded in a process.
+
+THE TEST METHOD'S UNCERTAINTY
+
+A test method's uncertainty has contributions beyond the instrument's calibration: the sample's preparation, the sample's inhomogeneity, the operator's technique, the environment, the method's assumptions, and the sampling itself.
+
+The sample's inhomogeneity is often dominant in materials and in environmental testing. A batch of soil, a batch of concrete, a batch of grain: the quantity varies within the batch, and the measurement of a specimen estimates the batch's value with an uncertainty that includes the specimen-to-specimen variation. The design of the sampling, as in EMI 914, determines this contribution.
+
+The operator's technique is a real contribution, and it is why the reproducibility between laboratories is often much worse than the repeatability within one. The gauge repeatability and reproducibility study, which we treat next, is the tool for quantifying it.
+
+The method's assumptions are a contribution that is easy to overlook. A test method that assumes a linear calibration, a complete extraction, or a steady state may depart from those assumptions in the sample at hand, and the departure's effect must be estimated, often by comparison with a reference method.
+
+THE MEASUREMENT SYSTEM ANALYSIS
+
+The gauge repeatability and reproducibility study, universally known by its abbreviation, is the standard tool of industrial measurement, and its logic is worth understanding because it is an application of the analysis of variance from EMI 914.
+
+The design is a crossed study: several operators, several parts, and several repetitions of each part by each operator. The parts are chosen to span the production range. The measurements are randomised and blinded, so that the operator does not know which part is which or which repetition it is.
+
+The analysis partitions the variance into the repeatability, which is the variation of repeated measurements of the same part by the same operator, the reproducibility, which is the variation between operators, and the part-to-part variation, which is the real difference between the parts.
+
+The result is expressed as the gauge's standard deviation, the root-sum-square of the repeatability and the reproducibility, and as a ratio to the tolerance or to the process's variation. The conventional criteria are: a ratio below ten per cent is good, between ten and thirty per cent is acceptable depending on the application, and above thirty per cent is unacceptable.
+
+The ratio to the tolerance is the more relevant for inspection, and the ratio to the process's variation is more relevant for process control, because a gauge that can distinguish the process's variation is adequate for control even if it cannot resolve the tolerance.
+
+The study's diagnosis is as valuable as its result. A large repeatability suggests the instrument, the fixture or the environment. A large reproducibility suggests the operators' technique or training. An interaction between the operator and the part suggests that different operators measure different parts differently, which is the hardest to fix and the most important to know.
+
+THE UNCERTAINTY OF THE TEST RESULT
+
+The test result's uncertainty is the combination of the measurement system's and the sampling's, and its reporting is required by the laboratory's standard, as we met in EMI 913.
+
+The practical difficulty is that the test method's uncertainty is often not evaluated, and the laboratory reports the instrument's calibration uncertainty alone, which is a small fraction of the total. A laboratory that reports a test result with the balance's calibration uncertainty, ignoring the sample's inhomogeneity and the operator's technique, has reported a number that is an order of magnitude too precise.
+
+The remedy is the method's validation: the comparison with a reference method, the analysis of the proficiency testing's results, and the study of the repeatability and reproducibility across laboratories. The last is the most informative, because it captures the effects the laboratory cannot see.
+
+PROFICIENCY TESTING
+
+Proficiency testing is the external check: a provider sends the same sample to many laboratories, they report their results, and the provider compares them.
+
+The common statistic is the z-score: the laboratory's result minus the assigned value, divided by the standard deviation for proficiency assessment. The assigned value is the best estimate from the participants, or a reference value from a certified material. The standard deviation is set by the provider, often from the fitness-for-purpose criterion or from the participants' spread.
+
+The interpretation is conventional: a z-score within plus or minus two is satisfactory, between two and three is questionable, and beyond three is unsatisfactory. The convention's origin is the normal distribution, and its use assumes that the assigned value and the standard deviation are reliable.
+
+The En number is used when the participants report their uncertainties: the laboratory's result minus the reference value, divided by the root-sum-square of the laboratory's uncertainty and the reference's. A magnitude below one indicates that the result is consistent with the reference within the stated uncertainties, and it is the most informative statistic for a calibration laboratory, because it tests the uncertainty as well as the value.
+
+The proficiency testing's value is not the score but the diagnosis. A laboratory that fails should investigate its method, its calibration and its uncertainty, and the investigation is the point. A laboratory that passes should still examine its z-scores' trend, because a persistent bias, even a small one, is a systematic effect worth finding.
+
+THE UNCERTAINTY OF THE SAMPLING
+
+We met the sampling theory in EMI 914; here we meet its uncertainty in the testing context.
+
+The sampling's uncertainty is the difference between the sample's value and the population's value. It falls with the sample's size and with the population's homogeneity, and it is estimated from the variation between samples.
+
+The practical approach is the duplicate sampling: two samples taken close together, measured, and their difference used to estimate the sampling's variance. The approach assumes that the duplicates are independent, which is often wrong, because the samples are taken by the same person at the same time in the same place.
+
+A better design is the nested sampling: several samples from each of several locations, with the analysis of variance separating the within-location and between-location variation. The design's cost is the number of analyses, and its value is the ability to allocate the uncertainty to its sources.
+
+REAL-LIFE PRACTICAL: THE GOOD GAUGE THAT FAILED THE STUDY
+
+A workshop's dimensional inspection used a coordinate measuring machine with a calibration uncertainty of two micrometres, and the tolerance was twenty micrometres, giving a ratio of ten to one, which appeared excellent.
+
+A measurement system study found that the gauge's repeatability and reproducibility combined were eight micrometres, four times the calibration uncertainty. The cause was the fixturing: the parts were clamped by hand, and the clamping force and position varied between measurements and between operators.
+
+The remedy was a dedicated fixture with a repeatable datum, and the gauge's variation fell to three micrometres. The calibration had been accurate all along, and the measurement system had not.
+
+The lesson: the calibration uncertainty is one component of the measurement system's, and the study is what reveals the others.
+
+HANDS-ON ACTIVITY: A GAUGE STUDY
+
+Perform a measurement system study on an instrument and a set of parts available to you: three operators, ten parts, three repetitions, randomised and blinded. Compute the repeatability, the reproducibility, the part-to-part variation and the ratios to the tolerance and to the process variation. Identify the largest component and its likely cause, and propose the remedy. If three operators are unavailable, simulate the operators by introducing a deliberate variation in technique, and note the difference.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is the reproducibility usually larger than the repeatability? Answer: because the reproducibility includes the variation between operators, whose technique, training and interpretation of the procedure differ, while the repeatability includes only the variation of repeated measurements under identical conditions.
+
+====================================================================
+MODULE SIX: REFERENCE MATERIALS AND CHEMICAL METROLOGY
+====================================================================
+
+Chemical and biological measurement has its own metrology, because the quantity is often a concentration of a substance in a complex matrix, and the traceability's route is different from the physical one.
+
+THE PROBLEM
+
+In physical metrology, the chain runs through calibrated instruments to a realisation of a unit. In chemical metrology, the chain often runs through a material whose composition is certified.
+
+The reason is that a chemical measurement is usually a comparison: the sample's response is compared with a standard's, and the standard's composition is the anchor. A calibration solution of known concentration is such a standard, and its preparation is the traceability's first link.
+
+THE CERTIFIED REFERENCE MATERIAL
+
+A certified reference material is a material whose property is certified by a procedure that establishes its traceability and whose value is accompanied by an uncertainty. It is issued with a certificate that states the property, the value, the uncertainty, the method of certification, the period of validity and the conditions of storage.
+
+The pure substance's purity is the basis of many standards: a primary standard's purity is established by the assay, and its uncertainty is a term in every standard prepared from it. The purity's uncertainty is often the dominant term in a traceability chain, because it is typically a tenth of a per cent and it propagates to every dilution.
+
+The gravimetric preparation is the standard method: the mass of the pure substance and the mass of the solvent are measured with calibrated balances, and the concentration is computed from them. The uncertainties of the masses, the purity and the density are combined, and the result is a solution whose concentration is traceable to the mass and the purity's standards.
+
+THE MATRIX AND COMMUTABILITY
+
+A reference material in a simple matrix, such as a pure solvent, may behave differently from a sample in a complex matrix, such as blood, soil or food. The property is called commutability: a material is commutable if its behaviour in the measurement procedure matches the samples'.
+
+A reference material that is not commutable gives a calibration that does not apply to the samples, and the error is systematic and invisible, because the material's certified value is correct for the material.
+
+The remedy is the matrix-matched material, which is prepared in a matrix similar to the samples', and its certification is more difficult because the matrix interferes with the analysis.
+
+THE UNCERTAINTY'S STRUCTURE
+
+The uncertainty of a chemical measurement includes the calibration standard's, the sample's preparation's, the instrument's, the method's recovery and the homogeneity, and each is often evaluated by a combination of the statistical analysis of replicates and the use of the reference material.
+
+The recovery is a specific term: the method may extract only a fraction of the analyte, and the recovery must be estimated, usually by spiking the sample with a known amount and measuring the increase. The recovery's uncertainty is a component of the result's.
+
+The homogeneity is the sample's variation, which we met in Module Five, and it is often dominant for solid samples.
+
+THE BIOLOGICAL MATERIALS
+
+Biological measurement adds the variability of the biological system, the instability of the analyte, and the difficulty of the matrix. A certified reference material for a protein or a nucleic acid is a substantial undertaking, and its commutability is a research question in itself.
+
+The practical consequence is that biological measurements' uncertainties are often larger, and their traceability is often to a reference method rather than to a material.
+
+THE TRACEABILITY'S STATEMENT
+
+The certificate's traceability statement should name the route: to a certified reference material of stated identity, through a method of stated principle, with the reference's value and uncertainty. A statement that says only "traceable to national standards" is, as we said in EMI 913, almost worthless.
+
+The chemical metrology's traceability is often to the International System through the mass and the amount of substance, and the route from the mass to the concentration is the gravimetric preparation. The chain is therefore short and strong when the purity is well characterised, and long and weak when it is not.
+
+REAL-LIFE PRACTICAL: THE STANDARD THAT WAS NOT COMMUTABLE
+
+A laboratory validated a method for a trace element in soil, using a certified reference material prepared in a simple aqueous matrix. The validation's results were excellent.
+
+In service, the laboratory's results on real soils differed systematically from those of a second laboratory, by about fifteen per cent. The investigation found that the soil matrix suppressed the signal, and that the aqueous standard had not experienced the suppression, so the calibration had overestimated the concentration.
+
+The remedy was a matrix-matched reference material and a standard addition procedure, in which the calibration is performed by adding known amounts to the sample itself, which compensates for the matrix's effect.
+
+The lesson: a reference material's certified value is only useful if the material behaves like the samples, and the commutability is a property of the material-method pair, not of the material alone.
+
+HANDS-ON ACTIVITY: A TRACEABILITY CHAIN FOR A CONCENTRATION
+
+Take a concentration measurement, such as a solution prepared from a pure substance, and build its traceability chain: the purity and its uncertainty, the masses and the balance's calibration, the volume and the temperature's effect, the dilution's uncertainty and the instrument's calibration. Compute the combined uncertainty and identify the dominant term. Then compare with the uncertainty the laboratory reports, and explain the difference.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is commutability a property of the material and the method together? Answer: because a material's behaviour depends on its matrix and on the measurement procedure's response to that matrix, so a material may be commutable for one method and not for another, and the property is defined by the agreement of its behaviour with the samples' under the method in use.
+====================================================================
+MODULE SEVEN: DYNAMIC MEASUREMENT AND TIME-DEPENDENT UNCERTAINTY
+====================================================================
+
+Everything so far has assumed a static quantity. Many measurements concern quantities that vary, and then the instrument's dynamics become part of the measurement.
+
+THE DYNAMIC ERROR
+
+Consider an instrument with a transfer function in the frequency domain. When the input varies, the output differs from the input by the transfer function's amplitude and phase. The difference is the dynamic error, and it is a systematic effect that depends on the input's spectrum.
+
+For a sinusoidal input at frequency f, the amplitude error is the deviation of the transfer function's magnitude from one, and the phase error is its phase. For a general input, the error is the difference between the input and the inverse transform of the output divided by the transfer function, which is the deconvolution.
+
+The dynamic error is not an uncertainty in the sense of a random scatter; it is a deterministic distortion that can be corrected if the transfer function is known. The uncertainty in the correction, which arises from the transfer function's uncertainty and from the noise, is the dynamic measurement's uncertainty.
+
+THE FREQUENCY-DOMAIN UNCERTAINTY
+
+For a sinusoidal measurement, the uncertainty is a function of frequency, and the reporting should be as a function of frequency: an amplitude uncertainty and a phase uncertainty at each frequency, or a bound over a band.
+
+This is the metrologically correct form, and it is what a good calibration certificate for a dynamic instrument provides, in the form of the gain and phase with their uncertainties against frequency. A certificate that reports a single accuracy for a dynamic instrument is reporting an average that may be wrong everywhere.
+
+THE DECONVOLUTION'S AMPLIFICATION
+
+If the transfer function's magnitude is small at some frequencies, then dividing the output's spectrum by it amplifies the noise at those frequencies. The deconvolution therefore amplifies the noise where the instrument is least sensitive, and the uncertainty of the recovered input can be enormous even when the output's signal-to-noise ratio looks adequate.
+
+The remedy is the regularised deconvolution, in which the division is damped where the transfer function is small, at the cost of a bias in the recovered input. The choice of the regularisation's strength trades the bias against the noise, and it must be reported, because it is part of the measurement's definition.
+
+The alternative is the parameter estimation: rather than recovering the whole waveform, estimate the parameters of interest, such as the rise time or the peak, from a model fitted to the measured output. The parameters are then estimated with an uncertainty, and the estimation's model is part of the measurement's model, with its inadequacy as a component.
+
+THE SAMPLING'S UNCERTAINTY
+
+A sampled signal's representation has its own uncertainty, which we met in EMI 909 and EMI 902.
+
+The aliasing is the first: content above the Nyquist frequency folds into the band, and the error is invisible unless the anti-alias filter's performance is known. The uncertainty of the alias's contribution is estimated from the filter's stop-band attenuation and the input's out-of-band content, and it is often omitted, which is a mistake.
+
+The jitter is the second: the sampling instants are not exactly uniform, and the resulting error is proportional to the signal's rate of change and the jitter's magnitude. For a fast signal, the jitter can dominate the noise budget, and its characterisation is part of the measurement.
+
+The quantisation is the third: the converter's resolution sets a floor, and the dither and the averaging can improve the effective resolution, as we met in EMI 912.
+
+The windowing is the fourth: the analysis of a finite record with a transform assumes a window, and the window's choice determines the leakage and the resolution. The uncertainty of a spectral estimate includes the window's effect, and the estimate's variance is large for a single periodogram and smaller for an averaged one.
+
+THE UNCERTAINTY OF A DERIVED PARAMETER
+
+The parameters derived from a waveform, such as the rise time, the overshoot, the frequency and the damping, are functions of the samples, and their uncertainty follows from the samples' and the model's.
+
+For a rise time measured between two levels, the uncertainty is dominated by the noise's effect on the crossing times, which is inversely proportional to the signal's slope at the crossing. A fast edge has a precise crossing time; a slow edge has a poor one. The uncertainty also includes the sampling interval's, the instrument's bandwidth's, and the interpolation's.
+
+For a frequency estimated from a spectral peak, the uncertainty is the resolution divided by the signal-to-noise ratio to some power, and it improves with the record's length. The formula is worth knowing because it tells you that a longer record is the remedy for a noisy peak, not a better peak-finding algorithm.
+
+For a damping ratio estimated from a decay, the uncertainty depends on the number of cycles observed and the noise, and the estimate is biased when the decay is fast relative to the record.
+
+THE DYNAMIC CALIBRATION
+
+The calibration of a dynamic instrument is a subject in itself, and it requires a stimulus whose waveform is known.
+
+The step, the impulse and the sine sweep are the standard stimuli. The step's response gives the natural frequency and the damping, as we met with the catheter-transducer system in EMI 915. The impulse's response gives the impulse response directly. The sine sweep gives the frequency response over the band.
+
+The stimulus's own uncertainty is the dominant term in many dynamic calibrations, because the generator's waveform is never perfectly known. The reference is usually a second instrument with a wider bandwidth, and its calibration's traceability is the chain's link.
+
+The comparison method, in which the instrument under calibration and a reference are exposed to the same stimulus simultaneously, is the practical approach, because the stimulus's uncertainty cancels in the ratio.
+
+REAL-LIFE PRACTICAL: THE SPIKE THAT WAS THE FILTER
+
+A laboratory measured the peak of a pressure pulse and reported a value with a small uncertainty, computed from the noise and the resolution.
+
+A second laboratory, using a wider-bandwidth instrument, measured a peak ten per cent lower. The dispute was resolved by computing the first instrument's transfer function's magnitude at the pulse's characteristic frequency, which was about two kilohertz, and finding that it was one point one, an overshoot of ten per cent.
+
+The uncertainty had omitted the dynamic error entirely, because the budget had been constructed as though the quantity were static. The correction brought the two results into agreement, and the uncertainty was increased to include the transfer function's uncertainty.
+
+The lesson: a dynamic measurement's uncertainty includes the instrument's frequency response, and a static budget applied to a dynamic quantity is wrong by an amount that can exceed every other term.
+
+HANDS-ON ACTIVITY: THE FREQUENCY-DEPENDENT UNCERTAINTY
+
+Take an instrument with a known transfer function, or measure one with a sine sweep. Compute its amplitude and phase responses, with their uncertainties. Then measure a pulse with a spectrum that spans the band, and compute the peak's uncertainty by three methods: as a static measurement; with the dynamic error corrected; and by parameter estimation from a fitted model. Compare the three results and explain the differences.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does deconvolution amplify noise? Answer: because the deconvolution divides the output's spectrum by the transfer function's magnitude, which is small where the instrument is least sensitive, so the noise at those frequencies is multiplied by a large factor while the signal is not.
+
+====================================================================
+MODULE EIGHT: THE UNCERTAINTY OF MODELS, SOFTWARE AND LEARNED ALGORITHMS
+====================================================================
+
+Many modern measurements do not measure the quantity directly; they compute it from other measurements through a model. The model's inadequacy is then a component of the uncertainty, and this module treats how to estimate and report it.
+
+THE STRUCTURE OF THE PROBLEM
+
+The measurement equation has three levels. The first is the observation: the instrument measures some quantities, with their uncertainties. The second is the model: a relation, derived from physics or fitted from data, maps the observations to the quantity. The third is the computation: a numerical procedure, implemented in software, solves the model, possibly inverting an operator.
+
+Each level contributes uncertainty: the observation's, which we know how to handle; the model's, which is the subject of this module; and the computation's, which is the software's and the numerics'.
+
+THE MODEL'S INADEQUACY
+
+The model is an approximation, and its inadequacy is the difference between the model's prediction and the true value under the conditions of use. It is a systematic effect that varies with the conditions, and it is estimated by comparison with an independent realisation.
+
+The comparison's design is the key. The independent realisation may be a primary method, a reference material, a more complete model, or a physical experiment. The comparison must cover the range of conditions, and the difference's variation with the conditions is the measure of the inadequacy's structure.
+
+A practical approach is the ensemble of plausible models: several models with different forms or assumptions are fitted, and their spread is an estimate of the structural uncertainty. The spread is not a rigorous bound, and it is often the best available.
+
+The validation's framework from computational fluid dynamics, which compares a simulation with experimental data, defines a comparison error and a validation uncertainty, and it is a useful template even outside its field: the comparison error is the difference between the model and the experiment, and the validation uncertainty is the combination of the experimental and numerical uncertainties. If the comparison error is within the validation uncertainty, the model is validated at that level; if not, the model's inadequacy is at least as large as the excess.
+
+THE SOFTWARE'S UNCERTAINTY
+
+The software's contribution is of two kinds: the numerical error, such as the discretisation, the iteration's convergence and the rounding, and the implementation's error, such as a bug.
+
+The numerical error is estimated by the convergence study: refine the discretisation, and observe the result's convergence. If it converges, the extrapolated value and the difference give the discretisation's uncertainty. If it does not, the model or the implementation is suspect.
+
+The implementation's error is addressed by the verification, which we met in EMI 917: the comparison with an analytical solution, with a benchmark, or with an independent implementation. The code's verification is distinct from the model's validation, and both are required.
+
+The practice of recording the software's version, the solver's settings and the convergence's criteria is the reproducibility requirement, and it is as important here as it was in EMI 917.
+
+THE LEARNED ALGORITHM'S UNCERTAINTY
+
+A learned algorithm is a model whose form is flexible and whose parameters are estimated from data. Its uncertainty has the components we met in EMI 917: the aleatoric, which is the data's randomness, and the epistemic, which is the model's ignorance.
+
+For metrological purposes, three points are essential.
+
+The first is that the model's validity is limited to the distribution of its training data, and that the uncertainty statement must state the distribution. A model trained on one instrument's data and applied to another's has an uncertainty that is not covered by its validation.
+
+The second is that the validation's uncertainty must be included. The validation's estimate of the model's error is itself uncertain, because it is based on a finite test set, and the confidence interval around the error estimate is a component of the reported uncertainty.
+
+The third is that the model's uncertainty and the measurement's are different things. The model's predictive interval describes the model's uncertainty about the quantity given its inputs; the measurement's uncertainty includes the inputs' uncertainties and the model's inadequacy. A report that quotes the model's confidence interval as the measurement's uncertainty has conflated them.
+
+The recommended practice is the composition: propagate the inputs' uncertainties through the model, add the model's inadequacy as estimated by the validation's comparison error, add the validation's uncertainty, and report the total with the conditions of validity. Where the model is a black box whose internal uncertainty cannot be propagated, the empirical approach is to compute the composition by simulation: perturb the inputs within their uncertainties, run the model, and take the distribution of the outputs as the propagated contribution, then add the model's inadequacy separately.
+
+SENSITIVITY ANALYSIS
+
+When a model has many inputs, the question of which inputs matter becomes the sensitivity analysis, and it has its own methods.
+
+The local sensitivity is the derivative, as in the law of propagation, and it is valid near the nominal point.
+
+The global sensitivity methods apportion the output's variance among the inputs over their whole ranges. The variance-based method, attributed to Sobol, computes each input's contribution to the variance, including the interactions, and it is the most informative and the most expensive. The Morris method, which computes elementary effects at a set of points, is a cheaper screening method.
+
+The practical value is the identification of the inputs that deserve better characterisation, and the identification of the interactions that the local analysis misses.
+
+REPORTING
+
+The report should distinguish the measurement's uncertainty from the model's inadequacy, and it should state the conditions of validity.
+
+The form I recommend is: the value, with the measurement's uncertainty from the inputs and the computation; the model's inadequacy, with its basis and its range; the conditions under which both are valid; and the total, with a statement of how it was combined.
+
+A report that presents a single number with a single uncertainty, without stating the model's role, has hidden the largest term in the budget.
+
+REAL-LIFE PRACTICAL: THE FLOW THAT THE MODEL OVERSTATED
+
+A laboratory measured flow with an orifice plate, computing the flow from the differential pressure, the density and the discharge coefficient. The uncertainty was evaluated from the pressure, the density and the coefficient's specification, and was reported as one per cent.
+
+A comparison with a gravimetric standard showed a difference of two per cent at the upper end of the range, and one per cent at the lower. The difference's structure was the clue: the discharge coefficient's dependence on the Reynolds number had been taken from a correlation whose validity ended at the lower end of the range, and at the upper end the correlation's extrapolation was in error.
+
+The remedy was to extend the calibration's range with the gravimetric standard, to fit the coefficient's dependence on the Reynolds number from the laboratory's own data, and to include the fit's inadequacy as a component of the uncertainty. The reported uncertainty rose to one point eight per cent, and the comparison's difference fell within it.
+
+The lesson: a model's inadequacy is a component of the uncertainty, and its structure across the range is the evidence for its magnitude.
+
+HANDS-ON ACTIVITY: THE COMPARISON ERROR AND THE VALIDATION UNCERTAINTY
+
+Take a model-based measurement with an independent reference, such as a flow, a heat transfer or a spectroscopic concentration. Compute the comparison error at several conditions, and the validation uncertainty from the measurement's and the reference's uncertainties. Determine whether the comparison error lies within the validation uncertainty, and if not, estimate the model's inadequacy. Then perform a sensitivity analysis to identify the inputs that dominate, and write the uncertainty statement with the model's role explicit.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must the model's inadequacy be added to the propagated uncertainty rather than assumed to be included in it? Answer: because the propagation accounts only for the inputs' uncertainties through the model's form, whereas the inadequacy is the error of the form itself, which is an independent systematic contribution that the propagation cannot see.
+====================================================================
+MODULE NINE: THE METROLOGICAL SYSTEM AND THE ECONOMICS OF UNCERTAINTY
+====================================================================
+
+An uncertainty claim is credible only within a system that examines it. This module treats that system, and then the commercial and managerial logic that determines how much uncertainty a laboratory or a plant should buy.
+
+THE SYSTEM'S LEVELS
+
+We described the institutional framework in EMI 913; here we concentrate on the quantities that make it quantitative.
+
+At the top, the national institutes realise the units and publish their uncertainties. Their capabilities are compared internationally through key comparisons, and the results are expressed as degrees of equivalence: for each pair of institutes, the difference between their results, with its uncertainty, and a normalised measure of the difference's consistency.
+
+The published key comparison data constitute a public record of the system's agreement. A laboratory that wishes to know how much of its uncertainty is due to the top of its chain can look at the comparison's uncertainty and see. For most quantities, the top's contribution is orders of magnitude below the working laboratory's, and the chain's weakest link is the working standard, not the definition. For a few quantities, such as the realisation of a small force or a very low temperature, the top's contribution is not negligible, and the laboratory's capability is bounded by the system's.
+
+The calibration and measurement capabilities are the published statements of what each institute can do: the quantity, the range, the uncertainty and the method. They are the reference for what is achievable, and a laboratory that claims an uncertainty better than the institute's should be asked how.
+
+THE COMPARISON'S STATISTICS
+
+The key comparison's analysis uses the same tools we met in EMI 914's interlaboratory comparison: a reference value, computed as the weighted mean or as a specified laboratory's value; the deviations; and the normalised deviations.
+
+The degree of equivalence for a laboratory is the difference from the reference value with its uncertainty, and the normalised degree is that difference divided by its uncertainty. A magnitude above two or three indicates a discrepancy.
+
+The analysis is more subtle than it appears, because the participants' results are correlated through the shared links of the traceability chain, and the correlation must be accounted for. The statistical methods for the comparisons' analysis are a specialist literature, and their existence is a reminder that even the assessment of agreement requires the correlation analysis of Module Two.
+
+THE ECONOMICS OF UNCERTAINTY
+
+A laboratory's uncertainty costs money to reduce and money to get wrong. The economics are worth stating explicitly, because they justify the investment in a programme.
+
+The cost of reducing the uncertainty is the cost of a better reference, a better environment, more replicates and more training. Each is a capital or a recurrent expense.
+
+The cost of the uncertainty is the cost of the decisions it degrades. In inspection, a larger uncertainty means a wider guard band, which means more rejection of conforming products, or it means a larger risk of accepting non-conforming ones. In process control, a larger uncertainty means a control that must be more conservative, which means a lower yield or a wider specification. In research, a larger uncertainty means that an effect must be larger to be detected, which means more expensive experiments or undetected effects.
+
+The optimum is where the marginal cost of reducing the uncertainty equals the marginal benefit of better decisions. The optimum is rarely zero uncertainty, and a laboratory that pursues the best possible uncertainty without regard to its cost is as misguided as one that ignores it.
+
+The practical implication is that the uncertainty requirement should be derived from the decisions the measurement supports, which is the argument of Module Four, and the instrument and the procedure chosen accordingly, which is the argument of EMI 904.
+
+THE CALIBRATION INTERVAL AS A RISK DECISION
+
+We treated the interval in EMI 913; here we treat its economic logic.
+
+The interval's shortening reduces the probability that an instrument is out of tolerance between calibrations, and increases the calibration cost. The optimum balances the two.
+
+The probability of being out of tolerance at a time t after calibration is a function of the drift's rate and its variability. For a drift that is linear with rate d and a tolerance T, the probability rises from zero at the calibration to a value that depends on the ratio of d times t to T, and to the variability of d.
+
+The cost of an out-of-tolerance period includes the cost of the affected measurements' invalidity, which may be the cost of repeating work, of a recall, or of a regulatory finding. The expected cost is the probability times the cost, and the total cost is the calibration cost plus the expected cost of invalidity.
+
+The analysis's output is the interval that minimises the total, and it is often shorter than the manufacturer's recommendation for critical instruments and longer for non-critical ones. The analysis also identifies the instruments for which an interim check is cheaper than a shorter interval, which is usually the case when the check is quick and the calibration is expensive.
+
+THE PROFICIENCY TESTING AS EVIDENCE
+
+A laboratory's participation in proficiency testing is evidence of its performance, and its analysis is the tool for interpreting the evidence's trend.
+
+A single unsatisfactory result is a warning; a pattern is a finding. The pattern's diagnosis uses the z-scores' mean and spread: a consistent bias suggests a calibration or a method's systematic effect, and a large spread suggests an instability or a technique's inconsistency.
+
+The laboratory should treat the scheme's results as an input to its uncertainty's validation, because the between-laboratory reproducibility is often a better estimate of the total uncertainty than the within-laboratory evaluation.
+
+THE FORENSIC AND LEGAL CONTEXT
+
+When a measurement is used in a legal or a forensic setting, the uncertainty's presentation has additional requirements.
+
+The measurement's chain of custody must be documented, the instrument's calibration and its interval must be defensible, and the uncertainty must be stated in a form the court can understand, which usually means a statement of the interval and its meaning in plain language.
+
+The expert's report should distinguish the measurement's uncertainty, the model's inadequacy and the interpretation's judgement, because the court needs to know which of the three is being challenged.
+
+And the report should not overstate: a result that is consistent with two hypotheses must be presented as such, because the temptation to present a consistent result as a conclusive one is the commonest failure in forensic measurement.
+
+REAL-LIFE PRACTICAL: THE CAPABILITY THAT EXCEEDED THE NATION'S
+
+A commercial laboratory published an accredited capability for a dimensional quantity that was a factor of two better than the national institute's published capability for the same quantity.
+
+A customer asked how. The answer, after investigation, was that the laboratory's uncertainty budget had omitted a term that the institute's included: the elastic deformation of the workpiece under the measuring force, which the laboratory's procedure did not control.
+
+The laboratory's capability was withdrawn and re-published at a realistic value, and the lesson entered the accreditation body's training material as an example of the budget's incompleteness being detectable by comparison with the system's published capabilities.
+
+The lesson: the published capabilities are a reality check, and a claim that exceeds the system's should be examined before it is published.
+
+HANDS-ON ACTIVITY: THE ECONOMICS OF AN INTERVAL
+
+For an instrument with a stated drift rate and variability, and a stated cost of calibration and cost of an invalid measurement, compute the total cost as a function of the calibration interval. Plot it, find the minimum, and compare with the manufacturer's recommendation. Then compute the effect of an interim check that costs a tenth of the calibration and halves the drift's accumulated effect. Report the interval you would adopt and the assumptions that drive it.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is a claimed calibration capability better than the national institute's a warning sign? Answer: because the laboratory's chain passes through the institute's standards, so its uncertainty cannot in general be smaller than the contribution of the chain's top, and a claim that exceeds the institute's suggests that a component of the budget has been omitted.
+
+====================================================================
+MODULE TEN: CASE STUDY — A COMPLETE EVALUATION OF A COMPLEX QUANTITY, AND LABORATORY EXERCISES
+====================================================================
+
+We now assemble everything into one complete evaluation, of a quantity that is non-linear, correlated, dynamic in part, and model-dependent.
+
+THE MEASUREMENT
+
+A laboratory is asked to measure the electrical power delivered to a load that is supplied by a distorted waveform, at a stated accuracy, and to state the conformity with a contractual limit.
+
+The quantity is the active power, defined as the average over the measurement interval of the instantaneous product of voltage and current. The measurement is made with a digital sampling instrument that samples both channels simultaneously at a stated rate, over a stated interval.
+
+Step one: the measurand's definition. The active power over the interval from the start to the end, for the specified load and conditions. The definition must state the interval's length and the averaging, because the power varies with the load's cycle, and a shorter interval gives a different value. It must state the bandwidth of the measurement, because the distorted waveform's harmonics contribute to the power, and a measurement that excludes them measures a different quantity.
+
+Step two: the model. The power is the mean of the product of the sampled voltage and current, with corrections for the instrument's gain and phase errors at each frequency, for the timing's alignment, and for the interval's boundaries.
+
+The corrections' form is the key: the instrument's gain errors scale the power's components, and its phase errors produce a power error that is proportional to the product of the voltage's and current's amplitudes and the sine of the phase error. A phase error of a milliradian at a harmonic of order thirty produces an error that is significant, because the phase error's effect grows with the harmonic's order for a given time delay.
+
+Step three: the inputs. The voltage's and current's samples, with the instrument's gain and offset uncertainties at each frequency; the phase errors at each frequency; the timing's jitter; the sampling's synchronisation to the interval; the loading of the voltage divider and the current shunt; and the temperature's effect on the shunts.
+
+Step four: the correlations. The voltage and current channels share the instrument's timebase and its sampling clock, so their timing errors are correlated, and the correlation affects the power's uncertainty in a way that the naive root-sum-square misses. The phase error is a shared timing error, and its effect on the power is a systematic contribution that can be larger than the amplitude terms.
+
+This is the case that the course has been building towards: a correlation that is not between two independent measurements but between two channels of the same instrument, whose shared clock produces a systematic error that a naive budget would treat as two independent terms and thereby halve.
+
+Step five: the evaluation. The amplitude terms are propagated by the linear method. The phase term is evaluated as a systematic contribution, with a rectangular distribution over the possible timing error, and with the correlation accounted for by treating it as a single shared input rather than two. The result is compared with a Monte Carlo evaluation in which the shared timing error is drawn once per trial and applied to both channels.
+
+Step six: the dynamics. The instrument's bandwidth limits the harmonics included. The transfer function's magnitude and phase at each harmonic, and their uncertainties, are part of the model. The uncertainty of the excluded harmonics is estimated from the waveform's spectrum and the instrument's stop-band attenuation, as in Module Seven.
+
+Step seven: the model's inadequacy. The instrument's algorithm for the power's computation, its windowing and its treatment of the interval's boundaries, may differ from the reference definition. The inadequacy is estimated by comparison with a reference instrument, or by a simulation of the algorithm on a known waveform.
+
+Step eight: the decision. The contract states a limit and requires conformity. The decision rule is agreed: a guard band of the expanded uncertainty. The measured power and its expanded uncertainty are compared with the limit, and the decision is stated with the rule.
+
+Step nine: the report. The report states the measurand's definition, the instrument and its calibration, the model, the inputs and their uncertainties, the correlations, the result with its expanded uncertainty and coverage factor, the decision rule, the decision, and the conditions of validity.
+
+Step ten: the verification. The evaluation is verified by: an analytical check on a simple case, such as a pure sinusoid with a known phase, where the power's uncertainty can be computed by hand; a Monte Carlo check; and a comparison with an independent instrument.
+
+WHAT THE CASE TEACHES
+
+The definition determined the quantity. The correlation was the dominant term and was invisible to a naive budget. The dynamics required the frequency-dependent uncertainties. The model's inadequacy required a comparison. And the decision required a rule that the contract had to specify.
+
+Every one of these is a lesson from the course, and together they show why a complete evaluation is a structured argument rather than a calculation.
+
+Now the laboratory exercises.
+
+Exercise one: the definition. Write the measurand's definition and model for a complex quantity, as in Module One.
+
+Exercise two: the two methods. Evaluate a non-linear model by the linear method and by Monte Carlo, and compare with a stated numerical tolerance, as in Module Two.
+
+Exercise three: the audit. Audit a published budget against the checklist, and correct it, as in Module Three.
+
+Exercise four: the decision. Compute the risks for three decision rules and choose one for a stated consequence, as in Module Four.
+
+Exercise five: the gauge study. Perform a measurement system analysis, as in Module Five.
+
+Exercise six: the dynamic uncertainty. Measure a transfer function and propagate it to a pulse's parameter, as in Module Seven.
+
+Exercise seven: the model's inadequacy. Compute a comparison error and a validation uncertainty, as in Module Eight.
+
+Exercise eight: the interval's economics. Optimise a calibration interval against cost, as in Module Nine.
+
+Write exercises one to eight up as a portfolio, with an introduction that states the measurement problem, and a conclusion that identifies the three terms you would most want to reduce and why.
+
+REAL-LIFE PRACTICAL: THE PHASE ERROR THAT DOUBLED THE BUDGET
+
+A laboratory's power measurement had been evaluated with the amplitude terms only, giving an uncertainty of zero point one per cent, and the instrument's certificate had appeared to support it.
+
+A comparison with a reference instrument showed a difference of zero point three per cent at a load with a high harmonic content. The investigation found that the instrument's phase error at the higher harmonics was the cause, and that the certificate reported the phase error at each frequency but the budget had not used them.
+
+The corrected budget included the phase term, which was the largest single contribution, and the uncertainty rose to zero point two five per cent. The comparison's difference then fell within it.
+
+The lesson: a certificate's data must be used, not merely cited, and the terms that are functions of frequency are the ones most often left out.
+
+HANDS-ON ACTIVITY: THE COMPLETE EVALUATION
+
+Perform a complete uncertainty evaluation for a measurement of your choice that is non-linear, has at least one correlation and depends on a model. Include: the measurand's definition; the model; the inputs and their distributions; the correlations and their sources; the linear and Monte Carlo evaluations with a comparison; the model's inadequacy; the dynamic contribution if relevant; the decision rule and the risks; and the report with its statement of validity. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why does a shared timing error between two channels require treatment as a single input rather than two? Answer: because the error is common to both channels, so its effect on the product depends on the sum of its contributions rather than the root-sum-square, and treating it as two independent terms would understate the correlated contribution by a factor of up to the square root of two.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated uncertainty as a subject in its own right.
+
+We began with metrological thinking: the distinction between error and uncertainty, the primacy of the measurand's definition, the construction of the measurement model, and the conventions that every evaluation must declare. We developed the framework in depth: the law of propagation with correlation, the sensitivity coefficients by three methods, the degrees of freedom, the coverage factor, the failure of the linear form, and the propagation of distributions as the general remedy. We catalogued the ten mistakes that recur in real budgets, with their diagnoses and remedies, and we gave a checklist that catches most of them. We treated conformity assessment: the four decision rules, the two risks, the distinction between global and specific risk, and the standards that govern them. We treated uncertainty in testing and industry: the test method's contributions, the measurement system analysis, the proficiency testing's statistics, and the sampling's uncertainty. We treated reference materials and chemical metrology: the certified material, the purity and the gravimetric preparation, and the commutability that determines whether a material's calibration applies. We treated dynamic measurement: the frequency-dependent uncertainty, the deconvolution's amplification, the sampling's contributions, and the uncertainty of derived parameters. We treated models, software and learned algorithms: the inadequacy's estimation, the validation's comparison, the sensitivity analysis, and the reporting that distinguishes the measurement from the model. And we treated the system and its economics: the capabilities, the comparisons, the interval as a risk decision, and the cost of uncertainty.
+
+The single sentence I would like you to remember: a measurement result is an interval with a justification, and the justification is the model, the evidence and the declared conventions.
+
+For the examination, expect three kinds of question. First, computational: propagate a non-linear model with correlation by the linear method and by Monte Carlo and compare; compute the effective degrees of freedom and the coverage factor; compute the risks of a decision rule; compute a z-score or an En number and interpret it; compute the total cost of an interval. Second, diagnostic: given a budget, find the mistakes; given a discrepancy, identify whether it is the measurement, the model or the decision rule. Third, constructive: write a complete evaluation for a stated measurement, with its decision rule and its report, and defend it under questioning.
+
+A final word, and it is the one that connects this course to your dissertation. Your work will be judged by whether the numbers in it can be believed, and the belief will rest on the argument you make about their uncertainty. That argument is not a paragraph of boilerplate at the end of a methods section. It is the structure of your measurement, and the discipline of building it well will change how you design experiments, how you read literature, and how you speak about your results. Learn it here, and you will use it for the rest of your career.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Calibration and measurement capability: the best uncertainty a laboratory can deliver for a stated quantity and range, as published in its scope.
+
+Commutability: the property of a reference material whose behaviour in a measurement procedure matches that of the samples it is used to calibrate.
+
+Conformity assessment: the examination of whether an item meets a specified requirement.
+
+Decision rule: the documented procedure that converts a measured value and its uncertainty into a conformity decision.
+
+Degree of equivalence: the difference between a laboratory's result and the reference value in a comparison, together with its uncertainty.
+
+Degrees of freedom (effective): the number characterising the reliability of a combined standard uncertainty, computed by the Welch-Satterthwaite formula.
+
+Deconvolution: the recovery of an input from an output by dividing by the instrument's transfer function.
+
+Dynamic error: the difference between an instrument's output and its input arising from the instrument's frequency response.
+
+En number: the difference between a result and a reference value divided by the combined uncertainty of both, used in proficiency testing of calibration laboratories.
+
+Error: the difference between a measured value and the true value of the measurand.
+
+Global risk: the probability of an incorrect conformity decision across the whole population of items.
+
+Guard band: a reduction of the acceptance interval by an amount related to the uncertainty, used to control the risk of false acceptance.
+
+Influence quantity: a quantity other than the measurand that affects the measurement result.
+
+Measurement model: the functional relation between the measurand and the input quantities.
+
+Measurand: the quantity intended to be measured, whose definition is part of the measurement.
+
+Monte Carlo method (uncertainty): the propagation of distributions by random sampling from the inputs' distributions.
+
+Propagation of distributions: the general method of obtaining the output's distribution from the inputs' distributions, of which the law of propagation of uncertainty is the linear approximation.
+
+Recovery: the fraction of an analyte extracted or measured by a method relative to the amount present.
+
+Sensitivity coefficient: the partial derivative of the measurement model with respect to an input quantity.
+
+Specific risk: the probability of an incorrect conformity decision for an item whose true value is at a stated position relative to the limit.
+
+Standard uncertainty: the uncertainty of a measurement result expressed as a standard deviation.
+
+Test uncertainty ratio: the ratio of the tolerance to the measurement uncertainty, used to judge the adequacy of a calibration.
+
+Type A evaluation: the evaluation of uncertainty by the statistical analysis of repeated observations.
+
+Type B evaluation: the evaluation of uncertainty by any means other than the statistical analysis of repeated observations.
+
+Validation uncertainty: the uncertainty associated with a comparison between a model and an experiment, combining both.
+
+z-score: the difference between a result and an assigned value divided by the standard deviation for proficiency assessment.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Explain the difference between error and uncertainty, and why the distinction changes practice.
+
+Model answer. Error is the difference between the measured and true values, a single unknown quantity; uncertainty is a parameter describing the dispersion of values that could reasonably be attributed to the measurand, estimated from evidence. The distinction changes practice because the error cannot be known while the uncertainty can be estimated and reduced with evidence, so the practice shifts from guessing the error to constructing and justifying an interval.
+
+Question two. Why is the measurand's definition a component of the uncertainty?
+
+Model answer. Because a definition that allows a range of interpretations means that different valid measurements may target different quantities, and the spread among them is an uncertainty that no instrument improvement can remove; it must therefore be estimated and included, or the definition must be tightened.
+
+Question three. A quantity is the sum of two measurements made with the same reference. How does the correlation affect the uncertainty, and why?
+
+Model answer. The shared reference's uncertainty is common to both, so it adds linearly in the sum rather than in the root-sum-square, and the sum's uncertainty is larger than the independent assumption would give; for a difference it would cancel instead.
+
+Question four. When does the law of propagation of uncertainty fail, and what is the remedy?
+
+Model answer. It fails when the model is significantly non-linear over the range of the inputs' uncertainties, when the output is a small difference of large quantities, or when a denominator can approach zero; the remedy is the propagation of distributions by the Monte Carlo method, which handles non-linearity and asymmetry without approximation.
+
+Question five. Why is a combined uncertainty smaller than the instrument's specification a warning sign?
+
+Model answer. Because the specification's limits include the instrument's non-linearity, hysteresis, drift and environmental effects, so a budget that omits them is too small unless those effects were independently characterised for the specific instrument and shown to be smaller.
+
+Question six. What is the difference between global and specific risk in conformity assessment?
+
+Model answer. Global risk is the probability of a wrong decision across the whole population, which is small when most items are well within the limits; specific risk is the probability of a wrong decision for an item at a stated distance from the limit, which can be large near the limit even when the global risk is small.
+
+Question seven. Why can a gauge have a small calibration uncertainty and a large measurement system variation?
+
+Model answer. Because the measurement system includes the fixturing, the operator's technique, the environment and the part's presentation, each of which contributes variation that the calibration does not address; the repeatability and reproducibility study reveals those contributions.
+
+Question eight. Why is commutability a property of a material and a method together?
+
+Model answer. Because the material's behaviour depends on its matrix and the method's response to that matrix, so a material may behave like the samples under one method and not another, and the property is established by comparing its behaviour with the samples' under the method in use.
+
+Question nine. Why does a dynamic measurement's uncertainty depend on frequency?
+
+Model answer. Because the instrument's gain and phase errors vary with frequency, so the error introduced by the instrument depends on the spectrum of the quantity measured, and the uncertainty must be stated as a function of frequency to be meaningful.
+
+Question ten. Why must a model's inadequacy be reported separately from the measurement's uncertainty?
+
+Model answer. Because the propagated uncertainty accounts for the inputs' uncertainties through the model's form, while the inadequacy is the error of the form itself, so combining them without distinction hides the largest term and prevents the reader from judging how much of the result depends on the model's validity.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Measurand's definition, in one sentence, with the conditions and the averaging stated.
+Measurement model, with every input, its role and its distribution.
+Influence quantities considered and their treatment.
+Correlations identified, with their sources and estimates.
+Type A evaluations: the observations, their number and their degrees of freedom.
+Type B evaluations: the sources, the limits, the distributions and the divisors.
+Sensitivity coefficients, by which method, and the check of the linearity's validity.
+Combined standard uncertainty, effective degrees of freedom and coverage factor.
+Verification by Monte Carlo, with the numerical tolerance and the comparison's result.
+Model inadequacy, with its estimation and its range of validity.
+Decision rule, if a conformity decision is made, with the risks.
+Reported result: the value, the expanded uncertainty, the coverage factor and the level of confidence.
+Software used, with version, and the data's location for reproducibility.
+Limitations and the conditions of validity.
+Signature and reviewer.
+
+End of EMI 918.
