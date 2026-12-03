@@ -1,0 +1,856 @@
+====================================================================
+EMI 915: BIOMEDICAL INSTRUMENTATION
+Year Two, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Biomedical Instrumentation. Up to now, most of the systems we have studied measured things that do not object to being measured. A strain gauge does not mind being loaded, a thermocouple does not mind being heated, and a pressure transmitter does not complain when the line is purged. This course is about measuring a living body, and that changes everything.
+
+It changes the signal first. The signals that carry information about the body are small, often a few microvolts, and they sit on top of larger interfering signals that come from the body itself, from the mains supply, and from movement. A good electrocardiogram amplifier has to pull a one-millivolt signal out of a common-mode voltage that may be a volt or more, while keeping its own noise below a few microvolts.
+
+It changes the sensor. You cannot bolt a strain gauge to a heart. The sensors must be electrodes that make electrical contact with a salty, moving, chemically active surface, or optical sensors that shine light through tissue, or pressure sensors that couple to a pulsating artery. Each coupling has its own physics and its own error mechanisms.
+
+And it changes the obligations. When an instrument is connected to a patient, a fault in that instrument can injure or kill. The isolation, the leakage current, the protection against defibrillation and the failure modes are not optional refinements; they are the design's foundation. A biomedical instrument that measures beautifully but leaks a fraction of a milliampere into a heart catheter is a lethal device.
+
+So this course has three strands that must be held together: the physiology that produces the signal, the instrumentation that captures it, and the safety and regulatory framework that makes it acceptable for use. I will insist on all three, because in this field a design that ignores any one of them is not a design at all.
+
+A word on scope and responsibility. This course teaches the principles of biomedical instrumentation. It does not qualify you to design, prescribe, test or operate a medical device for clinical use, and nothing here is clinical advice. Medical devices are regulated, and the regulations exist because the consequences of error are human. Treat this material as the foundation that a regulated development process would then build upon, and always work within the applicable standards, the local regulations and the supervision of qualified clinical and regulatory professionals.
+
+HOW TO USE THESE NOTES
+
+Read them aloud, and keep two questions in mind for every instrument: what is the physiological source of this signal, and what could this instrument do to the patient if it failed? If you can answer both for every device in the course, you have understood it.
+
+The activities require no patient contact. You will work with signal generators standing in for physiological sources, with electrodes on your own forearm or on a resistive network that simulates the body, and with published datasets. Where an activity involves any electrical connection, use battery-powered equipment and isolated inputs, and never connect an experimental circuit to a person while it is mains-powered.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the principles and design of instruments that measure physiological quantities. It covers the origin and characteristics of biopotentials, electrodes and their interfaces, the major biopotential measurement systems, pressure and flow measurement in the circulation, respiratory and blood-chemistry measurement, an overview of imaging modalities, and the safety, standards and regulatory framework that governs medical devices.
+
+AIMS
+
+To give the student the ability to analyse a biomedical measurement problem from the physiology through the sensor and the signal chain to the clinical interpretation; to design a biopotential amplifier that meets stated performance requirements; to select and justify a sensing method for a physiological quantity; and to design within the electrical safety and regulatory requirements that apply to devices connected to patients.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Explain why biomedical measurement differs from industrial measurement in signal size, interference, variability, safety and regulation.
+
+Two. Describe the origin of the resting and action potentials, the generation of the electrocardiogram at the body surface, and the meaning of the lead systems.
+
+Three. Analyse the electrode-electrolyte interface, explain the origin of the half-cell potential and of motion artefact, and select an electrode type for a stated application.
+
+Four. Specify the requirements for a biopotential amplifier, including input impedance, common-mode rejection, bandwidth, noise and isolation, and justify each from the physiology and the interference environment.
+
+Five. Describe and compare the principal methods of measuring blood pressure, blood flow, blood volume and respiratory quantities, with their error sources.
+
+Six. Explain the principles of pulse oximetry, capnography and electrochemical blood-gas and glucose sensing, including their calibration and their known failure modes.
+
+Seven. Outline the physical principles of the main medical imaging modalities and of the main therapeutic devices, and identify the instrumentation requirements each imposes.
+
+Eight. Apply the electrical safety framework for medical devices, including the classifications, the leakage current limits, the means of isolation and the protection against defibrillation, and explain the mechanism of microshock.
+
+Nine. Describe the risk management, biocompatibility, software and clinical validation requirements that govern medical device development.
+
+Ten. Design and validate a measurement chain for a stated physiological quantity, with an explicit uncertainty and failure analysis, within the applicable standards.
+
+====================================================================
+MODULE ONE: WHAT MAKES BIOMEDICAL MEASUREMENT DIFFERENT
+====================================================================
+
+Let us begin with the differences, because they shape every design decision that follows.
+
+The first difference is the signal's size and its interference. Physiological signals span an enormous range: an electrocardiogram is about a millivolt at the surface, an electroencephalogram is tens of microvolts, a single motor unit's potential at an electrode may be a few microvolts, and an intracardiac electrogram is several millivolts. Meanwhile the body sits in an environment of mains fields that can induce volts of common-mode potential on the body through capacitive coupling, and the electrode-skin interface can have a potential of tens of millivolts that drifts. The signal is therefore small relative to the interference by factors of a thousand or more, which is why differential amplification and high common-mode rejection are the defining features of a biopotential front end.
+
+The second difference is the source impedance. An electrode on the skin presents an impedance that may be a few kilo-ohms with good preparation and a conductive gel, tens of kilo-ohms with a dry electrode, and hundreds of kilo-ohms with a poor contact. The amplifier's input impedance must be far higher, or the signal will be attenuated and the common-mode rejection degraded by the mismatch between the two electrode impedances. A mismatch of ten kilo-ohms against an input impedance of one mega-ohm converts a common-mode voltage into a differential error of one per cent of it, which with a volt of common mode is ten millivolts, which is ten times the signal.
+
+The third difference is the measurand's variability. A physiological quantity is not a constant to be measured precisely; it changes with time, with posture, with breathing, with emotion, with the time of day and with the patient's state. The variation is often the information, as in the heart rate variability or the respiratory modulation of the pulse. The instrument must therefore have a defined bandwidth and a defined dynamic response, and the specification of a static accuracy alone is meaningless.
+
+The fourth difference is the movement. A patient moves, breathes, shivers and is transported. Every sensor must tolerate movement, or be designed to reject its artefacts. Motion artefact is the dominant error in wearable measurement, and it appears as a large, low-frequency disturbance that overlaps the signal's band.
+
+The fifth difference is that the measurement may disturb what is measured. A cuff inflated on an arm changes the pressure it measures. A catheter in an artery alters the waveform it records. A light shone through a finger changes the tissue's blood volume slightly. In several cases the disturbance is an explicit part of the method, as in oscillometric blood pressure measurement, and understanding it is part of understanding the measurement.
+
+The sixth difference is safety. A patient connected to an instrument may be anaesthetised, immobile, unable to withdraw, and may have a conductive path into the heart, such as a saline-filled catheter or a pacemaker lead. In that state, a current of a few tens of microamperes through the heart can cause ventricular fibrillation, whereas the same current through intact skin is imperceptible. The safety requirements are therefore not a uniform standard but a graded one, depending on the path and the patient.
+
+The seventh difference is regulation. A medical device is a regulated product. Its development must follow a documented risk management process, its software must be developed under a recognised standard, its biocompatibility must be assessed, its electrical safety must be verified, its clinical performance must be demonstrated, and its manufacture must be controlled. The documentation is not bureaucracy; it is the evidence that the device is safe and effective, and it is examined before the device may be sold.
+
+Now, the measurement model in this field, which we met formally in EMI 914. The measurand is the physiological quantity of interest: for an electrocardiogram, the potential difference between two body-surface points as a function of time. The inputs are the electrode potentials, the amplifier's gain and offset, the interference, the patient's movement and the tissue's properties. The model tells us where the uncertainty comes from, and it tells us what the instrument must control.
+
+A useful practice is to write the specification in clinical terms first, and to derive the technical requirements from it. For a monitoring electrocardiogram, the clinical requirement might be to detect the heart rate and the rhythm, which requires a bandwidth from about zero point five to forty hertz and a resolution of tens of microvolts. For a diagnostic electrocardiogram, the requirement is to reproduce the waveform's morphology for interpretation, which requires a bandwidth from about zero point zero five to a hundred and fifty hertz, a resolution of a few microvolts, and a stability that does not distort the ST segment. The technical requirements differ by a factor of several, and the difference is justified by the use.
+
+Finally, a note on the vocabulary. The terms signal, noise, artefact and interference are used loosely, and it helps to be precise. The signal is the component carrying the information of interest. Noise is the random fluctuation from the sensor and the electronics. Interference is the disturbance from outside the instrument, such as the mains field. And artefact is the disturbance from the measurement itself or the subject, such as motion or electrode polarisation. The distinction matters because the remedies differ: noise is reduced by design and averaging, interference by shielding and rejection, and artefact by better coupling and better algorithms.
+
+REAL-LIFE PRACTICAL: THE MONITOR THAT SAID THE HEART HAD STOPPED
+
+A patient monitor displayed an asystole alarm, meaning no electrical activity of the heart, while the patient was conscious and talking. The alarm was false.
+
+The cause was an electrode that had partly detached, raising its impedance to the point where the amplifier's common-mode rejection collapsed. The resulting interference saturated the input stage, and the signal-processing algorithm, which detected the absence of QRS complexes, reported asystole.
+
+The monitor's design had no independent check on the electrode's impedance, and no cross-check against another signal, such as the pulse oximeter's plethysmogram, which would have shown a pulse.
+
+The lesson: in biomedical instrumentation, a failure of the measurement must not present as a physiological event. The design must distinguish "no signal" from "no physiology", and it must do so actively, by monitoring the sensor's integrity and by cross-checking independent channels.
+
+HANDS-ON ACTIVITY: SPECIFICATION FROM THE CLINICAL NEED
+
+Choose one physiological quantity: heart rate, oxygen saturation, respiratory rate, blood pressure, or body temperature. Write the clinical need, then derive the technical requirements: the range, the resolution, the accuracy, the bandwidth, the update interval, the tolerance of motion, and the failure detection. Then compare your specification with the specification of a commercial device for the same purpose, and explain the differences in terms of the use. This exercise teaches the most transferable skill in the course.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does a high amplifier input impedance improve common-mode rejection? Answer: because the common-mode rejection depends on the matching of the two input paths, and a high input impedance makes the electrode impedance mismatch a smaller fraction of the total, so the imbalance that converts common-mode voltage into a differential error is reduced.
+
+====================================================================
+MODULE TWO: THE ORIGIN OF BIOPOTENTIALS AND THE ELECTRODE INTERFACE
+====================================================================
+
+To measure a biopotential you must know what generates it and what happens to it between the cell and your amplifier.
+
+Begin at the cell membrane. A living cell maintains a difference in ion concentration between its interior and its exterior, with potassium concentrated inside and sodium and chloride concentrated outside. The membrane is selectively permeable, and the permeability to each ion is controlled by channels. The equilibrium potential for each ion is given by the Nernst equation: the potential equals a constant times the logarithm of the ratio of the outside to the inside concentration, with the sign depending on the ion's charge. For potassium at physiological concentrations, the equilibrium potential is about minus ninety millivolts, and for sodium about plus sixty.
+
+The resting membrane potential is a weighted combination of the equilibrium potentials, with the weights being the permeabilities, which is the substance of the Goldman equation. For a typical neuron or muscle cell it is about minus seventy millivolts inside relative to outside. This is the resting potential, and it is the first thing an electrode sees when it touches living tissue.
+
+The action potential is a transient reversal. A stimulus opens sodium channels, sodium enters, and the potential rises rapidly towards the sodium equilibrium potential, producing the depolarisation phase. Then the sodium channels inactivate, potassium channels open, and potassium leaves, repolarising the membrane and often overshooting it slightly, which is the after-hyperpolarisation. The whole event lasts a millisecond or two in a nerve and several milliseconds in cardiac muscle, and it propagates along the cell and from cell to cell through gap junctions.
+
+Now, how does a cellular event become a body-surface potential? The answer is volume conduction. The body is a volume conductor, a salty medium of finite conductivity, and currents flowing in it produce potential differences at its surface. A wave of depolarisation in a bundle of muscle fibres creates a moving dipole, or more accurately a distribution of current sources and sinks, and the potential at a surface point is the sum of the contributions from all of them, weighted by the inverse of the distance and affected by the boundaries between tissues of different conductivity.
+
+The consequence is that a surface measurement is a projection, not a picture. The electrocardiogram at the surface is a weighted sum of the heart's electrical activity, dominated by the large muscle mass of the ventricles, and the weights depend on the geometry of the torso, which varies between people. This is why the same heart produces different waveforms in different leads, and why the interpretation of a waveform requires the lead system to be known.
+
+The standardisation of lead systems is therefore a metrological act. The limb leads of Einthoven place electrodes on the right arm, left arm and left leg, and the three potential differences between them form an approximately equilateral triangle in the frontal plane. The augmented leads measure each limb potential against the average of the other two, and the precordial leads place electrodes at defined positions on the chest, each looking at the heart from a different angle. The positions are defined anatomically, and a small displacement changes the waveform, which is why electrode placement is part of the measurement procedure and must be controlled.
+
+Now, the electrode, which is where the physics becomes chemistry.
+
+A biopotential electrode is a metal in contact with an electrolyte, which is the body's fluid or a conductive gel. At the interface, a chemical reaction occurs: the metal atoms may oxidise and enter solution as ions, leaving electrons in the metal, or ions from the solution may deposit. The equilibrium of this reaction establishes a potential difference across the interface, the half-cell potential, which depends on the metal, the electrolyte and the concentrations.
+
+For a perfectly polarisable electrode, no charge crosses the interface and the potential is set by the applied charge, like a capacitor. For a perfectly non-polarisable electrode, charge crosses freely and the potential is set by the chemistry, like a resistor with a voltage source. Real electrodes are in between, and the equivalent circuit is a voltage source in series with a resistance and a capacitance in parallel, which is why the electrode's impedance falls with frequency.
+
+The half-cell potential matters because two electrodes of the same metal in the same electrolyte should have the same half-cell potential, and the difference should be zero, so that the amplifier sees only the physiological signal. But in practice the two electrodes differ, because of differences in the metal's surface, in the gel's composition, in the skin's chemistry and in the current that has flowed. The resulting offset can be tens of millivolts, and it drifts. This offset is why a biopotential amplifier needs a wide dynamic range or an offset compensation, and why the DC component is often removed by a high-pass filter.
+
+Silver-silver chloride is the most common electrode material for biopotentials, and the reason is that its half-cell reaction is fast and reversible, so the electrode is non-polarisable and its potential is stable and reproducible. A silver wire coated with silver chloride, in contact with a gel containing chloride ions, gives a stable potential determined by the chloride concentration. This stability is what makes it suitable for recording small, slow signals.
+
+The polarisable electrodes, such as stainless steel or platinum, are used for stimulation rather than recording, because their charge transfer is capacitive and reversible, and they can pass current without corroding. An electrode used for both stimulation and recording, as in some implants, must be designed for both requirements.
+
+Now, the electrode-skin interface, which is where most of the artefact originates.
+
+The skin's outer layer, the stratum corneum, is dry and resistive, and it is the main barrier. A wet electrode with a conductive gel hydrates the layer and lowers its impedance, which is why gel electrodes need time to settle after application. A dry electrode does not hydrate the layer, so its impedance is higher and more variable, which is why dry electrodes are used in wearables where the signal's quality can be traded for convenience.
+
+The interface is also the site of motion artefact. When the electrode moves relative to the skin, the area of contact changes, the gel redistributes, and the half-cell potential changes; the result is a large, low-frequency disturbance that can exceed the signal by an order of magnitude. The remedies are mechanical: a good adhesive, a flexible substrate, a gel that does not dry, and a design that does not pull on the electrode. The remedies are also electronic: a high input impedance reduces the effect of impedance changes, and a carefully chosen high-pass characteristic removes the slow component without distorting the signal.
+
+The interface also produces noise. The electrode's resistance produces thermal noise, which for a few kilo-ohms at body temperature is a fraction of a microvolt over a hundred-hertz bandwidth, negligible for an electrocardiogram but significant for an electroencephalogram. There is also excess noise from the electrochemical processes, which has a one-over-f character.
+
+Finally, the electrode's impedance must be measured, because it is the best available indicator of contact quality. A common technique passes a small known current between the electrode and a reference and measures the resulting voltage, or applies a small oscillating current and measures the amplitude. The measurement must be safe, which means the current must be limited to a value far below any threshold of physiological effect, and it must not disturb the recording.
+
+REAL-LIFE PRACTICAL: THE ELECTRODE THAT DRIFTED
+
+A sleep study's electroencephalogram channel showed a slow, large-amplitude oscillation that obscured the recording. The technician first suspected the amplifier, then the mains interference, then the patient's movement.
+
+The cause was found by measuring the electrode impedance: one electrode had risen from five kilo-ohms to eighty kilo-ohms over the night, because the gel had dried. The amplifier's bias current, flowing through that impedance, produced a voltage that drifted as the impedance changed, appearing as a slow oscillation.
+
+The remedy was a gel that does not dry, an amplifier with a lower bias current, and a routine impedance check at the start and the middle of the recording.
+
+The lesson: the electrode is part of the measurement chain, its properties change with time, and the instrument must be designed to tolerate the change or to detect it.
+
+HANDS-ON ACTIVITY: CHARACTERISE AN ELECTRODE PAIR
+
+Using two silver-silver chloride electrodes on your own forearm, and a battery-powered amplifier or a high-impedance voltmeter with isolated input, measure: the half-cell potential difference between the pair immediately after application and after ten minutes; the impedance at a few frequencies; the effect of a deliberate movement; and the drift over half an hour. Then repeat with one electrode deliberately loosened, and record the change in impedance and in the recorded signal. Do not connect anything mains-powered to yourself.
+
+SELF-CHECK FOR MODULE TWO
+
+Why are silver-silver chloride electrodes preferred for recording biopotentials? Answer: because the half-cell reaction is fast and reversible, making the electrode non-polarisable, so its potential is stable and reproducible, which keeps the offset and its drift small enough for small, slow physiological signals to be recorded.
+
+====================================================================
+MODULE THREE: THE ELECTROCARDIOGRAM
+====================================================================
+
+The electrocardiogram is the most familiar biomedical signal and the best vehicle for learning the design of a biopotential amplifier. We will use it to derive every requirement.
+
+The source. The heart's electrical activity begins at the sinoatrial node, spreads through the atria, passes the atrioventricular node with a delay, and then travels rapidly through the specialised conduction system to the ventricles. The waveform at the body surface reflects this sequence: the P wave from atrial depolarisation, the QRS complex from ventricular depolarisation, and the T wave from ventricular repolarisation. The amplitudes are about a tenth of a millivolt for the P wave, one millivolt for the QRS, and a third of a millivolt for the T, though they vary widely between leads and between people.
+
+The timing carries as much information as the amplitude. The PR interval, normally about a fifth of a second, indicates conduction through the atrioventricular node. The QRS duration, normally under a tenth of a second, indicates the speed of ventricular conduction. The QT interval, normally about four tenths of a second, indicates the duration of ventricular repolarisation, and its prolongation is a risk factor for dangerous arrhythmias. Measuring these intervals requires a bandwidth and a phase response that do not distort the waveform, which is a stricter requirement than measuring the rate.
+
+The lead systems. The limb leads are derived from electrodes on the right arm, left arm and left leg, with the right leg electrode serving as a reference and a driven ground. Lead one is left arm minus right arm; lead two is left leg minus right arm; lead three is left leg minus left arm. The augmented leads aVR, aVL and aVF measure each limb against the average of the other two. The precordial leads V one to V six are placed across the chest in defined positions, and each looks at the heart from a different direction.
+
+The reason for so many leads is that a single projection cannot localise a source. A change in the waveform's shape in one lead may be ambiguous, but a pattern across twelve leads can be interpreted as an ischaemia, an infarct, a conduction block or a hypertrophy. The interpretability of the twelve-lead record depends absolutely on the standardised electrode positions, which is why the positions are specified to the centimetre and why a misplacement is a recognised cause of misdiagnosis.
+
+Now, the amplifier requirements, derived one at a time.
+
+The input range. The signal is about a millivolt, but the electrode offset may be tens of millivolts, and the defibrillation pulse may be volts. The amplifier must tolerate the large while resolving the small, which means either a large dynamic range or a high-pass filter that removes the offset before the high-gain stage. Most designs do both.
+
+The input impedance. As we discussed, the input impedance must be far higher than the electrode impedance, and the two inputs must be matched. A typical specification is greater than ten mega-ohms, with a mismatch of less than a few per cent, and a bias current of a few nanoamperes so that the current through the electrode impedance does not produce a large offset. For a dry electrode with a hundred kilo-ohms, a bias current of one nanoampere produces a tenth of a millivolt, which is acceptable; a bias current of a hundred nanoamperes produces ten millivolts, which is not.
+
+The common-mode rejection. The body's common-mode voltage may be a volt or more, induced by the mains field. To reduce it to below the signal's resolution, the rejection must be enormous: a hundred decibels reduces one volt to ten microvolts. This is achieved by an instrumentation amplifier with a high common-mode rejection, by careful matching, and by a driven-right-leg circuit, which senses the common-mode voltage and drives it back into the body through a reference electrode, reducing it at the source. The driven-right-leg circuit is one of the elegant ideas of the field, and it is worth understanding: by actively nulling the common-mode voltage, it relieves the amplifier of a burden it could not otherwise bear.
+
+The bandwidth. For monitoring, a bandwidth from about zero point five to forty hertz is adequate, and the lower limit is chosen to remove the electrode offset and the baseline wander while preserving the ST segment. For diagnosis, the standard requires a bandwidth from about zero point zero five to a hundred and fifty hertz, and the lower limit is critical: a higher lower limit distorts the ST segment, which is exactly the part that carries the information about ischaemia. This is a case where the filtering decision has clinical consequences, and the standard exists because the consequences were observed.
+
+The noise. The amplifier's own noise must be below the signal's smallest clinically significant feature, which for a diagnostic record is a few microvolts. This is achievable with a low-noise instrumentation amplifier and careful design of the input stage, as we studied in EMI 911.
+
+The interference. Beyond common-mode rejection, the design must address the differential interference from magnetic fields, which is reduced by minimising the loop area of the electrode leads, and by twisting the leads. It must address the interference from other equipment, which is reduced by shielding and by filtering. And it must address the patient's own muscle activity, which is broadband and is reduced by the low-pass characteristic at the price of the high-frequency content.
+
+The artefacts. Baseline wander comes from respiration and movement, and is removed by the high-pass filter, with the constraint of the diagnostic lower limit. Muscle artefact is broadband and is reduced by the low-pass filter. Mains interference is reduced by common-mode rejection and by a notch filter, though a notch filter is a blunt instrument because it removes the signal's content at that frequency too. And electrode artefact is reduced by attention to the interface, as we discussed.
+
+The defibrillation protection. A defibrillator delivers a pulse of several thousand volts and tens of amperes. An electrocardiogram input connected to a patient during defibrillation must survive it, and must not present a path that diverts the energy or injures the operator. The protection is a combination of series resistors, which limit the current, and gas discharge tubes or other clamping devices, which divert the surge, together with a design that withstands the energy. The protection components add noise and offset, and their leakage must be controlled, so the design is a compromise that is verified by test.
+
+The isolation. The patient-connected part must be electrically isolated from the mains and from other equipment, so that a fault in the mains cannot reach the patient. The isolation is provided by a transformer or an optocoupler for signals and power, and its quality is verified by a dielectric strength test and by a leakage current test. This is the subject of Module Nine, and it is the single most important safety feature of any patient-connected instrument.
+
+The pacemaker detection. A pacemaker's stimulus is a very short, large pulse, and the electrocardiogram amplifier may reject it as an artefact or miss it. Diagnostic systems must detect and mark the pacemaker pulse, which requires a separate detection path with a different bandwidth, because the pulse is too fast for the main channel.
+
+The measurement of intervals. The intervals are measured in the digitised signal, and their accuracy depends on the sampling rate and the phase response of the filters. A low-pass filter with a non-linear phase distorts the waveform's shape and shifts the apparent onsets. For diagnostic measurements, linear-phase filters or a sampling rate high enough to avoid the need for aggressive filtering are used.
+
+REAL-LIFE PRACTICAL: THE ST SEGMENT THAT DISAPPEARED
+
+A hospital's monitoring system used a high-pass characteristic that removed the baseline wander effectively, with a corner at one hertz. The traces were clean and the staff liked them.
+
+A patient with an evolving myocardial infarction was monitored, and the ST elevation that would have indicated the event was attenuated to the point of invisibility, because the ST segment's content lies at low frequencies. The diagnosis was delayed.
+
+The investigation found that the monitoring mode's filter was appropriate for rhythm monitoring but not for ischaemia detection, and that the device's specification did not make the limitation clear. The fix was a filter with a lower corner for the diagnostic mode, and training for the staff on which mode to use.
+
+The lesson: in biomedical instrumentation, a filter setting is a clinical decision, and the instrument must make the consequences of that decision visible rather than hiding them behind a clean trace.
+
+HANDS-ON ACTIVITY: BUILD AND TEST AN ELECTROCARDIOGRAM FRONT END
+
+Using a signal generator and a resistor network that simulates the electrode-skin interface, build or simulate an instrumentation amplifier front end with: a gain of a thousand, a bandwidth from zero point five to a hundred and fifty hertz, a driven-right-leg circuit, and an input protection network. Measure the common-mode rejection at fifty hertz, the input-referred noise over the bandwidth, the response to a simulated electrode offset, and the recovery from a simulated defibrillation pulse. Then feed in a recorded electrocardiogram signal and compare the output with the original. Never connect this circuit to a person while it is powered from the mains.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a diagnostic electrocardiogram require a lower high-pass corner than a monitoring one? Answer: because the ST segment's information lies at low frequencies, and a higher corner attenuates and distorts it, which can hide the signs of ischaemia, whereas monitoring for rate and rhythm does not need that content and benefits from the removal of baseline wander.
+====================================================================
+MODULE FOUR: THE ELECTROENCEPHALOGRAM, ELECTROMYOGRAM AND EVOKED POTENTIALS
+====================================================================
+
+The electrocardiogram is large and robust by comparison with the signals in this module. Here we meet amplitudes of tens of microvolts, bandwidths from a fraction of a hertz to several kilohertz, and the necessity of averaging.
+
+THE ELECTROENCEPHALOGRAM
+
+The source. The electroencephalogram is the summed activity of cortical neurons, mainly the pyramidal cells, whose aligned dendrites produce currents that sum over a few square centimetres of cortex to a potential measurable at the scalp. A single neuron's contribution is negligible; only the synchronous activity of thousands produces a signal of tens of microvolts, which is why the electroencephalogram reflects rhythms and states rather than individual events.
+
+The rhythms. The signal has characteristic frequency bands: delta below four hertz, theta from four to eight, alpha from eight to thirteen, and beta from thirteen to thirty, with gamma above thirty. The alpha rhythm is prominent over the occipital region when the subject is awake with eyes closed, and it attenuates on opening the eyes, which is the classic demonstration that the signal is physiological. The bands are conventions, and their boundaries vary between authorities, but the convention is shared and is part of the vocabulary.
+
+The measurement. Scalp electrodes are placed according to the international ten-twenty system, in which positions are defined as fractions of the distances between landmarks on the skull. The names, such as F three and C four and O one, encode the region and the side. The signal is recorded either as a difference between adjacent electrodes, which is a bipolar montage, or between each electrode and a common reference, which is a referential montage. The choice determines what the record shows: a bipolar montage emphasises local activity and rejects distant common signals, while a referential montage shows the distribution of activity across the head but is sensitive to the reference's own activity.
+
+The amplifier requirements are severe. The signal is tens of microvolts, so the input-referred noise must be a fraction of a microvolt, and the bias current must be a fraction of a nanoampere, because the electrode impedance may be several kilo-ohms and the current through it produces an offset. The common-mode rejection must be very high, and the interference environment is worse than for the electrocardiogram because the signal's band overlaps the mains interference and the electrode impedances are higher. The bandwidth extends from about zero point one hertz, for the slow components, to seventy hertz or more for the faster rhythms, and for some applications to several hundred hertz.
+
+The artefacts are the main practical difficulty. Eye movements produce large, slow potentials because the eye is a dipole, and they are recorded by the electrooculogram channels and subtracted by algorithms. Muscle activity produces broadband interference. Sweat changes the electrode potential slowly. And the subject's movement produces electrode artefact. The analysis must therefore include artefact rejection, either by visual review, by automatic detection, or by independent component analysis, which separates the recorded channels into components and allows the removal of those identified as artefacts. The last method is powerful and is now standard, but it must be used with care, because a component that looks like an artefact may contain neural signal.
+
+THE ELECTROMYOGRAM
+
+The source. The electromyogram is the electrical activity of muscle fibres, recorded either from the skin over the muscle, which is surface electromyography, or from a needle inserted into the muscle, which is needle electromyography. A single motor unit's potential is a few tens of microvolts at the surface up to a few millivolts with a needle, and the interference pattern of many units is the signal of interest.
+
+The bandwidth. Muscle action potentials are fast, with content from about twenty hertz to several hundred, and for some applications to a few kilohertz. This is much higher than the electrocardiogram's band, which is convenient because it allows separation from the cardiac signal, though the cardiac signal contaminates surface recordings of the trunk.
+
+The uses. Surface electromyography is used for the study of movement, for rehabilitation, for ergonomics, for the control of prostheses and for the assessment of muscle fatigue, which appears as a shift of the spectrum towards lower frequencies. Needle electromyography is a clinical diagnostic tool for nerve and muscle disease, and it requires a specialist to interpret.
+
+The measurement. The signal is usually rectified and smoothed to give an envelope proportional to the muscle's activation, and the envelope is what is analysed. The relationship between the envelope and the force is approximately linear for a single muscle under isometric conditions, but it depends on the electrode position, the muscle's geometry, the skin's impedance and the cross-talk from neighbouring muscles. The measurement is therefore semi-quantitative, and it is used more for timing and pattern than for absolute force.
+
+THE ELECTROOCULOGRAM
+
+The eye is a dipole, with the cornea positive relative to the retina, and rotating the eye changes the potential at electrodes around the orbit. The electrooculogram records this, and it is used in sleep studies to detect rapid eye movements, in the study of reading and visual attention, and as a source of artefact to be removed from the electroencephalogram.
+
+EVOKED POTENTIALS
+
+The idea. Many neural responses are too small to see in a single trial, but they are time-locked to a stimulus, whereas the background activity is not. Averaging many trials therefore reinforces the response and averages the background towards zero, which is the classic application of the square-root-of-n law from EMI 914.
+
+The stimuli. Visual evoked potentials use a flashing or reversing pattern; auditory evoked potentials use clicks or tones; somatosensory evoked potentials use electrical stimulation of a nerve. Each produces a characteristic waveform with peaks at defined latencies, and the latency and amplitude of the peaks carry diagnostic information, such as the conduction time along a pathway.
+
+The measurement. The averaging requires the stimulus timing to be known precisely, because a jitter in the trigger smears the average. It requires the background to be stationary over the averaging period, which limits the number of trials. And it requires the artefact from the stimulus itself to be excluded or gated out. The number of trials is typically hundreds to thousands, and the resulting waveform's amplitude is a fraction of a microvolt, so the amplifier's noise and the electrode's noise both matter.
+
+The statistical question, which we met in EMI 914, is whether a peak is real. The answer is given by comparing the averaged waveform with the distribution of averages of noise-only epochs, which gives a confidence band, or by computing the signal-to-noise ratio of the average from the single-trial variance. Reporting a peak without such an assessment is a common weakness of evoked potential studies.
+
+The lesson of this module is that smaller signals demand better electrodes, better amplifiers, more averaging, and more careful artefact control, in that order of importance. An electrode that is marginal for the electrocardiogram is useless for the electroencephalogram, and no amount of signal processing recovers what the front end has destroyed.
+
+REAL-LIFE PRACTICAL: THE ALPHA RHYTHM THAT WAS THE MAINS
+
+A student recorded an electroencephalogram and observed a strong rhythm at about ten hertz, and concluded that the subject showed a prominent alpha rhythm.
+
+A supervisor asked the student to check the frequency precisely, and then to repeat the recording with the electrodes shorted together and with no subject at all. The rhythm was still there, at exactly ten hertz, in every subject and with no subject. It was the amplifier oscillating: a filter stage had been designed with too little phase margin, and it was ringing at its own resonance, which happened to fall in the alpha band. The apparent physiological finding was an instability in the instrument.
+
+The student had not performed the essential control: recording with the electrode disconnected, or with a shorted input, to see what the instrument itself produced.
+
+The lesson: always know what your instrument produces with no signal. The control measurement is not optional, and in biomedical work it is the difference between a physiological finding and an artefact.
+
+HANDS-ON ACTIVITY: SIGNAL AND NOISE IN A SMALL BIOPOTENTIAL
+
+Using an isolated amplifier and a signal generator, inject a one-hundred-microvolt, ten-hertz sine wave and add a one-volt, fifty-hertz common-mode signal and a broadband noise. Measure the output's signal-to-noise ratio with the common-mode rejection as designed, then with one input resistor deliberately mismatched by one per cent. Then perform an averaging experiment: average a one-microvolt signal buried in ten microvolts of noise, for ten, a hundred and a thousand averages, and plot the recovered amplitude against the number of averages. Compare with the square-root-of-n prediction.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does averaging improve an evoked potential but not a continuous electroencephalogram rhythm? Answer: because the evoked potential is time-locked to the stimulus, so its contribution is consistent across trials and adds coherently, while the background is not, so it averages towards zero; a continuous rhythm has no external time reference to average against.
+
+====================================================================
+MODULE FIVE: BLOOD PRESSURE AND HAEMODYNAMICS
+====================================================================
+
+Blood pressure is the most frequently measured physiological quantity, and it is a good case study because the same quantity is measured by methods with very different physics and very different accuracies.
+
+Begin with what the quantity is. Arterial pressure varies through the cardiac cycle between a systolic maximum and a diastolic minimum, and the waveform carries information beyond these two numbers: the shape, the rate of rise, the position of the dicrotic notch that marks aortic valve closure, and the mean. The mean arterial pressure is not the arithmetic average of systolic and diastolic; because the waveform spends more time near the diastolic value, the mean is closer to the diastolic, and a common approximation is diastolic plus one third of the pulse pressure.
+
+The unit is conventionally the millimetre of mercury, a non-SI unit retained by convention, and the conversion is one millimetre of mercury equals one hundred and thirty-three point three pascals.
+
+THE AUSCULTATORY METHOD
+
+The method. A cuff is inflated above the systolic pressure, occluding the artery, and then deflated slowly while a stethoscope or a microphone listens over the artery. When the pressure falls below systolic, blood spurts through the partially occluded artery, producing the Korotkoff sounds, which are turbulent flow noise transmitted through the tissue. The first sound marks the systolic pressure, and the sounds change character and finally disappear as the artery opens fully, and the disappearance marks the diastolic pressure.
+
+The physics. The sounds are produced by turbulence in the artery as it is compressed, and their intensity depends on the flow and on the tissue's acoustic properties. They are low-frequency, in the range of tens of hertz, which is why the stethoscope's bell is used.
+
+The error sources. The cuff's width must be appropriate to the arm's circumference; a cuff that is too narrow overestimates the pressure, because it requires a higher pressure to occlude the artery, and a cuff that is too wide underestimates it. The deflation rate must be controlled; a fast deflation misses the transitions, and a slow one causes venous congestion and discomfort. The observer's hearing and reaction time introduce errors, and the method is known to have inter-observer variability of several millimetres of mercury. The artery must be at the level of the heart, because a column of blood above or below the cuff adds or subtracts a hydrostatic pressure of about zero point eight millimetres of mercury per centimetre.
+
+The accuracy. The auscultatory method is the reference for non-invasive measurement, and it is itself uncertain by several millimetres of mercury. It is calibrated against intra-arterial measurement in validation studies, and the standard for automated devices compares the device's readings with the auscultatory readings of trained observers, requiring a stated proportion of readings within five, ten and fifteen millimetres of mercury.
+
+THE OSCILLOMETRIC METHOD
+
+The method. A cuff is inflated and deflated, and a pressure sensor in the cuff records the small pressure oscillations produced by the artery's pulsation. The oscillations grow as the cuff pressure approaches the mean arterial pressure and then fall, and the systolic and diastolic pressures are estimated from the envelope's shape by an algorithm.
+
+The physics. The artery's compliance changes as the transmural pressure changes, so the amplitude of the pressure oscillation in the cuff depends on the difference between the cuff pressure and the arterial pressure. The envelope is therefore a signature of the arterial pressure waveform, and its maximum occurs near the mean pressure.
+
+The algorithm. The systolic and diastolic pressures are not directly observed; they are inferred from the envelope by empirical ratios, and the ratios differ between manufacturers and are proprietary. This is the crucial point: the oscillometric method measures the mean pressure reasonably directly, and estimates the systolic and diastolic by a calibration that is population-based rather than individual.
+
+The error sources. The method is sensitive to arrhythmias, because the envelope assumes a regular rhythm. It is sensitive to arm movement, to the cuff's fit, and to the patient's posture. It is less accurate in hypotension and in hypertension at the extremes, and it is unreliable in patients with stiff arteries or with vascular disease. And because the algorithm is proprietary, the device's behaviour in unusual cases cannot be predicted from first principles.
+
+The comparison. The auscultatory method is the clinical reference and the oscillometric method is the practical standard, used in nearly all automated devices. The two do not measure the same thing exactly, which is why a device's readings should not be mixed with auscultatory readings in a trend without noting the change.
+
+THE INTRA-ARTERIAL METHOD
+
+The method. A catheter is inserted into an artery, usually the radial, and connected to a pressure transducer through a fluid-filled tube. The transducer is a diaphragm whose deflection changes a capacitance or a strain gauge's resistance, and the signal is amplified and displayed as a waveform.
+
+The requirements. The system's dynamic response must be adequate to reproduce the waveform, including the systolic peak and the dicrotic notch. The fluid-filled tube, the catheter and the transducer form a second-order system with a natural frequency and a damping ratio, and if the natural frequency is too low or the damping is wrong, the waveform is distorted: an underdamped system overshoots the systolic peak and rings, and an overdamped system rounds it and underestimates the peak.
+
+The testing. The dynamic response is tested by the flush or the square-wave test: the system is briefly flushed, producing a step change, and the resulting oscillation's frequency and decay give the natural frequency and the damping. The natural frequency should be well above the heart rate's harmonics, typically above twenty hertz, and the damping should be near the optimal value of about zero point six four, which minimises overshoot and rise time together.
+
+The levelling. The transducer must be at the level of the heart, because the fluid column adds a hydrostatic pressure. A transducer twenty centimetres below the heart adds about fifteen millimetres of mercury, which is clinically significant. The levelling is done against a defined anatomical landmark, and it must be repeated when the patient moves.
+
+The calibration. The transducer is calibrated against a reference, usually a mercury manometer or a calibrated digital standard, and its zero is checked against atmospheric pressure. The calibration includes the transducer and the monitor, and it should be verified at intervals.
+
+The complications. The method is invasive, with risks of bleeding, infection, thrombosis and ischaemia, so it is used only when the continuous waveform and the accuracy justify it. It is the reference method for the validation of non-invasive devices.
+
+THE WAVEFORM'S INFORMATION
+
+The pressure waveform's shape carries information that the two numbers do not. A steep upstroke indicates a vigorous ejection; a slow upstroke suggests aortic stenosis or a failing ventricle. A low dicrotic notch suggests a low systemic resistance. A respiratory variation in the pulse pressure suggests hypovolaemia. And the waveform's area gives the mean pressure. The analysis of these features is the domain of the clinician, but the instrument must preserve them faithfully, which sets the bandwidth requirement: the diagnostic bandwidth for an arterial pressure waveform extends to about twenty-five hertz, well above the heart rate's fundamental.
+
+REAL-LIFE PRACTICAL: THE CUFF THAT WAS TOO SMALL
+
+A clinic's automated blood pressure device read consistently high for a group of patients, and the readings were used to adjust medication.
+
+An audit found that the cuff used was the standard adult size, and that many of the patients had arms larger than the cuff's range. The manufacturer's instruction was that a cuff that is too small for the arm overestimates the pressure, and the audit found readings five to fifteen millimetres of mercury higher than those taken with the correct size.
+
+The clinic introduced arm circumference measurement and a range of cuff sizes, and the readings fell into agreement with the auscultatory reference.
+
+The lesson: the sensor in a non-invasive blood pressure measurement is the cuff and the arm together, and the coupling's geometry is part of the measurement's accuracy.
+
+HANDS-ON ACTIVITY: THE SQUARE-WAVE TEST
+
+Using a fluid-filled pressure system, a syringe and a pressure transducer connected to an isolated amplifier, perform a square-wave test: apply a step pressure change, record the response, and compute the natural frequency and the damping ratio from the oscillation's period and the logarithmic decrement. Then repeat with an air bubble deliberately introduced, and observe the change. Finally, compute the frequency response that the measured parameters imply, and determine the bandwidth over which the system is accurate to five per cent.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does an underdamped catheter-transducer system overestimate the systolic pressure? Answer: because a step-like pressure change excites the system's resonance, and the underdamped response overshoots the applied pressure, so the recorded systolic peak is higher than the true one while the diastolic trough is correspondingly distorted.
+
+====================================================================
+MODULE SIX: BLOOD FLOW, BLOOD VOLUME AND PULSE OXIMETRY
+====================================================================
+
+The circulation's flow and volume are harder to measure than its pressure, because the quantities are distributed and inaccessible, and most methods infer them from a surrogate.
+
+THE DOPPLER ULTRASOUND FLOWMETER
+
+The principle. Ultrasound is scattered by moving red blood cells, and the scattered signal's frequency is shifted by the Doppler effect in proportion to the velocity and inversely to the wavelength. A transducer emits a burst and receives the echoes, and the shift is extracted by comparing the received signal with the transmitted one, usually by quadrature demodulation, which gives the direction of flow as well as its magnitude.
+
+The measurement. The velocity is computed from the shift, the angle between the beam and the vessel, and the speed of sound in tissue. The angle is the dominant uncertainty: a ten-degree error at sixty degrees produces a twenty per cent error in velocity, which is why the angle must be measured or kept small. The volume flow is the velocity integrated over the vessel's cross-section, and the cross-section's measurement is the second dominant uncertainty.
+
+The applications. Continuous-wave Doppler measures the velocity along a line without depth resolution, and is used for the assessment of flow in superficial vessels. Pulsed Doppler gates the measurement to a chosen depth, at the cost of a limit on the maximum velocity that can be measured without ambiguity, the Nyquist limit. Colour flow imaging maps the velocity over a two-dimensional region, and it is a qualitative tool that guides the quantitative measurement.
+
+THE ELECTROMAGNETIC FLOWMETER
+
+The principle. A conductor moving in a magnetic field develops a potential difference proportional to its velocity, its length and the field, which is Faraday's law of induction. Blood is a conductor, and if a magnetic field is applied across a vessel, the potential measured between electrodes on either side of the vessel is proportional to the flow.
+
+The design. The field is alternating, to avoid the polarisation of the electrodes, and the signal is extracted by synchronous detection at the field's frequency, which rejects the electrode offset and the interference. The flow is proportional to the signal, with a coefficient that depends on the vessel's diameter and the field strength, so the meter must be calibrated for the vessel or the probe.
+
+The application. The method is used in research and in surgery, where a probe can be placed around a vessel. It measures volume flow directly, without the angle problem of Doppler, and its accuracy is good, though it requires contact with the vessel and a stable magnetic field.
+
+THE INDICATOR DILUTION METHODS
+
+The principle. Inject a known quantity of an indicator into the circulation, and measure its concentration downstream as a function of time. The flow is the quantity injected divided by the integral of the concentration curve, which is the Stewart-Hamilton relation.
+
+The implementations. Thermodilution uses cold saline as the indicator and a thermistor in the pulmonary artery to measure the temperature change; it is the clinical reference for cardiac output. Dye dilution uses a coloured indicator and a densitometer. Lithium dilution uses a lithium sensor. Each has its own indicator-related uncertainty and its own risks.
+
+The assumptions. The method assumes complete mixing, no recirculation during the measurement, and a stable flow. Recirculation distorts the curve's tail, and the correction for it is a source of error.
+
+PHOTOPLETHYSMOGRAPHY
+
+The principle. Blood absorbs and scatters light, and the amount of light transmitted through or reflected from tissue varies with the blood volume in the tissue, which varies with each heartbeat. A light source and a photodetector on the skin record this variation, and the resulting waveform is the photoplethysmogram.
+
+The signal's components. The signal has a large, slowly varying component from the tissue's baseline absorption, and a small, pulsatile component, typically one to two per cent of the total, from the arterial blood. The pulsatile component is what carries the information, and the baseline is what the measurement must reject, which is why the technique is called AC and DC detection.
+
+The applications. The waveform gives the heart rate, the respiratory modulation, and an indication of the peripheral circulation's quality. It is the basis of pulse oximetry, and it is increasingly used in wearables.
+
+PULSE OXIMETRY
+
+The principle. Haemoglobin absorbs light differently depending on whether it is carrying oxygen, and the difference is largest between the red and the infrared regions. At six hundred and sixty nanometres, oxygenated haemoglobin absorbs much less than deoxygenated; at nine hundred and forty nanometres, the two are nearly equal. Measuring the pulsatile absorption at both wavelengths and taking the ratio allows the oxygen saturation to be estimated.
+
+The ratio-of-ratios. The measurement computes, at each wavelength, the ratio of the pulsatile component to the steady component. This normalises for the tissue's thickness, the skin's pigmentation, the probe's coupling and the source's intensity. The ratio of the two normalised ratios is the quantity that maps to saturation. The mapping is the "calibration curve", and it is derived empirically from studies of volunteers whose saturation was reduced by breathing controlled gas mixtures, and compared with arterial blood samples measured by a co-oximeter.
+
+The consequences of an empirical calibration. The device is calibrated for the population studied, which was typically young and healthy, and its accuracy is degraded in patients with poor perfusion, with dark skin pigmentation in some devices, with anaemia, with abnormal haemoglobins such as carboxyhaemoglobin, with intravenous dyes, and with motion. The device's stated accuracy, typically plus or minus two or three per cent over the range from seventy to a hundred per cent, is a population statement and not a guarantee for an individual.
+
+The failure modes, which must be known. Motion artefact, low perfusion, ambient light, nail polish, poor probe placement, venous congestion, and the presence of dyshaemoglobins all degrade the reading. The device's own quality indicator, the perfusion index or the signal quality, is the guide to whether the reading is trustworthy.
+
+The safety. The light is low power and is not hazardous, but the probe's pressure can injure skin, and the device can produce a false reassurance, which is a safety issue in itself. The design must detect its own failure and alarm, rather than displaying a plausible but wrong number.
+
+THE MEASUREMENT OF BLOOD VOLUME
+
+Blood volume is measured by indicator dilution with a labelled red cell or albumin, and the method's uncertainty is several per cent. The measurement is used in research and in the management of major haemorrhage, and its practical difficulty means that surrogates, such as the central venous pressure and the response to a fluid challenge, are more commonly used.
+
+REAL-LIFE PRACTICAL: THE SATURATION THAT WAS NINETY-EIGHT FOREVER
+
+A pulse oximeter on a patient in intensive care read ninety-eight per cent continuously, which was reassuring, and the reading did not change when the patient's condition deteriorated.
+
+The cause was that the probe had been placed on a finger that was poorly perfused, and the device was computing a ratio from a signal dominated by noise, with a proprietary algorithm that reported a plausible value rather than an error. When an arterial blood gas was taken, the saturation was eighty-eight per cent.
+
+The investigation found that the device's perfusion indicator was very low, and that the staff had not been trained to interpret it.
+
+The lesson: an instrument's accuracy specification is conditional, and the conditions must be monitored. A number displayed without its validity indicators is a hazard.
+
+HANDS-ON ACTIVITY: THE CALIBRATION CURVE OF A PULSE OXIMETER
+
+Using an optical phantom, or a tissue phantom made of a scattering medium with a dye, and two light-emitting diodes at six hundred and sixty and nine hundred and forty nanometres, measure the ratio-of-ratios for several dye concentrations that simulate different saturations. Plot the ratio against the nominal saturation, and fit the empirical curve. Then discuss the sources of error in the phantom and how they differ from those in a human finger. Alternatively, analyse a published dataset of pulse oximeter readings against co-oximetry and quantify the bias and the limits of agreement, as in EMI 914's Bland-Altman method.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is pulse oximetry's calibration empirical rather than derived from first principles? Answer: because the light's path through tissue is a complex multiple-scattering problem that cannot be modelled exactly for an individual, so the relation between the ratio-of-ratios and the arterial saturation is established by comparison with blood samples in a reference population and encoded as an empirical curve.
+====================================================================
+MODULE SEVEN: RESPIRATION, GAS EXCHANGE AND BLOOD CHEMISTRY
+====================================================================
+
+This module moves from electrical and mechanical signals to the measurement of gases and of chemistry, where the sensor is often an electrochemical cell and where calibration is the dominant uncertainty.
+
+RESPIRATION: VOLUME AND FLOW
+
+The spirometer measures the volume of air moved, by collecting it in a bell, a piston or a rolling seal, or by integrating a flow signal. The classical water-sealed spirometer is accurate and unwieldy; the modern office spirometer uses a turbine or a differential-pressure pneumotachograph.
+
+The pneumotachograph measures flow by the pressure drop across a known resistance, usually a screen or a bundle of capillaries, and the flow is proportional to the pressure drop for laminar flow, with a correction for turbulence at high flows. Its accuracy depends on the gas's viscosity and density, which change with the gas mixture and the temperature, so the measurement must be corrected for the composition, which is a systematic error in devices used with oxygen-enriched or helium-containing mixtures.
+
+The turbine spirometer counts the rotations of a vane in the flow, and its accuracy depends on the flow profile and on the vane's inertia at low flows, so it under-reads at low flow rates.
+
+The measurements derived are the forced vital capacity, the volume exhaled from a maximal inspiration to a maximal expiration; the forced expiratory volume in one second; and their ratio, which is the standard index of airflow obstruction. The measurement is effort-dependent, which is a source of variability that no instrument can remove, and the standard requires repeated efforts with defined acceptability criteria.
+
+RESPIRATION: GAS EXCHANGE
+
+The measurement of oxygen consumption and carbon dioxide production is done by analysing the inspired and expired gas concentrations and the volume, which is the domain of indirect calorimetry. The analysers are usually paramagnetic for oxygen and infrared for carbon dioxide, and the volume is measured by a pneumotachograph. The accuracy of the derived metabolic rate depends on all three, and the errors compound.
+
+The measurement of functional residual capacity uses gas dilution or body plethysmography, and each has its own assumptions about the distribution of ventilation.
+
+CAPNOGRAPHY
+
+The principle. Carbon dioxide absorbs infrared light strongly at a wavelength of about four point three micrometres, and the absorption follows the Beer-Lambert law. A sample cell with an infrared source and a detector, and a filter that selects the absorption band, gives a signal proportional to the concentration, with a non-linearity that is corrected by a calibration curve.
+
+The measurement. The gas is sampled either by a sidestream, drawn through a tube to the analyser, or by a mainstream sensor placed in the airway. The sidestream has the advantage of a small sensor at the airway and the disadvantage of a delay and a dispersion of the waveform by the tube; the mainstream has the advantage of a fast response and the disadvantage of a bulky sensor.
+
+The waveform. The capnogram shows the concentration against time through the respiratory cycle: a flat baseline during inspiration, a rapid rise at the start of expiration, a plateau, and a rapid fall at the start of inspiration. The plateau's height is the end-tidal concentration, which approximates the alveolar concentration, and its slope indicates the uniformity of ventilation. The waveform's shape is diagnostic: a sloping plateau suggests obstruction, a notch suggests a spontaneous breath against a ventilator, and a sudden fall suggests a disconnection.
+
+The calibration. The analyser is calibrated with gases of known concentration, and its response depends on the pressure and the water vapour in the sample. Water vapour dilutes the gas and can condense in the sample line, which is why the sample is dried or the tubing is heated.
+
+BLOOD GAS AND ELECTROLYTE SENSORS
+
+The pH electrode is a glass electrode: a thin glass membrane that is permeable to hydrogen ions, with a potential that follows the Nernst equation, about fifty-nine millivolts per pH unit at body temperature. It is calibrated with two buffer solutions of known pH, and the measurement is a difference, so the reference electrode's stability is essential.
+
+The carbon dioxide electrode, the Severinghaus electrode, is a pH electrode behind a membrane that is permeable to carbon dioxide. The gas diffuses into a bicarbonate solution, changing its pH, and the pH change is proportional to the logarithm of the partial pressure. It is therefore a pH measurement in disguise, and its calibration derives from the pH calibration.
+
+The oxygen electrode, the Clark electrode, is a noble metal cathode and a silver anode in an electrolyte behind an oxygen-permeable membrane. Oxygen diffuses to the cathode and is reduced, producing a current proportional to its partial pressure. The current is small, of the order of nanoamperes, and it is temperature-dependent, so the electrode is thermostatted and its membrane and electrolyte must be maintained.
+
+The ion-selective electrodes for sodium, potassium, chloride and calcium use membranes with ionophores that selectively bind the ion, producing a potential that follows the Nernst equation. Their selectivity is never perfect, and the interference from other ions is specified as a selectivity coefficient.
+
+The measurement's context. Blood gas analysers measure at thirty-seven degrees, and the values are reported at that temperature, with a note of the patient's actual temperature. The sample's handling matters: a sample exposed to air loses carbon dioxide and gains oxygen, and a sample with delayed analysis changes its values through metabolism, which is why the analyser's instructions specify the time limit and the storage.
+
+GLUCOSE SENSORS
+
+The principle. The common amperometric glucose sensor uses the enzyme glucose oxidase, which oxidises glucose and produces hydrogen peroxide, which is oxidised at an electrode to give a current proportional to the glucose concentration. The enzyme's specificity gives the sensor its selectivity, and the membrane's diffusion properties set its range.
+
+The continuous sensor. An implanted or subcutaneous sensor measures the interstitial fluid's glucose, which lags the blood glucose by several minutes and differs from it in the steady state. The sensor's signal must be calibrated against a blood glucose measurement, and its drift requires periodic recalibration. The lag is the source of the clinically important difference between the sensor's reading and the blood value during rapid changes.
+
+The non-invasive approaches, using near-infrared spectroscopy, Raman scattering, optical rotation or impedance, have been pursued for decades and remain limited by the weak signal and the strong interference from other tissue components. The absence of a widely successful device is an instructive lesson in the difficulty of measuring a small signal in a complex, variable medium.
+
+HAEMATOLOGY AND LABORATORY MEASUREMENT
+
+The blood cell counters use the Coulter principle: cells suspended in a conductive fluid pass through a small aperture, and each cell displaces electrolyte and changes the aperture's impedance, producing a pulse whose height is proportional to the cell's volume. The count is the number of pulses, and the size distribution is the distribution of pulse heights.
+
+The coagulation analysers measure the time to clot by mechanical, optical or magnetic means, and the measurement is a time, which can be made very precise.
+
+These laboratory instruments are usually operated by trained staff with quality control, and their traceability is maintained through the calibration and standards framework of EMI 913, with reference materials and external quality assessment schemes. The biomedical instrumentation engineer's role is to understand their principles well enough to specify, maintain and troubleshoot them.
+
+REAL-LIFE PRACTICAL: THE CAPNOGRAM THAT FLATTENED
+
+A capnograph in an operating theatre showed a normal waveform that suddenly flattened to near zero, and the alarm sounded. The anaesthetist's first assumption was a disconnection, and the circuit was checked and found intact.
+
+The cause was water in the sample line, which had condensed and blocked the flow. The analyser's sampling pump was still running, drawing against a blocked line, and the concentration it measured was that of the small dead volume.
+
+The remedy was a water trap and a heated sample line, and a routine to check the line's patency at the start of each case.
+
+The lesson: a gas analyser measures the gas that reaches it, and the path to the analyser is part of the measurement system, subject to blockage, condensation, dilution and delay.
+
+HANDS-ON ACTIVITY: A CALIBRATION CURVE FOR A GAS SENSOR
+
+Using a carbon dioxide sensor and two calibration gases, or a simulated sensor with a non-linear response, construct the calibration curve over the clinical range from zero to ten per cent. Determine the linearity, the hysteresis between increasing and decreasing concentration, the response time, and the effect of a change in the sample line's length. Then compute the uncertainty of a measurement at five per cent, including the calibration gas's uncertainty, the non-linearity and the resolution.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the carbon dioxide electrode described as a pH electrode in disguise? Answer: because the carbon dioxide diffuses through a membrane into a bicarbonate solution, where it changes the pH, and the sensor measures that pH change with a glass electrode, so the carbon dioxide signal is derived from a pH measurement and inherits its calibration and its drift.
+
+====================================================================
+MODULE EIGHT: IMAGING AND THERAPEUTIC INSTRUMENTATION
+====================================================================
+
+Imaging systems are instrumentation on a grand scale, and their principles are worth knowing even if you never build one, because the same physics appears in the sensors and the signal processing you will build.
+
+X-RAY PROJECTION AND COMPUTED TOMOGRAPHY
+
+The physics. X-rays are produced by accelerating electrons into a metal target, producing a spectrum of bremsstrahlung and characteristic lines. They are attenuated by matter with a coefficient that increases with the material's density and atomic number and falls with energy. The transmitted intensity is the incident intensity times the exponential of minus the integral of the attenuation along the path, which is the basis of projection imaging.
+
+The detector. A scintillator converts the X-rays to light, and a photodiode array or a photomultiplier converts the light to charge. The signal is proportional to the transmitted intensity, and the logarithm of the ratio gives the line integral of attenuation.
+
+Computed tomography reconstructs the distribution of attenuation from many projections at different angles, using the filtered back-projection algorithm or an iterative method. The reconstruction's quality depends on the number of projections, the detector's resolution, the noise and the patient's motion. The dose to the patient is the central safety concern, and the trade-off between dose and image quality is the design's central problem.
+
+The instrumentation requirements are extreme: a rotating gantry with micron alignment, detectors with thousands of channels, and a data rate of gigabytes per second. The engineering is a lesson in the management of noise and calibration: each detector channel has its own gain and offset, which are calibrated with air and with a phantom, and the calibration's stability is what allows the reconstruction to be quantitative.
+
+ULTRASOUND
+
+The physics. Piezoelectric ceramics convert electrical energy to acoustic and back. A transducer emits a pulse of a few megahertz, and the echoes from tissue interfaces return at times proportional to their depth. The depth resolution is set by the pulse's duration, and the penetration by the frequency's attenuation in tissue, which is about one decibel per centimetre per megahertz. The trade-off between resolution and penetration is the fundamental constraint, and it is why high-frequency probes are used for superficial structures and low-frequency probes for deep ones.
+
+The modes. A-mode displays the echo amplitude against depth along a single line. B-mode displays the echo amplitude as brightness across a two-dimensional image built from many lines. M-mode displays the motion of a structure along one line against time, and is used for the assessment of cardiac valve motion. Doppler modes measure the velocity of blood, as we discussed in Module Six.
+
+The beam forming. Modern systems use phased arrays with electronic steering and focusing, which allows the beam to be steered without moving the transducer and the image to be reconstructed from the raw channel data. The beam forming is a signal-processing problem of considerable sophistication, and its quality determines the image's resolution and contrast.
+
+MAGNETIC RESONANCE IMAGING
+
+The physics. Atomic nuclei with a spin, principally hydrogen, precess in a magnetic field at a frequency proportional to the field, the Larmor frequency. A radio-frequency pulse at that frequency excites the nuclei, and their relaxation back to equilibrium produces a signal whose decay rates, the T one and T two, depend on the tissue. The spatial encoding is achieved by superposition of magnetic field gradients, which make the precession frequency depend on position, so that the received signal can be decomposed into an image by a Fourier transform.
+
+The instrumentation. A superconducting magnet of one to three tesla, with a homogeneity of parts per million over the imaging volume; gradient coils that switch quickly and strongly, which is the source of the acoustic noise and of the peripheral nerve stimulation; radio-frequency coils for transmission and reception, which must be tuned and matched; and a receiver with a very low noise figure, because the signal is tiny.
+
+The safety. The static field attracts ferromagnetic objects with force, which is a projectile hazard. The gradients can induce currents in the body and stimulate nerves. The radio-frequency field deposits energy and heats tissue, which is limited by the specific absorption rate. And the noise is loud enough to require hearing protection. The safety screening of patients and staff is a discipline of its own, and the implants that are safe in a magnetic field are specifically tested and marked.
+
+NUCLEAR MEDICINE
+
+A radioactive tracer is administered, and its distribution is imaged by a gamma camera or by positron emission tomography. The gamma camera uses a collimator to define the direction, a scintillator crystal to convert the gamma to light, and photomultipliers to localise the event. Positron emission tomography detects the pairs of annihilation photons in coincidence, which localises the event on a line, and reconstructs the distribution from many such lines.
+
+The instrumentation challenge is the detection of single photons with good energy and time resolution, and the rejection of scatter. The reconstruction is a statistical problem, and the images are inherently noisy, which is why the interpretation must account for the noise.
+
+THERAPEUTIC DEVICES
+
+The pacemaker delivers small electrical stimuli to the heart when the natural rhythm fails. Its engineering requirements are extreme: a lifetime of a decade on a small battery, which demands microampere average currents; a lead that survives millions of flex cycles; a sensing amplifier that distinguishes cardiac signals from noise and from the pacing artefacts; and a safety design that fails safe rather than pacing dangerously fast. The telemetry and the programming are additional systems, and their security matters.
+
+The implantable defibrillator adds the capability to deliver a large shock, which requires a high-energy capacitor, a charging circuit and a reliable detection algorithm that does not fire inappropriately. The detection algorithm's sensitivity and specificity are the subject of clinical validation, and a false shock is painful and a missed shock is fatal.
+
+Electrosurgery uses a high-frequency current to cut or coagulate tissue. The frequency, typically several hundred kilohertz, is chosen to avoid stimulating muscle and nerve, which respond at lower frequencies. The current's path is controlled by the return electrode, and a poor return contact causes burns at the contact site, which is why the return electrode's contact area and impedance are monitored.
+
+The laser and the lithotripter, the infusion pump and the ventilator, the dialysis machine and the heart-lung machine, each has its own instrumentation and its own safety requirements. The common thread is that a therapeutic device acts on the patient, so its failure modes are directly hazardous, and its design must include independent limits on the energy or the drug delivered.
+
+REAL-LIFE PRACTICAL: THE ULTRASOUND PROBE THAT WAS DROPPED
+
+A portable ultrasound system's image quality degraded over months, and the degradation was attributed to the display.
+
+The cause was a probe that had been dropped, cracking a piezoelectric element. The cracked element emitted less energy, and the resulting image had a dark band that the operator had learned to ignore.
+
+The lesson: an imaging system's performance depends on the transducer's physical integrity, and the system's quality assurance should include a periodic check of the image with a tissue-equivalent phantom, which would have shown the band as a loss of uniformity.
+
+HANDS-ON ACTIVITY: THE RESOLUTION AND PENETRATION TRADE-OFF
+
+Using a medical ultrasound phantom, or published images, measure the axial and lateral resolution and the penetration depth at three frequencies. Then compute the attenuation in decibels for a round trip to the maximum depth, and explain the trade-off quantitatively. If a phantom is unavailable, analyse the beam-forming equations for a linear array, and compute the resolution and the depth of field as a function of the aperture and the frequency.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why does an ultrasound system's resolution improve with frequency while its penetration worsens? Answer: because the resolution depends on the wavelength, which falls as the frequency rises, while the attenuation in tissue rises in proportion to the frequency, so a higher frequency gives a finer image but the echoes from deep structures are attenuated below the noise.
+
+====================================================================
+MODULE NINE: ELECTRICAL SAFETY, STANDARDS AND REGULATION
+====================================================================
+
+This module is the one that must never be skipped. Everything else in the course describes how to make a measurement; this describes how to make it without harming the patient.
+
+THE MECHANISM OF ELECTRICAL INJURY
+
+The body conducts electricity through its electrolytes, and the current's effect depends on its magnitude, its path, its frequency and its duration.
+
+At the surface, a current of about half a milliampere at fifty hertz is the threshold of perception, and about ten milliamperes causes involuntary muscle contraction, the let-go threshold, above which a person cannot release a conductor. At about thirty milliamperes, respiratory paralysis can occur, and at fifty to a hundred milliamperes through the trunk, ventricular fibrillation becomes likely. These are the figures for intact skin, which has a resistance of tens of kilo-ohms when dry.
+
+Inside the body, the situation is entirely different. A conductor that bypasses the skin, such as a saline-filled catheter, a pacemaker lead or an electrode in contact with the heart, presents a low-resistance path, and the current needed to fibrillate the heart falls to tens of microamperes. This is microshock, and it is the reason for the special requirements on equipment connected to patients with intracardiac conductors.
+
+The frequency matters. At fifty or sixty hertz, the current is maximally dangerous to the heart, and the danger falls as the frequency rises, which is why electrosurgery uses several hundred kilohertz. Direct current causes electrolysis and burns rather than fibrillation, though it can be dangerous in other ways.
+
+THE CLASSIFICATION OF MEDICAL ELECTRICAL EQUIPMENT
+
+The safety standard for medical electrical equipment classifies devices by the type of protection against electric shock, and by the degree of protection against the ingress of water and against defibrillation.
+
+Class one equipment has basic insulation plus a protective earth connection, so that a fault current flows to earth and trips the supply's protection. Class two equipment has double or reinforced insulation and no protective earth, so that a single fault cannot connect the user or patient to the mains. Class three equipment operates from a safety extra-low voltage source and has no mains circuit at all.
+
+The applied parts, the parts that contact the patient, are classified as type B, type BF and type CF. Type B is suitable for contact with the patient but not directly with the heart; type BF is floating, so that the applied part is isolated from earth; type CF is floating and suitable for direct cardiac contact, with the strictest leakage limits. The classification determines the maximum permissible leakage currents, and the limits are graded: the patient leakage current for type CF applied parts is an order of magnitude below that for type B.
+
+THE LEAKAGE CURRENTS
+
+The earth leakage current flows from the mains parts to earth through the protective conductor. The enclosure leakage current flows from the enclosure to earth through a person touching it. The patient leakage current flows from the applied part to earth through the patient. The patient auxiliary current flows between applied parts through the patient.
+
+Each has a limit, expressed in milliamperes for the earth and enclosure currents and in microamperes, or in fractions of a milliampere, for the patient currents, with the limits under normal conditions and under single-fault conditions. The measurements are made with a network that simulates the body's impedance over the relevant frequency range, and the test conditions include the reversal of the supply polarity and the disconnection of the protective earth.
+
+The verification of these currents is a routine test for every device before use and at intervals thereafter, and the test equipment is itself calibrated, as we insisted in EMI 913.
+
+THE MEANS OF PROTECTION
+
+The isolation is provided by transformers for the mains supply, by optocouplers or transformers for signals, and by isolated converters for power. The isolation's quality is verified by a dielectric strength test at a high voltage, and by the leakage current measurements.
+
+The patient circuit must be isolated from earth, which means that the amplifier's reference is not connected to earth, and that the isolation barrier is maintained at every point. A single inadvertent connection, such as a grounded oscilloscope probe attached to the patient circuit, defeats the entire design, which is a common error in research laboratories.
+
+The defibrillation protection, as we discussed in Module Three, must protect the device and the operator, and must not divert the defibrillator's energy. The test is a simulated discharge, and the device's function must be restored afterwards.
+
+The protection against the effects of electrosurgery includes filters and the design of the return electrode, and the device must not present a low-impedance path that concentrates the current.
+
+THE RISK MANAGEMENT PROCESS
+
+The international standard for the application of risk management to medical devices requires a systematic process: the identification of the device's intended use and of the hazards; the estimation of the risk for each hazardous situation; the evaluation of the risk against criteria; the control of the risk by design, by protective measures or by information; the evaluation of the residual risk; and the monitoring of the device in use.
+
+The process is documented and is examined during the device's approval. Its central idea is that safety is achieved by a hierarchy of controls: first by design, so that the hazard is eliminated; then by protective measures, so that the hazard is guarded; and only last by information, such as a warning label, which is the least reliable control because it depends on the user.
+
+The risk file is a living document, updated as the design changes and as information from the field arrives.
+
+THE OTHER STANDARDS
+
+The standard for the biological evaluation of medical devices governs the assessment of biocompatibility: the material's contact with tissue, blood or mucosa, for a stated duration, must be assessed for cytotoxicity, sensitisation, irritation, systemic toxicity and, where relevant, haemocompatibility and genotoxicity.
+
+The standard for medical device software requires a development process proportional to the software's safety class: the requirements, the architecture, the detailed design, the unit verification, the integration testing and the risk control measures. The class depends on the harm that a software failure could cause, and the documentation requirements rise steeply with the class.
+
+The standard for the usability engineering requires the analysis of use errors, the identification of the tasks where an error could cause harm, and the design and validation of the user interface to reduce them. The number of medical device incidents attributable to use error is large, which is why the standard exists.
+
+The quality management standard for medical devices requires a quality system covering design control, purchasing, production, installation, servicing and post-market surveillance, and it is the framework within which the other standards are applied.
+
+The electromagnetic compatibility standard requires the device to function in the electromagnetic environment of its intended use, without emitting interference that affects other devices. The immunity requirements are graded by the environment: a hospital, a home, or a special environment such as an operating theatre.
+
+The clinical evaluation requires evidence that the device achieves its intended clinical purpose, gathered from the literature, from clinical investigations or from both, and analysed for its relevance and its quality.
+
+DATA PROTECTION AND PRIVACY
+
+A medical device that records or transmits patient data is subject to data protection requirements, which govern the lawful basis for processing, the minimisation of the data, the security of storage and transmission, and the rights of the patient. The engineering implications are encryption, access control, audit logging, and a design that allows data to be deleted. Consumer wearables that measure physiological quantities sit in an ambiguous position, and their manufacturers' privacy practices are part of their safety profile.
+
+Finally, the post-market surveillance. A device in use generates information: complaints, incidents, service records and published studies. The manufacturer must collect it, assess it, and act on it, including by modifying the device or by withdrawing it. This is the loop that keeps a device's safety knowledge current, and it is why a device's risk file is never finished.
+
+REAL-LIFE PRACTICAL: THE OSCILLOSCOPE THAT DEFEATED THE ISOLATION
+
+A research laboratory built a prototype electrocardiogram amplifier with a well-designed isolation barrier, and tested it successfully on a simulator. Then a student connected an oscilloscope's earth clip to the patient-side circuit to look at the signal, and the isolation was defeated: the patient side became earthed through the oscilloscope's protective conductor.
+
+On a later occasion, the prototype was connected to a volunteer. The leakage current through the volunteer, had the mains faulted, would have been limited only by the mains circuit's protection.
+
+The laboratory's design review had not included the instruction that the patient circuit must never be earthed, and the test procedure had not included a leakage measurement under the actual conditions of use.
+
+The lesson: isolation is a property of the whole system, not of a component, and a single earth connection destroys it. The testing must replicate the real configuration, and the training must make the rule explicit.
+
+HANDS-ON ACTIVITY: A LEAKAGE CURRENT MEASUREMENT PLAN
+
+Using a medical-grade isolation transformer and a device with a patient-connected input, write and execute a leakage current measurement plan: the earth leakage current, the enclosure leakage current and the patient leakage current, under normal and single-fault conditions, with the supply polarity reversed. Use a calibrated leakage current meter or the standard measuring network, and compare the results with the applicable limits for the device's classification. If a device is not available, design the plan and the test set-up for a hypothetical device, and state the limits with their source.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is the microshock threshold so much lower than the threshold for surface shock? Answer: because an intracardiac conductor bypasses the skin's resistance and delivers the current directly to the heart's excitable tissue, where currents of tens of microamperes can initiate fibrillation, whereas a surface current is limited by the skin and distributed over the body.
+====================================================================
+MODULE TEN: CASE STUDY — A WEARABLE CARDIAC MONITOR, AND LABORATORY EXERCISES
+====================================================================
+
+We now design a complete biomedical instrument from requirement to validation, and then set the exercises.
+
+THE REQUIREMENT
+
+A cardiology research group wants a wearable monitor that records a single-lead electrocardiogram for seven days, to be used by ambulant patients in their homes. It must detect the heart rate, store the waveform, and be comfortable enough to be worn continuously. It does not need to be diagnostic quality, but it must not mislead. It must be safe, because it is a medical device.
+
+Step one: the signal and its bandwidth. For heart rate and rhythm the required bandwidth is from about zero point five to forty hertz, with a sampling rate of at least a hundred hertz and preferably two hundred and fifty to allow for the detection of QRS morphology. The amplitude range must cover the electrode offset, which is tens of millivolts, as well as the signal, which is a millivolt.
+
+Step two: the electrodes. The gel electrodes of the clinical laboratory dry out in days, so the wearable needs either a hydrogel with a long life, or dry electrodes, which have higher and more variable impedance and are more susceptible to motion artefact. A practical design uses dry, flexible electrodes integrated into a chest strap, with an impedance measurement to detect poor contact.
+
+Step three: the front end. The input impedance must be high, at least a hundred mega-ohms for dry electrodes, and the bias current must be a few picoamperes, because the electrode impedance may be hundreds of kilo-ohms and a nanoampere through that is a tenth of a volt. The common-mode rejection must be high, but the wearable has no driven-right-leg electrode in the usual sense, so the design uses a two-electrode configuration with a reference derived from the body, and the common-mode rejection is achieved by the amplifier's balance and by a high input impedance.
+
+This is a genuine design tension. The clinical electrocardiogram uses three or more electrodes and a driven-right-leg circuit, which gives excellent common-mode rejection. A two-electrode wearable gives up some rejection for the convenience of a single patch, and the loss appears as baseline wander and as susceptibility to mains interference in the home environment, which is less controlled than a hospital's.
+
+Step four: the interference. The home environment has mains fields, appliances, and the patient's own movement. The design must include shielding of the leads, a common-mode rejection that is adequate with the electrode impedances expected, and a digital notch filter at the mains frequency as a last resort, with the consequence that the notch removes the signal's content at that frequency, which for the electrocardiogram is a narrow band of no diagnostic importance for the rhythm.
+
+Step five: the motion artefact. The dominant artefact in a wearable is motion. The remedies are mechanical, such as a strap that maintains contact without pulling; electrical, such as a high input impedance that reduces the effect of impedance changes; and algorithmic, such as a baseline-removal filter with a corner at zero point five hertz and an artefact detector that flags rather than corrects the affected segments.
+
+Step six: the signal processing. The QRS detection uses a band-pass filter, a derivative, a squaring and a moving-window integration, followed by a threshold that adapts to the signal's amplitude, which is the classic Pan-Tompkins approach. The heart rate is computed from the intervals between detected beats, and the intervals' variability is computed as a separate analysis. The algorithm must be validated against annotated databases with known beats, and its sensitivity and positive predictive value reported.
+
+Step seven: the storage. Seven days at two hundred and fifty samples per second and two bytes per sample is about three hundred megabytes, which exceeds the capacity of a small internal memory. The design must either compress, store only the detected beats and a summary, or transmit. Each option changes the clinical value: a full waveform allows retrospective analysis, a summary allows only the trends.
+
+Step eight: the power. A week's operation from a coin cell requires an average current of a few hundred microamperes at most, which is achievable with a low-power front end, duty-cycled processing and a low-power radio. The energy budget from EMI 912 applies directly.
+
+Step nine: the safety. The device is battery-powered and has no mains connection, which removes the mains leakage hazard but not all hazards. The battery must not be ingestible or a burn risk; the electrodes must not cause skin irritation or burns during defibrillation, which is a real scenario because a patient wearing the monitor may be defibrillated; the device must be protected against the defibrillation pulse; and the materials must be biocompatible for prolonged skin contact.
+
+Step ten: the clinical and regulatory validation. The device's accuracy must be demonstrated against a reference electrocardiogram in a clinical study, on a population that is representative of the intended use, including patients with arrhythmias. The analysis must report the agreement for the heart rate and the detection of the arrhythmias that the device claims to detect, with the limits of agreement and the failure modes. The regulatory submission includes the risk file, the software documentation, the biocompatibility assessment, the electrical safety test report, the electromagnetic compatibility test report and the clinical evidence.
+
+WHAT WILL FAIL, AND HOW WE WILL SEE IT
+
+The electrode contact will degrade, and the design must detect it by an impedance measurement and by a signal-quality index. The motion artefact will obscure segments, and the design must flag them rather than interpolate. The battery will age, and the device must report its state and alarm before it fails. The radio will lose its link, and the data must be stored rather than lost. And the algorithm will misclassify some beats, and the device must record the waveform for the segments it flagged, so that the classification can be reviewed.
+
+The measure of success is not that the device never fails, but that every failure is visible and that no failure presents as a physiological event.
+
+Now the laboratory exercises.
+
+Exercise one: the electrode. Characterise two electrode types on your own forearm as in Module Two, and quantify the impedance, the offset, the drift and the motion sensitivity. Recommend one for a seven-day wearable and justify it.
+
+Exercise two: the front end. Build or simulate an electrocardiogram amplifier as in Module Three, and measure its common-mode rejection, its noise, its bandwidth and its recovery from a simulated defibrillation pulse. Compute the input-referred noise and compare it with the smallest feature you need to resolve.
+
+Exercise three: the artefacts. Take a recorded electrocardiogram with baseline wander, mains interference and motion artefact, and apply the filters and detectors you designed. Quantify what the processing does to the signal as well as to the artefact, and report the trade-off.
+
+Exercise four: the detector. Implement a QRS detector and validate it against an annotated database. Report the sensitivity, the positive predictive value, the failure modes and the effect of the filter settings.
+
+Exercise five: the blood pressure device. Compare an automated oscillometric device with a manual auscultatory measurement on the same subject, repeated several times, and analyse the agreement by the Bland-Altman method of EMI 914. Report the bias, the limits of agreement and the sources of discrepancy.
+
+Exercise six: the safety plan. Write the leakage current measurement plan and the risk analysis for a patient-connected device, identifying the hazards, the controls in the hierarchy from design to information, and the residual risks.
+
+Write exercises one to six up as a single report, with an introduction that states the clinical purpose of each investigation, and a conclusion that identifies the three design decisions you would change if you were building the device for real.
+
+REAL-LIFE PRACTICAL: THE WEARABLE THAT REPORTED A FIBRILLATION
+
+A wearable monitor flagged an episode of atrial fibrillation in a healthy volunteer. The volunteer was asymptomatic, and a clinical review found no arrhythmia.
+
+The analysis of the stored waveform showed that the episode corresponded to a period of vigorous exercise, during which the motion artefact had produced irregular intervals that the algorithm classified as fibrillation. The device's signal-quality index had been low during the episode, but the flag had been reported without it.
+
+The manufacturer's response was to require a minimum signal quality for an arrhythmia flag, and to report the quality alongside the flag. The false positive rate fell, at the cost of missing some genuine episodes during poor-quality periods, which is the trade-off that the sensitivity and specificity analysis must make explicit.
+
+The lesson: in a screening device, a false positive causes anxiety and unnecessary investigation, and a false negative causes a missed diagnosis, and the balance between them is a clinical and ethical decision that must be made deliberately and reported honestly.
+
+HANDS-ON ACTIVITY: THE DESIGN REPORT
+
+Produce a fifteen-page design report for a biomedical instrument of your choice, covering: the clinical requirement; the physiological source and its characteristics; the sensor and its interface; the signal chain with its requirements derived from the signal and the interference; the safety analysis with the classification, the leakage limits and the isolation; the risk analysis with the hierarchy of controls; the validation plan with the reference method and the statistical criteria; and the failure modes with their detection. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is a signal-quality index essential in a wearable arrhythmia detector? Answer: because the artefact environment is uncontrolled, so a degraded signal can produce a plausible but false classification, and the index allows the algorithm to withhold or qualify its output, making the device's uncertainty visible to the user and the clinician.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have studied the measurement of the living body, and we have held three strands together throughout.
+
+The physiology gave us the signals: the resting and action potentials from selective membrane permeability, the volume conduction that projects them to the surface, the cardiac sequence that produces the P wave, the QRS complex and the T wave, the cortical rhythms, the motor unit potentials, and the pressures and flows of the circulation.
+
+The instrumentation gave us the means: the electrode-electrolyte interface with its half-cell potential and its motion artefact, the instrumentation amplifier with its input impedance, common-mode rejection and driven-right-leg circuit, the filters whose corners have clinical consequences, the catheter-transducer system with its natural frequency and damping, the Doppler and electromagnetic flowmeters, the photoplethysmograph and the empirical calibration of pulse oximetry, the electrochemical sensors for gases and ions, and the imaging modalities from X-ray to magnetic resonance.
+
+And the safety framework gave us the limits: the mechanism of macroshock and microshock, the classification of equipment and applied parts, the leakage current limits, the means of isolation, the hierarchy of risk controls from design to information, and the standards for software, biocompatibility, usability and clinical evaluation.
+
+The single sentence I would like you to remember: in a biomedical instrument, the failure of the measurement must never present as a physiological event, and the failure of the instrument must never injure the patient.
+
+For the examination, expect three kinds of question. First, analytical: derive the amplifier's requirements from a stated signal and interference environment; compute the common-mode rejection needed; compute the effect of an electrode impedance mismatch; compute the natural frequency and damping from a square-wave test; compute the uncertainty of a pulse oximeter reading. Second, physiological and instrumental: explain how a signal is generated and how the instrument captures it; identify the artefact sources and their remedies; explain the failure modes of a sensor and how they are detected. Third, safety and regulatory: classify a device, state its leakage limits, design its isolation and protection, and write the risk analysis with the hierarchy of controls.
+
+A final word. The instruments in this course are used on people who cannot always tell you that something is wrong. That asymmetry, between the instrument's confidence and the patient's vulnerability, is the moral centre of the field. Design as though the person connected to your instrument were someone you love, and then prove it with measurements, documentation and tests. That is what the standards are for, and it is what this course has been about.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Action potential: the transient reversal of a cell's membrane potential produced by the opening of ion channels, which propagates along excitable tissue.
+
+Applied part: the part of a medical device that comes into contact with the patient.
+
+Auscultatory method: the measurement of blood pressure by listening for the Korotkoff sounds during cuff deflation.
+
+Biopotential: an electrical potential generated by living tissue, measured at the body surface or within it.
+
+Capnography: the measurement and display of carbon dioxide concentration in respired gas as a function of time.
+
+Common-mode rejection ratio: the ratio of the differential gain to the common-mode gain of a differential amplifier.
+
+Defibrillation protection: the design measures that allow a device connected to a patient to survive and not divert a defibrillation pulse.
+
+Doppler shift: the change in frequency of a wave scattered by a moving object, proportional to its velocity.
+
+Driven-right-leg circuit: a circuit that senses the common-mode voltage on the patient and drives it back through a reference electrode to null it.
+
+Electrode half-cell potential: the equilibrium potential difference between a metal electrode and the electrolyte it contacts.
+
+Electroencephalogram: the recording of the brain's summed electrical activity from the scalp.
+
+Electromyogram: the recording of the electrical activity of muscle.
+
+Evoked potential: the averaged neural response time-locked to a repeated stimulus.
+
+Korotkoff sounds: the sounds produced by turbulent flow in an artery partially occluded by a cuff.
+
+Leakage current: the current that flows from a device's live parts to earth or through the patient, other than the intended functional current.
+
+Microshock: the passage of a small current, tens of microamperes, directly through the heart, sufficient to cause fibrillation.
+
+Motion artefact: the disturbance of a measurement caused by the movement of the sensor or the subject.
+
+Oscillometric method: the measurement of blood pressure from the amplitude of pressure oscillations in a cuff during deflation.
+
+Photoplethysmography: the optical measurement of blood volume changes in tissue.
+
+Pneumotachograph: a device that measures respiratory flow from the pressure drop across a known resistance.
+
+Pulse oximetry: the estimation of arterial oxygen saturation from the ratio of pulsatile optical absorption at two wavelengths.
+
+Ratio-of-ratios: the normalised ratio of pulsatile to steady absorption at two wavelengths, used in pulse oximetry.
+
+Specific absorption rate: the rate at which radio-frequency energy is absorbed per unit mass of tissue.
+
+Spirometry: the measurement of the volume and flow of respired air.
+
+Type B, BF and CF: the classifications of applied parts according to their degree of isolation from earth and their suitability for cardiac contact.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why does a biopotential amplifier require a very high input impedance, and what happens if it does not?
+
+Model answer. Because the electrode-skin impedance is several kilo-ohms to hundreds of kilo-ohms and is unequal between electrodes, so a finite input impedance attenuates the signal unequally and converts common-mode voltage into a differential error; the result is loss of signal amplitude and degraded common-mode rejection.
+
+Question two. Explain the origin of the half-cell potential and why it must be small and stable.
+
+Model answer. It arises from the electrochemical equilibrium between the metal electrode and the electrolyte, which depends on the materials and the ion concentrations; if it is large it may saturate the amplifier, and if it drifts it appears as a low-frequency artefact that can be mistaken for signal.
+
+Question three. Why is the driven-right-leg circuit used, and how does it work?
+
+Model answer. Because the body's common-mode voltage from mains coupling may be a volt or more, too large for the amplifier's rejection to reduce sufficiently; the circuit senses that voltage and drives an inverted version back into the body through a reference electrode, nulling the common-mode voltage at its source.
+
+Question four. Distinguish the requirements for a monitoring and a diagnostic electrocardiogram.
+
+Model answer. Monitoring needs enough bandwidth to detect rate and rhythm, about zero point five to forty hertz, with a resolution of tens of microvolts; diagnostic needs a wider band, about zero point zero five to a hundred and fifty hertz, a resolution of a few microvolts, and a low-frequency response that preserves the ST segment, because the waveform's morphology carries the diagnostic information.
+
+Question five. Why does the oscillometric method estimate rather than measure the systolic and diastolic pressures?
+
+Model answer. Because the cuff's oscillation envelope measures the arterial pressure variation indirectly and peaks near the mean pressure, while the systolic and diastolic values are inferred from the envelope's shape by empirical ratios that are population-based and proprietary.
+
+Question six. Explain the relative errors that make the Doppler flow measurement uncertain.
+
+Model answer. Because the velocity depends on the cosine of the angle between the beam and the vessel, so an angle error produces a disproportionate velocity error, and the volume flow depends also on the vessel's cross-sectional area, which is measured separately and is itself uncertain.
+
+Question seven. Why is pulse oximetry unreliable in the presence of carboxyhaemoglobin?
+
+Model answer. Because carboxyhaemoglobin has an absorption spectrum that differs from both oxyhaemoglobin and deoxyhaemoglobin, and the two-wavelength ratio cannot distinguish it, so the device reports a saturation that reflects the ratio of the two haemoglobins it can discriminate rather than the true oxygen saturation.
+
+Question eight. What is microshock, and what design measures prevent it?
+
+Model answer. It is the passage of tens of microamperes directly through the heart via an intracardiac conductor, sufficient to cause fibrillation; it is prevented by high-grade isolation of the patient circuit, by limiting the patient leakage and auxiliary currents to type CF limits, by ensuring the patient circuit is not earthed, and by verifying the currents by measurement.
+
+Question nine. Why is the hierarchy of risk controls ordered from design to information?
+
+Model answer. Because a design that eliminates a hazard is inherently safe and independent of the user, whereas protective measures guard against the hazard but can be defeated, and information depends on the user's attention and memory, so it is the least reliable and is used only for residual risk.
+
+Question ten. Why must a wearable device's algorithm report its signal quality alongside its output?
+
+Model answer. Because in an uncontrolled environment the artefact can produce a plausible but false result, and without the quality indication the user and the clinician cannot distinguish a reliable output from an unreliable one, so the device would present uncertainty as certainty.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Clinical or physiological purpose of the measurement, and the quantity to be measured.
+Physiological source: the origin of the signal, its amplitude, its bandwidth and its variability.
+Sensor and interface: the electrode or transducer type, its coupling, its impedance, its offset and its drift.
+Signal chain: the amplifier's gain, bandwidth, input impedance, common-mode rejection, noise and isolation.
+Interference environment: the sources present, the coupling paths and the rejection achieved.
+Artefacts observed, their sources, and the remedies applied.
+Safety: device classification, applied part type, leakage currents measured, protective earth and isolation status, defibrillation protection.
+Calibration and verification: the references used, the corrections applied and the uncertainty.
+Validation: the reference method, the comparison, the bias and limits of agreement, the statistical criteria.
+Failure modes considered, and how each is detected or controlled.
+Conclusion, with the limitation stated, and the clinical interpretation's caveat.
+Signature and reviewer.
+
+End of EMI 915.
