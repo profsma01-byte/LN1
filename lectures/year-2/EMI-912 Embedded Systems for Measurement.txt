@@ -1,0 +1,619 @@
+EMI 912 — EMBEDDED SYSTEMS FOR MEASUREMENT
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Embedded Systems for Measurement. This is the course where the instrument acquires a brain. Everything we have built, the sensor, the front end, the converter, the radio, must now be driven, sequenced, calibrated, filtered, logged and defended by a small computer that has no screen, no keyboard, no operating system in the usual sense, and often no possibility of being repaired. That is embedded computing, and it has its own discipline.
+
+Let me begin with what makes embedded measurement different from writing software on a computer. Three things. First, the program must run forever: an instrument in a borehole or on a bridge is expected to run for years without a reset, and a memory leak or an unhandled state will eventually stop it. Second, the program must meet deadlines: a sample must be read before the next arrives, a valve must be closed within a defined time, a communication frame must be answered within a protocol's limit. Third, the program must interact with an unpredictable physical world: sensors fail, supplies dip, cables pick up noise, and the code must survive all of it with sensible behaviour.
+
+The second organising idea is that in an embedded measurement system, the software is part of the measurement chain and must be held to the same standard as the hardware. If the firmware scales a reading with a coefficient that was wrong, the measurement is wrong, exactly as if the amplifier's gain were wrong. If the firmware's averaging window was not recorded, the uncertainty statement is unsupported. If the firmware's timer overflowed and reset a counter, the timestamp is wrong. So we will treat firmware with the metrological discipline of EMI 905: every operation that affects a reported value must be specified, verified and documented.
+
+The third idea is that the constraints are real and they interact. A processor with more capability costs more and uses more power. A higher sample rate gives more resolution in time and more current from the battery. A richer protocol gives better diagnostics and more energy per message. Every decision in this course is a trade, and the engineer's skill is to know which trade the application demands.
+
+How to use these lectures. Ten modules. The first treats the anatomy of an embedded measurement system and the selection of a processor. The second treats timers, counters and the measurement of time and frequency, which is where embedded systems contribute most directly to metrology. The third treats interrupts, real-time behaviour and scheduling. The fourth treats communication interfaces, from the wire to the protocol. The fifth treats conversion in firmware: sampling strategy, oversampling, calibration and linearisation. The sixth treats memory and data logging, with power-loss safety. The seventh treats firmware architecture and reliability. The eighth treats low power. The ninth treats testing, calibration and production. The tenth is a complete case study of a battery-powered temperature and humidity logger, with laboratory exercises on any development board you can obtain.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a systematic understanding of embedded measurement systems and their constraints; to make you competent in using timers and counters for precise measurement of time, frequency and intervals; to teach you interrupt-driven and real-time design with bounded latency; to give you working knowledge of the communication interfaces used in instruments and the design of their protocols; to cover the firmware techniques for conversion, oversampling, calibration, linearisation and filtering; to establish the practice of robust data logging and power-safe storage; to develop disciplined firmware architecture; to make you competent in low-power design and energy budgeting; and to prepare you to test, calibrate and produce an embedded instrument.
+
+By the end of the course you should be able to select a microcontroller for a measurement application and justify the choice; measure frequency, period, duty cycle and time intervals with counters, and compute the resolution and the uncertainty of each method; design an interrupt-driven system with measured worst-case latency and jitter; implement and debug serial, inter-integrated circuit, serial peripheral interface and controller area network links with appropriate error handling; design a sampling strategy that uses direct memory access, oversampling and averaging, and calibrate and linearise a sensor in firmware; implement a power-loss-safe logging scheme with integrity checks; structure firmware as layered, testable modules with defensive checks; design a low-power duty cycle and predict and measure the battery life; and plan the testing, calibration and production programming of an embedded instrument.
+
+====================================================================
+MODULE ONE: THE ANATOMY OF AN EMBEDDED MEASUREMENT SYSTEM
+====================================================================
+
+An embedded measurement system has the same anatomy as the instruments of EMI 904, with one addition: the processor is not a general-purpose computer but a component chosen for the application. Let us set out the parts and then the selection criteria.
+
+The core is a microcontroller or a system on a chip, containing a processor, memory, and a set of peripherals. The processor may be small and efficient, with a few tens of kilobytes of memory, or large, with megabytes and a floating-point unit. The peripherals that matter for measurement are the converter, the timers and counters, the communication interfaces, the direct memory access controller, and the real-time clock.
+
+Memory divides into flash for the program, random access memory for the data, and often a small amount of electrically erasable memory for calibration coefficients and settings. Flash has a limited number of write cycles, typically ten thousand to a hundred thousand, which is why an instrument that logs continuously cannot write to flash on every sample, and why the memory of an instrument is a design consideration rather than an afterthought.
+
+The peripherals are where measurement happens. The analogue-to-digital converter may be a simple successive approximation type or a sigma-delta type, with or without a programmable gain amplifier and a reference. The timers can count external events, capture a timestamp on an input edge, generate precisely timed outputs, and produce pulse-width modulation. The communication interfaces connect to sensors, to a host and to a network. The direct memory access controller moves data between peripherals and memory without the processor's involvement, which is essential for high sample rates. And the real-time clock keeps time, with a battery or a low-power oscillator, and with a calibration mechanism for its frequency error.
+
+Now the selection criteria, which should be applied in order.
+
+First, the peripheral set. Does the device have the converter you need, with the resolution, rate and channels? Does it have enough timers for your measurement and control functions? Does it have the communication interfaces your sensors and your host require? A device that is otherwise excellent but lacks a second serial port is the wrong device. This criterion eliminates most candidates quickly, which is why it comes first.
+
+Second, the arithmetic capability. Does it have a hardware multiplier? A floating-point unit? The answer determines whether your filtering and calibration can be done in real time. A device without a hardware multiplier can still do a modest filter at a low sample rate, but a two-hundred-tap filter at ten kilohertz is beyond it, as we computed in EMI 902. Estimate the arithmetic load before choosing, exactly as we did there.
+
+Third, memory. Is there enough flash for the program and for any stored data, and enough random access memory for the buffers? Modern compilers produce larger code than students expect, and a device that seemed adequate may be full at eighty per cent of the features. Leave thirty to fifty per cent margin.
+
+Fourth, power. What is the current in the states you will use: active, sleep, deep sleep, and the peripherals you will leave running? A device with an excellent active current may have a poor sleep current, which matters more in a duty-cycled instrument, as we saw in EMI 907.
+
+Fifth, the package and the environment. Is it available in a package you can assemble and inspect? Does it operate over your temperature range? Is it available in the quantities and lead times you need? Is it likely to remain available for the product's life?
+
+Sixth, the toolchain and the ecosystem. Is there a compiler you can use, a debugger, a library, an established community? A device with excellent specifications and poor tools will cost you months. This criterion is often decisive and is often neglected by students, who choose by datasheet alone.
+
+A word on the choice between a microcontroller, a single-board computer and a field-programmable gate array. A microcontroller is the right choice for most instruments: it is cheap, low power, deterministic and adequate. A single-board computer running Linux is the choice when you need a network stack, a file system, a display and complex processing, at the cost of power, cost, boot time and non-determinism. A field-programmablegate array is the choice when the timing must be deterministic to the clock cycle or the throughput exceeds what a processor can do, at the cost of design effort. Increasingly, a system on a chip combines a processor with programmable logic, which gives both.
+
+Finally, the software environment. An embedded measurement system may use no operating system, a simple scheduler, a real-time operating system, or a full operating system. The choice affects the timing behaviour, the complexity and the risk. For a simple instrument, a superloop with interrupts is often the best choice, because it is simple and its behaviour is easy to reason about. For an instrument with several concurrent activities, a real-time operating system gives structure and priority-based scheduling at the cost of complexity and some timing risk. We will treat this in Module Three.
+
+REAL-LIFE PRACTICAL: THE PROCESSOR THAT COULD NOT KEEP UP
+
+A student chose a microcontroller for a vibration analyser on the basis of its advertised clock speed, its twelve-bit converter and its low price. The design required a four-hundred-tap finite impulse response filter at twenty kilohertz, four channels.
+
+The arithmetic load is four hundred times twenty thousand times four, which is thirty-two million multiply-accumulates per second. The device had a hardware multiplier but the compiler generated code that took four cycles per operation, and at sixty megahertz that allowed fifteen million operations per second, less than half the requirement. The filter could not run in real time, and the design was abandoned.
+
+Two lessons. First, compute the arithmetic load before choosing, as we insisted in EMI 902; the calculation takes five minutes and would have saved six weeks. Second, the advertised clock speed is not the throughput: the number of cycles per multiply-accumulate, which depends on the core and the compiler, decides the real capability, and it should be measured on the target rather than assumed.
+
+HANDS-ON ACTIVITY: A SELECTION TABLE
+
+Choose a measurement application you understand, and write its requirements: channels, rates, resolution, interfaces, power source, temperature range, and lifetime. Then find datasheets for three candidate microcontrollers from different families and build a comparison table with the six criteria above. Score each criterion and make a recommendation with reasons. Note the criterion that eliminated each rejected candidate. This table is exactly what a design review will ask for.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does the peripheral set usually decide the choice of microcontroller before the processor's speed does? Answer: because a device without the required number of converters, timers and communication interfaces cannot perform the measurement at any speed, whereas a device with adequate peripherals and moderate speed can usually be programmed to meet a modest requirement; the peripherals are fixed, while the software can be optimised.
+
+====================================================================
+MODULE TWO: TIMERS, COUNTERS AND THE MEASUREMENT OF TIME
+====================================================================
+
+An embedded system's greatest metrological asset is its ability to measure time precisely, and this module shows how. The timer peripheral is a counter driven by a clock, with the ability to capture its value on an event, to generate an output at a defined count, and to interrupt at a defined count. Those three capabilities, capture, compare and interrupt, underlie almost every measurement an embedded system makes.
+
+Begin with the simplest: measuring the period of a signal. Configure a timer to count at a known frequency, and configure an input capture to record the timer's value each time the signal's edge arrives. The difference between successive captured values is the period in timer counts, and dividing by the count frequency gives the period in seconds. The resolution is one count, so a timer at one megahertz gives one microsecond resolution, and the uncertainty of a single measurement is about one count, or a relative uncertainty of the resolution divided by the period.
+
+Measuring frequency is the reciprocal of that: count the number of edges in a known time, or measure the period and invert. Each method has a regime where it is better.
+
+Direct frequency counting counts edges over a gate time, and its relative uncertainty is one count divided by the number of counts, which for a low frequency and a short gate time is poor. So frequency counting works well at high frequencies: at ten megahertz with a one-second gate, a count of ten million has a relative uncertainty of one part in ten million.
+
+Period measurement measures the time between edges, and its relative uncertainty is the timer resolution divided by the period, which is poor at high frequencies and good at low ones. So period measurement works well at low frequencies: at one hundred hertz with a one-megahertz timer, the period is ten thousand counts, and the relative uncertainty is one part in ten thousand.
+
+The elegant solution is the reciprocal counter, which measures the period over many cycles. Instead of timing one period, it times the interval containing a large number of periods, and the resolution improves with the number of periods. A reciprocal counter at one megahertz with a gate time of one second resolves one microsecond in one second, which is one part in a million, at any frequency. Modern frequency counters use this method, sometimes with interpolators that measure the fractional part of a count, achieving picosecond resolution.
+
+Now the measurement of a time interval between two events, which is the basis of time-of-flight, phase measurement and event timing. The technique is to capture the timer's value at each event, and the resolution is one count, unless interpolation is used. The uncertainty includes the timer resolution, the trigger's jitter and the propagation delay differences between the two inputs.
+
+Then pulse-width measurement, which is the interval between a rising and a falling edge, measured with two captures on the same timer. And duty cycle, which is the ratio of the pulse width to the period. And the measurement of encoder position, which is counting the edges of a quadrature signal and using the phase relationship to determine direction; many microcontrollers have dedicated quadrature decoders, which free the processor and give resolution down to a quarter of an encoder period.
+
+Now the practical issues, which decide whether the measurement is as good as the theory.
+
+The clock source is the first. A microcontroller's internal oscillator is cheap and inaccurate, typically one to two per cent, which is useless for any absolute time measurement. An external crystal gives twenty to fifty parts per million, and a temperature-compensated oscillator gives a few parts per million. So a time measurement's accuracy is the clock's accuracy, and the choice of clock is a metrological decision. The counter's resolution may be one microsecond while the clock's error is twenty parts per million, which over one second is twenty microseconds, so the resolution is irrelevant compared with the accuracy.
+
+The second issue is the counter's overflow. A sixteen-bit counter at one megahertz overflows every sixty-five milliseconds, and an overflow that is not handled produces a period measurement that is wrong by exactly the counter's modulo. The remedy is either a wider counter, a lower count frequency, or code that accounts for overflow by tracking the number of overflow interrupts. Overflow handling is a common source of bugs, and the bug is subtle because it appears only when the measured interval exceeds the rollover period.
+
+The third issue is input conditioning. A signal that is noisy or slow-edged produces multiple captures per edge, which the code interprets as multiple events. The remedies are a Schmitt trigger input, which most microcontroller inputs have, or an external comparator with hysteresis, or digital filtering of the capture with a minimum interval between accepted events. A signal that is much faster than the timer can resolve produces a capture that misses edges, and the measurement is simply wrong, so the maximum measurable frequency must be checked against the timer's input bandwidth.
+
+The fourth issue is the reference for absolute time. A relative measurement, such as a period, needs only a stable clock. An absolute measurement, such as the time of an event, needs a clock synchronised to a time standard, which is what we discussed in EMI 907 and EMI 909. The real-time clock provides seconds, and its frequency error accumulates into a time error that must be calibrated and compensated, ideally by measuring its error against a reference over a period and applying a correction.
+
+REAL-LIFE PRACTICAL: THE TACHOMETER THAT READ DOUBLE
+
+A student built a tachometer for a small wind turbine, counting pulses from a magnetic pickup once per revolution on a microcontroller's timer input capture, and computing the speed from the interval between captures. At low speeds the reading was correct; at high speeds it was exactly double.
+
+The cause was contact bounce, or rather the electrical equivalent: the pickup's output was a slowly rising edge with a superimposed oscillation, and at high speed the oscillation crossed the input threshold twice, producing two captures per revolution. The interval measured was therefore half the true period, and the speed was double.
+
+The fix was a combination of an RC filter on the input, a Schmitt trigger buffer, and software that rejected captures closer together than a minimum interval derived from the maximum expected speed. The reading became correct over the whole range.
+
+The lesson is that measurement inputs must be conditioned as carefully as analogue signals, and that the software must include plausibility checks, because a physically impossible interval is a certainty to occur and must be rejected rather than measured.
+
+HANDS-ON ACTIVITY: THREE WAYS TO MEASURE A FREQUENCY
+
+Using a development board's timer, measure the frequency of a signal generator or of a simple oscillator by three methods: direct counting over a one-second gate, period measurement with the timer, and reciprocal counting over the gate. Record the measured value and the resolution for each, at frequencies of ten hertz, one kilohertz and one hundred kilohertz. Compute the relative uncertainty for each method and frequency from the resolution, and compare with the observed variation over ten repeats. Then explain in your logbook which method you would use at each frequency and why.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a reciprocal counter give a constant relative resolution regardless of the input frequency? Answer: because it measures the time for a large number of periods within a fixed gate, so the resolution is set by the timer and the gate time rather than by the number of input periods, giving a relative resolution that depends only on the gate time and the clock frequency.
+
+====================================================================
+MODULE THREE: INTERRUPTS, REAL-TIME BEHAVIOUR AND SCHEDULING
+====================================================================
+
+An embedded measurement system must respond to events, and the mechanism for responding is the interrupt. This module treats interrupts, the timing they impose, and the ways of structuring software so that the timing is predictable.
+
+An interrupt is a hardware signal that causes the processor to suspend its current work, save its state, and run a designated function called an interrupt service routine. When the routine returns, the processor resumes. The reasons to use interrupts are that they give a fast response to an event and that they free the main program from polling.
+
+The timing properties are these. Interrupt latency is the time from the event to the first instruction of the service routine. It depends on the processor's architecture, on whether interrupts are disabled at the time, and on whether a higher-priority interrupt is being serviced. Interrupt jitter is the variation in that latency. Both must be measured, not assumed, and both appear in any measurement that uses the interrupt's timing.
+
+A well-written service routine is short. It does the minimum necessary, records the event or moves the data, and returns. The processing happens in the main program. The reason is that long routines block other interrupts, and blocking is invisible until it causes a problem: a serial port's buffer overflows, a converter's sample is missed, a motor control pulse is late. The rule is that a service routine should be measured in microseconds, not milliseconds.
+
+There are several idioms worth knowing. The flag idiom: the routine sets a flag, and the main loop acts on it. The buffer idiom: the routine writes a byte or a sample into a circular buffer, and the main loop consumes it. The direct memory access idiom: the peripheral writes directly into memory, and the routine only responds at the end of a block, which is how high-rate acquisition works. And the deferred processing idiom, in which the routine signals a task, and the scheduling mechanism runs it later at a lower priority.
+
+Now the architecture question: superloop, scheduler or real-time operating system.
+
+The superloop is a main program that runs around a loop, checking flags and calling functions. With interrupts handling the urgent work, a superloop is simple, deterministic in its own way, and easy to debug. Its weakness is that the timing of any particular function depends on the total loop time, so a slow function delays everything after it, and the response to a low-priority event is unpredictable. For an instrument with a few activities and generous timing, it is often the best choice, precisely because its behaviour is easy to reason about.
+
+A cooperative scheduler is a superloop with a table of tasks and their periods, so that tasks run at defined intervals. It gives predictable periodicity and is still simple. Its weakness is that a long task still delays the others, so tasks must be written to be short.
+
+A real-time operating system provides preemptive multitasking with priorities, so that a high-priority task runs immediately when its event occurs, regardless of what a low-priority task is doing. It gives structure to complex systems and makes timing analysis tractable in principle. Its costs are memory and processor overhead, complexity, and new failure modes: priority inversion, in which a high-priority task waits for a low-priority task holding a shared resource; stack overflow in a task; and deadlock. For a small instrument, it is often unnecessary; for a device with a radio stack, a file system, a display and several measurement tasks, it is often necessary.
+
+The practice that matters regardless of architecture is measuring the timing. Instrument the code to record the time at the entry and exit of each critical section, log the maximum, and check it against the requirement. Then run the system under all its other activities, because the worst case occurs when everything happens at once. The number you obtain is the one you must publish in your design document, and it is almost always larger than the number you expected.
+
+Watchdogs are the last defence and deserve a place in this module. A watchdog is a timer that resets the processor if the software does not service it within a period. It converts a hang into a reset, which the system can recover from. Its design has three parts: the timeout must be longer than the longest legitimate loop time, but short enough that a hang is corrected before it causes damage; the servicing must be done at a point that proves the important work is happening, not merely that the loop is spinning; and the reset must be recorded, so that a device that is resetting repeatedly is detected rather than silently corrected.
+
+The last point is the one most often missed. A watchdog that resets the device every ten minutes makes an instrument that appears to work and produces data with gaps. Recording the reset count and reporting it with each transmission, as we insisted in EMI 907, turns a silent failure into a visible one.
+
+REAL-LIFE PRACTICAL: THE INTERRUPT THAT BLOCKED THE RADIO
+
+A wireless sensor node used a microcontroller with a serial port interrupt for the radio and a timer interrupt for sampling. The device worked in the laboratory. In the field, packets were occasionally lost, and the losses clustered when the sampling rate was increased.
+
+The cause was interrupt priority. The timer's service routine did more than it should: it read the converter, applied a filter of thirty coefficients, converted the result to a formatted string and wrote it to a buffer. That took about four hundred microseconds. The serial port's interrupt, which had a lower priority, could not run during that time, and at the highest baud rate the port's buffer overflowed after about three hundred microseconds of blocking.
+
+The fix was standard: the timer's routine read the converter and set a flag, and the filtering and formatting happened in the main loop. The routine's duration fell to five microseconds, and the packet losses disappeared.
+
+The lesson is the rule of short service routines, and the diagnostic technique: when losses correlate with an activity, look for a routine that blocks longer than you thought. Measuring the routine's duration with a spare output pin and an oscilloscope is the quickest way to find it.
+
+HANDS-ON ACTIVITY: MEASURE LATENCY AND JITTER
+
+On a development board, configure a timer interrupt at one kilohertz with a service routine that toggles an output pin. Measure the period and the jitter of the toggling with an oscilloscope or a logic analyser, over at least ten thousand cycles, while the main program does substantial work. Record the mean period, the standard deviation and the maximum deviation. Then add a second interrupt at higher priority and repeat, to see the effect of priority. Then make the service routine artificially long and observe how the jitter grows.
+
+SELF-CHECK FOR MODULE THREE
+
+Why must an interrupt service routine be short? Answer: because while it runs, lower-priority interrupts are blocked and the main program is stalled, so a long routine delays every other activity, causing buffer overflows, missed samples and late outputs; the work should be deferred to the main program or to a lower-priority task.
+====================================================================
+MODULE FOUR: COMMUNICATION INTERFACES FOR INSTRUMENTS
+====================================================================
+
+An instrument must talk to its sensors, to a host and sometimes to a network, and the interfaces it uses have different characters and different failure modes. This module treats them from the perspective of a measurement engineer: what they guarantee, what they cost, and how to make them reliable in a factory or a field.
+
+Begin with the universal asynchronous receiver-transmitter, the serial port. It sends bytes as a start bit, data bits, an optional parity bit and stop bits, at a baud rate both sides must agree. Its virtues are simplicity, universal support and robustness when used differentially over long cables: the RS-485 standard uses a differential pair, allows a kilometre of cable, and supports multiple devices on one bus, which is why it dominates industrial instrumentation.
+
+Its weaknesses are the need for agreed timing, which is why baud rate mismatch produces garbled data; the absence of any framing guarantee at the byte level, so that the application must define its frames; and the absence of acknowledgements unless the protocol provides them. The practical remedies are a robust framing scheme with a start character, a length, a payload, a checksum and an end character; a timeout for incomplete frames; and a resynchronisation strategy. The Modbus protocol, which runs over serial and over Ethernet, is the most widely implemented example, and its design is worth studying: a simple function-code structure, a register map and a cyclic redundancy check.
+
+Now inter-integrated circuit, the two-wire bus. It uses a clock and a data line, with addressing, and it connects many devices to one controller. Its virtues are a small pin count and a standard protocol with device addresses. Its weaknesses are its limited distance, tens of centimetres, its sensitivity to bus capacitance, and the notorious difficulty of debugging when a device holds the data line low. Its clock speed has standard rates of one hundred and four hundred kilohertz, with higher rates in some devices.
+
+The practical issues are pull-up resistors, which must be sized for the bus capacitance and the speed; the bus's capacitance, which limits the length and the number of devices; and the failure modes, in which a device that has lost synchronisation holds the data line and blocks the bus. The remedy for the last is a recovery routine that clocks the bus until the device releases it, and it is worth including in any firmware that uses this bus.
+
+Serial peripheral interface uses four wires, a clock, two data lines and a select line per device. It is faster than inter-integrated circuit, has no addressing and no acknowledgement, and its timing is set by the controller. It is the standard for converters, memories and displays. Its weakness is the pin count for many devices and the absence of any error detection, so a miswired connection produces plausible but wrong data.
+
+Controller area network is the differential bus developed for vehicles and now used widely in machinery. It has excellent error detection, arbitration that gives priority to urgent messages, and multi-master operation. Its data rate falls with bus length, from one megabit per second at forty metres to a hundred and twenty-five kilobits at a kilometre. It is the right choice for a machine with several controllers, and it is overkill for a single sensor.
+
+Universal serial bus is the standard for connecting an instrument to a host. It is fast, hot-pluggable and universally supported, at the cost of complexity and of a protocol stack that is difficult to implement from scratch. Most designs use a vendor's library or a dedicated interface chip, which is the sensible approach.
+
+Ethernet and Wi-Fi connect an instrument to a network. Their advantages are bandwidth, distance and the maturity of the infrastructure; their costs are power, complexity and security. We treated the wireless case in EMI 907.
+
+Beyond the physical interfaces lies the design of the protocol, which is where measurement engineers add value. A good instrument protocol has several properties. It is framed, with a delimiter or a length, so that the receiver can resynchronise. It is checksummed, so that corruption is detected. It is addressable, so that several instruments can share a link. It carries a sequence number, so that lost messages are detected. It carries a timestamp or a sample count, so that the data can be placed in time. It has a defined response to an unknown command, and a defined timeout. And it distinguishes between configuration and data, so that a configuration error does not corrupt the data stream.
+
+The last property is worth emphasising, because configuration changes are a common source of data corruption. If an instrument's gain or filter setting is changed while data are streaming, the data before and after have different meanings, so the protocol must either prevent the change during acquisition or mark the change in the stream. Either way, the record must show which settings applied to which samples. This is the metadata principle of EMI 909, applied inside the instrument.
+
+Finally, error handling, which distinguishes a reliable instrument from a fragile one. Every communication must have a timeout, so that a missing reply does not hang the firmware. Every message must be validated before it is acted upon. Every failure must be counted and reported, so that the instrument's own health is visible. And the failure behaviour must be safe: a lost command should leave the instrument in its previous state, not in an undefined one.
+
+REAL-LIFE PRACTICAL: THE BUS THAT LOCKED UP
+
+A multi-sensor instrument used an inter-integrated circuit bus with six sensors. Occasionally, at power-up, the bus stopped responding, and the instrument reported zeros on all channels until it was reset.
+
+The cause was a sensor that powered up in an undefined state and held the data line low, which prevented any communication on the bus. The firmware had no recovery, so it waited forever for an acknowledgement that never came.
+
+The fix had two parts. First, a bus recovery routine that, on detecting a stuck line, toggles the clock line nine times to allow the stuck device to release the bus, then issues a stop condition. Second, a supervisory timer that reset the sensor's power if recovery failed, using a switched supply. The instrument has not locked up since.
+
+The lesson is that a communication bus is a physical system with failure modes, and that a reliable instrument must be able to recover from them without human intervention. Recovery routines cost twenty lines of code and are worth far more than their length.
+
+HANDS-ON ACTIVITY: A PROTOCOL AND ITS FAILURES
+
+Implement a simple protocol over a serial port between a development board and a computer: a frame with a start character, an address, a length, a payload, a checksum and an end character. Then test it adversarially: send a frame with a corrupted checksum, a truncated frame, a frame with an unknown command, and two frames back to back. Confirm that the receiver rejects the bad frames, resynchronises, and recovers. Then remove the checksum and repeat, and observe that a corrupted frame is accepted and acted upon, which is the failure the checksum prevents. Record the tests and their results.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a differential bus such as RS-485 tolerate long cables when a single-ended serial connection does not? Answer: because the receiver responds to the difference between the two conductors, so voltages induced equally in both conductors by interference, and differences in ground potential between the ends, appear as common-mode signals that are rejected, whereas a single-ended connection refers the signal to a ground that may differ between the ends.
+
+====================================================================
+MODULE FIVE: CONVERSION, CALIBRATION AND FILTERING IN FIRMWARE
+====================================================================
+
+The converter is a peripheral, and the firmware around it determines much of the measurement's quality. This module treats the sampling strategy, the averaging, the calibration and the linearisation that live in code.
+
+Begin with the sampling strategy. The simplest approach is to start a conversion, wait for it, read the result, and repeat, which is adequate for slow signals with a single channel. The next step is to use an interrupt or a hardware trigger so that conversions occur at exact intervals, which is essential for any signal processing. For higher rates, use direct memory access so that the converter's results are written to a buffer without processor involvement, which frees the processor for other work and eliminates the timing jitter of software-driven reads.
+
+The sample rate must be justified from the signal, as we insisted in EMI 909, and the anti-alias filter must be in the analogue domain before it. This is the point where students most often go wrong: they sample a signal without an analogue filter, see aliased components in the spectrum, and try to remove them with digital filtering, which is impossible.
+
+Averaging is the second tool. Averaging N samples reduces white noise by the square root of N, and it costs time and memory. It is implemented either by accumulating a sum and dividing, which requires care with overflow, or by an exponential moving average, which requires only a multiply and an add but which has a slower response to changes. The choice depends on whether you need the average of a defined block, or a continuous smoothed value.
+
+Oversampling is a related technique with a bonus. If you sample at a rate much higher than you need and average groups of samples down to the needed rate, you gain resolution as well as reducing noise, provided the noise is sufficiently random. The theoretical gain is half a bit per doubling of the oversampling ratio, so averaging sixteen samples gains two bits, and averaging two hundred and fifty-six gains four. In practice the gain is limited by the converter's differential non-linearity and by any correlated noise, so you rarely obtain the full theoretical improvement, but a gain of two to three bits is realistic and free.
+
+A caution about the noise's character: oversampling gains resolution only if the noise is white and uncorrelated with the signal. If the noise is a periodic interference, such as mains hum, oversampling does not reduce it, because it is not random; only filtering, or averaging over a whole number of interference periods, reduces it. The latter is a useful trick: average over exactly twenty milliseconds to reject fifty-hertz interference, because the interference integrates to zero over a whole period.
+
+Calibration in firmware is the third tool, and it is where the metrology lives. A sensor's response is not exactly its nominal curve, so the firmware must apply a correction. The simplest is a two-point calibration: measure at two known inputs, compute the slope and intercept, and store them or the raw readings. A more complete calibration uses several points and fits a polynomial, or uses a piecewise linear interpolation through a table, which is often the best compromise between accuracy and computational cost.
+
+The calibration coefficients must be stored in non-volatile memory, with checksums, and with a record of when and by whom they were established. A device that loses its calibration after a firmware update is a device that produces wrong measurements silently, which is the worst failure mode we know. So the calibration must be in a memory region that survives updates, and the firmware must verify it at start-up and report a fault if it is missing or invalid.
+
+Linearisation is the special case where the sensor's response is strongly non-linear: thermistors, thermocouples, gas sensors, and many others. The methods are the polynomial fit, which requires a modest computation; the lookup table with interpolation, which is fast and flexible; and the piecewise-linear approximation, which is the simplest. For a thermocouple, the standard tables and polynomial coefficients are defined by international standards, and using them is what makes the measurement comparable with others, which is the point we made in EMI 905 about operational definitions.
+
+Filtering in firmware is the fourth tool, and we have met the mathematics in EMI 901 and EMI 902. In firmware, the practical constraints are the arithmetic and the memory, so an infinite impulse response filter with a few coefficients is often preferred over a long finite impulse response filter, unless phase linearity matters. The fixed-point scaling issues of EMI 902 apply directly, and the truncation bias in a recursive filter is a real hazard.
+
+The final tool is plausibility and fault detection, which belongs in the same code as the conversion. Every reading should be checked against physical limits and against the rate of change that physics allows; every sensor should have a defined behaviour when it is disconnected, either open circuit or short circuit, and the firmware should detect it; and every conversion should be checked for an over-range condition. A reading that is implausible should be flagged rather than reported, because a flagged reading can be investigated and a plausible wrong reading cannot.
+
+REAL-LIFE PRACTICAL: THE LOGGER THAT LOST ITS CALIBRATION
+
+An instrument was updated in the field with new firmware, delivered as a file that the technician loaded over the serial port. After the update, the readings were low by about three per cent, and nobody noticed for two months, because three per cent is not obviously wrong.
+
+The firmware update routine had erased the entire flash memory, including the calibration coefficients, and written the new program with default coefficients of one and zero. The default was a nominal sensitivity, which was three per cent away from the calibrated value.
+
+Three fixes followed. The calibration coefficients were moved to a separate memory region that the update routine could not erase. A checksum was added to the coefficient block, verified at start-up, with a conspicuous fault indication if it failed. And the update process was changed to preserve and restore the coefficients explicitly, with a verification step that read them back and compared.
+
+The lesson is that a firmware update is a measurement risk, because it can destroy the calibration that makes the measurement traceable. Any update mechanism must preserve the calibration, verify it, and report its status.
+
+HANDS-ON ACTIVITY: OVERSAMPLING AND AVERAGING
+
+On a development board, apply a steady signal at about a tenth of full scale to the converter and take one thousand readings at the fastest rate possible. Compute the mean and standard deviation. Then average groups of four, sixteen and two hundred and fifty-six readings, and compute the standard deviation of the averaged values. Plot the standard deviation against the number of averages on logarithmic axes and estimate the slope, which should be minus one half for white noise. Then apply a fifty-hertz square-wave interference superimposed on the signal and repeat, and observe that averaging without regard to the interference's period does not reduce its effect, whereas averaging over an integer number of twenty-millisecond periods does.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does averaging over exactly one period of a periodic interference reject it? Answer: because the interference is a sinusoid whose integral over a whole number of cycles is zero, so as long as the averaging window equals the period, the interference contributes nothing to the sum, whereas a window that is not a whole number of periods leaves a residue that varies with the phase.
+
+====================================================================
+MODULE SIX: MEMORY, STORAGE AND POWER-SAFE LOGGING
+====================================================================
+
+An instrument that logs data must keep it, and keeping data in an embedded system is harder than it appears, because memory wears out, power fails and files get corrupted. This module treats the techniques that make logging reliable.
+
+Begin with the memory technologies and their limits. Flash memory retains data without power and is cheap per bit, but it can be written only a limited number of times, typically ten thousand to a hundred thousand cycles for the microcontroller's internal flash, and it must be erased in blocks rather than written byte by byte. Electrically erasable memory is similar but with a smaller capacity and a similar endurance. Ferroelectric memory and battery-backed random access memory have essentially unlimited write endurance but higher cost. External flash memory cards have large capacity and low cost, but they are complex, they have their own garbage collection, and they are vulnerable to power failure during a write.
+
+The endurance limit is the constraint that shapes the design. An instrument logging once per second for a year writes thirty-one million records, which would destroy internal flash in a week. So the design must either log to a medium with sufficient endurance, such as a memory card or external flash, or buffer the data in random access memory and write it in batches, or reduce the logging rate.
+
+Batching is the standard technique: accumulate records in random access memory and write them to flash in large blocks, which reduces the number of erase cycles by the batch size. A batch of a hundred records reduces the erase count by a hundred, and the cost is that the data are at risk until they are written. The balance between risk and endurance is a design decision, and it depends on how much data you can afford to lose in a power failure.
+
+Now power-loss safety, which is the heart of reliable logging. Power can fail at any instant, including during a write. If the write is to a file system, the file's metadata may be corrupted, and the whole file may be unreadable. The techniques to prevent this are several, and they should be used together.
+
+First, write records in a structure that is self-validating: a header with a synchronisation pattern, a length, a sequence number and a checksum, so that a partial record at the point of failure can be detected and discarded. Second, write sequentially, so that a failure affects only the most recent record rather than corrupting earlier data. Third, keep a record count or a write pointer in a location that is updated atomically, so that the point of failure is known. Fourth, use a file system that is designed for this, such as a log-structured one, or bypass the file system and manage the raw memory yourself, which is often the more reliable choice for a simple logger. Fifth, store the data in a format that can be recovered by a simple reader even if the metadata is lost, for example a fixed-length record with a header and a checksum, from which a recovery tool can scan and resynchronise.
+
+There is a further technique for the most critical data: redundancy. Write each record twice, in different areas, so that a failure during one write leaves the other intact. The cost is doubled memory, which for a small number of critical records, such as calibration coefficients, is trivial.
+
+A real-time clock is essential for logging, and it has its own reliability issues. A clock with a battery keeps time when the instrument is off, but the battery fails, and the clock drifts. So the firmware should measure the clock's drift against an external reference and record the correction; should detect and flag a clock reset, so that records after it are known to have unreliable timestamps; and should store the time at the last known good point, so that the duration of a power failure can be estimated.
+
+Then there is data integrity at the record level, which we met in EMI 909 and which deserves restating in the embedded context. Each record should include the sample value, the sample's index, the time, a status word, and a checksum. The status word is the most valuable and most often omitted: it says whether the sensor was in range, whether the reading was flagged as implausible, whether the instrument had been reset. Without it, the analyst cannot distinguish a genuine reading from a faulty one.
+
+Finally, the data retrieval path. An instrument that stores data must allow them to be retrieved without special tools, because a decade later the tools may not exist. The options are a removable memory card, which can be read by a computer; a standard serial protocol, which can be implemented by anyone; and a documented binary format, which can be parsed with a short script. The worst option is a proprietary format that requires the manufacturer's software, because that software may not run on the computer you have in five years.
+
+REAL-LIFE PRACTICAL: THE FILE THAT COULD NOT BE OPENED
+
+A student's logger wrote data to a memory card using a common file system, opening the file once and writing continuously. The system ran for three weeks and then the power failed. The file was unreadable: its directory entry had not been updated, and the data, though physically present, could not be located.
+
+The recovery took two days and required a specialist tool to scan the raw card for the data's structure. It succeeded because the records had a recognisable header.
+
+The redesign replaced the file system with a simple sequential record format written directly to the card's sectors, with a header, a sequence number and a checksum in each record, and with a directory structure stored in a fixed location and updated by writing a new copy rather than overwriting. Power-loss tests were then performed deliberately, by cutting the power at random intervals, and every test produced a recoverable file. The lesson is that power failure is not an unusual event; it is a certainty, and the design must assume it.
+
+HANDS-ON ACTIVITY: A POWER-LOSS TEST
+
+Write a logger that records a counter and a timestamp to memory in a defined format, with a header, a length, a sequence number and a checksum per record. Run it for a minute, then cut the power at a random moment, restore it, and read the memory. Repeat ten times, cutting power at different points, including during a write. Then write a recovery program that reads the memory, resynchronises on the header, validates the checksums, and extracts the valid records. Record how many records were lost in each test, and whether any valid records were lost. Then improve the design and repeat, until no valid record is lost.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a self-validating record structure necessary for power-safe logging? Answer: because a power failure during a write leaves a partially written record, and without a header, a length and a checksum the reader cannot tell where the record ends or whether it is complete, so it may misinterpret the following bytes as data; with them, the incomplete record is detected and discarded, and the reader resynchronises on the next valid header.
+====================================================================
+MODULE SEVEN: FIRMWARE ARCHITECTURE AND RELIABILITY
+====================================================================
+
+An instrument's firmware will be modified, debugged and maintained by people who are not its author, often years later, often under pressure. The architecture decides whether that is possible.
+
+Begin with layering, which is the single most valuable structural idea. Divide the firmware into layers: a hardware abstraction layer that contains every register access and every peripheral detail; a driver layer that implements the sensor and communication functions in terms of the abstraction layer; a measurement layer that does the filtering, calibration and conversion; an application layer that decides what to do; and a communication layer that formats the results. The rule is that each layer may call only the layer beneath it, and that no layer above the drivers may touch a register.
+
+The benefits are concrete. The measurement logic can be tested on a computer, because it has no hardware dependencies. The hardware can be changed without rewriting the logic. And a bug can be localised to a layer, which halves the debugging time. The cost is some extra code and a little more discipline, and it is repaid the first time a device's memory map changes.
+
+Then state machines, which are the right way to express any behaviour that has modes. A state machine has states, transitions and actions, and it is explicit and testable. The alternative, a collection of flags and nested conditions, becomes unmaintainable; a firmware with more than about five flags has usually become a state machine that has not been written down. Write the state diagram, keep it with the code, and make the code follow it exactly.
+
+Defensive programming is the third practice, and in embedded measurement it is not paranoia but arithmetic. Every function that receives a value from hardware should check it: a conversion complete, a checksum correct, a value in range. Every array access should be bounds-checked, at least by an assertion that is compiled in during development. Every pointer should be validated before use. Every switch should have a default case that does something sensible. These checks cost a few cycles, and they convert a silent corruption into a detected fault.
+
+Assertions deserve a specific mention. An assertion is a statement of what must be true, checked at run time during development. If it fails, the firmware records the failure and either halts or resets with the reason stored. In a released instrument, assertions in the field are controversial, because a reset may be worse than a slightly wrong reading; the usual compromise is to record the assertion's identity in a fault log and continue with a safe default. Either way, the log is invaluable.
+
+Versioning is the fourth practice. Every firmware must carry a version number, a build date and a checksum, and must report them when asked. Without them, a field unit's behaviour cannot be matched to a source revision, and a bug cannot be reproduced. The version must be incremented on every release, and the releases must be archived so that an older version can be reinstated if a new one misbehaves.
+
+Bootloaders and field updates are the fifth. A bootloader is a small program that can write new firmware into flash, so that an instrument can be updated without a programmer. Its design has safety requirements: it must not brick the instrument if the update is interrupted, which means it must be able to receive a new image after a failure, and it must validate the image before running it, with a checksum or a signature. The safest design keeps the bootloader in a protected area, writes the new application to a separate area, validates it, and only then switches to it, so that a failed update leaves the old application intact.
+
+Then there is the question of coding standards and review, which are the human side of reliability. A consistent style, a limit on function length, a ban on dynamic memory allocation in a long-running instrument, and a rule that every hardware access goes through the abstraction layer, together prevent a large class of defects. Reviews find the rest. For safety-related firmware, industry standards exist and should be followed; for research instruments, a colleague's review and a checklist are a reasonable approximation, and they are far better than nothing.
+
+Dynamic memory allocation deserves its own warning. In a long-running instrument, allocating and freeing memory produces fragmentation, and an allocation that fails at an unpredictable time causes an unpredictable failure. The remedy is static allocation: define every buffer at compile time, and use fixed-size pools if a variable number of objects is needed. This is why many embedded standards forbid the heap outright, and the rule is sound for instruments that must run for years.
+
+Finally, the practice of logging the instrument's own behaviour. A small circular log in non-volatile memory, recording resets with their cause, faults with their type, and significant events with their time, is the single most useful diagnostic tool in a field instrument. When a unit comes back from the field, the log tells you what happened, rather than requiring you to guess. Writing that log costs a day and repays it many times.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT RESET IN THE NIGHT
+
+A field instrument reported occasional gaps in its data. There was no pattern in the timing, no correlation with temperature, and the instrument worked on the bench for weeks.
+
+The team added a reset log, recording the reset cause register, the time, and the contents of a few key variables. Three weeks later, the log showed that the gaps corresponded to resets caused by the watchdog, and that they occurred when the instrument's radio received a particular command sequence. The command handler had a loop with a condition that could fail to terminate if two commands arrived in a specific order, and the watchdog reset the device.
+
+The fix was eight lines of code. The diagnosis had taken three months without the log and three weeks with it.
+
+The lesson is that observability is a design feature. An instrument that cannot tell you why it failed will fail again, and you will not know why.
+
+HANDS-ON ACTIVITY: ADD OBSERVABILITY TO YOUR CODE
+
+Take any firmware you have written. Add a version string and a build date, reported on request. Add a reset cause record that is written at start-up and preserved across resets, including the reason, the time and a counter. Add a fault log that records any detected error with its type and time. Add a checksum of the configuration and calibration blocks, verified at start-up. Then deliberately cause three faults, such as a watchdog reset, a failed sensor read and a corrupted configuration, and confirm that each is recorded and can be read afterwards.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is dynamic memory allocation discouraged in long-running embedded instruments? Answer: because repeated allocation and freeing fragments the heap, so that an allocation may eventually fail at an unpredictable time and cause an unpredictable failure; static allocation and fixed-size pools make the memory use deterministic and the failure impossible.
+
+====================================================================
+MODULE EIGHT: LOW-POWER EMBEDDED DESIGN
+====================================================================
+
+A battery-powered instrument lives or dies by its current consumption, and this module treats the design of the energy budget and the techniques that achieve it. We met the system view in EMI 907; here we treat the microcontroller's contribution in detail.
+
+Begin with the states of a modern microcontroller, because the largest gains come from using them correctly. In the active state, the processor runs and the current is proportional to the clock frequency and to the number of peripherals enabled; typical values are a few milliamperes per megahertz for an efficient core, so a device at sixteen megahertz may draw ten milliamperes. In the sleep state, the processor is stopped but the peripherals continue, and the current falls to a few hundred microamperes. In the deep sleep state, most of the device is powered down and only a low-frequency oscillator and a few wake-up sources remain, so the current falls to a few microamperes, and in the deepest states to a fraction of a microampere.
+
+The rule that follows is simple and is often broken: spend as much time as possible in the deepest state that preserves what you need, and make the transitions few. A transition costs time and energy, so waking every millisecond to do nothing is worse than waking every second to do something.
+
+The techniques that reduce consumption in the active state are these. Run at the lowest clock frequency that meets the deadline, because energy per instruction is roughly constant but leakage continues, so slower is usually cheaper for the same work, though not always, because a faster finish allows a longer sleep. This trade-off must be measured, not assumed. Disable unused peripherals, because each enabled peripheral consumes current even when idle. Turn off the analogue blocks between measurements, including the converter, the reference and the amplifier, because they are often the largest consumers. And use direct memory access so that data movement does not require the processor to be awake.
+
+The techniques for the sleep states are these. Configure the wake-up sources to the minimum needed, because each enabled source adds leakage. Disable the brown-out detector if the application allows, since it draws a few microamperes. Configure unused pins as analogue inputs or as outputs at a defined level, because a floating input can cause a slow oscillation and a consequent current increase, which is a subtle and frustrating effect. And disable the debug interface in production, because it draws current.
+
+Then there is the board-level consumption, which often dominates in a poorly designed instrument. A regulator with a quiescent current of fifty microamperes will consume more than the microcontroller, so choose a regulator with a quiescent current of a few microamperes, or none at all if the supply range allows direct operation. An indicator light-emitting diode at two milliamperes will dominate everything, so flash it briefly or remove it. A pull-up resistor on an input that is held low consumes current continuously, so use a larger value or switch the pull-up's supply. And a sensor that remains powered between measurements may consume milliamperes, so power it from a switched rail.
+
+The energy budget, which we met in EMI 907, is the design tool: for each state, the current and the time; for each event, the charge; and for each day, the total. Then the battery's capacity, derated for temperature and for the discharge rate, and the required lifetime, with a margin of two. Doing this arithmetic before building is the difference between a design and a hope.
+
+The measurement of the actual consumption is the verification, and it has its own technique. A multimeter cannot capture both the microampere sleep current and the milliampere pulse, because its range is fixed and its response is slow. The practical methods are: a current-sense resistor with an oscilloscope and a differential probe, which shows the waveform but has limited resolution; a dedicated energy profiler; or a capacitor-based method, in which the device is powered from a large capacitor through a diode and the capacitor's voltage decay over a period gives the average current, which is simple, cheap and accurate for slow duty cycles. The last method is worth knowing: measure the voltage before and after a known interval with the device running its normal cycle, and compute the average current from the capacitance and the voltage change.
+
+Finally, the environmental effects. A battery's capacity falls with temperature, and its internal resistance rises, so a device that works at twenty-five degrees may fail at zero. A crystal's frequency changes with temperature, which affects timekeeping. And a display's contrast falls in the cold. The design must be verified at the temperature extremes, and the battery's specification must be read at the temperature of use, not at room temperature.
+
+REAL-LIFE PRACTICAL: THE LOGGER THAT LASTED A MONTH INSTEAD OF TWO YEARS
+
+A temperature logger was designed with a microcontroller in deep sleep, a lithium cell of two thousand six hundred milliamp-hours, and a predicted life of two years. It lasted a month.
+
+The current profile measurement showed a sleep current of one point eight milliamperes rather than the predicted four microamperes. The causes were found one by one: a status light-emitting diode left connected to the supply at one point two milliamperes; the debug interface enabled at two hundred microamperes; a floating input pin oscillating at three hundred microamperes; and the regulator's quiescent current at sixty microamperes.
+
+Each was fixed, and the sleep current fell to nine microamperes, which gave a predicted life of eighteen months after accounting for the measurement intervals. The verification by measurement, rather than by summing datasheet values, was what found the problem.
+
+The lesson is the one from EMI 907, restated for the microcontroller: the datasheet describes the chip, not your board. Measure the board.
+
+HANDS-ON ACTIVITY: PROFILE THE CURRENT
+
+Take a development board and measure its current in three states: active with the radio off, active with the radio transmitting, and deep sleep. Use a current-sense resistor with an oscilloscope, or the capacitor method for the sleep current. Then compute the average current for a duty cycle of one measurement per minute, and estimate the battery life for a two-thousand-milliamp-hour cell. Then identify the largest contributor in the sleep state by disabling features one at a time, and reduce the sleep current as far as you can. Report the final figure and the changes that achieved it.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why should unused input pins be configured as outputs or as analogue inputs rather than left floating? Answer: because a floating input can sit at an intermediate voltage where the input stage's transistors are partially conducting, which draws current and may oscillate, increasing the device's consumption unpredictably; tying each pin to a defined level eliminates that path.
+====================================================================
+MODULE NINE: TESTING, CALIBRATION AND PRODUCTION
+====================================================================
+
+An embedded instrument is not finished when it works on your desk. It is finished when every unit that leaves the bench performs to specification, and when you can prove it. This module treats testing, calibration and the production process.
+
+Begin with testing during development, which has three levels. Unit tests exercise a function in isolation, on the target or on a computer, with defined inputs and expected outputs. For measurement logic, such as a calibration polynomial or a filter, the tests can run on a computer, which makes them fast and repeatable. For hardware drivers, the tests must run on the target, and they must be designed so that they can be run automatically, with a loopback connection or a simulated signal.
+
+Integration tests exercise the whole system, with real sensors and real communication, and they check that the parts work together. They are slower and less repeatable, and they find the interface errors that unit tests miss.
+
+Then the field-like tests, which simulate the conditions of use: temperature extremes, supply variation, sensor failure, communication loss, power interruption. These are the tests that find the failures that matter, and they are the ones most often skipped under time pressure.
+
+Hardware in the loop testing is a refinement in which the instrument is connected to a simulated environment: a simulated sensor signal, a simulated radio link, a simulated power supply. It allows the whole system to be exercised through scenarios that would be expensive or dangerous to reproduce physically, such as a sensor failing at a particular moment. For a research instrument, a simpler version is often enough: a signal generator standing in for the sensor, and a script on the host driving the communication.
+
+Now calibration, which we treated in EMI 905 and EMI 909 as a metrological procedure. In the embedded context, three additional points matter. First, the calibration constants must be stored with their uncertainty and their date, so that the measurement's uncertainty can be computed later. Second, the calibration procedure must be implemented in the firmware or in a companion tool, so that it is repeatable and does not depend on the operator's memory. Third, the calibration must be verified after it is applied, by a check measurement at an independent point.
+
+A useful practice is the two-tier calibration: a factory calibration that establishes the sensor's response over its full range at several temperatures, stored as coefficients, and a field calibration or verification at one point, which checks that the coefficients are still valid. The second tier catches the failures that the first cannot: a sensor replaced without recalibration, a coefficient block corrupted, a drift over years.
+
+Production testing is the process that every unit goes through. It has several stages, and each has a purpose.
+
+The first is in-circuit or functional test of the assembled board: the supplies are within tolerance, the reference is correct, the microcontroller runs and reports its version, the converter reads a known internal value, and the communication interfaces respond. This catches assembly faults.
+
+The second is calibration, which for each unit sets the individual coefficients. For a sensor, this requires a reference stimulus, which is where the production fixture becomes a metrological instrument in its own right, requiring its own calibration and its own uncertainty.
+
+The third is verification, which confirms that the calibrated unit meets its specification at a few points. This is not redundant with calibration, because a mistake in applying the coefficients is caught here.
+
+The fourth is provisioning: writing the serial number, the date, the firmware version, the calibration constants and any keys into memory, in a way that cannot be lost and can be read back.
+
+The fifth is the burn-in or the extended test, which for critical instruments runs the unit for hours at elevated temperature, so that early failures occur on the bench rather than in the field. The fraction that fail is a measure of the production process's quality, and it should be recorded.
+
+The sixth is the record: a test certificate or a database entry, with the unit's serial number, its measured performance, its calibration constants and the test equipment used with its calibration dates. Without that record, the unit's traceability cannot be demonstrated, as we insisted in EMI 905.
+
+For a research instrument, the full production process is unnecessary, but the principles are not. If you will make five units for a field campaign, you still need a fixture, a calibration procedure, a record and a verification. Five units each calibrated by a different informal method will produce five datasets that cannot be combined.
+
+Finally, field diagnostics and updates. A production instrument should be able to report its own state: version, uptime, reset count, sensor status, supply voltage and calibration date. It should accept a diagnostic command that returns a self-test result. And it should accept a firmware update, through a documented and safe mechanism. These capabilities cost little and transform the support of a deployed instrument, because they turn a fault from a mystery into a message.
+
+REAL-LIFE PRACTICAL: THE FIFTY UNITS THAT DISAGREED
+
+A research group built fifty identical sensor nodes for a field campaign, each assembled by hand and calibrated by whoever was available. The campaign produced data that could not be combined: the nodes' readings differed by up to four per cent, and the differences were not stable across the campaign.
+
+The investigation found three causes. The calibration had been performed with different reference instruments, one of which was out of calibration. The calibration constants had been typed into a serial terminal by hand, and two had been mistyped. And the sensors' excitation was derived from the battery, so the readings depended on each node's battery voltage, which had not been compensated.
+
+The fixes were a proper fixture with a calibrated reference, a calibration procedure implemented in software rather than by hand typing, ratiometric excitation or supply-voltage compensation, and a production record for each unit. The group rebuilt the campaign with twenty nodes and obtained data that could be combined, with a residual spread of zero point three per cent.
+
+The lesson is that a field campaign's success depends on the production process of its instruments. Fifty hand-calibrated units are fifty different instruments, and no analysis can recover what the calibration has destroyed.
+
+HANDS-ON ACTIVITY: A TEST FIXTURE AND A RECORD
+
+Build a simple test fixture for an instrument you have made: a connection for a reference signal, a loopback for the communication, and a way to measure the supply current. Write a test script that runs through: version check, supply measurement, reference check, a calibration point, a verification point, a self-test and a record written to a file. Then run it on two units, if you have two, and compare the records. This script is the beginning of a production process, and it will save you more time than any other hour of work.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is verification after calibration not redundant with calibration itself? Answer: because calibration establishes the coefficients and verification confirms that they have been correctly applied and stored, so it catches the mistakes of transcription, of memory corruption and of procedure deviation, which calibration alone cannot detect.
+
+====================================================================
+MODULE TEN: CASE STUDY — A BATTERY TEMPERATURE AND HUMIDITY LOGGER, AND LABORATORY EXERCISES
+====================================================================
+
+We now design a complete embedded instrument, and then build up your skills with exercises.
+
+The requirement. A logger for a vaccine cold chain must record temperature and relative humidity every ten minutes, with a temperature resolution of zero point one degree and an accuracy of zero point five degrees, and a humidity resolution of one per cent and an accuracy of three per cent, over the range from minus twenty to fifty degrees and from ten to ninety per cent relative humidity. It must store six months of data, run on a single lithium cell, survive a two-metre drop, and be readable by any computer without special software. It must indicate an alarm if the temperature exceeds a threshold for more than thirty minutes. It must record the time of each sample to within a minute over six months.
+
+Step one: the processor. The requirements are modest: two analogue channels, one per ten minutes, a real-time clock, a serial port for data retrieval, and a low-power sleep mode. Almost any modern microcontroller meets them. The selection is therefore decided by the second criterion: the peripheral set and the power. We choose a device with an integrated converter, a real-time clock with a separate low-power oscillator, an internal temperature sensor for compensation, and a deep sleep current of a few microamperes.
+
+Step two: the sensors. A thermistor would give excellent resolution but poor interchangeability, requiring individual calibration, which is acceptable in production. A platinum resistance sensor would give better accuracy and stability but needs a current source and a bridge, with more power. A digital temperature and humidity sensor on a serial bus is the pragmatic choice: it integrates the conditioning, it is calibrated at the factory, it draws a few hundred microamperes for a few milliseconds, and it reports both quantities in one transaction. The accuracy of a good digital sensor, zero point three degrees and two per cent humidity, meets the requirement with margin. But its calibration is the manufacturer's, so the instrument's traceability depends on the manufacturer's certificate, which must be obtained and archived, and the sensor's drift must be considered in the uncertainty budget.
+
+Step three: the energy budget. Each cycle wakes the processor, powers the sensor, waits for its conversion, reads it, applies the calibration and linearisation, writes a record, and sleeps. The currents are: sleep, three microamperes; processor active, three milliamperes for ten milliseconds; sensor active, four hundred microamperes for twenty milliseconds; flash write, four milliamperes for five milliseconds. The charge per cycle is about three milliamperes times ten milliseconds plus four hundred microamperes times twenty milliseconds plus four milliamperes times five milliseconds, which is thirty plus eight plus twenty microcoulomb-milliseconds, and converted properly, the total charge is about fifty-eight microcoulombs. Over a ten-minute cycle, the average current from the active parts is fifty-eight microcoulombs divided by six hundred seconds, which is about zero point one microampere. Adding the sleep current of three microamperes gives an average of three point one microamperes, which for a two-thousand-milliamp-hour cell gives a theoretical life of seventy-four years. The design is therefore limited by the memory and by the cell's shelf life, not by the current, which is a common and pleasant finding for slow loggers. The design response is to choose a smaller cell, since the energy requirement is trivial.
+
+Step four: memory. Six months at ten-minute intervals is twenty-six thousand records. At sixteen bytes each, that is about four hundred kilobytes, which fits comfortably in an external flash memory of a few megabytes, with room for the log and for the calibration area. The endurance: twenty-six thousand records per six months, written in blocks of, say, sixty-four records, gives about four hundred erase cycles per six months, which is negligible against the endurance limit.
+
+Step five: timekeeping. A real-time clock with a separate thirty-two-kilohertz crystal, calibrated against a reference. The crystal's accuracy of twenty parts per million gives about fifty seconds per month, which over six months is five minutes, which exceeds the one-minute requirement. So the clock must be calibrated: measure its error against a reference over a day, compute a correction, and apply it in firmware by adjusting the count. With calibration, ten parts per million is achievable, giving two and a half minutes over six months, still marginal, so the requirement should be met by synchronising the clock at the start of each cold-chain journey, which is practical because the logger is read at handover.
+
+This is a good example of the interaction between a requirement and the physics: a one-minute accuracy over six months demands either a better oscillator, a temperature-compensated one, or a synchronisation event. The design chooses synchronisation and states the assumption.
+
+Step six: the record format, which must be readable by any computer. A fixed-length record with a synchronisation byte, a sequence number, a timestamp, the temperature, the humidity, a status word and a checksum. A text-based format is also possible, and it has the virtue of being readable without a tool, at the cost of size; a comma-separated format with one line per record is about forty bytes, which for twenty-six thousand records is one megabyte, still acceptable. The design chooses the binary record for size, and provides a one-page format description and a short script that converts it to comma-separated text, which is archived with the data.
+
+Step seven: alarms. An alarm is a derived decision, and it must be computed carefully. The requirement is an alarm if the temperature exceeds a threshold for more than thirty minutes, which means the firmware must track the duration above the threshold, not merely detect a single sample. The implementation is a state machine with a timer, and the alarm is recorded as a flag in each record and as a separate event in an alarm log, so that the alarm's history can be read. The alarm's threshold and duration are configuration parameters, recorded in the header, because an alarm computed with an unknown threshold is not interpretable.
+
+Step eight: the enclosure and the environment. The logger will be used in refrigerators and in vehicles, so it must be sealed against condensation, and its sensor must be exposed to the air but protected from water. A hydrophobic membrane over the sensor opening solves both. The cell must be a type that works at minus twenty degrees: a lithium thionyl chloride cell is the standard choice for cold-chain loggers, because it has a wide temperature range and a low self-discharge. And the enclosure must survive a two-metre drop, which is a mechanical requirement met by a compliant case and by mounting the cell and the board so that they cannot move.
+
+Step nine: testing. Each unit is tested at three temperatures and three humidities against a calibrated reference, and its coefficients are written and verified. The clock is calibrated and verified. The memory is filled and read back. The alarm is exercised. The drop test is performed on a sample, not on every unit. And the record is archived.
+
+Step ten: what will fail, and how we will see it. The sensor's drift over years will be visible in a comparison with a reference at each service. The clock's drift will be visible in the difference between the logger's time and the reference at each read. The cell's voltage will be recorded in every record's status, so a failing cell is visible before it dies. The memory's integrity will be verified by the checksums. And the sensor's failure will be detected as an out-of-range or an implausible value, which the status word records.
+
+Now the laboratory exercises, which you can perform on any development board.
+
+Exercise one: counter-based frequency measurement, as described in Module Two, at three frequencies and by two methods, with the resolution computed and measured.
+
+Exercise two: oversampling and averaging, as described in Module Five, with the standard deviation plotted against the number of averages.
+
+Exercise three: current profiling, as described in Module Eight, with the sleep current reduced by at least a factor of five and the changes listed.
+
+Exercise four: a power-loss-safe record. Write a logger with a self-validating record format, cut the power at random intervals twenty times, and recover the data after each test. Report the number of records lost.
+
+Exercise five: a protocol with error handling, as described in Module Four, tested adversarially.
+
+Write all five up as a single laboratory report, with the theory, the results, the anomalies and one paragraph of reflection on which exercise taught you the most about embedded measurement, and why.
+
+REAL-LIFE PRACTICAL: THE LOGGER THAT KEPT ITS PROMISE
+
+A cold-chain logger designed along these lines was deployed on vaccine shipments for two years. Of three hundred units, four failed: two from water ingress after the membrane was damaged, one from a cell that had been stored too long before deployment, and one from a firmware bug that has since been fixed.
+
+The value of the design was not that it never failed, but that every failure was visible and diagnosable. The status word showed the low cell voltage before the unit died, so the shipment was re-instrumented. The water ingress was visible as an implausible humidity reading, so the affected records were excluded. And the firmware bug produced a reset count that flagged the affected records.
+
+The lesson, and the last one of this course: an embedded instrument's quality is not only its accuracy, but its honesty about its own condition. Design for observability, and your instruments will be trusted even when they fail.
+
+HANDS-ON ACTIVITY: THE FULL INSTRUMENT
+
+Build the logger described above, or as much of it as your hardware allows, and produce a development report containing: the requirement, the architecture, the energy budget with the measurements that confirm it, the record format with a specification, the calibration procedure, the test results, and the failure modes with their detection. Aim for ten to fifteen pages. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why does a slow logger's battery life often exceed its memory's capacity or the cell's shelf life, and what does that imply for the design? Answer: because at intervals of ten minutes the average current is a few microamperes, which would last decades on a modest cell, so the bind is the amount of data the memory can hold and the shelf life of the cell; the design should therefore choose a smaller cell and size the memory for the required duration, rather than over-specifying the energy storage.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have taken an instrument and given it a brain. We began with the anatomy and the selection criteria, insisting that the peripheral set decides before the processor's speed. We studied timers and counters, with direct counting, period measurement and reciprocal counting, and their resolutions and the clock's accuracy. We studied interrupts and real-time behaviour, with latency, jitter, short service routines and the choice between superloop, scheduler and real-time operating system. We studied communication interfaces, from the wire to the protocol, with framing, checksums, sequence numbers and error handling. We studied conversion in firmware, with direct memory access, averaging, oversampling, calibration and linearisation, and plausibility checks. We studied memory and logging, with endurance, power-loss safety and self-validating records. We studied firmware architecture, with layering, state machines, defensive programming, versioning, bootloaders and observability. We studied low power, with states, board-level consumption, the energy budget and the measurement that verifies it. We studied testing, calibration and production. And we designed a cold-chain logger from requirement to field experience.
+
+The single sentence I would like you to remember: the firmware is part of the measurement chain, so every operation that affects a reported value must be specified, verified, recorded and, when it fails, detected.
+
+For the examination, expect three kinds of question. First, analytical: compute a frequency measurement's resolution by each method; compute an energy budget and a battery life; compute a record's size and a memory's capacity; compute a clock's drift over a period; compute a fixed-point filter's scaling. Second, diagnostic: given a symptom such as a reading that doubles at high speed, data lost after a power failure, a sleep current much higher than expected, or intermittent packet loss, identify the cause and the test. Third, design: given a requirement, choose the processor, design the sampling and logging, specify the protocol and the test plan, and state the failure modes and their detection.
+
+A final word for your research. The instruments you build will outlive your memory of building them. Write the documentation, keep the calibration records, log the device's own behaviour, and make the data readable without you. That discipline is what allows a dataset from a field campaign to be analysed two years later by someone who was not there, and it is the difference between an experiment and an anecdote.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Assertion: a run-time check of a condition that must be true, used to detect programming errors.
+
+Bootloader: a program that can write new firmware into memory, enabling field updates.
+
+Calibration coefficients: the numbers that convert a raw reading to a physical quantity, stored in non-volatile memory.
+
+Checksum: a computed value that detects corruption in a block of data.
+
+Circular buffer: a fixed-size buffer whose pointer wraps, used to pass data between producer and consumer.
+
+Deep sleep: a low-power processor state in which most peripherals are disabled and only selected wake sources remain.
+
+Direct memory access: hardware that moves data between peripherals and memory without processor involvement.
+
+Duty cycle: the fraction of time a device is active.
+
+Endurance: the number of write cycles a memory can survive.
+
+Framing: the structure that delimits messages on a communication link.
+
+Hardware abstraction layer: a software layer that isolates hardware-specific code from the application.
+
+Interrupt latency: the time from an event to the execution of its service routine.
+
+Interrupt service routine: the function executed in response to a hardware interrupt.
+
+Jitter: the variation in the timing of an event.
+
+Non-volatile memory: memory that retains its contents without power.
+
+Oversampling: sampling faster than necessary and averaging to gain resolution and reduce noise.
+
+Power-loss safe: designed so that an interruption of power does not corrupt stored data.
+
+Pull-up resistor: a resistor that holds a signal line at a defined high level.
+
+Real-time clock: a low-power counter that keeps time independently of the processor.
+
+Reciprocal counter: a frequency counter that measures the time for many periods, giving constant relative resolution.
+
+Schmitt trigger: an input with hysteresis that rejects noise-induced multiple transitions.
+
+Superloop: a main program that runs continuously, with interrupts for urgent events.
+
+Watchdog: a timer that resets the processor if the software fails to service it.
+
+Wear levelling: distributing writes across a memory to avoid exhausting any one region.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. A timer counts at one megahertz and captures the time of a signal's edges. What is the resolution of a period measurement, and what is the relative uncertainty at one hundred hertz?
+
+Model answer. The resolution is one microsecond. At one hundred hertz the period is ten milliseconds, so the relative uncertainty is one microsecond in ten milliseconds, one part in ten thousand, or zero point zero one per cent, before considering the clock's accuracy.
+
+Question two. Why is a microcontroller's internal oscillator unsuitable for measuring long time intervals?
+
+Model answer. Because its frequency varies with temperature and supply by one to two per cent, which over an interval of a day produces an error of many minutes; an external crystal or a temperature-compensated oscillator is required for any absolute time measurement.
+
+Question three. Explain why interrupt service routines should be short, and name two techniques for shortening one.
+
+Model answer. Because while a routine runs, lower-priority interrupts and the main program are blocked, so a long routine causes buffer overflows and missed deadlines. Techniques include setting a flag for the main loop to act on, and using direct memory access so the peripheral moves data without the processor.
+
+Question four. Why is a checksum insufficient to protect a calibration block, and what additional measure is needed?
+
+Model answer. Because a checksum detects corruption but not loss or unauthorised replacement, and a corrupted or missing block of default values might still pass a weak check; the measures needed are a validity marker with a known pattern, a version number, a strong checksum, a copy in a protected region, and a start-up verification that reports a fault rather than silently using defaults.
+
+Question five. Compute the average current of a logger that sleeps at three microamperes, wakes every ten minutes for twenty milliseconds at three milliamperes, and writes to flash for five milliseconds at four milliamperes.
+
+Model answer. Per cycle the charge is three milliamperes times twenty milliseconds, sixty microcoulomb-seconds, plus four milliamperes times five milliseconds, twenty microcoulomb-seconds, totalling eighty microampere-seconds. Over six hundred seconds the average from the active parts is eighty divided by six hundred, about zero point one three microamperes, which added to three microamperes gives about three point one three microamperes.
+
+Question six. Why must records be self-validating in a power-loss-safe logger?
+
+Model answer. Because a power failure during a write leaves a partial record, and without a header, a length and a checksum the reader cannot distinguish a complete record from a partial one or find the next record's start; a self-validating record lets the reader discard the incomplete one and resynchronise.
+
+Question seven. Why is a floating input pin a source of excess current?
+
+Model answer. Because a floating input can settle at an intermediate voltage where both transistors of the input stage conduct partially, drawing current from the supply and possibly oscillating; configuring the pin as a defined output or analogue input eliminates the path.
+
+Question eight. What is priority inversion, and how is it avoided?
+
+Model answer. It occurs when a high-priority task waits for a resource held by a low-priority task, which has itself been pre-empted by a medium-priority task, so the high-priority task waits longer than expected; it is avoided by priority inheritance, by keeping critical sections short, and by careful design of shared resources.
+
+Question nine. Why does a firmware update endanger the instrument's calibration, and what must the design do about it?
+
+Model answer. Because the update may erase the memory region containing the coefficients, leaving default values that produce plausible but wrong readings; the design must store the calibration in a protected region, verify it after the update, restore it if necessary, and report its status.
+
+Question ten. Why is a production record necessary for each instrument?
+
+Model answer. Because it records the unit's measured performance, its calibration constants and the equipment used, which is the evidence of traceability; without it, the unit's measurements cannot be defended, and units with different calibration cannot be combined in an analysis.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Instrument identification: model, serial number, firmware version and checksum.
+Requirement being verified, with its acceptance criterion.
+Hardware configuration: sensors, interfaces, supply, clock source.
+Test equipment and its calibration status.
+Environmental conditions during test.
+Energy measurements: current in each state, average current, battery voltage.
+Timing measurements: interrupt latency, jitter, sampling interval accuracy.
+Communication tests: protocols, rates, error handling, recovery from faults.
+Calibration: coefficients, reference used, verification point and result.
+Data integrity: record format, checksums, power-loss test results.
+Faults observed, with cause and corrective action.
+One paragraph: what would cause this instrument to fail silently, and how would I know?
+Signature and witness.
+
+End of EMI 912.

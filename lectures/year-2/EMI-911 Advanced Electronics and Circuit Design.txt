@@ -1,0 +1,606 @@
+EMI 911 — ADVANCED ELECTRONICS AND CIRCUIT DESIGN
+PhD Programme in Electronic Measurement and Instrumentation
+Spoken Lecture Narration — Full Course
+
+====================================================================
+PART ONE: WELCOME, COURSE MAP, AND MODULES ONE TO THREE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Good morning, and welcome to Advanced Electronics and Circuit Design. This is the course where the measurement chain becomes copper, silicon and solder. Everything we have designed on paper in the previous courses, the front end, the filter, the reference, the converter interface, must now be built, and building it is where the difference between an idea and an instrument lives.
+
+Let me tell you what I mean by advanced. It does not mean complicated. It means designed with an understanding of why the circuit works and what will make it stop working. A student who copies an application circuit and finds it noisy does not know why. An engineer who computes the noise, checks the stability margin, chooses the components from their error contributions, and predicts the performance before building, does know why, and can fix it when the prediction and the measurement disagree. That difference is this course.
+
+The central idea of the course is that every circuit is a compromise between five quantities: accuracy, noise, speed, power and cost. You cannot optimise all five. You must decide which matters for the measurement at hand, and then design the others to be adequate rather than excellent. The engineer who tries to make everything excellent builds something expensive that does not work, because the compromises interact: a low-noise front end that is slow, a fast amplifier that oscillates, a precise reference that is noisy.
+
+The second idea is that circuits fail in ways that are predictable, and the predictions come from the datasheet, the schematic and the layout. Operational amplifiers oscillate with capacitive loads. Regulators oscillate with the wrong output capacitor. References drift with thermal gradients. High-impedance nodes leak. Grounds carry currents you did not plan. Every one of these failures is predictable from theory, and the engineer who has studied theory recognises the symptom immediately. That is the practical value of the theory.
+
+The third idea is that measurement is the only proof. Simulation is a hypothesis, the breadboard is an experiment, and the printed circuit board is the truth. The differences between them are informative: a circuit that simulates perfectly and fails on the board has a layout problem, a parasitic problem, or a problem the model did not include. Learning to interpret those differences is the skill this course aims to give you.
+
+How to use these lectures. Ten modules. The first establishes the design process and the specification of a circuit block. The second treats device behaviour in the way a designer needs it, including noise, temperature and datasheet interpretation. The third treats the operational amplifier inside and out, including its limits, which is the single most valuable body of knowledge for analog design. The fourth treats precision direct-current design, and the fifth treats noise design; together these decide the accuracy of a measurement front end. The sixth treats feedback and stability, and the seventh treats filters and active circuits. The eighth treats power supplies, and the ninth treats the printed circuit board and signal integrity. The tenth is a design verification module with a substantial case study, a low-noise strain amplifier front end.
+
+COURSE AIMS AND LEARNING OUTCOMES
+
+The aims are to give you a designer's understanding of semiconductor devices and operational amplifiers, including their limits and their noise; to make you competent in precision direct-current and low-noise design, with quantitative error and noise budgets; to teach you feedback, stability and compensation so that your circuits do not oscillate; to cover active filters and power supplies at a professional level; to establish the layout, grounding and signal integrity practices that make a design work on a board; and to enable you to verify a circuit by measurement, interpret the results, and document the design.
+
+By the end of the course you should be able to write a specification for a circuit block and allocate an error budget to it; interpret datasheets, including minimum and maximum limits, temperature ranges and noise specifications, and identify what they do not tell you; explain the internal operation and the limitations of operational amplifiers, including input bias, offset, common-mode range, output swing, slew rate, gain-bandwidth and stability; design precision direct-current amplifiers with offsets and drift below a stated limit, using chopper or auto-zero techniques where appropriate; compute the noise of an amplifier chain from component data and select devices and impedances for minimum noise; analyse loop stability and design compensation, including for capacitive loads; design active filters with realistic component tolerances; design and lay out linear and switching supplies for instrumentation; apply printed circuit board practices for grounding, partitioning, decoupling and guarding; and verify a design by measurement, including noise, common-mode rejection and stability, and document it with an error budget and test evidence.
+
+====================================================================
+MODULE ONE: FROM REQUIREMENT TO CIRCUIT
+====================================================================
+
+A circuit does not begin with a component. It begins with a requirement, and the requirement must be written in numbers that a circuit can meet or fail to meet.
+
+Consider a typical specification for a measurement front end. It might read: amplify the output of a bridge sensor of three hundred and fifty ohms, with a full-scale output of two millivolts, into a converter with a two point five volt range, with a bandwidth of one hundred hertz, a total input-referred noise below one microvolt root-mean-square over that bandwidth, an offset drift below zero point five microvolts per degree Celsius, and operation from minus ten to sixty degrees on a single five-volt supply. That specification is a design brief. From it, every component choice follows, and I want to show you how.
+
+The gain is two point five volts divided by two millivolts, which is one thousand two hundred and fifty. That is a high gain for a single stage, and it tells you immediately that you should consider two stages, because a single stage with a gain of one thousand two hundred and fifty at a bandwidth of one hundred hertz requires a gain-bandwidth product of at least one hundred and twenty-five kilohertz, which is modest, but the direct-current precision at that gain is demanding.
+
+The noise budget: one microvolt root-mean-square over one hundred hertz means a noise density of one hundred nanovolts per root hertz if the noise were white and flat. The source resistance is three hundred and fifty ohms, whose thermal noise at room temperature is about two point four nanovolts per root hertz, so the source is not the limit, and the amplifier's voltage noise must be below about one hundred nanovolts per root hertz, which is easily achieved, and its current noise must be low enough that its flow in three hundred and fifty ohms is negligible, which means below about ten picoamperes per root hertz. So a low-noise bipolar or a good complementary metal-oxide-semiconductor amplifier will do, and the choice is decided by the offset drift rather than by the noise.
+
+The offset drift budget of zero point five microvolts per degree over seventy degrees is thirty-five microvolts referred to the input, which is one point seven per cent of the full-scale signal of two millivolts. That is a significant fraction, and it means the amplifier's own offset drift must be well below the budget, perhaps a tenth of it, leaving room for the bridge's drift and the reference's. Amplifiers with drifts of one to five microvolts per degree are available as standard precision parts; a chopper-stabilised amplifier achieves zero point one microvolt per degree, at the cost of switching artefacts and higher noise at the chopping frequency. So the design decision is between a precision bipolar amplifier with careful thermal design and a chopper amplifier with filtering. Both are defensible; the choice depends on whether the switching artefacts can be tolerated.
+
+This is how a specification becomes a design. Notice that we have not drawn a circuit yet, and we have already made the two most important decisions, the number of stages and the class of amplifier. That is the discipline of design: decide from the numbers, then draw.
+
+Now the process itself, which has a shape you should follow every time. First, write the specification, including the conditions under which it applies. Second, allocate the budget among the blocks: the sensor, the amplifier, the reference, the converter, the layout. Third, choose the topology and the devices from the budget. Fourth, compute the expected performance, including the worst case over temperature and tolerances, and compare with the specification. Fifth, simulate, using models that include the effects you expect to matter, and being aware of what the models omit. Sixth, build a prototype, measure it, and compare with the prediction. Seventh, if the measurement disagrees, find out why before adjusting anything, because an unexplained adjustment is a loss of understanding.
+
+The fourth step, the worst-case computation, is where experience shows. A design that meets its specification at twenty-five degrees with typical components may fail at sixty degrees with worst-case components. The relevant datasheet columns are the minimum and maximum over temperature, not the typical, and the tolerance of every resistor that affects the gain, and the drift of every reference. Doing this arithmetic is tedious and it is the difference between a design that works and one that works in the laboratory you built it in.
+
+Let me add the habit of derating. Choose components so that they operate well within their ratings: resistors at less than half their power rating, capacitors at less than eighty per cent of their voltage rating, amplifiers with output currents well inside their capability, and junctions well below their maximum temperature. Derating costs a little money and buys reliability, which is the subject of EMI 904 and the reason instruments survive for decades.
+
+REAL-LIFE PRACTICAL: THE AMPLIFIER THAT WORKED ONLY IN THE MORNING
+
+A student built a thermocouple amplifier with a gain of one thousand using a general-purpose operational amplifier, and it worked beautifully in the cool morning. By afternoon, the reading had drifted by the equivalent of four degrees, and it recovered overnight.
+
+The cause was the amplifier's offset drift, which the datasheet quoted as five microvolts per degree typical and twenty maximum. The laboratory warmed by ten degrees over the day, giving up to two hundred microvolts of drift, which at a thermocouple sensitivity of forty microvolts per degree is five degrees. The student had read the typical value and assumed it applied.
+
+The fix was to choose a chopper-stabilised amplifier with a drift of zero point one microvolt per degree, and to keep it away from the warm power supply. The drift fell by a factor of fifty and the reading became stable.
+
+The lesson is the first habit of this course: design with the maximum, not the typical, and compute the drift over the temperature range you will actually experience, not the one in the laboratory's air conditioning.
+
+HANDS-ON ACTIVITY: SPECIFY AND ALLOCATE
+
+Choose a front end you need for your research. Write the specification in numbers, as above, including the conditions and the temperature range. Then break it into blocks and allocate the error and noise budgets: how much of the total uncertainty may come from the sensor, the amplifier's offset, its drift, its noise, the reference, the converter and the layout. Then, without drawing a circuit, choose the class of amplifier and the number of stages, with reasons. Write one page. This page will be the first section of your design report, and doing it before touching a component will save you weeks.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a single-stage gain of one thousand two hundred and fifty at a bandwidth of one hundred hertz usually a poor choice? Answer: because the direct-current precision must be achieved in one amplifier, so the offset and drift appear at the input without any chance to correct them, the gain-bandwidth requirement and the stability with capacitive loads become harder to meet, and a two-stage design allows a low-gain, low-noise first stage followed by a precision second stage.
+
+====================================================================
+MODULE TWO: DEVICES AS A DESIGNER SEES THEM
+====================================================================
+
+You do not need to fabricate a transistor to design with one, but you do need to know its behaviour in the regions you will use it, its temperature dependence, its noise and the traps in its datasheet. This module gives you that.
+
+Begin with the bipolar transistor. It is a current-controlled device in which the collector current is the base current multiplied by the current gain, beta. Its transconductance, which is the change in collector current for a change in base-emitter voltage, is the collector current divided by the thermal voltage, which is about twenty-six millivolts at room temperature. That relation, current over twenty-six millivolts, is worth memorising, because it gives the transconductance instantly and shows its temperature dependence: as temperature rises, the thermal voltage rises and the transconductance falls for a given current.
+
+The bipolar's base-emitter voltage falls by about two millivolts per degree Celsius at constant collector current. This is the origin of the temperature coefficient of the transistor's offset and of the behaviour of bandgap references, which exploit the difference between two junctions' temperature coefficients to produce a stable voltage. It is also why a bipolar input stage drifts more than a chopper-stabilised one.
+
+The bipolar is a relatively noisy device in voltage terms compared with a field-effect transistor, with a voltage noise density that falls as the square root of the collector current, and a current noise density that rises as the square root of the collector current. So there is an optimum collector current for minimum noise at a given source resistance, and this is why a low-noise bipolar preamplifier operates its input transistors at a specific current, often a few hundred microamperes, chosen to match the source.
+
+The field-effect transistor, and particularly the complementary metal-oxide-semiconductor transistor, is voltage-controlled: its drain current depends on the gate-source voltage above a threshold. Its transconductance rises with the square root of the drain current in the simple model, and it has essentially no gate current, which makes its current noise negligible at low frequencies. Its voltage noise, however, is larger than a good bipolar's, because its transconductance per unit current is lower. So the field-effect transistor is the right choice for high source impedances, such as pH electrodes and photodiodes, and the bipolar is right for low source impedances, such as strain gauges and thermocouples. This is the same source-impedance argument we met in EMI 904, and it is the single most useful device-selection rule in low-noise design.
+
+Both devices have limitations that the datasheet states and that designers forget. The bipolar's base current flows in the source impedance and produces an offset; its base current also has a noise, and its magnitude falls with temperature in some devices and rises in others. The field-effect transistor's gate leakage rises steeply with temperature, doubling about every ten degrees, so a device that is adequate at twenty-five degrees may have a significant leakage at eighty-five. And the field-effect transistor's gate capacitance, combined with the source resistance, forms a pole that can destabilise a high-speed loop.
+
+Now the datasheet, which is a document to be read adversarially. The columns of minimum, typical and maximum are not three opinions; they are a contract. A design must meet its specification with all parameters at their worst combination, which for offset means the maximum magnitude, for gain-bandwidth means the minimum, and for bias current means the maximum over temperature. The typical column is informative about what most parts do, and it is useful for understanding, but it is not a design basis. The phrase "typical values are for design guidance only and are not tested" appears in most datasheets, and it means exactly what it says.
+
+The other specification to read carefully is the conditions. An operational amplifier's offset voltage may be quoted at twenty-five degrees, with a separate drift coefficient, and the drift may be quoted as a maximum. Its input common-mode range may be quoted for a particular supply, and it may not include the negative rail unless the device is described as rail-to-rail input, which itself has caveats: many rail-to-rail input stages use two differential pairs that cross over, producing a change in offset and in common-mode rejection as the input passes through the crossover region, which can be a nasty surprise in a precision application.
+
+And the output, which is often the limiting factor. A device's output may swing to within tens of millivolts of the rails, but only at light load, and its output current may be limited, and its short-circuit behaviour may be hiccup or fold-back, which affects its recovery. If your design must drive a converter's sampling capacitor or a cable's capacitance, the output stage's behaviour under capacitive load is what matters, and we will treat that in Module Three.
+
+Finally, there is a class of specification that datasheets rarely give and that determines real performance: the behaviour of parameters with time, with mechanical stress, with humidity, and with the history of the part. A plastic package absorbs moisture and its stresses change; a part that has been thermally cycled may have a different offset; a part that has been soldered may drift for weeks. This is why precision instruments specify a warm-up time and a burn-in, and why a design for a calibration laboratory uses parts in hermetic or well-characterised packages.
+
+REAL-LIFE PRACTICAL: THE OP-AMP THAT WAS NOT RAIL-TO-RAIL
+
+A student designed a single-supply amplifier to measure a sensor whose output ranged from zero to one hundred millivolts, with the amplifier's input common-mode range including ground. The circuit worked near mid-range but read wrongly at the bottom of the range.
+
+The cause was the input stage. The device's datasheet stated that the input common-mode range included the negative rail, and it did, but only for the lower of the two differential pairs in a rail-to-rail input stage. Below a certain common-mode voltage, the input stage's offset changed by several hundred microvolts, and the input bias current reversed direction, which changed the offset across the source resistance. The datasheet mentioned this in a note and in a graph of offset against common-mode voltage, which the student had not read.
+
+The fix was to bias the sensor's output to a positive voltage, so that the amplifier operated in the region where a single input pair was active, and to subtract the bias digitally. The lesson is that a headline feature such as rail-to-rail input often has a qualification buried in the graphs, and that the graphs in a datasheet are where the real behaviour is described.
+
+HANDS-ON ACTIVITY: READ A DATASHEET ADVERSARIALLY
+
+Take the datasheet of any operational amplifier you have. Find and write down: the input offset voltage maximum over temperature, the offset drift maximum, the input bias current maximum at the highest temperature, the input voltage noise density at one kilohertz and at ten hertz, the input current noise density, the gain-bandwidth product minimum, the slew rate minimum, the input common-mode range at your supply voltage, the output swing at your load, and the supply current maximum. Then annotate each with the conditions under which it was specified. Finally, write one sentence on which of these would limit a design for a hundred-microvolt signal with a one-kilo-ohm source, and which would not.
+
+SELF-CHECK FOR MODULE TWO
+
+Why is a field-effect input preferable for a pH electrode with a hundred-megohm source resistance, and a bipolar input preferable for a strain gauge bridge of three hundred and fifty ohms? Answer: because the field-effect transistor's negligible gate current means its current noise does not flow in the high source resistance to produce a large voltage noise, while the bipolar's lower voltage noise suits the low source resistance where its higher current noise produces a negligible voltage.
+
+====================================================================
+MODULE THREE: THE OPERATIONAL AMPLIFIER, INSIDE AND OUT
+====================================================================
+
+The operational amplifier is the most important analogue building block, and understanding its internals is what allows you to predict its behaviour rather than discover it. This module goes inside, then comes back out with the practical consequences.
+
+Inside, a typical operational amplifier has three stages. The input stage is a differential pair, sometimes with a current mirror load, which converts the differential input voltage to a current. Its design determines the offset, the bias current, the common-mode range, the noise and the common-mode rejection. The gain stage is usually a common-emitter or common-source amplifier with a capacitor for compensation, which provides most of the open-loop gain and sets the dominant pole. The output stage is a class-AB buffer, which provides current drive and determines the output swing, the output impedance and the behaviour under load.
+
+The dominant pole, created by the compensation capacitor, is what makes the amplifier stable in feedback but also what gives it its frequency dependence. The open-loop gain falls at twenty decibels per decade above the dominant pole, and the frequency at which the gain reaches unity is the gain-bandwidth product. That single number, the gain-bandwidth product, determines the closed-loop bandwidth: for a non-inverting amplifier of gain G, the closed-loop bandwidth is approximately the gain-bandwidth product divided by G. So an amplifier with a gain-bandwidth product of one megahertz, used at a gain of one hundred, has a bandwidth of ten kilohertz, and at a gain of a thousand, one kilohertz. This is a fundamental limit, and it is the reason high-gain stages are slow.
+
+The slew rate is the maximum rate at which the output can change, and it is set by the current available to charge the compensation capacitor. It matters whenever a large signal must change quickly, as in a multiplexed system where the amplifier must settle from one channel's level to another's. The full-power bandwidth is the frequency at which a sinusoid of given amplitude requires the maximum slew rate, and beyond it the output becomes a triangle wave. In an acquisition system, this is the first thing to check when the settling time is inadequate.
+
+The compensation capacitor also determines the phase margin, and therefore the stability. An amplifier that is "unity-gain stable" has been compensated so that it does not oscillate when the feedback factor is one, which is the worst case. A "decompensated" amplifier is compensated for a minimum gain of, say, five or ten, and it offers a higher gain-bandwidth product and faster slew rate for the same supply current, at the price that it will oscillate if used at unity gain. Choosing a decompensated amplifier for a high-gain stage is a legitimate optimisation, provided the feedback factor never exceeds the design value, including at power-up, at clipping and in fault conditions.
+
+Now the practical limits, which are the ones that break designs.
+
+Capacitive load is the first. An operational amplifier's output impedance, combined with a capacitive load, creates a pole in the loop, which adds phase lag and can cause oscillation. Every amplifier has a specified maximum capacitive load for stability, and a cable, a converter's sampling capacitor, or a long trace can exceed it. The remedies are a series resistor at the output, typically ten to fifty ohms, which isolates the capacitance, or a feedback taken after the resistor, or a dedicated buffer, or an amplifier rated for unlimited capacitive load. This is why an amplifier that is stable on the bench oscillates when a cable is plugged in.
+
+Input capacitance and source impedance form a pole too, and with a high source impedance the pole can be at a low frequency, which adds phase lag and destabilises the loop. The remedy is a feedback capacitor across the feedback resistor, sized so that the feedback pole cancels the input pole, which is the standard technique for photodiode and high-impedance amplifiers.
+
+The output swing, the output current and the short-circuit behaviour are the third. A device whose output can source only ten milliamperes cannot drive a low-resistance load, and its output swing will collapse. A device whose short-circuit current is limited by fold-back may not recover quickly. And a device whose output stage has a crossover distortion will show it in a sensitive application, which is why audio-grade amplifiers are sometimes used in instrumentation where distortion matters.
+
+The input common-mode range and the output range together determine the usable signal window, and in a single-supply design they are often the tightest constraint. A device whose input range includes the positive rail but not the negative, with an output that swings to within fifty millivolts of each rail, may leave you only a narrow window for a signal that must be referenced to ground.
+
+The supply rejection is the fifth. An amplifier's output includes a fraction of its supply's variation, and the rejection falls with frequency. In a system with a switching regulator, the rejection at the switching frequency may be only forty or fifty decibels, which is inadequate for a microvolt-level measurement, and additional filtering of the supply is required. This is the origin of the practice of using a linear post-regulator and RC filtering on the analogue supply, which we will meet again in Module Eight.
+
+REAL-LIFE PRACTICAL: THE AMPLIFIER THAT SANG AT FOUR HUNDRED KILOHERTZ
+
+A student built a photodiode amplifier with a transimpedance configuration: a hundred-kilohm feedback resistor, a one-picofarad photodiode, and a general-purpose operational amplifier. It worked, but the output carried a continuous four-hundred-kilohertz oscillation of about twenty millivolts, superimposed on the signal.
+
+The cause was the pole formed by the photodiode's capacitance and the feedback resistor. At the amplifier's inverting input, the impedance is the parallel combination of the feedback resistor and the total capacitance, which gives a pole at about one point six kilohertz. That pole adds ninety degrees of phase lag, which, combined with the amplifier's own roll-off, produced a phase margin near zero at the frequency where the loop gain crossed unity.
+
+The fix was a feedback capacitor of about one point six picofarads, which introduces a zero that cancels the input pole, restoring the phase margin. The oscillation disappeared and the bandwidth was preserved.
+
+The lesson is the one this module exists to teach: an operational amplifier's stability is a property of the circuit, not of the device. The datasheet's "unity-gain stable" claim applies to a feedback network with no extra poles, and every source impedance and every load adds poles. Compute the loop's phase margin, or expect to discover it by oscillation.
+
+HANDS-ON ACTIVITY: FIND THE LIMITS OF AN OP-AMP
+
+Using a general-purpose operational amplifier on a breadboard, build a non-inverting amplifier of gain ten and measure its bandwidth with a sine sweep. Compare with the gain-bandwidth product divided by ten. Then increase the gain to one hundred and repeat. Then add a capacitive load, a hundred nanofarads to ground at the output, and observe the step response; you will see ringing or oscillation. Then add a series resistor of forty-seven ohms and observe the improvement. Then measure the slew rate by applying a large square wave and measuring the output's slope. Record all four results and compare with the datasheet.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does an operational amplifier's closed-loop bandwidth fall as the gain rises? Answer: because the loop gain must equal the closed-loop gain for the feedback to be accurate, and the open-loop gain falls with frequency at a fixed rate, so the frequency at which the available loop gain equals the desired closed-loop gain falls in inverse proportion to that gain.
+====================================================================
+MODULE FOUR: PRECISION DIRECT-CURRENT DESIGN
+====================================================================
+
+Precision measurement is often a direct-current problem: the quantity of interest changes slowly, and the limit on accuracy is the amplifier's offset and drift, the reference's stability and the thermal electromotive forces in the wiring. This module treats them systematically.
+
+Begin with the offset, which has three parts. The initial offset is a fixed error that can be trimmed or corrected by calibration. The offset drift with temperature is a systematic error that changes with conditions and can be compensated if the temperature is measured. The offset drift with time is a slow wander, called ageing, that cannot be compensated without a reference, and it determines the calibration interval. A design must consider all three, and the datasheet gives different numbers for each.
+
+For a precision design, the offset is rarely the limit because it can be trimmed. The drift is the limit, because it looks like a change in the quantity. So the specification to chase is the drift, in microvolts per degree Celsius, and the ageing, in microvolts per month or per year.
+
+The chopper-stabilised amplifier is the most effective answer. It modulates the signal to a high frequency, amplifies it with an alternating-current amplifier that has no direct-current offset, and demodulates it back. The offset of the alternating-current amplifier appears at the chopping frequency rather than at direct current, so it can be filtered out. The result is offset drift of a tenth of a microvolt per degree or better, and very low one-over-f noise.
+
+The price is threefold. First, the chopping introduces switching artefacts, which appear as tones at the chopping frequency and its harmonics, and as intermodulation products with any signal near that frequency. Second, the input bias current is usually higher and is a switched current, which produces a noise that grows with source impedance. Third, the bandwidth is limited, and the settling after a large step may be slow and may include a decaying oscillation, which matters in multiplexed systems. So the chopper amplifier is superb for slow, low-source-impedance measurements, such as thermocouples and strain gauges, and poor for high-source-impedance or fast measurements.
+
+The auto-zeroing amplifier is a variant in which the offset is sampled and subtracted periodically rather than continuously chopped. It has lower switching artefacts than a chopper and a higher bandwidth, but its noise at low frequencies is higher because the sampling aliases the broadband noise. Many modern amplifiers combine both techniques, using auto-zeroing for the low-frequency path and a parallel wideband path for the high frequencies, which is called a chopper-stabilised or zero-drift architecture, and achieves both low offset drift and reasonable noise.
+
+Now the bias current, which is the second precision problem and often the dominant one. An amplifier's input bias current flows through the source impedance and produces a voltage. With a ten-microampere bias current and a ten-kilohm source, that is a hundred millivolts, which is enormous. Even a hundred-nanoampere bias current in a megohm source gives a hundred millivolts. So the bias current must be known, matched between the inputs, and compensated.
+
+The standard compensation is to make the direct-current resistance seen by both inputs equal, so that the bias currents, if matched, produce equal voltages that cancel as a common-mode signal. This is why a bipolar amplifier's non-inverting input is often given a resistor equal to the parallel combination of the feedback network. The compensation's effectiveness depends on the matching of the bias currents, which the datasheet specifies as the input offset current, and it is only valid if the source impedances really are matched at direct current, which a capacitive sensor's is not.
+
+For very high impedances, the answer is a field-effect input, or guarding, or both. Guarding surrounds the sensitive node with a conductor at the same potential, so that leakage currents from the board's surface cannot flow into the node. The guard must be driven from a low-impedance source at the node's potential, which is usually the amplifier's output or a buffer. Board cleanliness matters as much as the circuit: flux residues and fingerprints are conductive enough to matter at the picoampere level, which is why electrometer circuits are built on clean, sometimes air-wired, insulation.
+
+Then there are the thermal electromotive forces, which every precision direct-current designer must understand. When two dissimilar metals meet, a voltage appears that depends on the junction temperature. A copper-to-solder junction produces a few microvolts per degree, and a copper-to-copper-oxide junction more. In a circuit measuring microvolts, these are significant, and they appear wherever the wiring changes material: at connectors, at solder joints, at the terminals of a resistor.
+
+The classic problem is the resistor. A wirewound or metal-foil resistor's terminations are of a different metal from its element, and the two junctions are at slightly different temperatures, so the resistor generates a thermoelectric voltage. The remedy is to mount the resistor so that its ends are isothermal, which is achieved by a symmetrical layout with a thermal mass, and to use resistors designed for low thermal electromotive force, such as metal-foil types. In a bridge circuit, the four arms' thermal voltages should be arranged to cancel, which is another application of the differential principle.
+
+The measurement technique that defeats thermal voltages is reversal. Measure with the excitation in one polarity, then reverse it and measure again, and take half the difference. The thermal voltages, which do not reverse, cancel. This is standard practice in precision resistance measurement and in any low-level direct-current measurement, and it is a processing technique as much as a circuit one.
+
+Finally, the reference. Every analogue-to-digital conversion compares the signal to a reference, so the reference's stability is the measurement's scale stability. A reference's specifications are its initial accuracy, its temperature coefficient in parts per million per degree, its long-term drift in parts per million per thousand hours, its noise in microvolts root-mean-square or in parts per million, and its thermal hysteresis, which is the change after a temperature cycle that does not recover. The last is often forgotten and is often the dominant error after a device has been transported.
+
+The design practices are: keep the reference away from heat sources; give it a stable, clean supply; filter its output; buffer it before it drives a converter's switched-capacitor input; and, if the budget allows, use a heated reference, in which the die is held at a constant temperature above ambient, eliminating temperature coefficient as a concern at the cost of power and warm-up time.
+
+REAL-LIFE PRACTICAL: THE STRAIN BRIDGE THAT READ THE ROOM'S TEMPERATURE
+
+A laboratory built a precision strain measurement with a metal-foil strain gauge and a commercial instrumentation amplifier. The zero reading drifted by about twenty microstrain over a day, which corresponded to a temperature change of the gauge, so the team assumed the gauge's temperature compensation was inadequate.
+
+The investigation used a dummy gauge, mounted on an unstrained piece of the same material, connected in the bridge's second arm. The dummy gauge's reading also drifted, by the same amount, so the drift was common to the bridge and therefore not a gauge effect but a measurement effect. The measurement effect was traced to the amplifier's input bias current, which doubled over the twenty-degree temperature change, flowing through the bridge's three hundred and fifty ohms and producing a differential voltage because the bridge's two arms had slightly different resistances.
+
+The fix was to add a resistor to equalise the direct-current resistances seen by the two inputs, and to choose an amplifier with a lower bias current. The drift fell to three microstrain.
+
+The lesson is the value of a dummy gauge, and more generally of a reference measurement that shares everything with the measurement of interest. It is the same principle as the granite block in EMI 908 and the second thermocouple in EMI 903: to separate a sensor error from a measurement error, you need a reference that experiences the same conditions.
+
+HANDS-ON ACTIVITY: MEASURE AN AMPLIFIER'S DRIFT
+
+Build an amplifier of gain one thousand with a precision operational amplifier, with its input shorted through a resistor equal to the source impedance you intend to use. Place it in a box, or in a still-air enclosure, and measure its output at intervals over several hours while measuring the temperature inside the box with a separate sensor. Plot the output against the temperature and compute the drift in microvolts per degree, referred to the input. Compare with the datasheet's maximum. Then breathe gently on the box and watch the effect, which will show you how sensitive the thermal design is.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a chopper-stabilised amplifier have a higher input bias current and more switching artefacts than a precision bipolar amplifier? Answer: because the chopping requires switches at the input, whose charge injection and leakage produce a switched bias current and whose switching creates tones at the chopping frequency and its harmonics, whereas a precision bipolar amplifier has a smooth, if larger, offset drift and a lower, steadier bias current.
+
+====================================================================
+MODULE FIVE: NOISE DESIGN
+====================================================================
+
+We met the physics of noise in EMI 904. Here we do the design: how to choose devices and impedances, how to compute the total, and how to lay out a circuit that achieves the computation.
+
+The method is simple in principle and must be followed in practice. First, identify every noise source and express each as a spectral density referred to the input. Second, multiply each by the square root of the noise bandwidth and combine in quadrature to get the total input-referred noise. Third, multiply by the gain to get the output noise, and compare with the signal and with the converter's resolution.
+
+The sources in an amplifier circuit are these. The source resistance's thermal noise, which is the square root of four times Boltzmann's constant times temperature times resistance. The amplifier's voltage noise density, which is in series with the input and independent of source impedance. The amplifier's current noise density, which flows in the source and feedback impedances and produces a voltage that grows with them. The feedback resistors' thermal noise, which appears at the output and must be referred to the input by dividing by the gain. And the reference's noise, which appears as an error in the measurement's scale.
+
+The single most useful design insight is the existence of an optimum source resistance. The voltage noise term is constant, the current noise term grows with source resistance, so the total has a minimum where they are equal. Setting them equal gives an optimum source resistance equal to the voltage noise density divided by the current noise density. For a low-noise bipolar with three nanovolts per root hertz and one picoampere per root hertz, the optimum is three kilohms. For a field-effect amplifier with ten nanovolts and zero point one picoampere, the optimum is a hundred kilohms. So the device should be chosen so that its optimum matches your source: a bipolar for hundreds of ohms to a few kilohms, a field-effect for tens to hundreds of kilohms, and a specialised electrometer for megohms and beyond.
+
+The second insight is about the feedback network. In a transimpedance amplifier or a high-gain stage, the feedback resistor's thermal noise is a major contributor, and it appears at the output with the full gain, so it can dominate. Its value is set by the required transimpedance or gain, so the only remedies are to reduce the bandwidth, to use a lower-noise device, or to change the topology. In a photodiode amplifier, for example, the feedback resistor's noise is often the largest single term, and this is a fundamental trade-off between sensitivity and bandwidth.
+
+The third insight is about the noise bandwidth. The total noise is the integral of the density over the actual bandwidth, which for a single-pole response is not the three-decibel bandwidth but that bandwidth multiplied by one point five seven, because the filter's skirt extends beyond the pole. Using the three-decibel bandwidth underestimates the noise by about two decibels. For a higher-order filter, the factor is closer to one. State which you used.
+
+The fourth insight is about one-over-f noise, which rises at low frequency and is invisible in a single wideband measurement. For a direct-current measurement, the relevant bandwidth is the inverse of the observation time, so a measurement lasting ten seconds sees noise down to zero point one hertz, where one-over-f may dominate. This is the reason precision direct-current measurements use chopping, auto-zeroing, or long averaging with reversal, as we discussed.
+
+The fifth insight is about layout, which is where the computed noise is either achieved or lost. A high-impedance node is vulnerable to capacitive coupling from any nearby conductor with a varying voltage: a digital line, a switching supply, a clock, or a neighbouring channel. The remedies are physical separation, a ground guard around the node, a driven guard for very high impedance, and the shortest possible connection. A printed circuit board's leakage currents, in the picoampere range for a contaminated board, can exceed the amplifier's own bias current; keeping the board clean and using guard rings is not optional in precision work.
+
+There is also the question of the noise contribution of the power supply. A supply's noise appears at the output through the amplifier's finite power-supply rejection ratio, which falls with frequency. A switching regulator's ripple at a few hundred kilohertz may be attenuated by only forty decibels, which for a one-volt ripple is ten millivolts, far more than a microvolt-level signal. The remedies are a linear post-regulator, an RC or LC filter, and a careful layout that keeps the switching currents away from the analogue ground.
+
+Finally, we should mention the techniques that beat the ordinary limits. Averaging reduces white noise as the square root of the number of samples, so a measurement can be improved by integration, up to the point where drift dominates. Modulation and synchronous detection move the signal away from the flicker region, as in the optical measurement of EMI 910. Cooling reduces thermal noise, since its density is proportional to the square root of temperature, though the gain is modest: cooling from three hundred to seventy-seven kelvin halves the voltage noise of a resistor. And paralleling devices reduces voltage noise as the square root of the number, at the cost of increased capacitance and current noise.
+
+REAL-LIFE PRACTICAL: THE AMPLIFIER THAT WAS QUIET ON THE BENCH
+
+A student designed a low-noise amplifier for a piezoelectric sensor, computed the noise as thirty nanovolts per root hertz, and measured forty on the bench, which was acceptable. In the enclosure, the noise rose to four hundred nanovolts, with a spectrum showing a rising trend towards low frequency and a bump at about fifty kilohertz.
+
+Three separate coupling paths were found. The first was the switching regulator, whose inductor had been placed four millimetres from the amplifier's input trace, coupling magnetically; the fix was physical separation and a shielded inductor. The second was the digital clock, whose trace ran parallel to the analogue input for two centimetres; the fix was rerouting at right angles. The third was a ground return shared with the regulator, whose ripple appeared across the amplifier's input through the common ground impedance; the fix was a separate analogue ground with a single-point connection.
+
+Together the three fixes restored the measured noise to forty-five nanovolts. The lesson is that computed noise is a floor, and the layout determines whether you reach it. The spectrum is the diagnostic: a bump at the switching frequency indicates the regulator, a comb at the clock frequency indicates the digital section, and a rising low-frequency trend indicates either one-over-f or a thermal or ground-loop effect.
+
+HANDS-ON ACTIVITY: A NOISE BUDGET AND ITS MEASUREMENT
+
+Take any amplifier circuit you can build. Compute its input-referred noise from: the source resistance, the amplifier's voltage noise, its current noise in the source and feedback impedances, and the feedback resistor. Compute the total in a stated bandwidth. Then measure the noise with the input terminated at the source resistance, recording for ten seconds and computing the root-mean-square in the same bandwidth, and compute the noise spectrum. Compare the two numbers and the two spectra. Then identify the dominant term and change one component to reduce it, and measure again.
+
+SELF-CHECK FOR MODULE FIVE
+
+An amplifier has a voltage noise of five nanovolts per root hertz and a current noise of two picoamperes per root hertz. What is the optimum source resistance, and what is the resulting minimum noise? Answer: the optimum is five nanovolts divided by two picoamperes, which is two and a half kilohms; at that resistance the voltage and current noise contributions are each about five nanovolts, so the total is about seven nanovolts per root hertz plus the resistor's own thermal noise of about six point four nanovolts, giving about nine point seven nanovolts in total.
+
+====================================================================
+MODULE SIX: FEEDBACK, STABILITY AND COMPENSATION
+====================================================================
+
+We studied feedback and stability for control systems in EMI 906. Here we apply the same ideas to circuits, where the time constants are microseconds rather than minutes, but the mathematics is identical. A circuit oscillates for the same reason a control loop does: its loop gain reaches one while its phase lag reaches one hundred and eighty degrees.
+
+Begin with the loop gain. In a feedback amplifier, the loop gain is the product of the amplifier's open-loop gain and the feedback factor, which is the fraction of the output returned to the input. For a non-inverting amplifier of gain G, the feedback factor is one over G, so the loop gain is the open-loop gain divided by G. The loop gain falls with frequency, and the frequency at which it reaches one is the crossover frequency, which for a single-pole amplifier equals the gain-bandwidth product divided by G.
+
+The phase margin is the difference between the actual phase at crossover and one hundred and eighty degrees. An amplifier alone has about ninety degrees of phase margin at crossover if it is dominated by one pole, because a single pole contributes ninety degrees of lag and the phase approaches ninety. Add a second pole and its lag reduces the margin; add enough lag and the circuit oscillates.
+
+Second poles come from everywhere: the amplifier's internal second stage, the load capacitance, the source capacitance, the cable's capacitance, a filter in the feedback path, a multiplexer's capacitance. The designer's job is to know where they are and to keep them far above the crossover frequency, or to compensate them.
+
+The compensation techniques are these. Adding a feedback capacitor across the feedback resistor creates a zero that cancels a pole, which is how we tamed the photodiode amplifier. Adding a capacitor from the output to the inverting input, in parallel with the feedback network, reduces the loop gain at high frequency, lowering the crossover frequency and increasing the margin, at the cost of bandwidth. Adding a series resistor with the load capacitance isolates the capacitance, which is the standard fix for capacitive loads. And reducing the feedback factor by increasing the closed-loop gain raises the margin, which is why an amplifier unstable at unity gain may be stable at a gain of ten.
+
+An important subtlety is that the feedback network itself may contain the load. In a non-inverting amplifier driving a cable, the cable's capacitance appears at the output, and its current flows through the output impedance. If the feedback is taken directly at the output pin, the capacitance is inside the loop and creates a pole; if it is taken after a series resistor, the capacitance is outside the loop and the pole is not in the loop, but the measurement then includes the resistor's drop. Both arrangements are used, and the choice depends on whether the load's voltage or the amplifier's output is the quantity of interest.
+
+Now the design of current sources and other sub-circuits, which are built from feedback principles. A current source is an amplifier with a sense resistor in the feedback path, forcing a voltage across a reference resistor. Its output impedance is the loop gain times the sense resistance, so a high-gain amplifier gives an excellent current source. Its stability depends on the load's capacitance, and a current source driving a long cable is a classic oscillator.
+
+A current mirror is a current source built from matched transistors, whose accuracy depends on matching and whose output impedance depends on the transistor's geometry. A cascode transistor improves the output impedance by a factor of the transistor's intrinsic gain, and a Wilson mirror improves it further. These are used throughout integrated circuits and in discrete designs for biasing.
+
+Bootstrapping is a technique for raising input impedance or for maintaining a constant voltage across a sensor. The idea is to drive the shield or the guard from a buffered copy of the signal, so that the voltage across the stray capacitance is zero and no current flows. This is the same as the guarding of EMI 904 and the driven shield of EMI 903, expressed as a circuit.
+
+And then there is the deliberate oscillator, which is a circuit designed to have zero phase margin and a loop gain above one. The common configurations are the Wien bridge, the phase-shift oscillator, the Colpitts and Hartley types for radio frequencies, and the crystal oscillator, which uses the piezoelectric resonance of quartz for exceptional stability. For instrumentation, the crystal oscillator is the most important, because it provides the timebase that everything depends on, and we met its stability in EMI 909 and EMI 910.
+
+The crystal oscillator's design considerations are the crystal's load capacitance, which must match its specification, the drive level, which must not exceed the crystal's rating, the amplifier's gain, which must be sufficient to start oscillation under worst-case conditions, and the layout, which must keep the oscillator's loop small and away from other signals. A poor layout gives an oscillator that starts slowly, runs at the wrong frequency, or fails at low temperature, and these are among the most frustrating faults in an instrument.
+
+Finally, a word on measuring stability, because it is a skill. A loop's stability margin can be measured by injecting a small signal into the loop, at a point where the loop is broken for alternating current but closed for direct current, and measuring the ratio of the response to the injection across frequency. This is the loop gain measurement, and commercial equipment exists for it. A simpler diagnostic is the step response: an amplifier with a phase margin of sixty degrees responds with about ten per cent overshoot, one with forty-five degrees with about twenty-five per cent, and one with thirty degrees with nearly fifty per cent and a long ringing. Watching the step response on an oscilloscope is the quickest stability test available, and every analog designer does it habitually.
+
+REAL-LIFE PRACTICAL: THE CURRENT SOURCE THAT OSCILLATED INTO A CABLE
+
+A laboratory built a constant-current source for a platinum resistance thermometer: a precision amplifier forcing a current through a reference resistor and the sensor in series, with the sensor connected by two metres of cable. On the bench, with a short cable, the current was stable to a part per million.
+
+With the real cable, the current showed a continuous oscillation at about three megahertz, which corrupted the reading. The cause was the cable's capacitance, about two hundred picofarads, at the output of the current-source amplifier, forming a pole with the amplifier's output impedance and reducing the phase margin to near zero.
+
+The fix was a series resistor of twenty-two ohms between the amplifier and the cable, with the feedback taken before the resistor, which isolated the capacitance from the loop. The current's accuracy was unaffected, because the resistor was inside the current loop and its drop was absorbed by the amplifier's output swing; the stability returned.
+
+The lesson is that a cable is a component with capacitance, inductance and resistance, and that a design validated without its cable has not been validated. Every analog designer should test with the real cable, at its real length.
+
+HANDS-ON ACTIVITY: MEASURE THE MARGIN
+
+Build an amplifier with a variable feedback factor, or use a circuit where you can change the gain. Measure the step response at gains of one, two, five and ten, and record the overshoot and the ringing frequency in each case. From the overshoot, estimate the damping ratio and the phase margin using the standard relations. Then add a load capacitance and repeat at gain one, and observe the degradation. Then add a series resistor and observe the recovery. Write the table of gain, overshoot, estimated margin and observed behaviour.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does increasing an amplifier's closed-loop gain generally improve its stability? Answer: because the feedback factor falls, so the loop gain is lower at every frequency, which moves the crossover frequency to a lower frequency where the amplifier's phase lag is smaller, increasing the phase margin.
+====================================================================
+MODULE SEVEN: ACTIVE FILTERS AND ANALOGUE COMPUTATION
+====================================================================
+
+The analogue filter is the guardian of the digital domain: it prevents aliasing, removes interference before it can saturate an amplifier, and shapes the signal's bandwidth to match the converter. This module treats the practical design of active filters, including the effects that make a textbook filter fail in practice.
+
+Begin with the choice of response, which we discussed in EMI 901 and EMI 902 from the system point of view. Butterworth for a flat pass band, Chebyshev for a sharp transition, Bessel for linear phase, elliptic for the steepest transition at the cost of ripple in both bands. For an anti-alias filter in a measurement system, the Butterworth or the Bessel is usual, because the pass band's flatness and the phase linearity matter more than the steepness.
+
+Now the realisation. The simplest active filter is the first-order low-pass, a single resistor and capacitor in the feedback path of an amplifier. Its cut-off is one over two pi times the product of resistance and capacitance, its roll-off is six decibels per octave, and its phase lag at the cut-off is forty-five degrees. It is used constantly, and its phase lag is often forgotten: a first-order filter at a tenth of its cut-off frequency already contributes six degrees of lag, which matters in a control loop.
+
+The second-order section is the building block of higher-order filters, and there are two standard topologies.
+
+The Sallen-Key topology uses one amplifier and two resistors and two capacitors, and it is the most common because it is simple and uses few components. Its virtue is that it can be configured for low or high quality factor with a small spread of component values. Its weakness is that its performance depends on the amplifier's gain-bandwidth product, because the amplifier must be ideal over the band of interest, and at high frequencies the amplifier's own roll-off modifies the response and can cause the filter's quality factor to rise, which is why a Sallen-Key filter can peak unexpectedly at high frequency.
+
+The multiple-feedback topology uses one amplifier and three resistors and two capacitors, and it is inverting. It is less sensitive to the amplifier's gain-bandwidth for low quality factors, but its component values are more spread, which makes it noisier because the resistor values must be large.
+
+The choice between them follows the quality factor and the frequency. For low quality factors at frequencies well below the amplifier's limit, either works. For high quality factors, the multiple-feedback or a state-variable topology is preferred. And for filters with several sections, the state-variable or biquad topology, which uses three or four amplifiers per section, gives independent control of the frequency and the quality factor and is much less sensitive to component tolerances.
+
+Component tolerances are where textbook filters fail. A Sallen-Key section's quality factor depends on the ratio of four component values, and a one per cent tolerance on each can produce a ten or twenty per cent error in the quality factor, which changes the response from flat to peaked or from damped to ringing. The remedies are: use one per cent or better components, or match them by measuring and selecting, or design with a topology that is less sensitive, or trim. For a precision anti-alias filter, the standard practice is to use one per cent components and to verify the response by measurement rather than to trust the calculation.
+
+There is also the question of what the filter drives and what drives it. A Sallen-Key filter's input impedance is capacitive at high frequency, which can interact with a preceding stage's output impedance, and its output impedance is the amplifier's, which interacts with a following capacitance. The filter's response is therefore only as designed if the source and load impedances are as assumed, which is why buffers before and after are common.
+
+Switched-capacitor filters take a different approach and are worth knowing because they solve the tuning problem elegantly. A switched-capacitor resistor is a capacitor switched at a clock frequency, whose equivalent resistance is one over the product of capacitance and clock frequency. Because the filter's time constants depend on ratios of capacitors and on the clock frequency, the cut-off frequency is set by the clock and is therefore programmable and accurate to the clock's accuracy, without any precision components. The cost is that the switching introduces clock feedthrough and aliasing of its own, so a switched-capacitor filter must be preceded by an analogue anti-alias filter to prevent high-frequency signals from aliasing at the switching frequency. Its noise is also higher, because the switching samples the input's noise.
+
+The choice: use a continuous-time active filter when the signal is small and the noise matters, and a switched-capacitor filter when the cut-off must be programmable and accurate, and when the preceding anti-alias filter is acceptable.
+
+Beyond filtering, the analogue domain can perform computation, and this is sometimes the most elegant solution. A logarithmic amplifier converts a wide dynamic range signal to a compressed one, which is how optical absorption over many decades is measured. A multiplier computes a product, which is how power is measured with an analog multiplier, and how a ratiometric measurement can be made in hardware. A peak detector captures the maximum of a signal, which is sometimes simpler than sampling fast enough to catch it. An integrator converts charge to voltage, which is the basis of charge amplifiers and of current integration. And a comparator with hysteresis converts an analogue signal to a decision, which is the basis of every threshold and every oscillator.
+
+Each of these has a corresponding software implementation, and the choice between them is a design decision. An analogue multiplier is fast and continuous but drifts and is noisy; a digital one is exact but sampled. An analogue integrator is simple but leaks; a digital one is exact but quantised. The general rule is: perform early in the chain whatever must be done before the converter, and perform digitally whatever can wait.
+
+REAL-LIFE PRACTICAL: THE ANTI-ALIAS FILTER THAT PEAKED
+
+A student designed a fourth-order Butterworth anti-alias filter at one kilohertz for a twenty-kilohertz acquisition system, using two cascaded Sallen-Key sections and a general-purpose operational amplifier with a gain-bandwidth product of one megahertz. The measured response showed the expected flat pass band, but with a peak of eight decibels at about thirty kilohertz, and a much slower roll-off than designed.
+
+The cause was the amplifier's finite gain-bandwidth. The Sallen-Key topology's quality factor depends on the amplifier's open-loop gain at the filter's frequency, and at thirty kilohertz the amplifier's gain had fallen to about thirty-three, which was not high enough to maintain the design's quality factor. The result was a filter whose sections had the wrong quality factors and whose response peaked.
+
+The fix was an amplifier with a gain-bandwidth product of at least ten megahertz, which kept the loop gain high throughout the filter's band, and a verification measurement. The response then matched the design to within a decibel.
+
+The lesson is the rule of thumb that a Sallen-Key filter's amplifier should have a gain-bandwidth product at least a hundred times the filter's cut-off frequency, and a hundred times the highest frequency at which the response must be controlled. Filters are circuits with feedback, and the amplifier's limitations are in the loop.
+
+HANDS-ON ACTIVITY: BUILD AND MEASURE A FILTER
+
+Build a second-order Sallen-Key low-pass filter at one kilohertz with one per cent components. Measure its frequency response with a sine sweep, recording the gain at a decade of frequencies from ten hertz to a hundred kilohertz. Compare with the theoretical response. Then compute the quality factor from the measured peak, and compare with the design. Then change one resistor by five per cent and repeat, to see how sensitive the response is. Then replace the amplifier with a faster one and see whether the high-frequency behaviour changes. Record the responses and the lesson.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is a switched-capacitor filter's cut-off frequency accurate despite component tolerances? Answer: because its time constants are set by ratios of on-chip capacitors, which match well, and by the clock frequency, which is derived from a crystal and is accurate; the absolute capacitance values do not matter, only their ratios.
+
+====================================================================
+MODULE EIGHT: POWER SUPPLIES FOR INSTRUMENTS
+====================================================================
+
+Every measurement is a comparison, and every comparison depends on a supply. The power supply is therefore part of the measurement, and this module treats it as such.
+
+Begin with the linear regulator, which is the analogue designer's default. It is a transistor in series with the load, controlled by a feedback loop that holds the output at a reference voltage. Its virtues are low output noise, fast transient response, and simplicity. Its vice is efficiency: the power dissipated is the product of the voltage dropped and the current, so a linear regulator dropping twelve volts to five at one ampere dissipates seven watts.
+
+The low-dropout variant uses a common-source or common-drain pass transistor with a small dropout voltage, typically a few hundred millivolts, which allows it to regulate from a supply only slightly above its output. This matters for battery-powered instruments, where the battery's voltage falls as it discharges and every millivolt of dropout is a millivolt of lost operating time.
+
+The linear regulator's stability depends on the output capacitor, and this is where many designs fail. Older regulators required a minimum equivalent series resistance in the capacitor to be stable, so a modern low-resistance ceramic capacitor would make them oscillate. Newer regulators are designed for ceramic capacitors, but each has a specified range of capacitance and equivalent series resistance, and using a capacitor outside that range can produce oscillation at a few hundred kilohertz, which appears as ripple and can be mistaken for a switching supply's noise. Always read the stability section of the datasheet.
+
+The regulator's noise is specified in microvolts root-mean-square over a bandwidth, or as a spectral density, and it matters for precision analog. A good low-dropout regulator has a few tens of microvolts of noise, which over a hundred-kilohertz bandwidth is much more than a microvolt-level signal, so filtering is required. The standard technique is an RC filter after the regulator, with a resistor of a few ohms and a capacitor of a few microfarads, which forms a low-pass filter with a cut-off of a few kilohertz. The resistor's drop must be accounted for, and the capacitor must be large enough that the filter's output impedance remains low at the frequencies of interest.
+
+Then there is the reference, which we discussed in Module Four. In a precision instrument, the reference is often separate from the regulator, because the regulator's accuracy of a per cent or two is inadequate and its temperature coefficient of a hundred parts per million per degree is far too large. The reference provides the scale, the regulator provides the power, and the two functions are separated.
+
+Now the switching regulator, which is the answer when efficiency matters. It stores energy in an inductor and transfers it to the output in pulses, achieving efficiencies of eighty-five to ninety-five per cent. Its topologies are the buck, which steps down, the boost, which steps up, the buck-boost, which does either, and the flyback or forward converter, which provides isolation.
+
+The switching regulator's problems are all consequences of the switching. Its output carries ripple at the switching frequency and its harmonics. Its input current is pulsed, which draws current from the source in bursts and radiates. Its switching node is a source of capacitive and radiated interference. And its control loop has a response that depends on the load and the output capacitor, which must be chosen from the datasheet's stability curves.
+
+The practices that make a switching supply acceptable in an instrument are these. Keep the switching loop, the path from input capacitor through the switch, the inductor and the output capacitor, as small as possible in area, because that loop radiates in proportion to its area. Place the input capacitor immediately at the switch's input, because it supplies the pulsed current and its placement determines the loop's area. Use a shielded inductor, and place it away from sensitive circuits and away from the board's edge. Keep the feedback trace short and away from the switching node, and take the feedback from the output capacitor's terminals rather than from a point further along. Then, if the supply feeds analog circuitry, follow it with a linear post-regulator and an RC filter, so that the switching ripple is attenuated by sixty to eighty decibels before it reaches the amplifier.
+
+The frequency choice matters. A higher switching frequency allows smaller components and a faster transient response, at the cost of higher switching losses and more radiated interference at a frequency where it is harder to filter. A lower frequency gives better efficiency and easier filtering, at the cost of larger components and a slower response. For instrumentation, frequencies of three hundred kilohertz to one megahertz are common, and the choice is often made to place the switching frequency away from any measurement band and its harmonics.
+
+Battery charging is a specialist area with its own safety requirements. Lithium-ion cells require a constant-current then constant-voltage charge, with a termination at a fraction of the initial current, and with protection against overcharge, over-discharge, overcurrent and overtemperature. The protection is usually provided by a dedicated integrated circuit and, for safety-critical applications, by a redundant protector. Never design a lithium charger from discrete parts without understanding the failure modes; a thermal runaway in a sealed enclosure is a serious hazard.
+
+Isolation supplies are worth a mention because they appear in every medical and industrial instrument that must isolate. A small transformer driven by a push-pull oscillator provides an isolated rail, and the feedback for regulation must itself cross the isolation barrier, usually by an optocoupler or a transformer-coupled modulation. The barrier's capacitance must be small enough to meet the isolation requirement, and the layout must maintain the creepage and clearance distances, which we met in EMI 904.
+
+Finally, power sequencing and protection. Modern components may require their supplies to come up in a defined order, and a device powered in the wrong order can latch up. Protection against reverse polarity, overvoltage, overcurrent and electrostatic discharge is standard practice: a series diode or a P-channel metal-oxide-semiconductor transistor for reverse polarity, a transient suppressor for overvoltage, a fuse or a current limiter for overcurrent, and a resistor and diode network for electrostatic discharge. Each of these costs a few components and prevents a class of failure that is otherwise inexplicable.
+
+REAL-LIFE PRACTICAL: THE REGULATOR THAT OSCILLATED WITH A CERAMIC CAPACITOR
+
+An instrument's analogue supply used a low-dropout regulator with a ten-microfarad ceramic output capacitor, chosen because the datasheet recommended ceramic capacitors. The output showed a continuous oscillation at about two hundred kilohertz, which appeared as noise on every channel.
+
+The datasheet's stability curves, which the designer had not consulted, showed that the regulator was stable only for output capacitances above twenty-two microfarads with ceramic types, because the smaller capacitor did not provide enough phase margin in the regulator's internal loop. The recommended value in the text had been for a different grade of capacitor.
+
+The fix was a twenty-two-microfarad ceramic capacitor, after which the oscillation disappeared. The lesson is that a regulator's output capacitor is part of its control loop, and the datasheet's stability region, not its headline recommendation, determines what is acceptable.
+
+HANDS-ON ACTIVITY: MEASURE A SUPPLY
+
+Take any regulated supply you have. Measure its output ripple with an oscilloscope on alternating-current coupling, at full bandwidth, with a short ground lead, and record the peak-to-peak value and the frequency. Then measure its noise in the band from ten hertz to a hundred kilohertz by recording it with an audio interface or a data acquisition system, and compute its spectrum. Then add an RC filter of ten ohms and ten microfarads and repeat both measurements. Then load the supply with a square-wave current of a few tens of milliamperes and observe the transient response. Record all four results, with the schematic of what you measured.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must a switching supply in a precision instrument be followed by a linear post-regulator and a filter? Answer: because its output ripple at the switching frequency and its harmonics is far larger than a microvolt-level signal, and the amplifier's power-supply rejection falls with frequency, so the ripple would appear in the measurement; a linear post-regulator and an RC filter attenuate the ripple by sixty to eighty decibels before it reaches the amplifier.
+====================================================================
+MODULE NINE: THE PRINTED CIRCUIT BOARD AND SIGNAL INTEGRITY
+====================================================================
+
+A circuit is a schematic plus a layout, and the layout can destroy a design that the schematic says should work. This module treats the board as part of the circuit, which is what it is.
+
+Begin with the realisation that every trace is a component. A trace has resistance, which matters for currents and for low-level signals; inductance, roughly one nanohenry per millimetre, which matters at high frequency; and capacitance to whatever is near it, which matters for high-impedance nodes and for crosstalk. At low frequencies these are negligible; at the frequencies present in a switching supply, a digital bus or a fast amplifier, they dominate.
+
+The ground plane is the central idea. At high frequencies, current returns through the path of least inductance, which is the plane directly beneath the trace, not the path you drew. This means that a trace's return current flows in the plane underneath it, and that any break in the plane forces the return current to detour, creating a loop that radiates and picks up interference. So the rule is: never route a signal across a split in the ground plane, and if you must have separate analog and digital planes, join them at a single point, and route no signal across the join.
+
+The analog-digital partition is the second idea. Digital circuits switch currents quickly and their return currents contain high-frequency components; analog circuits measure microvolts. So the two should occupy separate regions of the board, connected at one point, with the converter placed on the boundary. This is the practice we described in EMI 904, and it is worth repeating because it is the most common layout error. Within the analog region, further partition sensitive nodes, such as the amplifier's input and the reference, away from any switching or digital trace.
+
+Decoupling is the third idea, and it is widely done badly. Every integrated circuit needs a capacitor between its supply and ground, placed as close as possible to the pins, with the shortest possible path to the ground plane. A capacitor one centimetre away, connected by a thin trace, has enough inductance to be useless at the frequencies where it is needed. For high-frequency circuits, use several capacitors of different values in parallel, and consider a ferrite bead in series to damp the resonance between them. For analog circuits, the decoupling's purpose is to keep the supply's impedance low at the frequencies where the amplifier's supply rejection is inadequate.
+
+Crosstalk is the fourth. Capacitive crosstalk occurs between adjacent traces, and it is proportional to the parallel length and inversely proportional to the spacing, so the remedies are spacing, and a ground trace between them, and avoiding long parallel runs. Inductive crosstalk occurs between loops, and it is reduced by minimising loop areas and by twisting or by using differential pairs. In a multichannel acquisition system, crosstalk between channels is a direct measurement error, and the layout is where it is won or lost.
+
+Guarding is the fifth, and it applies to high-impedance nodes. A guard ring around a sensitive node, driven to the same potential, prevents leakage currents across the board's surface. On a board with a high-impedance input, the guard must be on both sides of the board, and the board must be clean, because contamination is conductive. This is the layout counterpart of the circuit technique we discussed in Module Four.
+
+Thermal layout is the sixth. Temperature gradients across a board produce thermal electromotive forces in every junction and change every component's value. In a precision DC circuit, the amplifier and the resistors should be placed away from heat sources and, where possible, arranged so that the thermal gradients are symmetric, so that the resulting errors cancel. A common technique is to place the input stage on an isothermal island: a copper area that distributes heat evenly, with the components arranged symmetrically.
+
+Creepage and clearance are the seventh, and they are safety requirements rather than performance ones. The distance through air and across the surface between conductors at different potentials must satisfy the standard, which depends on the working voltage and the pollution degree. This determines the board's layout near the mains input, near any high voltage, and across any isolation barrier. Getting it wrong can make the product uncertifiable, and in a medical device it can be dangerous.
+
+Then there is the question of the stackup, which is the arrangement of copper layers. A four-layer board with a ground plane, a power plane and two signal layers is the practical minimum for a mixed-signal design, and its cost premium over two layers is small compared with the debugging time it saves. A six-layer board with two ground planes and carefully arranged signal layers is better still. The benefit is a continuous return path and controlled impedance, and both matter more than most students realise.
+
+Finally, design for manufacture and test. Include test points on every supply rail, the reference, the analog input and the output. Include a way to inject a known signal, so that the board can be verified in place. Include a connector for programming and for a serial port, so that the firmware can be updated and diagnostic information can be read. Label the board with its revision, and keep the schematic and the layout in version control. These are not glamorous, and they are the difference between a board you can debug and one you cannot.
+
+REAL-LIFE PRACTICAL: THE BOARD THAT WORKED UNTIL THE PLANE WAS CUT
+
+A student's mixed-signal board worked on the first revision. On the second revision, made to add a connector, an analog trace was rerouted so that it crossed a gap in the ground plane, where the analog and digital regions were separated. The board developed noise on the analog channels, and the noise's amplitude depended on the digital activity.
+
+The cause was the return current. The analog trace's return current had to detour around the gap, creating a large loop that picked up the digital switching currents' magnetic field. The fix was to route the trace within the analog region, or to bridge the gap beneath it with a small copper connection, restoring a continuous return path.
+
+The lesson is that the return current is as much a part of the signal as the trace, and that a plane split is a component in every signal that crosses it. When you see noise that correlates with digital activity, look at the plane beneath the analog traces.
+
+HANDS-ON ACTIVITY: AUDIT A LAYOUT
+
+Take a schematic and layout you have made, or download a reference design. Print the layout and annotate: the analog and digital regions, the ground plane's continuity, every trace that crosses a split, the decoupling capacitors and their distance from the pins, the high-impedance nodes and their guards, the switching supply's loop area, and the isolation barrier's clearances. Then list three changes you would make and the reason for each, in terms of return current, crosstalk or thermal gradient. This audit is the most valuable half-hour you can spend before sending a board for manufacture.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does a signal's return current flow in the plane beneath it rather than in the trace you drew as ground? Answer: because at high frequency the current takes the path of least inductance, which is the path that minimises the loop area, and for a trace over a plane that path is directly beneath the trace, so the return current spreads in the plane rather than following a designated trace.
+
+====================================================================
+MODULE TEN: VERIFICATION, AND A CASE STUDY IN LOW-NOISE DESIGN
+====================================================================
+
+We finish with verification, and then with a complete design that exercises everything.
+
+Verification begins with simulation, which is a hypothesis. The value of simulation is that it lets you explore the design space cheaply: change a resistor, see the bandwidth; change a capacitor, see the phase margin; sweep a temperature, see the offset. Its danger is that it models what you told it to model. A schematic simulation does not include the board's parasitics, the supply's noise, the thermal gradients or the cable. So a simulation tells you whether the topology is right, and it cannot tell you whether the implementation is right.
+
+Use Monte Carlo simulation for tolerances, rather than worst-case arithmetic, when the number of contributors is large and they are independent, because the worst-case combination may be so improbable that designing for it is wasteful. Use worst-case arithmetic when a specification must be guaranteed. We discussed this in EMI 904, and the same distinction applies here.
+
+Then the breadboard. A breadboard is useful for topology and for quick measurements, and it is treacherous for anything involving high frequency, low noise or high impedance, because its parasitic capacitance and inductance are large and its contacts are unreliable. A circuit that works on a breadboard may fail on a board and vice versa; both surprises are informative, and both are common.
+
+The measurements you must make on a prototype are these. The transfer function: gain and phase against frequency, which verifies the bandwidth and the stability. The step response: overshoot and settling, which verifies the phase margin. The noise: input-referred, with the input terminated at the intended source impedance, recorded and spectrally analysed. The offset and its drift: measured at several temperatures. The common-mode rejection: measured by applying a common-mode voltage and observing the output change. The power-supply rejection: measured by injecting a signal on the supply and observing the output. The crosstalk: measured between channels. And the settling time after a step or a channel change, which matters in acquisition systems.
+
+Each measurement has a technique, and the techniques are worth learning because a wrong technique gives a wrong answer. The noise measurement must be made with the right bandwidth and the right termination, and the analyser's own noise must be below the circuit's. The common-mode measurement must use a source with a low output impedance and matched impedances to both inputs, or it will measure the source's imbalance. The power-supply rejection measurement must inject the signal in a way that does not disturb the regulator's loop.
+
+Now the case study, which is the design of a low-noise front end for a strain bridge, and which ties together Modules One to Nine.
+
+The requirement. A bridge of three hundred and fifty ohms, excited at two point five volts, with a full-scale output of two millivolts, must be amplified to a two point five volt range, with a bandwidth of one hundred hertz, an input-referred noise below zero point five microvolts root-mean-square, an offset drift below zero point two microvolts per degree, and operation from minus ten to sixty degrees. The board must be single-supply, five volts, and must connect to a converter with a differential input.
+
+Step one, the architecture. A single instrumentation amplifier stage with a gain of one thousand two hundred and fifty is possible but demanding; a two-stage design is better. The first stage is a differential pair of low-noise amplifiers with a gain of twenty-five, and the second is a difference amplifier with a gain of fifty. The first stage's gain reduces the second stage's offset contribution by a factor of twenty-five, which is the classic reason for a high first-stage gain.
+
+Step two, the device choice. The first stage needs low voltage noise, since the source is three hundred and fifty ohms; a bipolar with three nanovolts per root hertz and one picoampere per root hertz has its optimum at three kilohms, so at three hundred and fifty ohms the voltage noise dominates and the total is about four nanovolts, dominated by the source's own two point four. The offset drift, however, is the binding constraint at zero point two microvolts per degree, and a standard precision bipolar achieves perhaps one microvolt per degree, which is five times the budget. So a chopper-stabilised amplifier is chosen for the first stage, accepting its switching artefacts, which fall at a frequency well above the signal band and can be filtered.
+
+Step three, the noise computation. The source's thermal noise is two point four nanovolts per root hertz, the amplifier's voltage noise at the chopping frequency's alias is perhaps ten, and the current noise times three hundred and fifty ohms is negligible for a chopper with a switched bias current of a nanoampere, giving zero point three five nanovolts. The total is about ten nanovolts, and in a hundred-hertz bandwidth with the one point five seven factor, that is about one hundred and twenty-five nanovolts root-mean-square, comfortably inside the zero point five microvolt budget. The dominant term is the amplifier, not the source, which tells us that a lower-noise amplifier would help if the budget were tighter.
+
+Step four, the reference and excitation. The bridge is excited ratiometrically from the converter's reference, so that excitation drift cancels. The reference must be stable to a few parts per million per degree for the gain accuracy, and its noise must be low, because it appears directly in the measurement. A precision reference with three parts per million per degree and a few microvolts of noise is adequate.
+
+Step five, filtering and anti-aliasing. An RC filter at the input, with a cut-off at one kilohertz, removes radio-frequency interference. A second-order active filter at two hundred hertz, in the second stage, provides anti-aliasing and bandwidth limiting, with a Butterworth response for a flat pass band.
+
+Step six, the supply. A linear regulator for the analog section, with an RC filter after it, and a separate regulator for the digital section of the board, with the grounds joined at a single point beneath the converter. The bridge's excitation comes from the reference, which is itself supplied from the analog rail, so the excitation is ratiometric and the regulator's drift appears in both the bridge and the reference, cancelling in the ratio, which is the elegant trick we met in EMI 904 and EMI 911's Module Four.
+
+Step seven, layout. A four-layer board, with a ground plane and a power plane, the analog section on one side of the board and the digital on the other, the converter on the boundary, the input traces short and guarded by ground, the reference close to the converter, and the bridge connector at the board's edge with its own ground return. Guard rings around the input, with the guard driven from the amplifier's reference pin, and a copper thermal island under the first stage.
+
+Step eight, verification. The gain and phase are measured against frequency; the noise is measured with the bridge replaced by a resistor network; the offset drift is measured in a thermal chamber at three temperatures; the common-mode rejection is measured by applying a common-mode voltage to the bridge; the power-supply rejection is measured by injecting a signal on the analog rail. Each result is compared with the prediction, and any discrepancy is investigated before the design is released.
+
+And the likely discrepancy, if you build this, will be in the noise, and it will be higher than predicted because of the chopper's artefacts and the layout. That is normal. The discipline is to find which contributor is responsible, by measuring the spectrum and identifying the frequency of the excess noise, and to fix that, rather than to add a filter that hides the symptom.
+
+REAL-LIFE PRACTICAL: THE DESIGN THAT MET ITS SPECIFICATION IN THE SIMULATION
+
+A team designed exactly such a front end, simulated it, and found the noise and drift comfortably within specification. The first prototype's noise was three times the prediction, with a spectrum showing a rising trend below ten hertz and a comb of tones at about forty kilohertz.
+
+The forty-kilohertz comb was the chopper's artefact, aliased by the converter's sampling. The rising low-frequency noise was the reference's noise, which had not been included in the noise budget and which, at three microvolts in the signal band, dominated. The simulation had used an ideal reference, which is a common and instructive omission.
+
+The fixes were a lower-noise reference and a filter on its output, and a higher converter sampling rate with a digital notch at the chopper frequency. The prototype then met its specification. The lesson is that a simulation's assumptions are its limitations, and that every component in the signal path contributes noise, including the ones you thought were ideal.
+
+HANDS-ON ACTIVITY: THE FULL DESIGN REPORT
+
+Produce a design report for a front end of your choice, following the eight steps of the case study. Include the specification, the architecture with a block diagram, the device choices with reasons, the noise and error budgets with numbers, the schematic, the layout rules you will follow, and the verification plan with named measurements and acceptance criteria. Aim for ten to fifteen pages. Then build the first stage only, measure its noise and its offset drift, and compare with your budget. This is the practical examination for the course, and it is the document that a design review panel would ask for.
+
+SELF-CHECK FOR MODULE TEN
+
+Why does a simulation that uses an ideal voltage reference give an over-optimistic noise prediction? Answer: because a real reference has its own noise, often several microvolts, which appears directly in the measurement's scale and therefore in the result, and which may dominate the amplifier's noise; an ideal source in the simulation has none.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have taken a requirement and turned it into a board. We began with the specification and the discipline of allocation, insisting that decisions come from numbers rather than from habit. We studied devices as a designer needs them, with their temperature dependence, their noise and their datasheets' maximum columns. We went inside the operational amplifier and came out with its limits: gain-bandwidth, slew rate, capacitive load, common-mode range, supply rejection and stability. We studied precision direct-current design, with offset drift, chopper and auto-zero techniques, bias current, guarding, thermal electromotive forces and references. We studied noise design, with the optimum source resistance, the feedback network's contribution, the noise bandwidth and the layout that determines whether the computation is achieved. We studied feedback and stability, with phase margin, compensation and the measurement of margin by step response. We studied active filters and the reasons they fail, and switched-capacitor filters and the reasons they succeed. We studied power supplies, linear and switching, with their stability and their noise. We studied the board, with return currents, partition, decoupling, crosstalk, guarding and thermal layout. And we designed a low-noise front end from requirement to verification.
+
+The single sentence I would like you to remember: a circuit is a compromise between accuracy, noise, speed, power and cost, and the design is the record of which compromise you made and why.
+
+For the examination, expect three kinds of question. First, analytical: compute a noise budget; compute a phase margin or estimate it from an overshoot; compute a filter's component values; compute a regulator's dissipation; compute a thermal electromotive force's effect. Second, diagnostic: given a symptom such as an oscillation at a particular frequency, a drift that follows the room's temperature, or noise that correlates with digital activity, identify the likely cause and the test that would confirm it. Third, design: given a requirement, choose the architecture and the devices, budget the error and noise, specify the layout, and state the verification plan.
+
+A final word for your research. Your electronics will be examined through your measurements, and a measurement is only as good as its worst component's error contribution. Learn to compute those contributions, learn to measure them, and learn to say which one dominates. That habit, more than any particular circuit trick, is what distinguishes an engineer whose instruments can be trusted.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Auto-zeroing: a technique that samples and subtracts an amplifier's offset periodically.
+
+Bias current: the small current flowing into an amplifier's input terminals.
+
+Cascode: a transistor configuration that increases output impedance and reduces the Miller effect.
+
+Chopper stabilisation: modulating a signal to avoid low-frequency offset and noise, then demodulating.
+
+Common-mode rejection ratio: the ratio of differential gain to common-mode gain.
+
+Creepage and clearance: the surface and air distances between conductors of different potential.
+
+Decoupling: local energy storage and filtering at a component's supply pins.
+
+Derating: operating a component below its rated stress.
+
+Feedback factor: the fraction of the output returned to the input.
+
+Gain-bandwidth product: the frequency at which an amplifier's open-loop gain reaches unity.
+
+Guard ring: a conductor at the same potential as a sensitive node, preventing leakage currents.
+
+Input offset voltage: the differential input required to produce zero output.
+
+Load regulation: the change in output voltage with load current for a supply.
+
+Noise density: the spectral density of noise, per root hertz.
+
+Noise gain: the gain seen by the amplifier's voltage noise, which differs from the signal gain in non-inverting configurations.
+
+Phase margin: the difference between the loop's phase and one hundred and eighty degrees at crossover.
+
+Power-supply rejection ratio: the attenuation of supply variations at the amplifier's output.
+
+Sallen-Key filter: a one-amplifier second-order active filter topology.
+
+Settling time: the time for an output to reach and remain within a specified band.
+
+Slew rate: the maximum rate of change of an amplifier's output.
+
+Switched-capacitor filter: a filter whose time constants are set by capacitor ratios and a clock.
+
+Thermal electromotive force: the voltage generated at a junction of dissimilar metals at a temperature difference.
+
+Transconductance: the change in output current for a change in input voltage.
+
+Transimpedance amplifier: a current-to-voltage converter.
+
+Unity-gain stable: an amplifier stable with a feedback factor of one.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. An amplifier has a gain-bandwidth product of ten megahertz. What is its closed-loop bandwidth at a gain of one hundred, and how does the answer change if the feedback network adds a pole at two hundred kilohertz?
+
+Model answer. At a gain of one hundred the bandwidth would be one hundred kilohertz for a single-pole response. A feedback pole at two hundred kilohertz adds phase lag before crossover and reduces the phase margin, so the response will peak below crossover and the usable bandwidth will be somewhat less, with the possibility of instability if the pole is closer.
+
+Question two. Compute the input-referred noise of an amplifier with a voltage noise of four nanovolts per root hertz, a current noise of one picoampere per root hertz, and a source resistance of ten kilohms, over a ten-kilohertz bandwidth, ignoring the resistor's own noise.
+
+Model answer. The voltage noise is four nanovolts per root hertz. The current noise in ten kilohms is ten nanovolts per root hertz. Combined in quadrature, about ten point eight nanovolts per root hertz. Over ten kilohertz with the one point five seven factor for a single pole, the bandwidth is about fifteen point seven kilohertz, whose square root is one hundred and twenty-five, so the total is about one point three five microvolts root-mean-square.
+
+Question three. Why does an amplifier oscillate with a capacitive load, and what are three remedies?
+
+Model answer. Because the load capacitance with the amplifier's output resistance creates a pole in the loop, adding phase lag, which can reduce the phase margin below zero. The remedies are a series resistor at the output to isolate the capacitance, taking the feedback after that resistor, or using an amplifier specified for unlimited capacitive load.
+
+Question four. What are the advantages and disadvantages of a chopper-stabilised amplifier compared with a precision bipolar amplifier?
+
+Model answer. The chopper has far lower offset drift and lower one-over-f noise, but it has higher input bias current, switching tones at the chopping frequency, limited bandwidth and slower settling after a large step; the bipolar has higher drift but a cleaner wideband behaviour and a lower, steadier bias current.
+
+Question five. Why is ratiometric excitation of a bridge advantageous?
+
+Model answer. Because if the bridge excitation and the converter reference come from the same source, any drift in that source scales the signal and the reference equally and cancels in the ratio, so supply noise, drift and temperature effects do not appear as gain errors.
+
+Question six. Explain why a filter's quality factor is sensitive to component tolerances in the Sallen-Key topology.
+
+Model answer. Because the quality factor depends on a ratio of two resistor and two capacitor values, and each has its own tolerance, so the combined effect can shift the quality factor substantially, changing the response from flat to peaked; a one per cent spread on each component can produce a ten per cent change in quality factor.
+
+Question seven. Why does a switching regulator's layout area matter?
+
+Model answer. Because the loop carrying the pulsed current between the input capacitor, the switch, the inductor and the output capacitor radiates in proportion to its area, so minimising that loop reduces both radiated and conducted interference, which is the main obstacle to using a switching supply in a sensitive instrument.
+
+Question eight. What measurements must be made on a prototype front end before it can be trusted, and why?
+
+Model answer. Gain and phase against frequency to verify bandwidth and stability; step response for margin; input-referred noise with the correct termination; offset and drift across temperature; common-mode rejection; power-supply rejection; crosstalk between channels; and settling after a step. Together they verify every specification and reveal the effects that simulation omits.
+
+Question nine. Why is the current return path as important as the signal trace?
+
+Model answer. Because a signal is a current loop, and at high frequency the return current flows in the plane beneath the trace; if that path is interrupted, the loop grows, radiating and picking up interference, so the signal's integrity depends on the return path's continuity.
+
+Question ten. Why should the input stage of a precision front end be given a high gain?
+
+Model answer. Because the first stage's gain divides the referred-to-input contribution of every subsequent stage's offset and noise, so a high first-stage gain makes the following stages' errors negligible, at the cost of a reduced bandwidth and greater sensitivity to the first stage's own limitations.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Circuit block and its specification with conditions.
+Schematic revision and bill of materials with tolerances.
+Supply configuration and measured ripple.
+Predicted performance: gain, bandwidth, noise, offset drift, margin.
+Simulation conditions and the models used, noting what they omitted.
+Measurement equipment and its calibration status.
+Measured gain and phase at each frequency.
+Measured step response: overshoot, settling time.
+Measured input-referred noise and its spectrum.
+Measured offset and drift at each temperature.
+Measured common-mode and supply rejection, and crosstalk.
+Discrepancies between prediction and measurement, with cause and fix.
+One paragraph: which component's error dominates, and what would you change next?
+Signature and witness.
+
+End of EMI 911.

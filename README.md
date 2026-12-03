@@ -33,7 +33,7 @@ electives are written leaner).
 ## Delivery status
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
-Year 2 begun: EMI 909–910 delivered.
+Year 2 underway: EMI 909–912 delivered (61,558 words).
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
@@ -47,8 +47,8 @@ Year 2 begun: EMI 909–910 delivered.
 | EMI 908 | Microelectromechanical Systems (MEMS) | 1 | 15,704 | complete |
 | EMI 909 | Data Acquisition Systems | 2 | 14,825 | complete |
 | EMI 910 | Optical Measurement Techniques | 2 | 15,774 | complete |
-| EMI 911 | Advanced Electronics and Circuit Design | 2 | — | pending |
-| EMI 912 | Embedded Systems for Measurement | 2 | — | pending |
+| EMI 911 | Advanced Electronics and Circuit Design | 2 | 15,979 | complete |
+| EMI 912 | Embedded Systems for Measurement | 2 | 14,980 | complete |
 | EMI 913 | Calibration and Standards in Measurement | 2 | — | pending |
 | EMI 914 | Statistical Methods for Measurement | 2 | — | pending |
 | EMI 915 | Biomedical Instrumentation | 2 | — | pending |
