@@ -1,0 +1,1024 @@
+====================================================================
+EMI 919: NON-DESTRUCTIVE TESTING TECHNIQUES
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Non-Destructive Testing Techniques. In every previous course, the object of measurement was a quantity: a temperature, a pressure, a composition, a spectrum. Here the object is different. We are looking for something that may or may not exist, at an unknown place, of an unknown size, inside a component that must remain fit for use. The measurement is a search, and the thing we are searching for is a defect.
+
+That change of object changes the whole character of the metrology. Consider how you would specify the performance of a defect detector. You cannot say "accurate to zero point one millimetres", because the detector does not simply measure a dimension; it decides whether a signal is present, and if it is, estimates its size. A method that finds every large defect and misses small ones is not "inaccurate"; it has a characteristic of detection that varies with the defect's size, its orientation, its position and the material's structure. That characteristic is the foundation of this field, and it is called the probability of detection.
+
+So this course is about two things that are usually taught separately. The first is the physics of the individual methods: the capillary action in penetrant testing, the wave propagation in ultrasonic testing, the attenuation in radiography, the eddy currents in electromagnetics, the acoustic emission from a growing crack. The second is the metrology of the search: the calibration of the instrument, the qualification of the procedure, the demonstration of the method's capability, the quantification of the inspector's reliability, and the statistical expression of the result.
+
+A student who knows only the first can perform a test. A student who knows both can tell you what the test is worth. The second skill is the rarer and the more valuable, and it is the one this programme is trying to build.
+
+A word on responsibility before we begin. Non-destructive testing is used on pressure vessels, pipelines, aircraft, bridges, welded structures and nuclear components. A missed defect can cause a catastrophic failure, and a false indication can cause an unnecessary repair. The methods in this course are performed under qualified procedures, by certified personnel, against standards that specify the technique, the acceptance criteria and the qualification. Nothing in these notes substitutes for those standards or for the competence that they require. Treat this material as the understanding behind the procedure, not as a replacement for it.
+
+HOW TO USE THESE NOTES
+
+Read them aloud. For each method, keep three questions in front of you: what physical interaction produces the signal, what determines whether the signal is detectable, and what determines whether the inspector's judgment is reliable? If you can answer all three for every method, you have understood it.
+
+The activities use simulacra: a plate with artificial reflectors, a welded sample with known defects, or a software simulation. Where an activity involves ionising radiation, it is performed only under the supervision of a qualified person and in accordance with the local regulations, and the safety sections of Module Five and Module Nine are read before any practical work.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the principal methods of non-destructive testing, their physical basis, their instrumentation, their calibration, their application to common defect types, and the metrology of their reliability. It covers visual and optical methods, penetrant and magnetic particle testing, ultrasonic testing including phased arrays and time-of-flight diffraction, radiographic testing including digital detectors and computed tomography, eddy current and electromagnetic methods, acoustic emission, thermography and leak testing. It closes with the signal processing and statistical treatment of inspection data, the qualification and certification framework, and the demonstration of inspection reliability.
+
+AIMS
+
+To give the student the ability to select an inspection method from the defect's nature and the component's geometry; to understand each method's physical limits and the reasons for its false calls and misses; to calibrate and to interpret the method's signals; to quantify the method's reliability through the probability of detection; and to work within the qualification, certification and safety framework.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Explain the difference between a discontinuity, a defect and an indication, and the role of acceptance criteria in that distinction.
+
+Two. Select an inspection method for a stated defect type, material and geometry, with a stated justification and a stated limitation.
+
+Three. Describe the physical interaction underlying each principal method, and explain how the interaction determines the method's sensitivity, resolution and false-call rate.
+
+Four. Calibrate each method's instrument and interpret its standard displays, including the ultrasonic A-scan and the eddy current impedance plane.
+
+Five. Design an inspection procedure for a stated component, with the technique, the coverage, the acceptance criteria and the qualification.
+
+Six. Analyse the reliability of an inspection through the probability of detection, the sizing accuracy and the human factors.
+
+Seven. Apply the signal and image processing methods that improve detection, and assess the benefit they deliver honestly.
+
+Eight. Work within the personnel certification and system qualification framework, and explain the role of a written procedure.
+
+Nine. Apply the radiation, electrical and mechanical safety requirements of the methods.
+
+Ten. Write an inspection procedure and a reliability demonstration for a stated application, and defend them.
+
+====================================================================
+MODULE ONE: WHAT NDT IS FOR, AND WHY IT IS HARD
+====================================================================
+
+THE PURPOSE
+
+Non-destructive testing exists to answer a question about a component without destroying it: is it fit for its intended service?
+
+The question is asked at several stages. During manufacture, the inspection verifies that the material and the joints meet the specification. During construction, it verifies the welds. During service, it looks for the degradation that operation produces: fatigue cracks, corrosion, erosion, creep damage, hydrogen-induced cracking. And after a repair, it verifies the repair.
+
+The answer is a decision, and the decision has consequences in both directions. A missed defect may lead to a failure, with the costs of safety, liability and reputation. A false call may lead to an unnecessary repair, with the costs of the work, the downtime and the risk of introducing a new defect in the repair.
+
+The economics of the balance is the reason the probability of detection matters: an inspection that finds ninety per cent of the defects that matter and calls ten per cent of sound components defective is a different instrument from one that finds sixty per cent and calls one per cent, and the choice between them depends on the costs of the two errors.
+
+THE VOCABULARY
+
+A discontinuity is an interruption in the material's uniformity: a void, an inclusion, a crack, a lack of fusion, a corrosion pit. It exists whether or not anyone finds it.
+
+A defect is a discontinuity that exceeds the acceptance criteria, and the criteria are a matter of engineering judgement about the component's service. The same discontinuity may be a defect in a pressure vessel and acceptable in a bracket.
+
+An indication is the signal that the inspection produces. It may be produced by a discontinuity, or by the geometry, the material's structure, or the inspection's own artefacts. The inspector's job is to interpret the indication: is it relevant, and if so, how large?
+
+The distinction between indication and discontinuity is the source of two of the field's characteristic errors. A false call is an indication interpreted as a discontinuity when none is present. A miss is a discontinuity that produced no indication the inspector recognised. Both are properties of the inspection system, not of the discontinuities.
+
+The term "flaw" is used loosely for any discontinuity, and it is worth avoiding in formal writing because it has no acceptance meaning.
+
+WHY THE PROBLEM IS HARD
+
+The first difficulty is that the defect is invisible by construction. There is no direct measurement; there is an inference from an indirect signal.
+
+The second is that the signal is often weak and the noise is often strong. The noise comes from the material's microstructure, the geometry, the surface and the environment, and it can be comparable to the defect's signal.
+
+The third is that the defect's orientation matters as much as its size. A crack that is parallel to the beam of an ultrasonic probe may be nearly invisible, while the same crack at an angle produces a strong signal. The detection's dependence on orientation is why the same component is inspected from several directions.
+
+The fourth is the geometry. The component's shape produces signals that can mask or mimic defects: a weld cap's profile, a change of section, a nozzle's intersection. The inspector must know the geometry's signature to distinguish it from the defect's.
+
+The fifth is the human. Most inspections are performed and interpreted by a person, and the person's performance varies with fatigue, attention, training and expectation. The human factors are a measurable part of the inspection's reliability, and the measurements show that they are larger than most people expect.
+
+The sixth is the coverage. An inspection inspects what it inspects; a region not covered is not inspected, and the coverage's completeness is often assumed rather than verified.
+
+THE METHODS AND THEIR DOMAINS
+
+The methods differ in the physical interaction, and the interaction determines the domain of applicability.
+
+Visual inspection uses light, and it detects surface discontinuities and gross dimensional changes. It is the oldest and the most used method, and its reliability depends on access, lighting, resolution and the inspector's attention.
+
+Penetrant testing uses capillary action to draw a liquid into a surface-breaking discontinuity, and it detects surface-breaking cracks in non-porous materials. It is simple and sensitive for clean surfaces, and it is blind to subsurface and to contaminated or rough surfaces.
+
+Magnetic particle testing uses the leakage field that a discontinuity produces in a magnetised ferromagnetic material, and it detects surface and near-surface discontinuities in ferromagnetic materials. It is fast and sensitive, and it is limited to ferromagnetic materials and to the direction of the magnetisation.
+
+Ultrasonic testing uses high-frequency sound, and it detects internal discontinuities, measures thickness and characterises material properties. It is sensitive to the defect's orientation and requires a couplant and a skilled interpreter.
+
+Radiographic testing uses the differential attenuation of penetrating radiation, and it detects internal discontinuities that produce a density change. It is insensitive to the defect's orientation in the beam's direction and is good for volumetric defects, and it is poor for tight cracks that are parallel to the beam.
+
+Eddy current testing uses electromagnetic induction, and it detects surface and near-surface discontinuities in conductive materials, and measures properties and thickness. It is sensitive to lift-off and to material variations, and its depth is limited by the skin effect.
+
+Acoustic emission listens to the sound that a growing defect produces, and it detects active defects during a loading. It is passive and global, and its interpretation is statistical.
+
+Thermography uses infrared radiation, and it detects the temperature's anomalies that a defect produces, either passively or in response to a stimulation. Its sensitivity depends on the thermal contrast.
+
+Leak testing detects the passage of a fluid through a breach, and its methods range from the bubble test to helium mass spectrometry.
+
+The choice among them is a decision from the defect's type, the material, the geometry, the access, the required sensitivity and the cost. A useful discipline is to write the decision as a table: the candidate methods, their applicability, their sensitivity, their limitations and their cost, and the reason for the choice.
+
+REAL-LIFE PRACTICAL: THE WELD THAT WAS INSPECTED FROM ONE SIDE
+
+A fabricator inspected a large steel weld with ultrasonic testing from one side only, using a single angle probe, and the weld passed.
+
+Two years later, a crack was found in service, originating from a lack of side-wall fusion on the side that had not been inspected. The defect's orientation was such that its specular reflection went away from the probe, and the one-sided inspection could not have detected it.
+
+The post-incident review found that the procedure specified a single-sided inspection because the access on the other side was difficult, and that the acceptance had not considered the coverage's incompleteness.
+
+The lesson: an inspection's coverage is part of its specification, and a defect that is not illuminated cannot be detected, however sensitive the instrument.
+
+HANDS-ON ACTIVITY: THE METHOD SELECTION TABLE
+
+Take a component with a stated defect type and geometry, such as a butt weld in a pressure vessel, a composite aircraft skin, a tube in a heat exchanger, a cast iron casting or a pipeline. Build the method selection table: at least five candidate methods, their applicability, their sensitivity to the defect's type and orientation, their limitations in this geometry, their cost and their coverage. Then choose a method and write the justification, including the limitation you are accepting.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is an indication not the same as a defect? Answer: because an indication is a signal produced by the inspection, which may arise from a discontinuity, from the geometry, from the material's structure or from an artefact, and only the interpretation in the light of the acceptance criteria determines whether a discontinuity is present and whether it is a defect.
+
+====================================================================
+MODULE TWO: VISUAL AND OPTICAL METHODS
+====================================================================
+
+Visual inspection is the most used method and the least respected in teaching, and both facts are mistakes.
+
+THE PHYSICS OF SEEING A DEFECT
+
+A defect is visible if it produces a difference in the light leaving the surface: a difference in reflectance, colour, shadow or shape.
+
+The contrast is the difference in luminance between the defect and its surroundings, relative to the surroundings. The eye can detect a small contrast when the illumination is adequate and the object is large enough, and the detection's probability depends on the contrast, the size, the illumination and the observer.
+
+The resolution is the smallest separation at which two features are distinguished, and it is set by the optics, the sensor and the distance. The human eye resolves about one minute of arc, which at a viewing distance of twenty-five centimetres is about seventy micrometres, and the practical resolution of an inspection is usually limited by the access, the lighting and the time available rather than by the eye.
+
+The lighting is the dominant factor in most visual inspections. Oblique lighting reveals surface relief; diffuse lighting reveals colour differences; backlighting reveals holes and transparency; and grazing lighting reveals the smallest surface discontinuities. The commonest cause of a missed visual defect is inadequate lighting, and the second commonest is inadequate access.
+
+THE INSTRUMENTS
+
+The magnifier, the borescope, the fibrescope and the videoscope extend the eye's reach and its resolution.
+
+The borescope is a rigid tube with a lens system, and it gives a high-quality image at the cost of a straight-line access. The fibrescope is flexible, with a fibre bundle or a distal sensor, and it reaches around bends at the cost of image quality and of a larger diameter. The videoscope uses a distal sensor and displays the image remotely, which allows recording and measurement, and it has largely replaced the optical instruments in many applications.
+
+The measurement capability is a recent and useful development: a videoscope with a stereo or a phase-measuring tip can measure the defect's dimensions, which converts the inspection from a detection to a sizing.
+
+The drone and the climbing robot extend the access to structures that would otherwise require scaffolding, and their use is growing. Their limitation is the stability of the platform and the quality of the image, and the inspection's procedure must state the resolution achieved.
+
+THE HUMAN FACTORS
+
+The visual inspection's reliability is dominated by human factors, and the studies are sobering.
+
+The probability of detection falls with the defect's size, the inspection's duration, the number of similar features, and the inspector's fatigue. It rises with the lighting, the access, the training and the use of a written procedure with a defined acceptance criterion.
+
+The vigilance decrement is the fall in detection over a long inspection of repetitive features; the studies show a substantial fall within half an hour. The remedy is the rotation of inspectors, the limitation of the inspection's duration, and the use of aids.
+
+The expectation bias is the tendency to find what one expects: an inspector who has been told that a region is suspect will look harder there and less hard elsewhere. The remedy is the blind inspection, in which the inspector does not know the history, and the re-inspection by an independent inspector.
+
+The commonest procedural failure is the inspection of a feature list rather than a region: the inspector checks the items on the list and does not notice what is not on it. The remedy is the systematic scan, with a defined path and a recording of the coverage.
+
+OPTICAL AND LASER METHODS
+
+Several optical methods extend the visual inspection with interferometric sensitivity.
+
+Shearography compares two speckle patterns of the same surface, separated by a small shear, and shows the gradient of the displacement. A defect that produces a local deformation under a load, a pressure or a thermal excitation appears as a fringe anomaly. It is a full-field, non-contact method, and it is used on composites and on bonded structures.
+
+Holographic interferometry compares two holograms of the same surface and shows the displacement's contours with a sensitivity of a fraction of a wavelength. It is more sensitive than shearography and less robust in an industrial environment.
+
+The digital image correlation measures the surface's displacement field by tracking a speckle pattern, and it is used for strain measurement and for the detection of the deformation's anomalies around a defect. It is a quantitative full-field method, and it links the inspection to the strain measurement of EMI 903.
+
+The terahertz imaging transmits through non-conductive materials and detects the reflections from the internal structure, and it is used on composites, foams and coatings. Its penetration is limited by the material's absorption, and its resolution by the wavelength.
+
+REAL-LIFE PRACTICAL: THE CRACK THAT THE LIGHT DID NOT REACH
+
+A pressure vessel's internal surface was inspected visually through a manway, with a torch, and the inspection found no defects.
+
+A later ultrasonic inspection found a network of surface-breaking cracks in a region that had been in shadow, behind an internal baffle, from the manway's line of sight.
+
+The procedure had specified a visual inspection but not the coverage, and the inspector had inspected what could be seen from the access point. The lighting and the accessibility were adequate for the region inspected, and the region not inspected was invisible by geometry.
+
+The lesson: a visual inspection's coverage is defined by the lines of sight, and a procedure that does not define them has not defined the inspection.
+
+HANDS-ON ACTIVITY: THE VISUAL DETECTION EXPERIMENT
+
+Prepare a set of test surfaces with artificial discontinuities of varying size and contrast, or use a printed test chart with lines and dots of decreasing size and contrast. Ask several observers to inspect them under three lighting conditions and at two viewing distances, and record the detection for each combination. Compute the detection probability against the feature's size, and compare the observers. Then discuss the effect of the inspection's duration, by repeating the inspection with the features in a different order.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the probability of detection fall over a long repetitive visual inspection? Answer: because sustained attention to a repetitive task declines, a phenomenon known as the vigilance decrement, so the inspector's detection performance is highest at the start and falls with the duration, which is why inspections are limited in duration and inspectors rotated.
+
+====================================================================
+MODULE THREE: PENETRANT AND MAGNETIC PARTICLE TESTING
+====================================================================
+
+These two methods are the workhorses of surface inspection, and each is an elegant application of simple physics.
+
+PENETRANT TESTING: THE PHYSICS
+
+The method relies on capillary action. A liquid with a low surface tension and a small contact angle wets a clean surface and is drawn into a narrow surface-breaking discontinuity by the capillary pressure, which is proportional to the surface tension's cosine of the contact angle divided by the aperture's width.
+
+The consequence is that the narrower the crack, the stronger the capillary pressure, which is why the method is so sensitive to tight cracks: a crack of a few micrometres can be filled, while a wide, shallow defect may drain during the removal of the excess.
+
+The second stage is the development: the penetrant that remains in the discontinuity is drawn out by a developer, which is a fine powder or a film that absorbs the penetrant and spreads it over the surface, producing an indication that is larger than the crack and therefore visible.
+
+The third stage is the observation: the indication's colour or fluorescence is observed under white or ultraviolet light.
+
+THE MATERIALS AND THE PROCESS
+
+The penetrant is either a dye, observed under white light, or a fluorescent dye, observed under ultraviolet light. The fluorescent penetrant is more sensitive, because the eye's dark-adapted sensitivity to the fluorescence is high and the background is dark, and it is the standard for critical applications.
+
+The penetrant's removal is the critical step. The water-washable penetrant is removed by a water spray, which is convenient and risks removing the penetrant from the defect; the post-emulsifiable penetrant requires an emulsifier, applied for a controlled time, which makes the removal controllable and is the standard for high sensitivity; the solvent-removable penetrant is removed with a solvent, which is convenient for local inspection.
+
+The developer is a dry powder, a water-suspended powder, or a solvent-suspended powder. The dry developer is used with the fluorescent penetrant in a dust storm or an electrostatic application; the wet developer gives a more uniform coating; the solvent developer is convenient for local work.
+
+The process's sequence is: pre-cleaning, penetrant application and dwell, removal of the excess, drying, developer application and dwell, observation, and post-cleaning.
+
+Each step has a parameter that matters. The pre-cleaning must remove the contamination that would block the discontinuity's entrance, and it must not leave a residue that fills it. The dwell time must be long enough for the penetrant to enter, and it depends on the discontinuity's tightness and the temperature. The removal must be sufficient to remove the surface's excess and insufficient to remove the defect's content. The development's time must be long enough for the indication to form and short enough to avoid its diffusion beyond recognition.
+
+THE LIMITATIONS
+
+The method detects only surface-breaking discontinuities. It is unsuitable for porous materials, which retain the penetrant and produce a background. It requires the surface to be clean and accessible. It is sensitive to the surface's roughness, which can produce false indications. And it is sensitive to the temperature, which affects the penetrant's viscosity and the capillary action.
+
+The method's reliability depends on the process's control, and the commonest failures are the inadequate cleaning, the excessive removal, and the insufficient development's time. The qualification of the process includes the periodic check with a cracked aluminium block or a similar reference, which verifies that the whole process is capable of producing the required indication.
+
+MAGNETIC PARTICLE TESTING: THE PHYSICS
+
+The method relies on the leakage field. A ferromagnetic material that is magnetised carries the flux through its interior, and a discontinuity that interrupts the flux's path causes some of it to leave the surface and return, producing a leakage field above the surface.
+
+The leakage field attracts the magnetic particles, which are applied as a dry powder or a suspension in a liquid, and the particles accumulate at the discontinuity, producing an indication.
+
+The field's direction is critical. The discontinuity produces the strongest leakage when it is perpendicular to the flux's direction, and the weakest when it is parallel, because a discontinuity parallel to the flux does not interrupt it. The consequence is the rule: the magnetisation must be applied in at least two directions, approximately perpendicular to each other, so that discontinuities of any orientation are illuminated.
+
+The magnetisation's methods are: the current flow, in which the current passes through the component and produces a circumferential field; the coil, in which the component passes through a coil and the field is longitudinal; the yoke, in which an electromagnet or a permanent magnet straddles the region and produces a field between its poles; and the prod, in which the current passes between two contact points, which risks arc burns and is restricted.
+
+The field's strength must be sufficient to produce a detectable leakage and not so strong that the particles are held by the background. The standard specifies the field's strength, measured by a tangential field meter or by the current's value, and the component's geometry affects the field's distribution.
+
+The particles are either fluorescent, observed under ultraviolet light, or non-fluorescent black or coloured, observed under white light. The fluorescent particles are more sensitive, and the wet suspension gives a better mobility and a more uniform application.
+
+THE LIMITATIONS
+
+The method is limited to ferromagnetic materials: steels, some nickel and cobalt alloys, and not austenitic stainless steels, aluminium, copper or titanium. It detects surface and near-surface discontinuities, to a depth that depends on the field's strength and the coating's thickness. It requires the surface to be accessible and reasonably clean, and it requires the component to be demagnetised afterwards if the residual field would interfere with the service or the subsequent welding.
+
+The method's sensitivity is high for surface-breaking cracks: a fatigue crack of a fraction of a millimetre can be detected. Its reliability depends on the field's direction and strength, the particle's application and the inspector's observation.
+
+THE COMMON ERRORS
+
+For penetrant: the inadequate pre-cleaning, which blocks the crack's entrance; the over-removal, which empties the crack; the insufficient development, which does not give the indication time to form; the wrong temperature, which changes the penetrant's properties; and the observation's timing, which must be within the specified window because the indications grow with time and later observations are not comparable.
+
+For magnetic particle: the single magnetisation direction, which misses the discontinuities parallel to the field; the excessive current, which produces a background that masks the indications; the coating's thickness, which attenuates the leakage field; and the observation's lighting, which must be adequate for the particle type.
+
+REAL-LIFE PRACTICAL: THE CRACK THAT WAS WASHED AWAY
+
+A fabricator inspected a batch of welded shafts with a water-washable fluorescent penetrant, and the results were excellent on the first components.
+
+On a later component, the inspection found no indications, and the component failed in service from a fatigue crack that had initiated at a machining mark. The investigation reproduced the process and found that the operator had increased the wash pressure to clean a stubborn region, and that the increased pressure had removed the penetrant from the shallow crack.
+
+The process had no control on the wash pressure, and the procedure had not specified the maximum. The remedy was a pressure regulator, a specified pressure and duration, and a periodic check with the reference block at the controlled pressure.
+
+The lesson: the removal step is where the penetrant method's sensitivity is most often lost, and it must be controlled as a parameter of the process.
+
+HANDS-ON ACTIVITY: THE PROCESS'S CONTROLS
+
+Using a reference block with known cracks, perform a penetrant inspection at three removal conditions: the specified, a shorter and a longer. Record the indications' brightness and extent for each, and compare. Then repeat with a magnetic particle inspection on a reference specimen, at three magnetisation directions and two current levels, and record the indications. Report which parameter changed the detection most, and write the control you would put in the procedure.
+
+SELF-CHECK FOR MODULE THREE
+
+Why must magnetic particle testing magnetise the component in at least two approximately perpendicular directions? Answer: because a discontinuity produces a leakage field only when it interrupts the flux, so a discontinuity parallel to the magnetisation is nearly invisible, and a second direction approximately perpendicular to the first illuminates the discontinuities the first would miss.
+====================================================================
+MODULE FOUR: ULTRASONIC TESTING
+====================================================================
+
+Ultrasonic testing is the most versatile and the most demanding of the volume methods, and this module treats its physics, its instrumentation and its interpretation.
+
+THE WAVES
+
+An ultrasonic wave is an elastic disturbance that propagates through a material at a speed determined by the material's elasticity and density.
+
+The longitudinal wave, also called the compression wave, has the particle motion along the direction of propagation. It is the fastest, it travels through liquids and gases as well as solids, and it is the wave used by the normal-beam probe for thickness and lamination detection.
+
+The shear wave, also called the transverse wave, has the particle motion perpendicular to the direction of propagation. It travels only in solids, at about half the longitudinal wave's speed, and it is produced by an angle-beam probe through mode conversion at the interface with the wedge.
+
+The surface wave, or Rayleigh wave, travels along a free surface with an amplitude that decays with depth, and it is used for surface and near-surface discontinuities.
+
+The plate wave, or Lamb wave, propagates in a thin plate with a complicated dispersion, and it is used for the inspection of plates, sheets and pipes with long-range guided waves.
+
+The speed in a material is a property that must be known, and it varies with the material and, for some materials, with the direction: a rolled plate is anisotropic, and the speed in the through-thickness direction differs from the speed in the rolling direction.
+
+THE INTERACTION WITH A DISCONTINUITY
+
+The reflection's strength depends on the acoustic impedance mismatch between the discontinuity and the material. The acoustic impedance is the density times the speed, and a gas-filled crack has an enormous mismatch, so its reflection coefficient is nearly one; a solid inclusion has a smaller mismatch, so its reflection is weaker.
+
+The reflection's strength also depends on the discontinuity's size relative to the wavelength. A discontinuity much smaller than the wavelength scatters the wave in all directions with a weak amplitude; one comparable to the wavelength produces a complex pattern; one much larger than the wavelength reflects specularly, like a mirror.
+
+The reflection's strength depends critically on the orientation: a specular reflector returns a strong echo only when the beam is perpendicular to it. A crack that is inclined relative to the beam returns a weak echo, and this is the reason for inspecting from several directions and with several angles.
+
+THE TRANSDUCER
+
+The piezoelectric element converts electrical to acoustic energy and back. Its thickness determines the resonant frequency: a thinner element resonates at a higher frequency. The element is mounted in a housing with a backing that damps the ringing and a matching layer that improves the coupling.
+
+The probe's frequency determines the wavelength, and the wavelength determines the resolution and the penetration. A shorter wavelength resolves smaller discontinuities and attenuates faster; a longer wavelength penetrates further and resolves less. The trade-off is the same as in medical ultrasound, which we met in EMI 915.
+
+The probe's size determines the beam's divergence: a larger element gives a more collimated beam and a smaller focal spot in the far field.
+
+The near field is the region immediately in front of the probe where the beam is complex and the amplitude oscillates; its length is proportional to the element's diameter squared divided by the wavelength. A discontinuity in the near field cannot be sized by amplitude, which is why the calibration block's thickness is chosen to place the discontinuity's depth in the far field.
+
+The beam's divergence in the far field is given by the angle whose sine is about one point two two times the wavelength divided by the element's diameter. A smaller element or a longer wavelength gives a wider beam.
+
+THE ANGLE BEAM
+
+The angle beam uses a wedge to introduce the wave into the component at an angle, and it produces both a longitudinal and a shear wave through mode conversion.
+
+The refraction's angle follows Snell's law: the sine of the angle in the component divided by the speed in the component equals the sine of the angle in the wedge divided by the speed in the wedge. The choice of the wedge's angle and material determines the refracted angle in the component.
+
+The first critical angle is the incident angle at which the refracted longitudinal wave reaches ninety degrees, and beyond it only the shear wave propagates. The second is the angle at which the shear wave reaches ninety degrees, producing a surface wave.
+
+The common angles are forty-five, sixty and seventy degrees in steel, and the choice depends on the geometry and the discontinuity's expected orientation. The angle's accuracy matters: a two-degree error in the refracted angle changes the discontinuity's indicated depth and its apparent size.
+
+THE CALIBRATION
+
+The calibration establishes the instrument's and the probe's response, and it uses reference blocks with known reflectors.
+
+The distance-amplitude correction accounts for the beam's attenuation and divergence with depth: a reflector of a given size produces a smaller echo at a greater depth, and the correction compensates, so that the display shows the reflector's size relative to the reference.
+
+The time-base calibration sets the sound path's scale, using the block's known thicknesses. The sensitivity calibration sets the gain so that the reference reflector's echo is at a defined height.
+
+The reference blocks are the V one and V two blocks in Europe and the similar blocks elsewhere, each with a set of known radii and thicknesses. The blocks' material and the component's material must have similar acoustic properties, or a transfer correction must be applied.
+
+The transfer correction accounts for the difference between the calibration block's and the component's attenuation, surface roughness and coupling. It is measured by comparing the echo from a reflector at a known depth in each, and it is a systematic correction that must be applied.
+
+THE DISPLAYS
+
+The A-scan is the display of the echo amplitude against the time of flight, which is the depth. It is the fundamental display, and its interpretation gives the discontinuity's depth from the echo's position, its size from the echo's amplitude relative to the reference, and its character from the echo's shape.
+
+The B-scan is the display of the echo's amplitude as a brightness against the depth and the probe's position, which gives a cross-section along a line. The C-scan is the brightness against the two surface coordinates, which gives a plan view of the inspected region.
+
+The phased array instrument uses an array of elements with independent timing, which allows the beam to be steered, focused and swept electronically. The resulting images are the sectorial scan, which shows the discontinuity's position and orientation in a sector, and the linear scan, which shows it in a rectangular section. The phased array's advantages are the speed, the flexibility and the ability to image the discontinuity's shape; its costs are the instrument's price and the complexity of the set-up, which requires a qualified operator.
+
+THE TIME-OF-FLIGHT DIFFRACTION
+
+The time-of-flight diffraction uses two probes, one transmitting and one receiving, on opposite sides of the weld, and it detects the diffracted waves from the discontinuity's tips rather than the reflected wave from its face.
+
+The technique's advantage is that the diffraction is not strongly dependent on the discontinuity's orientation, so the technique is far less sensitive to the crack's inclination than the pulse-echo method, and its sizing is more reliable, because the tips' positions give the through-wall height directly.
+
+The display is a grey-scale image of the received amplitude against the time and the probe's position, and the discontinuity's tips appear as two curved features whose separation gives the height.
+
+Its limitations are the need for access on both sides, the complexity of the interpretation, and the difficulty with discontinuities that are not well defined or that are near the surface.
+
+THE INTERPRETATION
+
+The interpretation combines the echo's position, amplitude and shape with the geometry's knowledge.
+
+The position gives the depth, and the sound path's conversion to depth requires the correct angle and speed. A discontinuity in a weld may be at an angle, so its apparent depth is the depth at which the beam intersects it, not its true position.
+
+The amplitude relative to the reference gives an estimate of the size, valid only for a reflector larger than the beam and perpendicular to it. A smaller reflector or an inclined one gives a smaller amplitude for the same size, so the amplitude-based sizing underestimates and is not a reliable measure of the discontinuity's size.
+
+The shape gives the character: a smooth, broad echo suggests a planar reflector; a cluster of echoes suggests a volumetric discontinuity; an echo that moves with the probe's angle suggests a specific orientation.
+
+The most reliable sizing methods are the tip diffraction, the amplitude's fall-off with the probe's movement, and the comparison with reference reflectors of known size. Each has its uncertainty, which must be stated.
+
+REAL-LIFE PRACTICAL: THE CRACK THAT THE ANGLE MISSED
+
+A weld was inspected with a sixty-degree shear wave probe from one side, and a lack of fusion on the far side was not detected.
+
+The discontinuity's plane was approximately perpendicular to the weld's preparation face and inclined at about thirty degrees to the inspection surface, so a sixty-degree beam struck it at about thirty degrees from its normal, and the specular reflection went away from the probe.
+
+A second inspection with a forty-five-degree probe and from the other side detected it clearly. The procedure had specified a single angle and a single side.
+
+The lesson: the angle and the side are part of the coverage, and a discontinuity's orientation determines whether it is visible, so the procedure must specify enough angles and directions to cover the expected orientations.
+
+HANDS-ON ACTIVITY: CALIBRATE AND SIZE
+
+Using a calibration block and a set of reference reflectors, calibrate the time base and the sensitivity. Then measure the echo's amplitude and the sound path for each reflector, compute the indicated size by the amplitude method and by the tip diffraction method, and compare with the true size. Compute the difference's dependence on the reflector's size and depth, and state the sizing uncertainty you would quote.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is amplitude-based sizing unreliable for a discontinuity smaller than the beam? Answer: because the echo's amplitude depends on the fraction of the beam intercepted, which for a small reflector varies with its size, its orientation and its position in the beam, so the amplitude is not a unique function of the size and the method cannot distinguish a small reflector on the beam's axis from a larger one off it.
+
+====================================================================
+MODULE FIVE: RADIOGRAPHIC TESTING
+====================================================================
+
+Radiography sees through the component, and its physics is the attenuation of penetrating radiation.
+
+THE SOURCES
+
+The X-ray tube accelerates electrons onto a metal target, producing a continuous spectrum (bremsstrahlung) with characteristic lines superimposed. The tube's voltage determines the spectrum's maximum energy and therefore its penetrating power: a higher voltage gives harder radiation, more penetration and less contrast.
+
+The gamma source is a radioactive isotope, and its emission's energies are fixed by the isotope's decay. The common isotopes are iridium one hundred and ninety-two, with an average energy suited to steel of moderate thickness; cobalt sixty, with a higher energy suited to thicker steel; selenium seventy-five, with a lower energy suited to thinner sections and to higher contrast; and ytterbium one hundred and sixty-nine.
+
+The source's size matters: a smaller focal spot or source gives a sharper image. The geometric unsharpness is proportional to the source's size times the object-to-detector distance divided by the source-to-object distance, and it is the fundamental limit on the image's sharpness.
+
+THE ATTENUATION
+
+The radiation is attenuated by the material according to the exponential law: the transmitted intensity is the incident intensity times the exponential of minus the attenuation coefficient times the thickness.
+
+The attenuation coefficient depends on the material's density and atomic number and on the radiation's energy. A denser or thicker region attenuates more, so a void, being less dense, attenuates less and produces a darker region on the film. A dense inclusion produces a lighter region.
+
+The contrast is the difference in the transmitted intensity between the defect and its surroundings, relative to the surroundings. It depends on the thickness's difference, on the attenuation coefficient and on the radiation's effective energy: a lower energy gives a higher coefficient and therefore a higher contrast, at the cost of penetration.
+
+THE DETECTORS
+
+The film is the classical detector. Its response is a density that increases with the exposure, and the characteristic curve relates the density to the logarithm of the exposure. The film's grain gives a resolution that is excellent, and its latitude and contrast depend on its class.
+
+The computed radiography uses a storage phosphor plate that is exposed, then read by a laser that stimulates the emission of light. The plate is reusable, and the image is digital, which allows processing, storage and transmission.
+
+The direct digital radiography uses a flat panel with a scintillator and a photodiode array, or a direct conversion material, which gives an immediate image with a high dynamic range.
+
+The digital detectors' advantage is the dynamic range, which allows a single exposure to cover a range of thicknesses, and the ability to process and archive. Their disadvantage is the fixed geometry and the cost, and the resolution, which for a flat panel is limited by the pixel size.
+
+THE IMAGE QUALITY
+
+The image quality is characterised by three quantities: the contrast, the spatial resolution or unsharpness, and the noise.
+
+The contrast is set by the thickness's difference, the energy and the scatter. The scatter is the radiation that has been deflected in the material and reaches the detector from other directions, reducing the contrast; the remedy is the collimation, the filtration and the lead screens, and the reduction of the object-to-detector distance.
+
+The unsharpness is set by the source's size, the geometry and the detector's resolution.
+
+The noise is set by the quantum statistics: the number of photons that reach the detector is finite, so the image has a quantum noise that falls as the square root of the number, as we met in EMI 914's Poisson distribution. A longer exposure gives less noise.
+
+The image quality indicator, or penetrameter, is a reference object placed on the source side of the component. It consists of wires of graded diameters, or a step with holes, and the smallest wire visible on the image is a measure of the image's quality. The standard specifies the wire or hole that must be visible for a given material's thickness and technique, and the indicator's visibility is a required part of the record.
+
+THE TECHNIQUES
+
+The single-wall single-image technique places the source on one side and the detector on the other, and it gives the best image quality because the radiation passes through one wall only. It is used where the access allows.
+
+The double-wall technique passes the radiation through two walls, and it is used for pipes where the source must be inside or where the access is limited. The image is a superposition, and the interpretation is harder, especially for the region where the two walls' images overlap.
+
+The panoramic technique places the source at the centre of a vessel and exposes a circumferential film, giving a single exposure of the whole circumference.
+
+The in-motion technique moves the source and the detector synchronously, and it is used for the inspection of long welds.
+
+THE SAFETY
+
+The radiation is ionising, and its effect on the body is cumulative and can be harmful. The safety requirements are the subject of the national regulations and of the international standards, and they are not optional.
+
+The general principles are: the time, the distance and the shielding. The exposure's duration is minimised, the distance is maximised because the dose falls with the square of the distance, and the shielding is placed where the distance cannot be increased.
+
+The controlled area is the region where the dose rate could exceed the specified limit, and it must be demarcated and controlled. The personnel must be classified, monitored with dosimeters, and trained. The source must be secured, and its movement recorded.
+
+The gamma source's specific hazard is that it cannot be switched off: a source that is stuck in its guide tube continues to irradiate, and the emergency procedures address this case. The collimator and the winding mechanism are the safeguards.
+
+For a student, the rule is simple and absolute: never perform a radiographic exposure without a qualified person's supervision and the local regulations' compliance, and never enter a controlled area without the appropriate monitoring.
+
+COMPUTED TOMOGRAPHY
+
+The computed tomography reconstructs a cross-section from many projections, using the same mathematics as medical computed tomography, which we met in EMI 915.
+
+The industrial application is the inspection of complex components, the measurement of internal dimensions, the characterisation of porosity and the reverse engineering. The resolution can be below ten micrometres for a small component, and the technique is limited by the component's size and density and by the scan's duration.
+
+The artefact analysis is essential: the beam hardening, the scatter, the motion and the geometric misalignment each produce characteristic artefacts, and their recognition is part of the interpretation.
+
+REAL-LIFE PRACTICAL: THE WELD THAT LOOKED CLEAN
+
+A pipe weld's radiograph showed no indications, and the weld passed.
+
+A later ultrasonic inspection found a lack of side-wall fusion on the weld's inner surface. The radiographic technique had been a double-wall exposure with the source outside, and the lack of fusion was a tight planar discontinuity whose plane was parallel to the beam's direction, so it produced almost no change in the attenuation's path length.
+
+The defect was a volumetric discontinuity in the sense that it had a small thickness, and radiography's contrast depends on the path length's difference. The ultrasonic method detected it because the reflection depends on the acoustic impedance's mismatch, not on the path length.
+
+The lesson: radiography detects discontinuities that change the attenuation's path, and it is poor for tight planar discontinuities parallel to the beam; the choice of method must follow the defect's morphology, not the convenience of the technique.
+
+HANDS-ON ACTIVITY: THE IMAGE QUALITY'S PARAMETERS
+
+Using a radiographic simulation, or a set of reference images, examine the effect of the source's size, the object-to-detector distance, the energy and the exposure on the image's contrast, unsharpness and noise. For each parameter, produce images at three values and measure the wire's visibility on the image quality indicator. Then determine the combination that achieves the required wire's visibility with the shortest exposure, and explain the trade-offs.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a lower energy give a higher contrast but less penetration? Answer: because the attenuation coefficient increases as the energy falls, so a given thickness's difference produces a larger relative change in the transmitted intensity, but the total attenuation also increases, so the radiation is absorbed before it can traverse a thick section.
+====================================================================
+MODULE SIX: EDDY CURRENT AND ELECTROMAGNETIC METHODS
+====================================================================
+
+The electromagnetic methods use induced currents, and their sensitivity is concentrated at the surface by an effect that also determines their depth limit.
+
+THE PHYSICS
+
+An alternating current in a coil produces an alternating magnetic field. When the coil is brought near a conductor, the field induces eddy currents in the conductor, and those currents produce their own field, which opposes the coil's field. The coil's impedance therefore changes, and the change depends on the conductor's properties and on the presence of a discontinuity.
+
+The impedance is a complex quantity, with a resistive and a reactive part, and the measurement is of its change from the value over a sound, reference region. The display is the impedance plane: the resistive change on one axis and the reactive on the other, with the coil's trajectory traced as it moves over the component.
+
+SKIN DEPTH
+
+The eddy currents are concentrated near the surface, with a density that falls exponentially with depth. The depth at which the density has fallen to about thirty-seven per cent is the standard depth of penetration, and it is proportional to the square root of the material's resistivity divided by the frequency and the permeability.
+
+The consequence is that a higher frequency concentrates the current near the surface, giving a higher sensitivity to small surface discontinuities and a shallower penetration; a lower frequency penetrates deeper and is less sensitive to small discontinuities. The frequency's choice is therefore the trade-off between the sensitivity and the depth, and the standard frequency is chosen so that the depth covers the region of interest.
+
+For a magnetic material, the permeability is high, and the skin depth is correspondingly small; the measurement's interpretation is then more difficult because the permeability varies with the stress and the microstructure.
+
+THE PROBES
+
+The absolute probe has a single coil, and it measures the impedance's absolute value. It is sensitive to the lift-off, the material's properties and the geometry, as well as to the discontinuities, which makes it useful for the measurement of properties and thickness and less specific for the detection of small discontinuities.
+
+The differential probe has two coils, connected in opposition, and it measures the difference between them. The lift-off and the material's properties affect both coils equally, so they cancel, and the probe is sensitive to the discontinuity that affects one coil more than the other. Its disadvantage is that the signal's shape is a bipolar feature, and its interpretation requires the recognition of the pattern.
+
+The reflection probe has a driver coil and a separate sensing coil, which allows a smaller sensing coil and a better resolution.
+
+The array probe has many small coils, energised in sequence or in a pattern, which allows a fast scan of a wide region and a two-dimensional image. It is the standard for the inspection of tubes and of large surfaces, and its analysis is the image analysis of Module Eight.
+
+THE APPLICATIONS
+
+The tube inspection is the classic application: a probe is pushed or pulled through a heat exchanger tube, and the impedance's changes indicate the corrosion, the erosion, the cracks and the support plate's contact. The probe's passage is recorded against the distance, and the indications are located and sized.
+
+The surface inspection uses a probe that is scanned over a surface, and the indications are found from the impedance plane's trajectory.
+
+The property's measurement uses the impedance's absolute value to estimate the conductivity, the permeability or the coating's thickness.
+
+The bolt hole inspection uses a rotating probe inside a hole, and it detects the cracks that initiate at the hole's edge, which is a common fatigue site in aircraft structures.
+
+THE LIMITATIONS
+
+The method requires a conductive material, it is sensitive to the lift-off and the geometry, and its depth is limited by the skin effect. Its interpretation requires a trained operator, and its false-call rate is high when the material's properties vary.
+
+The magnetic flux leakage is a related method: a ferromagnetic component is magnetised, and the leakage field from a discontinuity is measured by a sensor, usually a Hall effect sensor or a coil. It is used for pipelines, with the sensor travelling inside the pipe, and for the inspection of storage tank floors and wire ropes. Its advantage is the insensitivity to the lift-off, which is large in a pipeline's inspection; its disadvantage is that it detects only the discontinuities that produce a leakage field, and its sizing is crude.
+
+The alternating current field measurement is a variant that measures the magnetic field's two components above the surface and derives both the depth and the length of a surface crack from them. It is used for the inspection of welds and structures where the coating cannot be removed, and it is more quantitative than the magnetic particle method.
+
+The remote field eddy current is a variant in which the sensing coil is far from the driver, and the field that reaches it has travelled through the wall twice. It is used for ferromagnetic tubes, where the direct field is confined to the surface, and it detects the wall loss on both surfaces.
+
+REAL-LIFE PRACTICAL: THE TUBE THAT PASSED AT THE WRONG FREQUENCY
+
+A heat exchanger's tubes were inspected with an eddy current probe at a frequency chosen for a fast scan, and the results were acceptable.
+
+A later inspection that used a lower frequency found wall loss that the first had not detected. The first frequency's skin depth was a fraction of the wall's thickness, so the outer surface's loss was invisible, and the tube's remaining wall was thinner than the assessment had assumed.
+
+The remedy was a multi-frequency inspection, in which the probe is driven at several frequencies and the results are mixed to separate the inner and outer losses, and a procedure that specifies the frequencies for the wall's thickness.
+
+The lesson: the frequency sets the depth, and a single frequency sees a single depth; the procedure must justify the frequency against the wall's thickness and the expected degradation's location.
+
+HANDS-ON ACTIVITY: THE IMPEDANCE PLANE
+
+Using an eddy current instrument and a reference specimen with artificial slots at several depths, record the impedance plane's trajectory for each slot at three frequencies. Measure the phase angle and the amplitude of each indication, and plot the phase against the slot's depth. Then introduce a deliberate lift-off and observe how the trajectory moves, and explain how the phase analysis separates the lift-off from the discontinuity.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does a higher frequency reduce the depth of penetration? Answer: because the eddy currents' density falls exponentially with depth at a rate proportional to the square root of the frequency, so a higher frequency concentrates the current nearer the surface and the depth at which the current is significant is correspondingly smaller.
+
+====================================================================
+MODULE SEVEN: ACOUSTIC EMISSION, THERMOGRAPHY AND LEAK TESTING
+====================================================================
+
+These methods are grouped because each detects a symptom rather than a static feature: a sound, a temperature, a flow.
+
+ACOUSTIC EMISSION
+
+The physics. A material under stress releases energy when it deforms or cracks, and the release propagates as an elastic wave. A sensor on the surface detects the wave, and the signal's arrival time at several sensors locates the source.
+
+The signal's characteristics are the amplitude, the energy, the duration, the rise time and the frequency content, and they are related to the source's mechanism: a crack's growth, a fibre's break in a composite, a corrosion's activity, a leak's turbulence, a friction's rub.
+
+The Kaiser effect. A material that has been loaded and unloaded does not emit again until the previous maximum load is exceeded. The effect is the basis of the method's use in proof testing: a vessel is loaded beyond its service load, and the absence of emission on the second loading indicates that no significant damage occurred during the first.
+
+The Felicity effect. The effect's violation occurs when the material emits at a load below the previous maximum, which indicates that the damage is progressing. It is a warning sign, and its ratio to the previous maximum is a measure of the damage's severity.
+
+The location. The source's position is computed from the arrival times at several sensors, using the known wave speed and the sensors' geometry. The accuracy depends on the speed's accuracy, the timing's precision and the number of sensors; with an array, the location can be a two-dimensional map of the region.
+
+The method's character. Acoustic emission is passive: it listens rather than probes. It is global: the sensors detect events anywhere in the structure, within the attenuation's reach. It is sensitive to the dynamics: it detects the damage that is growing during the monitoring, and it is blind to the damage that is dormant. And its interpretation is statistical: the rate, the amplitude distribution and the location's clustering are the evidence, not a single event.
+
+The limitations. The noise from the environment, the machinery and the friction masks the signals, and the discrimination requires filtering and pattern recognition. The method's sensitivity depends on the material's attenuation and the structure's geometry. And the interpretation requires experience and a statistical treatment.
+
+THERMOGRAPHY
+
+The physics. Every object emits infrared radiation with an intensity that depends on its temperature and its emissivity. A thermal camera measures the radiation and computes a temperature, with an uncertainty that depends on the emissivity's knowledge.
+
+The passive thermography observes the temperature's natural distribution, and it is used for the inspection of the electrical and mechanical equipment's hot spots, the insulation's defects and the process's anomalies.
+
+The active thermography applies a stimulus, such as a flash, a pulse or a modulated heating, and observes the surface's temperature's evolution. A defect that interrupts the heat's flow produces a local anomaly, whose time's evolution gives the defect's depth: the deeper the defect, the later the anomaly appears.
+
+The lock-in thermography modulates the heating periodically and measures the surface's temperature's amplitude and phase at the modulation frequency. The phase is insensitive to the emissivity and the heating's non-uniformity, which makes it more robust than the amplitude.
+
+The pulsed thermography applies a short pulse and records the cooling's evolution. The pulsed phase thermography combines the pulse with the phase's analysis.
+
+The limitations. The emissivity's variation produces false anomalies, and the surface's condition, the reflections and the environment's temperature affect the measurement. The depth's sensitivity is limited by the thermal diffusion length, which falls with the modulation's frequency and the material's diffusivity.
+
+LEAK TESTING
+
+The methods are graded by the leak's size they can detect.
+
+The bubble test immerses the pressurised component in a liquid or applies a liquid to its surface, and the escaping gas forms bubbles. It is simple and sensitive to a leak of about a thousandth of a pascal cubic metre per second, and it depends on the operator's observation.
+
+The pressure decay test pressurises the component and measures the pressure's fall over time. It is simple and quantitative, and it is sensitive to the temperature's changes, which must be compensated, and to the volume's changes.
+
+The helium mass spectrometer test uses helium as a tracer and a mass spectrometer as the detector. It is the most sensitive, detecting leaks many orders of magnitude smaller, and it is used for vacuum systems and for components whose leak tightness is critical. Its complexity and cost are correspondingly high.
+
+The tracer gas methods, using a halogen or a sulfur hexafluoride with an appropriate detector, are intermediate.
+
+The choice depends on the leak rate that matters, which is derived from the application: a vacuum vessel's requirement is different from a refrigeration circuit's.
+
+THE SELECTION
+
+These methods illustrate the general principle of the course: the method is chosen from the defect's nature and the question asked.
+
+Acoustic emission answers "is the damage growing now?". Thermography answers "is there a thermal anomaly that indicates a defect or a process's fault?". Leak testing answers "does the fluid pass?". Each is poor at the other questions, and a programme that uses one method for all questions will be wrong.
+
+REAL-LIFE PRACTICAL: THE VESSEL THAT SPOKE ONLY UNDER LOAD
+
+A storage tank was inspected by acoustic emission during a hydrostatic test, and no significant emission was detected on the second loading, which was interpreted as an absence of active damage.
+
+A year later, a crack was found near a nozzle's weld. The acoustic emission's coverage had not included the nozzle's region, because the sensors had been placed on the shell only, and the crack's growth was outside the array's sensitivity.
+
+The lesson: acoustic emission is a global method only within its sensors' coverage, and the coverage must be verified, just as the ultrasonic coverage must be.
+
+HANDS-ON ACTIVITY: THE SOURCE'S LOCATION
+
+On a plate with four acoustic emission sensors, break a pencil lead at three known positions, and compute the source's location from the arrival times. Compare with the true positions and compute the location's uncertainty. Then vary the assumed wave speed by five per cent and observe the effect on the location, and explain why the speed's accuracy is critical.
+
+SELF-CHECK FOR MODULE SEVEN
+
+What is the Kaiser effect, and how is it used? Answer: it is the absence of acoustic emission on reloading until the previous maximum load is exceeded, and it is used in proof testing because the absence of emission on the second loading indicates that no significant new damage occurred during the first.
+====================================================================
+MODULE EIGHT: SIGNAL AND IMAGE PROCESSING, AND THE STATISTICS OF DETECTION
+====================================================================
+
+The signals of non-destructive testing are noisy, and the question of whether a defect is present is a statistical decision. This module treats both.
+
+THE SIGNAL-TO-NOISE PROBLEM
+
+The defect's signal competes with three kinds of noise: the electronic noise of the instrument, the coherent noise of the material's microstructure, and the geometric noise of the component's shape.
+
+The electronic noise is random and is reduced by averaging, by a narrower bandwidth, or by a higher excitation. The microstructure's noise, often called grass, arises from the scattering by grains and inclusions, and it is coherent in the sense that it is reproducible but not related to the defect; it is reduced by a lower frequency, a larger grain size's avoidance, or a signal processing that exploits the differences in the defect's and the grain's signatures. The geometric noise arises from the component's features, and it is reduced by a better understanding of the geometry or by a comparison with a reference of the same geometry.
+
+The signal-to-noise ratio is the fundamental determinant of detection, and it is improved by every factor that increases the defect's signal or reduces the noise. The defect's signal is increased by a better coupling, a better orientation, a lower attenuation and a larger reflector; the noise is reduced by the means above.
+
+FILTERING AND AVERAGING
+
+The band-pass filtering removes the noise outside the signal's band, and the choice of the band is the trade-off between the noise's rejection and the signal's distortion. The matched filter, which is the signal's own shape reversed in time, maximizes the signal-to-noise ratio at the known signal's position, and it is the optimal linear filter for a known shape.
+
+The averaging over repeated measurements reduces the random noise by the square root of the number of averages, as we met in EMI 914, and it requires the signal to be repeatable and the measurement to be triggered consistently.
+
+The deconvolution removes the instrument's response and restores the signal's shape, at the cost of amplifying the noise where the response is small, as we met in EMI 918's dynamic measurement.
+
+THE IMAGING METHODS
+
+The synthetic aperture focusing technique processes the signals from many probe positions as though they came from a large aperture, focusing the image at every point by the appropriate delays. The result is an image whose resolution is set by the aperture's size rather than the probe's, and which can show the defect's shape and orientation.
+
+The total focusing method is the phased array's version: every element transmits in turn and all elements receive, and the image is focused at every pixel by the sum of the signals' delays. It produces the best resolution and is computationally intensive, and it is now practical with the available computing.
+
+The image registration and comparison align an inspection's image with a previous inspection's or with a reference, and the difference reveals the changes, which is the basis of the in-service monitoring.
+
+AUTOMATED DETECTION
+
+An automated detection system applies a rule to the signal or the image and flags the candidates. The rule may be a threshold, a matched filter, a morphological operation, or a learned classifier, as in EMI 917.
+
+The automated system's evaluation uses the same statistics as the human's: the probability of detection against the defect's size, the false-call rate against the noise's level, and the operating point's choice from the costs.
+
+The advantages are the consistency, the speed and the freedom from fatigue; the disadvantages are the sensitivity to conditions outside the training's range, the difficulty of validating the system, and the risk of a systematic blind spot that the human would have noticed.
+
+The practical arrangement is the human-machine combination: the automated system detects and measures, and the human reviews the candidates and the ambiguous regions. The combination's performance must be evaluated as a system, not as the sum of the parts.
+
+THE STATISTICS OF DETECTION
+
+Now the central statistical idea of the field.
+
+The probability of detection is the probability that an inspection detects a defect of a given size, and it is a function of the size, which increases from a small value for small defects to near one for large ones. The curve is the method's characteristic, and it summarises the method's capability.
+
+The curve is estimated from experiments: a set of specimens with defects of known sizes, inspected by the method, with the detection recorded for each. The data are binary, detected or not, and the analysis is a regression of the detection's probability against the defect's size, usually a logistic regression, which gives the curve and its confidence bounds.
+
+The simplest and most common summary is the size at which the probability is ninety per cent, often written as the ninety per cent probability of detection size, and the size at which it is fifty per cent. The latter is the median detection threshold, and the former is the value used in design.
+
+The confidence's treatment is essential, because the experiment has a finite number of specimens and the curve's estimate is uncertain. The lower confidence bound on the curve is the conservative statement, and the standard practice is to use the ninety-five per cent lower bound for the design's decisions.
+
+The sizing's accuracy is a separate question, and it has its own distribution. The measured size differs from the true size by an error whose distribution depends on the method, the defect's type and orientation, and the operator. The error's bias and its spread are the sizing's characteristics, and they are used in the fitness-for-service assessment, which needs the true size's estimate from the measured one.
+
+The human factors' contribution is measured by the same experiments with the same specimens and different inspectors. The variation between inspectors is often larger than the variation between repeated inspections by the same inspector, and the difference is the reproducibility that the qualification's system must address.
+
+PROBABILITY OF DETECTION AND THE DESIGN OF AN INSPECTION
+
+The probability of detection connects the inspection to the component's integrity assessment.
+
+The fitness-for-service assessment computes the largest defect that the component can tolerate, which is the critical size. The inspection's capability determines the size that will be found with a stated probability, and the interval between inspections is chosen so that a defect that is just below the detection's capability cannot grow to the critical size before the next inspection, allowing for the growth's rate and the detection's probability.
+
+This is the logic of the risk-based inspection, and it is the reason that the probability of detection is not an academic curiosity: it is the quantity that enters the safety calculation.
+
+REAL-LIFE PRACTICAL: THE DETECTION THAT LOOKED BETTER THAN IT WAS
+
+A team reported a probability of detection of ninety-five per cent for its ultrasonic procedure, computed from a set of specimens with machined slots.
+
+A reviewer asked about the slots' orientation and the specimens' material. The slots were all perpendicular to the surface, and the material was fine-grained. The actual components had rough, coarse-grained welds, and the defects were lack-of-fusion with various orientations.
+
+The laboratory repeated the experiment with realistic specimens, and the probability of detection fell to sixty per cent at the same size. The first figure had not been wrong as a measurement of that experiment; it had been wrong as a statement about the application.
+
+The lesson: the probability of detection is a property of the method, the procedure, the specimens and the inspectors together, and it applies only to the population that the experiment represented.
+
+HANDS-ON ACTIVITY: A HIT-OR-MISS CURVE
+
+Using a set of specimens with defects of several sizes, or a simulation, record the detection for each defect and each of several inspectors. Fit a logistic regression of the detection against the size, with the ninety-five per cent confidence bounds, and estimate the sizes at fifty and ninety per cent. Then compare the curves from the two inspectors, and discuss the sources of the difference.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a probability of detection curve specific to the experiment that produced it? Answer: because it depends on the defects' type, orientation and material, on the procedure and the equipment, and on the inspectors, so a curve estimated on a different population of defects and conditions does not describe the application, even if the method's name is the same.
+====================================================================
+MODULE NINE: QUALIFICATION, STANDARDS, RELIABILITY AND SAFETY
+====================================================================
+
+A non-destructive test is not a method in the abstract; it is a documented procedure, performed by certified personnel, with qualified equipment, against a standard. This module treats that framework, which is what turns a technique into an inspection.
+
+THE WRITTEN PROCEDURE
+
+The procedure is the document that specifies, for a given component, exactly what will be done.
+
+Its sections are: the scope, the component and the region to be inspected; the reference standards and the acceptance criteria; the personnel's qualification; the equipment, with its calibration's requirements; the surface's preparation; the consumables; the technique's parameters, such as the angle, the frequency, the current, the exposure or the dwell time; the scan's pattern and the coverage; the calibration's and the checks' sequence; the recording's method; the acceptance's criteria; the reporting; and the post-inspection's treatment, such as the demagnetisation or the cleaning.
+
+The procedure's value is that it makes the inspection reproducible. Two inspectors following the procedure should obtain comparable results, and the procedure is the reference against which a deviation is judged.
+
+The technique sheet is the shorter document that applies a general procedure to a specific component, and it is what the inspector uses at the bench.
+
+PERSONNEL CERTIFICATION
+
+The international standard for the qualification and certification of non-destructive testing personnel defines three levels.
+
+Level one performs the test under supervision, according to the written procedure, and records the results.
+
+Level two performs and supervises the test, interprets the results against the acceptance criteria, and can adapt the technique within the procedure's scope.
+
+Level three is responsible for the procedure's development, the acceptance criteria's selection, the technique's qualification and the supervision of the whole system.
+
+The certification requires training, experience, an examination in the general theory, the specific method and the applicable standards, and a periodic re-certification. The employer's responsibility is the authorisation to work, which is separate from the certification and which requires the employer to verify the competence on the specific equipment and procedure.
+
+The distinction between certification and authorisation is worth stating: the certificate says the person has met the standard's requirements; the authorisation says the employer trusts the person to perform this task. Both are necessary, and conflating them is a common failure in audits.
+
+THE SYSTEM'S QUALIFICATION
+
+Beyond the personnel, the system must be qualified: the equipment's performance verified, the procedure's capability demonstrated, and the inspection's reliability measured.
+
+The equipment's verification includes the probe's and the instrument's calibration, the reference blocks' certification and the check before each inspection. The checks are the daily or per-shift verifications that confirm the system's state: the reference reflector's echo, the standard's image quality, the penetrant's reference block.
+
+The procedure's qualification is the demonstration that the procedure detects the defects that matter, which is the probability of detection's experiment. For critical applications, the qualification is a formal process against a standard that specifies the specimens, the defects and the statistical analysis.
+
+The reliability's measurement is the probability of detection's estimation, and it is the subject of Module Eight.
+
+THE STANDARDS
+
+The standards are of several kinds.
+
+The method standards specify how to perform each method: the equipment, the technique, the calibration and the reporting. They are issued by the international and the national standards bodies, and by the industry's bodies.
+
+The acceptance standards specify the criteria for the defect's acceptance, usually by the defect's type, size and location. They are often part of a code, such as a pressure vessel code or a structural welding code.
+
+The qualification standards specify the demonstration of the method's and the personnel's capability.
+
+The product standards specify the component's requirements, and the inspection's requirements are derived from them.
+
+The hierarchy matters: a procedure must comply with the method standard, the acceptance must comply with the acceptance standard, and the qualification must comply with the qualification standard. A procedure that cites a standard but does not comply with it is a nonconformity, and the auditors look for the compliance's evidence.
+
+THE IN-SERVICE INSPECTION AND FITNESS FOR SERVICE
+
+The in-service inspection's purpose is different from the manufacture's: it looks for the degradation that the service produces, and its results feed a fitness-for-service assessment.
+
+The assessment compares the measured defect's size with the critical size, using the fracture mechanics of the material and the loading. The comparison's inputs are the measured size with its uncertainty, the material's properties with their uncertainty, and the loading with its uncertainty. The margin between the measured and the critical size, divided by the growth's rate, gives the remaining life.
+
+The inspection's interval is chosen from the remaining life with a safety factor and the detection's probability, which is the risk-based logic we met in Module Eight.
+
+The measurement's uncertainty's role is direct: an inspection that reports a defect's size with a large uncertainty forces a larger margin, which shortens the intervals or requires a repair. The uncertainty's reduction has a direct economic value, which is the argument for the investment in the better method.
+
+THE SAFETY
+
+Each method has its hazards, and the safety requirements are not a formality.
+
+The radiation's hazard we met in Module Five: the time, the distance and the shielding, the controlled area, the dosimetry and the training.
+
+The electrical hazard arises in the magnetic particle's current flow, in the eddy current's equipment and in the radiographic's high voltage. The currents used in the magnetisation can be thousands of amperes at a low voltage, and the contact with the component during the magnetisation is dangerous.
+
+The mechanical hazard arises in the high-pressure's leak testing, in the pneumatic testing's stored energy, and in the handling of heavy components. A pneumatic pressure test stores an enormous energy, and its failure is a burst rather than a leak, which is why the hydrostatic testing is preferred where possible.
+
+The chemical hazard arises in the penetrant's solvents, the developers and the cleaning's chemicals. The exposure's control, the ventilation and the personal protection are required.
+
+The radiation's non-ionising hazard arises in the ultraviolet light of the fluorescent methods, which can damage the eyes and the skin, and in the laser's methods.
+
+The general principle is that the hazard's assessment is part of the procedure, and the controls are specified in it.
+
+REAL-LIFE PRACTICAL: THE INSPECTOR WHO WAS CERTIFIED BUT NOT AUTHORISED
+
+A contractor's inspector held a valid level two certificate for ultrasonic testing and had performed the technique for years on one type of weld.
+
+A new project required a different geometry and a different procedure, and the inspector, reasonably, applied the technique as he had always done. The procedure specified a different angle and a different scan's pattern for the new geometry, and the inspector's deviation was not detected because the supervision was nominal.
+
+The project's audits found the nonconformity, and the review found that the employer had not performed the authorisation's verification for the new procedure.
+
+The lesson: the certificate establishes the general competence, and the authorisation establishes the competence for this task; the second is the employer's responsibility, and its absence is a system failure rather than an individual's error.
+
+HANDS-ON ACTIVITY: WRITE A PROCEDURE
+
+Write a complete inspection procedure for a component of your choice, following the structure above, with the technique's parameters, the scan's coverage, the calibration's sequence, the acceptance criteria and the reporting. Then write the technique sheet that an inspector would use at the bench. Finally, list the evidence you would need to demonstrate the procedure's qualification, and the gaps in your current evidence.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is the employer's authorisation necessary in addition to the inspector's certification? Answer: because the certification demonstrates that the person has met the standard's general requirements, while the authorisation is the employer's verification that the person is competent with this equipment, this procedure and this component, which the certificate does not establish.
+
+====================================================================
+MODULE TEN: CASE STUDY — A WELD INSPECTION PROGRAMME, AND LABORATORY EXERCISES
+====================================================================
+
+We now design a complete inspection programme, from the component's requirements to the reliability's demonstration.
+
+THE SITUATION
+
+A contractor is building a set of large steel pressure vessels, with longitudinal and circumferential submerged-arc welds in plate of twenty-five millimetres' thickness. The design code requires full volumetric inspection of the main seams and surface inspection of all welds. The service is cyclic, and the owner requires a fitness-for-service basis for the in-service inspection's intervals.
+
+Step one: the defects to be found. The welding process's characteristic defects are the lack of fusion, the lack of penetration, the slag inclusions, the porosity, the undercut and the cracks, including the hydrogen-induced cracks that appear hours after the welding.
+
+Their morphologies differ: the lack of fusion and the lack of penetration are planar and oriented along the weld's preparation; the inclusions and the porosity are volumetric; the cracks are planar and may be oriented in any direction; the undercut is a surface feature.
+
+The inspection's method must be sensitive to each, which means the method's choice must follow the morphology, and no single method covers all.
+
+Step two: the volumetric method. Ultrasonic testing is the choice for the planar defects, and radiography is the choice for the volumetric ones. The code permits either for some seams and requires both for others, and the owner's specification requires both for the longitudinal seams.
+
+The ultrasonic technique is specified: a shear wave with angles of forty-five, sixty and seventy degrees, scanned from both sides of the weld where the access allows, with a probe's movement that covers the weld's volume and the heat-affected zone, plus a normal beam for the laminations. The scan's coverage is defined, and the probe's positions are recorded.
+
+Step three: the radiographic technique. A single-wall single-image technique where the access allows, with a source of an appropriate energy and size, an image quality indicator of the required wire, and a density within the standard's range. The double-wall technique is used for the circumferential seams where the access requires it, and the interpretation accounts for the superposition.
+
+Step four: the surface method. Magnetic particle testing of all welds, with the magnetisation in two directions, a yoke for the local inspection and a wet fluorescent suspension, at the specified field's strength, with the observation under the specified ultraviolet illumination.
+
+Step five: the timing. The hydrogen-induced cracks appear after the welding, so the inspection of the welds for the cracks must be delayed by the specified time, usually twenty-four to forty-eight hours, and the procedure must state the delay. An inspection performed immediately after the welding does not address the delayed cracking.
+
+Step six: the acceptance. The code's acceptance criteria are applied to each defect's type, size and location. The criteria's application requires the defect's characterisation, which requires the ultrasonic sizing's accuracy and the radiographic interpretation's skill.
+
+Step seven: the sizing's uncertainty. The ultrasonic sizing's accuracy is estimated from the qualification's data, and it is typically a millimetre or two for the height and a few millimetres for the length. The radiographic sizing of the planar defects is less reliable, and the ultrasonic result is used for the fitness-for-service assessment.
+
+Step eight: the reliability. The probability of detection is estimated from a qualification's experiment on specimens with realistic defects: the weld's geometry, the material's grain structure, the defects' type and orientation, and a set of inspectors. The experiment gives the curve and its confidence bound, and the design uses the size at which the lower bound is ninety per cent.
+
+Step nine: the fitness-for-service and the intervals. The critical defect's size is computed from the fracture mechanics with the service's loading, and the inspection's interval is chosen so that a defect at the detection's limit cannot grow to the critical size before the next inspection, with a safety factor and the detection's probability accounted for.
+
+Step ten: the records. Every inspection produces a record: the procedure's reference, the equipment's identification and calibration, the inspector's certification and authorisation, the parameters, the indications with their positions and sizes, the acceptance's decision, and the images or the traces. The records are retained for the component's life, because the fitness-for-service assessment depends on the history.
+
+WHAT THE CASE TEACHES
+
+The defects' morphology determined the methods. The coverage determined whether the methods could find them. The timing determined whether the delayed cracking was addressed. The sizing's uncertainty determined the fitness-for-service's margin. And the probability of detection determined the intervals.
+
+Note that the programme's quality is not the sensitivity of any single method; it is the coherence of the whole, and a gap in any of the ten steps would defeat the others.
+
+Now the laboratory exercises.
+
+Exercise one: the selection. Build the method selection table for a stated component and defect, as in Module One.
+
+Exercise two: the visual. Perform the visual detection experiment, as in Module Two.
+
+Exercise three: the surface methods. Perform the penetrant and magnetic particle inspections at varied parameters, as in Module Three.
+
+Exercise four: the ultrasonic. Calibrate and size, as in Module Four.
+
+Exercise five: the radiographic. Analyse the image quality's parameters, as in Module Five.
+
+Exercise six: the eddy current. Measure the impedance plane's response, as in Module Six.
+
+Exercise seven: the statistics. Fit a probability of detection curve, as in Module Eight.
+
+Exercise eight: the procedure. Write a procedure and its qualification's plan, as in Module Nine.
+
+Write exercises one to eight up as a portfolio, with an introduction that states the component and the question, and a conclusion that states the inspection programme's three weakest links and how you would strengthen them.
+
+REAL-LIFE PRACTICAL: THE PROGRAMME THAT FOUND ITS OWN WEAKNESS
+
+A vessel's inspection programme was audited after a service failure in a similar vessel elsewhere. The audit's review of the probability of detection's experiment found that the specimens' defects had all been in the weld's centre line, whereas the service failure had initiated at the fusion line.
+
+The programme's curve, which had been excellent, did not apply to the fusion line's defects, and the ultrasonic technique's coverage of the fusion line, while nominally included, had not been demonstrated.
+
+The remedy was a new qualification's experiment with the fusion line's defects, an additional scan's angle, and a revised interval. The audit had found the weakness that the programme's own data could not.
+
+The lesson: a probability of detection applies to the population of defects it was measured on, and the population must match the failure modes the component actually has, which is why the failure's history and the post-failure review are part of the inspection's design.
+
+HANDS-ON ACTIVITY: THE INSPECTION PROGRAMME
+
+Write a fifteen-page inspection programme for a component of your choice, covering: the defects to be found and their morphology; the methods and their coverage; the techniques' parameters; the acceptance criteria; the timing; the sizing and its uncertainty; the qualification's plan and the reliability's demonstration; the fitness-for-service basis and the intervals; the records; and the safety. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why must the inspection for hydrogen-induced cracking be delayed after the welding? Answer: because the cracks are driven by hydrogen that diffuses into the weld and are initiated over hours after the welding's completion, so an inspection performed immediately would not find the cracks that appear later, and the delay is specified to allow them to form.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the search for the invisible, and we have held the physics and the metrology together.
+
+We began with the purpose and the difficulty: the distinction between a discontinuity, a defect and an indication, and the six reasons the problem is hard, from the weak signal to the human's attention. We surveyed the methods and their domains, and we built the selection table as the discipline that prevents the method's choice from being a habit. We treated the visual and the optical methods, with the lighting and the human factors that dominate their reliability. We treated the penetrant method's capillary action and the magnetic particle method's leakage field, and we found that each is simple and that each is defeated by a controllable parameter. We treated ultrasonics: the wave modes, the reflection's dependence on impedance, size and orientation, the transducer's near field and beam's spread, the angle beam's refraction and critical angles, the distance-amplitude and time-base calibrations, the transfer correction, the displays, the phased array and the time-of-flight diffraction, and the sizing's limitations. We treated radiography: the sources, the attenuation's exponential law, the detectors, the contrast's dependence on unsharpness, scatter and noise, the image quality indicator, and the safety that governs the whole. We treated the eddy current's skin depth and the impedance plane, and the magnetic flux leakage and the alternating current field measurement. We treated acoustic emission, thermography and leak testing, and we saw that each answers a different question. We treated the signal and image processing, and the statistics of detection: the probability of detection, its confidence bounds, and its role in the fitness-for-service and the risk-based intervals. And we treated the qualification, certification and safety framework, and the case study that binds it all into a programme.
+
+The single sentence I would like you to remember: an inspection's value is not its sensitivity but its demonstrated probability of detecting the defects that matter, in the coverage it actually achieves, by the people who actually perform it.
+
+For the examination, expect three kinds of question. First, physical: explain why a method detects one defect's morphology and not another; compute a skin depth, an angle's refraction, a geometric unsharpness, a path loss of amplitude; explain the magnetic particle's field direction's requirement. Second, procedural and interpretive: given an indication, interpret it and state the next steps; given a component and a defect, select the methods and justify the coverage. Third, reliability and design: construct a probability of detection's curve and interpret it; compute an inspection's interval from a growth's rate and a detection's probability; write a procedure and identify its weaknesses.
+
+A final word. Non-destructive testing's practitioners are fond of saying that an inspection is only as good as its procedure. That is true and incomplete: a procedure is only as good as its qualification, and a qualification is only as good as the specimens and the statistics behind it. The chain of evidence runs from the physics through the equipment and the procedure to the people and the statistics, and it is only as strong as its weakest link. Your task as a measurement scientist is to find that link before the failure does.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Acoustic emission: the elastic waves emitted by a material undergoing deformation or fracture, detected passively to locate and characterise active damage.
+
+Alternating current field measurement: an electromagnetic technique that measures two magnetic field components above a surface to size surface-breaking cracks.
+
+A-scan: the display of ultrasonic echo amplitude against time of flight, and hence depth.
+
+Beam spread: the divergence of an ultrasonic beam in the far field, determined by the wavelength and the element's size.
+
+B-scan: a cross-sectional image of ultrasonic indications along a line of probe positions.
+
+Calibration block: a reference block with known reflectors, used to set the ultrasonic instrument's time base and sensitivity.
+
+Computed radiography: a digital radiographic method using a photostimulable phosphor plate.
+
+Contrast (radiographic): the relative difference in transmitted intensity between a discontinuity and its surroundings.
+
+Coverage: the region and the orientations that an inspection actually examines.
+
+Critical defect size: the largest defect that a component can tolerate in service without failure.
+
+Distance-amplitude correction: the compensation for the variation of echo amplitude with depth, used to compare indications with a reference.
+
+Eddy current: the current induced in a conductor by a changing magnetic field, used to detect discontinuities and measure properties.
+
+Fitness for service: the assessment of whether a component with a known defect can continue in service, usually by fracture mechanics.
+
+Focal spot: the effective size of an X-ray source, which determines the geometric unsharpness.
+
+Image quality indicator: a reference object placed on the component to demonstrate the radiographic image's quality.
+
+Impedance plane: the display of the eddy current coil's impedance change, with the resistive and reactive components as axes.
+
+Indication: a signal produced by an inspection, which may or may not arise from a discontinuity.
+
+Kaiser effect: the absence of acoustic emission on reloading until the previous maximum load is exceeded.
+
+Lack of fusion: a weld defect in which the deposited metal has not fused to the parent metal or the previous pass.
+
+Lift-off: the distance between an eddy current probe and the surface, which affects the measurement.
+
+Magnetic flux leakage: the field that escapes from a magnetised ferromagnetic component at a discontinuity, used for inspection.
+
+Near field: the region immediately in front of an ultrasonic transducer where the beam's amplitude oscillates and sizing by amplitude is unreliable.
+
+Penetrameter: see image quality indicator.
+
+Probability of detection: the probability that an inspection detects a defect of a given size, type and orientation.
+
+Skin depth: the depth at which an induced current's density has fallen to about thirty-seven per cent of its surface value.
+
+Time-of-flight diffraction: an ultrasonic technique that uses the diffracted signals from a discontinuity's tips to size it.
+
+Transfer correction: the correction for the difference in attenuation, roughness and coupling between the calibration block and the component.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Distinguish a discontinuity, a defect and an indication.
+
+Model answer. A discontinuity is an interruption in the material's uniformity; a defect is a discontinuity that exceeds the acceptance criteria for the component's service; an indication is the signal that the inspection produces, which may be caused by a discontinuity, by the geometry, by the material's structure or by an artefact.
+
+Question two. Why does magnetic particle testing require two magnetisation directions?
+
+Model answer. Because a discontinuity produces a leakage field only when it interrupts the magnetic flux, so a discontinuity parallel to the magnetisation is nearly undetectable; a second direction approximately perpendicular to the first ensures that discontinuities of any orientation interrupt the flux in at least one direction.
+
+Question three. Why is amplitude-based ultrasonic sizing unreliable?
+
+Model answer. Because the echo's amplitude depends on the reflector's size, orientation and position in the beam, so a small reflector on the beam's axis can give the same amplitude as a larger one off the axis, and the amplitude is therefore not a unique function of the size.
+
+Question four. Explain geometric unsharpness and how it is reduced.
+
+Model answer. It is the blurring of the radiographic image caused by the finite size of the source, and it is proportional to the source's size times the object-to-detector distance divided by the source-to-object distance; it is reduced by a smaller focal spot, a shorter object-to-detector distance and a longer source-to-object distance.
+
+Question five. Why does the eddy current's frequency determine its depth of penetration?
+
+Model answer. Because the induced current's density falls exponentially with depth at a rate proportional to the square root of the frequency times the permeability and divided by the resistivity, so a higher frequency confines the current nearer the surface and reduces the depth over which it is significant.
+
+Question six. What does the probability of detection curve express, and what determines its shape?
+
+Model answer. It expresses the probability that an inspection detects a defect as a function of the defect's size, rising from near zero for small defects to near one for large ones; its position and shape depend on the method, the procedure, the material and geometry, the defect's type and orientation, and the inspectors.
+
+Question seven. Why is the ninety-five per cent lower confidence bound used in design rather than the fitted curve?
+
+Model answer. Because the fitted curve is estimated from a finite number of specimens and is itself uncertain, and the design must be conservative, so the lower bound gives the detection's size that can be relied upon with the stated confidence.
+
+Question eight. Why must the inspection for delayed cracking be performed after a specified delay?
+
+Model answer. Because hydrogen-induced cracks initiate over hours after the welding as the hydrogen diffuses and accumulates, so an immediate inspection would not find cracks that have not yet formed, and the delay allows them to develop to a detectable size.
+
+Question nine. What is the difference between certification and authorisation of an inspector?
+
+Model answer. Certification is the demonstration by examination that a person has met the standard's requirements for a method and a level; authorisation is the employer's verification that the person is competent with the specific equipment, procedure and component, and both are required for the work to be valid.
+
+Question ten. Why is an inspection's coverage as important as its sensitivity?
+
+Model answer. Because a defect that is not illuminated by the method, in the region or the orientation that the inspection does not cover, produces no indication regardless of the method's sensitivity, so the coverage determines what fraction of the possible defects the inspection could detect at all.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Component and the region inspected, with the coverage defined.
+Defects expected, with their morphology and the basis for the expectation.
+Method and technique, with the parameters that matter.
+Equipment: the instrument, the probe or source, its identification and its calibration's status.
+Reference blocks, specimens or image quality indicators used, and their certification.
+Personnel: certification level, authorisation and the procedure's reference.
+Surface's preparation and the conditions during the inspection.
+Calibration and checks performed, with the results.
+Indications: position, size, character, and the technique's parameters at the indication.
+Interpretation and the acceptance's decision against the stated criteria.
+Sizing's uncertainty, if a fitness-for-service assessment is to follow.
+Deviations from the procedure, with their justification and effect.
+Recording: the images, traces or photographs, and their storage location.
+Safety controls applied.
+Signature and reviewer.
+
+End of EMI 919.
