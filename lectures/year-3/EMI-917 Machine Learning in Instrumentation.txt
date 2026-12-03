@@ -1,0 +1,1028 @@
+====================================================================
+EMI 917: MACHINE LEARNING IN INSTRUMENTATION
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Machine Learning in Instrumentation, and welcome to your third year.
+
+You have spent two years learning how to make a measurement that can be defended: how to model the source, how to build the sensor and the signal chain, how to calibrate it, how to quantify its uncertainty, and how to deploy it in a network. Now we add a new kind of instrument: one whose transfer function is learned from data rather than derived from physics.
+
+This is powerful and it is dangerous, and the danger is subtle. A classical instrument has a specification that states its accuracy over a range of conditions, and a calibration certificate that states when that accuracy was last verified. A learned instrument has a training set, and its accuracy is claimed over the distribution that the training set happened to represent. When the deployment's conditions drift outside that distribution, the learned model does not degrade gracefully and announce its confusion; it continues to produce confident numbers, and those numbers are wrong.
+
+So the organising theme of this course is not "how do I train a model". You can learn that from a hundred online tutorials, and you will. The organising theme is: how do I know when to trust a learned instrument, and how do I design and document it so that its trustworthiness can be assessed?
+
+We will treat machine learning as a component of a measurement system, subject to the same disciplines as any other component. It must have a specification, a calibration, a verification, an uncertainty statement, a version, a traceability record, and a failure analysis. If that sounds conservative, it is; and it is exactly what distinguishes an instrument from an experiment.
+
+A second theme is that physics and learning are complements, not rivals. A model that knows the physics needs less data, extrapolates more safely and fails more visibly. A model that learns from data captures effects the physics does not describe. The best instruments combine them: a physical model as the backbone, a learned correction for the residual, and a learned detector for the conditions where neither is trustworthy. This hybrid approach is where most defensible applications of machine learning in measurement actually live.
+
+HOW TO USE THESE NOTES
+
+Read them aloud. Work the arithmetic examples by hand where they are small, and run the experiments on real or public data where they are not. You will need a scripting environment with a machine-learning library, a plotting library and some data. The activities are designed around datasets you can obtain or generate, and the practical examination is a full worked pipeline with its uncertainty and its failure analysis.
+
+A warning about the material's shelf life. The specific algorithms will change; the libraries will be replaced; the fashionable architecture of the year will fall out of favour. The principles, which are the ones this course emphasises, will not: the separation of training and testing, the avoidance of leakage, the estimation of uncertainty, the monitoring of distribution shift, and the documentation of the data and the model. Learn the principles and you will be able to evaluate whatever arrives next.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the application of machine learning to measurement and instrumentation. It covers the framing of measurement problems as learning problems, the collection and governance of data, the main methods of regression, classification and time-series analysis as they apply to sensor signals, the quantification of predictive uncertainty, the deployment of models on embedded hardware, and the assurance, validation and documentation of learned components in instruments.
+
+AIMS
+
+To give the student the ability to judge when a learning approach is appropriate to a measurement problem; to build, validate and document a learned model as a component of an instrument; to quantify and communicate its uncertainty; and to design the monitoring and governance that keep it trustworthy in service.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Decide, for a stated measurement problem, whether a learned model is justified, and if so, what part of the problem it should solve.
+
+Two. Design a data collection and splitting strategy that avoids leakage and that represents the conditions of use, and document it.
+
+Three. Build and evaluate regression and classification models for sensor data, choosing the method from the problem's structure rather than from fashion.
+
+Four. Extract features from time-series and spectral data, and justify the choice of representation for a stated signal.
+
+Five. Quantify a model's predictive uncertainty, validate the quantification, and state the result in metrological terms.
+
+Six. Deploy a model on embedded hardware within the constraints of memory, latency and energy, and verify that the deployed model behaves as the validated one.
+
+Seven. Detect and respond to distribution shift, drift and out-of-distribution inputs in service.
+
+Eight. Apply the documentation, validation and assurance practices that make a learned component defensible, including the relevant standards and emerging regulation.
+
+Nine. Explain a model's decisions to the extent needed for the application, and recognise the limits of explanation.
+
+Ten. Write a complete model card and validation report for a learned instrument, and defend it to a reviewer.
+
+====================================================================
+MODULE ONE: WHEN TO LEARN, AND WHAT TO LEARN
+====================================================================
+
+Let us begin by classifying the places where learning enters an instrument, because the justification differs for each.
+
+The first place is calibration. The relation between a sensor's raw response and the quantity is often non-linear and depends on influence quantities, and a learned model can fit it more flexibly than a polynomial. This is the least controversial use, because the model is a calibration curve, it is validated against reference standards, and its uncertainty can be quantified by the methods of EMI 913. The learning here is a sophisticated curve fit, and it deserves the same scrutiny as any calibration.
+
+The second place is denoising and signal enhancement. A learned filter can suppress noise that a linear filter cannot, for example by recognising the characteristic shape of an artefact and removing it while preserving the signal. The application is attractive and the evaluation is straightforward, because a clean reference can be constructed or simulated. The risk is that the learned filter removes part of the signal it does not recognise, and the evaluation must include signals at the edge of the training distribution.
+
+The third place is soft sensing, also called inferential measurement: the estimation of a quantity that is hard to measure from quantities that are easy to measure. The classic example is the estimation of a product's composition from temperatures and flows in a reactor, where the true value requires a laboratory analysis hours later. The learned model is a surrogate for the expensive measurement, and its value is real, but its uncertainty must be known, because it is used for control and for product release.
+
+The fourth place is classification and event detection: is this waveform a normal beat or an arrhythmia; is this vibration pattern a bearing fault or a loose mount; is this spectrum a contaminant or a benign interferent. The evaluation is the domain of EMI 914's hypothesis testing and EMI 915's device validation, and the metrics are the sensitivity, the specificity, the operating characteristic and the costs of the two errors.
+
+The fifth place is anomaly detection: the recognition that something is unusual, without a labelled catalogue of the unusual. This is the hardest to validate, because the target is undefined, and it is the most often oversold.
+
+The sixth place is the discovery of structure: the clustering of samples into groups, the reduction of many channels to a few components, the identification of latent variables. This is analysis rather than instrumentation, and its role in an instrument is usually exploratory.
+
+Now, the questions that decide whether a learning approach is justified.
+
+The first question is whether the physics is known well enough to model. If it is, a physical model with a few parameters is preferable, because it extrapolates, it is interpretable, it needs less data, and it fails visibly when its assumptions break. Learning is justified when the physics is unknown, too complex, or too poorly parameterised.
+
+The second is whether the data exist or can be obtained. A supervised problem needs labelled examples, and the labels are often the expensive part: a laboratory analysis, a maintenance record, a clinical diagnosis. The data collection's cost must be part of the decision.
+
+The third is whether the conditions of use can be represented. If the deployment will encounter conditions absent from the training data, the model's behaviour there is unknown, and the design must either collect data across the range or include a detector for the out-of-distribution case.
+
+The fourth is whether the consequence of an error is tolerable. A model that recommends a set point is different from a model that classifies a safety-critical condition. The latter requires a validation regime that may exceed the project's resources, and the honest conclusion may be that a simpler instrument with a known specification is the better engineering.
+
+The fifth is whether the model can be maintained. A learned model's performance degrades as the world changes, and maintaining it requires data collection in service, retraining, revalidation and redeployment. An organisation that cannot sustain that cycle should not deploy a learned instrument.
+
+MODELS AS COMPONENTS, NOT AS ORACLES
+
+Once the decision is made, the model must be treated as a component with a specification. That specification should state: the input quantities and their ranges, the output quantity and its meaning, the conditions of validity, the accuracy and its uncertainty over those conditions, the failure modes and their detection, the version and the training data's identity.
+
+This is a familiar idea from EMI 904's instrument specification and EMI 913's calibration. The novelty is the source of the numbers: they come from a validation experiment rather than from a manufacturer's test, and the validation experiment's design is what makes them credible.
+
+A useful discipline is to write the specification before building the model. The specification forces the questions: what accuracy is needed and where, over what range of conditions, with what consequence of error, and how will the model be verified. A model built without a specification will be evaluated against whatever metric is convenient, which is usually the one it does best on.
+
+THE FIVE FAILURES THAT RECUR
+
+I want to name them now, because they will appear throughout the course.
+
+The first is leakage: information from the test set, or from the future, contaminating the training. It produces a model that looks excellent in validation and fails in service. Its forms are subtle: normalising the data before splitting, which lets the test set's mean influence the training; using a feature that is derived from the target; splitting randomly when the data are grouped by site or by time.
+
+The second is distribution shift: the deployment's conditions differ from the training data's. It is inevitable to some degree, and the design must detect and respond to it.
+
+The third is overfitting the validation: choosing the model and the hyperparameters by repeated evaluation on the same test data, which turns the test set into a training set. The remedy is a held-out set used once, or a nested cross-validation.
+
+The fourth is the unexamined metric: optimising a metric that is not the one that matters. A classifier with ninety-nine per cent accuracy on a dataset with one per cent positives can be useless, and the metric that matters is the sensitivity at an acceptable false-positive rate.
+
+The fifth is the missing uncertainty: a point prediction without an interval, which cannot be compared with a requirement, cannot be combined with other measurements, and cannot support a decision under risk.
+
+REAL-LIFE PRACTICAL: THE SOFT SENSOR THAT LEARNED THE LABORATORY'S SCHEDULE
+
+A refinery built a soft sensor to predict a product's sulphur content from temperatures and flows, so that the control system could act before the laboratory's analysis arrived. The model's validation error was excellent, well within the specification.
+
+In service, the model's predictions were accurate during the day and poor at night. The analysis found that the training data had paired the process measurements with the laboratory analyses by timestamp, and that the laboratory ran its analyses in batches, so the "measured" value at a given time was actually the value of a sample taken some hours earlier. The model had learned the laboratory's schedule, not the process's chemistry, and the pattern of the shift's timing correlated with the day and night operation.
+
+The remedy was to pair the measurements at the sample's actual time, and to include the sampling delay as a variable in the model.
+
+The lesson: the pairing of inputs and labels is a measurement in itself, with its own timing and its own error, and a model learns whatever the pairing encodes.
+
+HANDS-ON ACTIVITY: JUSTIFY OR REJECT
+
+Take a measurement problem you know: a composition, a size, a defect class, a remaining life. Write the six justifications: the role of learning, the state of the physics, the availability of data, the representativeness of the conditions, the consequence of error and the maintainability. Then write the component specification: inputs, outputs, ranges, conditions, accuracy requirement, failure modes and verification plan. Then decide, on the evidence, whether you would build the learned model or a classical instrument, and write the paragraph that justifies your decision.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a physical model generally preferable to a learned model when the physics is well understood? Answer: because the physical model encodes the known relations, so it needs less data, extrapolates more reliably, has interpretable parameters and fails visibly when its assumptions are violated, whereas a learned model's behaviour outside its training distribution is unknown.
+
+====================================================================
+MODULE TWO: DATA, LABELS AND SPLITTING
+====================================================================
+
+A learned instrument is made of data as much as of code, and the data's quality and governance determine the model's credibility.
+
+THE DATA'S REQUIREMENTS
+
+The first requirement is coverage: the data must represent the range of inputs and conditions that the instrument will meet, including the edges. A model trained only on summer data will fail in winter, as we saw in EMI 916's vibration classifier. The coverage must be documented, so that the conditions of validity can be stated.
+
+The second is the label's accuracy. A supervised model can be no better than its labels, and a label from a laboratory analysis has its own uncertainty, which we met in EMI 913. If the label's uncertainty is comparable to the difference the model is asked to resolve, the model cannot succeed, and no amount of architecture will fix it.
+
+The third is the label's timing, as the practical example above showed. The pairing of an input with a label must be at the right instant, and the delay between the sample's acquisition and the reference's measurement must be known and handled.
+
+The fourth is the sampling's representativeness. If the data were collected preferentially in conditions of interest, the model's performance on the population will be biased. The collection's design determines the model's validity, as EMI 914's sampling theory tells us.
+
+The fifth is the metadata. Every datum should carry its device identity, its calibration, its time, its quality flag and its processing. Without these, the data cannot be split correctly, cannot be stratified, and cannot be traced when a problem appears.
+
+LEAKAGE, IN DETAIL
+
+Leakage is the presence of information in the training data that will not be available at prediction time, or that comes from the test set. It is the single most common cause of a model that looks good and fails.
+
+The forms of leakage are these.
+
+Preprocessing before splitting. If you standardise the data using the mean and standard deviation of the whole dataset, then split, the test set's statistics have influenced the training. The correct order is to fit the preprocessing on the training set only and apply it to the others.
+
+Feature construction using the target. If a feature is computed from a quantity that includes the target, or from a future measurement, it leaks. For example, a feature that is the mean of the sensor's readings over the next hour leaks the future.
+
+Grouping. If the data contain repeated measurements of the same object, the same patient, the same site or the same device, then a random split places some of each object's data in the training set and some in the test set, and the model can memorise the object rather than learn the relation. The correct split is by group: all of an object's data in one side.
+
+Time. If the data are a time series, a random split lets the model see the future. The correct split is temporal: train on the past, test on the future, with a gap to account for the label's delay and the features' windows.
+
+Duplicates. Near-duplicate records across the split have the same effect as grouping.
+
+The test for leakage is a thought experiment: for each feature, ask whether it would be available at the moment of prediction in the deployment. If not, it is leakage. And for the split, ask whether the test set is truly independent of the training set in the way the deployment will be independent of the training. If not, adjust the split.
+
+THE SPLIT
+
+The standard split is training, validation and test. The training set fits the parameters; the validation set chooses the model and the hyperparameters; the test set estimates the performance once, at the end.
+
+The proportions depend on the data's size: a common choice is sixty, twenty, twenty, and for small datasets, cross-validation replaces the validation set. The cross-validation must respect the grouping and the time structure, which is why the standard random cross-validation is often wrong for sensor data.
+
+The block or grouped cross-validation assigns whole objects to folds. The temporal cross-validation uses successive time windows, training on the past and validating on the future, which mimics the deployment and reveals the performance's stability over time.
+
+The test set must be used once. If it is used repeatedly to compare models, it becomes a validation set, and the performance estimate becomes optimistic. The honest practice is to report the final test performance, and to note if the test set was used more than once.
+
+THE DATASET'S DOCUMENTATION
+
+The dataset must be documented as thoroughly as an instrument. The documentation should state: the source and the collection's method; the conditions covered; the labels' definition, accuracy and timing; the preprocessing; the split and its rationale; the known limitations and biases; the licence and the privacy constraints; and the intended use and the prohibited uses.
+
+This documentation serves the same purpose as the datasheet of EMI 916 and the calibration certificate of EMI 913: it allows a person who was not present to judge whether the data support the claim.
+
+A practical form is the datasheet for datasets, a short structured document with the motivation, the composition, the collection process, the preprocessing, the uses, the distribution, the maintenance and the ethical considerations. Writing it takes an hour and prevents months of misunderstanding.
+
+IMBALANCE AND RARE EVENTS
+
+Many instrumentation problems are rare-event problems: a defect in one part in ten thousand, a fault in one machine in a hundred, an arrhythmia in one minute in a thousand.
+
+The naive model minimises the overall error, and with rare events, it achieves a low error by predicting the majority class always. The metrics must therefore be chosen for the rare event: the sensitivity at a fixed false-positive rate, the precision-recall curve rather than the receiver operating characteristic, and the cost-weighted error.
+
+The remedies include the reweighting of the classes, the resampling of the data, and the adjustment of the decision threshold. Each changes the model's behaviour and must be validated on data that were not resampled, because resampling the test set distorts the performance estimate.
+
+The threshold deserves emphasis. A classifier's output is a score, and the threshold converts it to a decision. The threshold should be chosen from the costs of the two errors, not from a convention, and it should be documented as part of the instrument's configuration, because a different threshold is a different instrument.
+
+DATA GOVERNANCE AND PRIVACY
+
+The data may be personal, commercial or regulated. The governance must establish who may access it, how it is stored and for how long, and how it is anonymised if necessary.
+
+For sensor data, anonymisation is harder than it seems: a vibration signature can identify a machine, and a load profile can identify a household. The removal of the device's identifier is not sufficient if the signal itself is identifying.
+
+The practical discipline is minimisation: collect what is needed, aggregate early, and store what can be defended. The data that are not collected cannot leak, and the model that does not need them is simpler.
+
+REAL-LIFE PRACTICAL: THE NINETY-NINE PER CENT CLASSIFIER
+
+A student built a classifier to detect a rare fault in a machine, using a dataset in which one per cent of the samples were faults. The classifier's accuracy was ninety-nine per cent, and the student reported a success.
+
+The confusion matrix showed that the classifier predicted "no fault" for every sample. It had learned to ignore the signal entirely, and its accuracy was the prevalence of the majority class.
+
+The correct evaluation was the sensitivity at a chosen false-positive rate, which for this classifier was zero, and the precision-recall curve, which showed a performance no better than chance.
+
+The student rebuilt the model with class weighting and a decision threshold chosen from the maintenance costs, and achieved a sensitivity of eighty-five per cent at a false-positive rate of five per cent, which was useful and honestly reported.
+
+The lesson: the metric determines the story, and accuracy is the wrong metric whenever the classes are imbalanced.
+
+HANDS-ON ACTIVITY: SPLIT WITHOUT LEAKAGE
+
+Take a dataset with a grouping structure, such as several devices, sites or subjects, and a time structure. Perform three splits: a naive random split, a grouped split and a temporal split. Train the same simple model on each and report the performance. Then explain the differences in terms of leakage, and state which split represents the deployment. Finally, write the dataset's documentation, including the conditions covered and the known limitations.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does standardising the whole dataset before splitting cause leakage? Answer: because the mean and standard deviation computed from the whole dataset include the test set's values, so information about the test set enters the training through the scaling, and the resulting performance estimate is optimistically biased.
+
+====================================================================
+MODULE THREE: REGRESSION, CALIBRATION AND THE PHYSICS BASELINE
+====================================================================
+
+We begin the methods with regression, because the commonest learned instrument is a calibration curve with more inputs and more flexibility.
+
+THE BASELINE
+
+Before any learning, establish the physical baseline. Fit the model that the physics suggests, with its parameters estimated from the data, and record its performance. This baseline does three things: it gives a reference against which the learned model must justify itself; it provides a model that extrapolates and that fails visibly; and it may reveal that the problem is simpler than assumed.
+
+The baseline for a sensor calibration is often a polynomial or a physically-motivated function, as in EMI 916. The baseline for a soft sensor is often a first-principles model with unknown coefficients, or a linear regression on the physically relevant inputs.
+
+A learned model that does not beat the baseline is not an improvement, and a learned model that beats it only slightly may not justify the loss of interpretability and the added maintenance. This comparison is the discipline that prevents the reflexive use of learning.
+
+LINEAR REGRESSION AND ITS EXTENSIONS
+
+The linear model, in which the output is a weighted sum of the inputs, is the foundation. Its parameters are estimated by least squares, as in EMI 914, and its assumptions are the same: linearity in the parameters, independence of the errors, constant variance, and the inputs known without error.
+
+The extension to non-linearity is by the transformation of the inputs: a polynomial, a logarithm, an interaction term. The model remains linear in the parameters, so the estimation and the inference remain simple, while the fit becomes flexible. This is the basis of most practical calibration models, and it is underused relative to its power.
+
+The regularised versions, ridge and lasso, add a penalty on the parameters' magnitude. Ridge shrinks the coefficients towards zero, which reduces the variance of the estimate at the cost of some bias, and it is valuable when the inputs are correlated, which they usually are. Lasso shrinks some coefficients exactly to zero, which performs a selection among the inputs, and it is valuable when many candidate inputs exist and few matter.
+
+The penalty's strength is a hyperparameter chosen by cross-validation, and its choice is part of the model's specification, because it determines the model's behaviour.
+
+NON-LINEAR AND TREE-BASED METHODS
+
+The regression tree partitions the input space into regions and fits a constant in each. It captures non-linearity and interactions naturally, and it is interpretable as a set of rules. Its weakness is instability: a small change in the data can change the tree's structure.
+
+The random forest averages many trees, each fitted to a bootstrap sample of the data with a random subset of the inputs at each split. The averaging reduces the variance, and the result is a robust and accurate model with a built-in estimate of the inputs' importance. Its weakness is that it cannot extrapolate: outside the training range, it predicts the nearest leaf's value.
+
+Gradient boosting fits trees sequentially, each to the residual of the previous ensemble, with a learning rate that controls the contribution of each. It is often the most accurate method for tabular data, and it is less interpretable than a single tree, though the contributions can be estimated.
+
+The support vector machine with a non-linear kernel fits a smooth function by mapping the inputs into a high-dimensional space where a linear fit is adequate. It is accurate on small datasets and requires careful tuning.
+
+GAUSSIAN PROCESS REGRESSION
+
+The Gaussian process is the method most naturally suited to metrology, and it deserves attention for that reason.
+
+It models the unknown function as a random process with a covariance structure, defined by a kernel that expresses how similar the function's values are at nearby inputs. Given the training data, the posterior distribution of the function at a new input is Gaussian, with a mean that is the prediction and a variance that is its uncertainty.
+
+The variance has the properties a metrologist wants: it grows as the input moves away from the training data, so extrapolation is visibly uncertain; it falls as the data density increases; and it includes the observation noise, so a noisy region yields a wider interval. The model is therefore an instrument with a built-in statement of its own ignorance.
+
+The costs are computational, which grow with the cube of the number of training points, and the need to choose a kernel, which encodes assumptions about smoothness and periodicity. For a calibration with a few hundred points, both are manageable, and the method is a strong candidate.
+
+TRAINING, VALIDATION AND THE CHOICE OF MODEL
+
+The choice among these methods should be made by the problem's structure, not by fashion. If the relation is smooth and the data are few, a physical baseline with a flexible correction, or a Gaussian process, is appropriate. If the relation is tabular with many interacting inputs and the data are plentiful, a gradient-boosted ensemble is appropriate. If interpretability is essential, a linear model with transformed inputs or a small tree is appropriate. If the output is a function of time with structure, a time-series model, which we meet in Module Six, is appropriate.
+
+The model's complexity must be matched to the data's information. A model with more parameters than the data can constrain will overfit, and its validation performance will be poor. The remedies are regularisation, a simpler model, or more data.
+
+THE UNCERTAINTY OF A PREDICTION
+
+A regression model's prediction has two sources of uncertainty: the uncertainty in the model's parameters, which reflects the finite data, and the uncertainty in the observation, which reflects the noise. The first shrinks with more data; the second does not.
+
+For a linear model, both can be computed analytically, as in EMI 914's calibration discussion. For a non-linear model, the bootstrap, the ensemble's spread, or the Gaussian process's posterior variance provide estimates, and Module Seven treats the general problem.
+
+The practical requirement is that the uncertainty be reported and validated. A model that reports an interval is more useful than one that reports a point, and a model whose intervals are validated is an instrument rather than a guess.
+
+REAL-LIFE PRACTICAL: THE NEURAL NETWORK THAT LOST TO A POLYNOMIAL
+
+A group built a neural network to calibrate a gas sensor array, with six sensors' responses mapped to a concentration. The network's validation error was slightly better than a polynomial's, and it was adopted.
+
+A year later, the network's performance in the field was worse than the polynomial's. The investigation found that the polynomial had been fitted with physically-motivated terms that captured the sensors' cross-sensitivities, and that it extrapolated reasonably to the seasonal temperature range, while the network's behaviour outside the training range was arbitrary.
+
+The group reverted to a hybrid: the polynomial as the backbone, and a small learned correction for the residual, trained on the full year's data with a Gaussian process that reported its uncertainty.
+
+The lesson: the comparison must be made on the deployment's conditions, not only on the validation set, and a model's extrapolation behaviour is a part of its specification.
+
+HANDS-ON ACTIVITY: BASELINE, LEARNED MODEL, HYBRID
+
+Take a calibration dataset with at least two inputs, one of which is an influence quantity. Fit: a polynomial baseline with physically-motivated terms; a random forest; and a hybrid in which the polynomial's prediction is the input to a model of the residual. Evaluate all three by grouped cross-validation, and then evaluate their extrapolation by holding out an extreme region of the inputs. Report the performance in each case and the uncertainty's reliability. Then write a paragraph stating which model you would deploy and why.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a Gaussian process regression give an uncertainty that grows away from the training data? Answer: because its posterior variance is determined by the kernel's similarity between the new input and the training inputs, so an input far from any training point has a low similarity, and the posterior reverts towards the prior with its prior variance, which is larger.
+====================================================================
+MODULE FOUR: CLASSIFICATION, DETECTION AND THE COST OF ERRORS
+====================================================================
+
+Classification turns a signal into a decision, and a decision has consequences. This module treats the methods and, more importantly, the evaluation of a decision system.
+
+THE PROBLEM'S STRUCTURE
+
+A classification problem has three elements: the classes, the features and the costs.
+
+The classes must be defined so that they are mutually exclusive and collectively exhaustive, at least in principle. A defect classification with an "other" class is acceptable; one that leaves some defects unclassified is not, because the model will be forced to assign them to a class.
+
+The features are the quantities the model sees. Their construction, which we meet again in Module Six, is often more important than the classifier, because a good representation makes a simple classifier adequate.
+
+The costs are the consequences of the two errors: a false positive, which says the condition is present when it is not, and a false negative, which says it is absent when it is present. In a screening application, the false negative is usually the more serious; in an alarm application, the false positive may be the more serious, because alarms that cry wolf are ignored.
+
+The costs should be stated as numbers where possible, and as an ordering where not. They determine the threshold, the metric and the validation's design.
+
+THE METHODS
+
+The logistic regression is the linear model for classification: it maps a weighted sum of the features through a sigmoid function to a probability, and fits the weights by maximum likelihood. It is interpretable, its coefficients have a meaning in terms of odds, and it often performs as well as more complex methods when the features are informative. It should be the first model tried.
+
+The discriminant analysis assumes that each class's features are normally distributed with a common covariance, and it derives the linear boundary that separates them. It is the classical method for measurement data, and it is underused.
+
+The k-nearest neighbours classifies a new point by the majority of its neighbours in the feature space. It is simple, it has no training, and it is sensitive to the feature scaling and to the curse of dimensionality.
+
+The support vector machine finds the boundary that maximises the margin between the classes, and with a kernel it can fit a non-linear boundary. It is accurate on small datasets and requires careful tuning of its parameters.
+
+The tree-based methods, which we met for regression, apply to classification with the same logic, replacing the fit's error with an impurity measure. The random forest and the gradient boosting are the practical workhorses, especially for tabular features.
+
+The neural network, which we meet in Module Five, is appropriate when the features are raw signals or images and the data are plentiful.
+
+THE METRICS
+
+Let me define the quantities carefully, because they are used loosely.
+
+The true positives are the cases the model flags that are genuinely positive. The false positives are the cases it flags that are not. The true negatives and the false negatives are the remainder.
+
+The sensitivity, or recall, is the true positives divided by all the positives, and it answers: of the real cases, how many did I catch?
+
+The specificity is the true negatives divided by all the negatives, and it answers: of the healthy cases, how many did I clear?
+
+The precision, or positive predictive value, is the true positives divided by all the cases flagged, and it answers: when I flag, how often am I right?
+
+The negative predictive value is the analogous quantity for the negatives.
+
+The accuracy is the correct classifications divided by all cases, and it answers a question that is rarely the one that matters, as we saw with the rare event.
+
+The relationship between the sensitivity and the precision is through the prevalence: a test with a sensitivity of ninety-nine per cent and a specificity of ninety-five per cent, applied to a population with a prevalence of one per cent, will have a precision of about seventeen per cent, which means that five of six flags are false. This is the base-rate effect, and it is the reason screening programmes require very high specificity.
+
+THE CURVES
+
+The receiver operating characteristic plots the sensitivity against the false-positive rate as the threshold varies. It summarises the trade-off, and its area is a common single-number summary. The area is a useful measure of the ranking quality, but it can be misleading when the classes are imbalanced, because a large region of the curve corresponds to false-positive rates that are operationally unacceptable.
+
+The precision-recall curve plots the precision against the recall, and it is more informative for rare events, because it focuses on the region of interest.
+
+The choice of operating point on the curve is the threshold, and it must be chosen from the costs, as we discussed. Reporting the whole curve and the chosen point is more honest than reporting a single number.
+
+THE CALIBRATION OF PROBABILITIES
+
+A classifier that outputs a probability should output a probability that means what it says: among the cases it scores at seventy per cent, about seventy per cent should be positive.
+
+Many models do not, because their training optimises a different objective or their assumptions fail. The calibration is assessed by a reliability plot, which bins the predictions and plots the observed frequency against the predicted probability, and by a summary measure.
+
+The remedies are the Platt scaling, which fits a logistic function to the scores, and the isotonic regression, which fits a monotone function. Both are fitted on a separate calibration set, and both must be validated on data not used for the fit.
+
+The calibration matters whenever the probability is used in a decision with costs, or combined with other probabilities, or reported to a user who will interpret it as a likelihood.
+
+ANOMALY DETECTION
+
+The anomaly detection problem has no labelled catalogue of the anomalous, and it is therefore harder to validate.
+
+The methods build a model of normality and flag the deviations. The one-class support vector machine fits a boundary around the normal data. The isolation forest isolates anomalies by their ease of separation in random splits. The autoencoder reconstructs the input and flags the cases with a large reconstruction error. The density models estimate the probability and flag the low-probability cases.
+
+The evaluation is the difficulty. Without labels, the performance can only be assessed by a proxy: a labelled subset, a simulation in which anomalies are injected, or a review of the flagged cases by an expert. The last is the most practical, and it is expensive, which is why the anomaly detection's claims are often weaker than the classification's.
+
+The practical design is the hybrid: a supervised classifier for the known failure modes, and an anomaly detector for the unknown. The two are reported separately, because their evidence is different.
+
+THE DETECTION LIMIT AND THE OPERATING POINT
+
+In analytical and sensor applications, the classification is often a detection: is the quantity present above a limit?
+
+The detection limit is defined statistically, as we met in EMI 914, and a learned detector's limit must be established by the same logic: the distribution of the score for the blank, the threshold chosen for a stated false-positive rate, and the smallest quantity that is detected with a stated probability.
+
+Reporting a detector without its limit and its operating point is reporting half the instrument.
+
+REAL-LIFE PRACTICAL: THE ALARM THAT WAS SWITCHED OFF
+
+A pump's fault detector achieved a sensitivity of ninety-eight per cent with a false-positive rate of five per cent, and its validation was excellent.
+
+In service, the operators switched the alarm off within a month, because five per cent of the pumps' operating hours produced a false alarm, which was several per day across the plant, and each required an inspection.
+
+The design had optimised the sensitivity and left the false-positive rate at a level that the operation could not tolerate. A redesign at a false-positive rate of one per thousand hours gave a sensitivity of eighty-five per cent, which was lower and was actually used, and which caught the two genuine failures that occurred in the following year.
+
+The lesson: the operating point must be chosen from the operational consequences, and a metric that ignores the operator's response is not a measure of the system's value.
+
+HANDS-ON ACTIVITY: FROM SCORES TO DECISIONS
+
+Take a labelled dataset with imbalanced classes, or simulate one. Fit a logistic regression and a random forest, and evaluate them with the receiver operating characteristic, the precision-recall curve and a reliability plot. Then choose the operating point from a stated cost matrix, apply it, and compute the expected cost. Then adjust the probabilities by Platt scaling, verify the calibration, and recompute the expected cost. Report the difference and explain it.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the precision of a test with high sensitivity and specificity low when the prevalence is low? Answer: because the false positives arise from the large number of negatives, so even a small false-positive rate produces many flags, and the true positives arise from the small number of positives, so the proportion of flags that are correct is small.
+
+====================================================================
+MODULE FIVE: NEURAL NETWORKS AND DEEP LEARNING FOR SENSORS
+====================================================================
+
+Neural networks are the flexible function approximators of the field, and this module treats them at the level needed to use them well and to criticise them fairly.
+
+THE ELEMENTS
+
+A neuron computes a weighted sum of its inputs, adds a bias, and passes the result through a non-linear activation function. A layer is a set of neurons, and a network is a sequence of layers.
+
+The non-linearity is essential: without it, a stack of layers is a single linear transformation, and the depth buys nothing. The common activations are the rectified linear unit, which is the identity for positive inputs and zero for negative, and the sigmoid and the hyperbolic tangent, which are useful in the output layer for probabilities and in recurrent networks.
+
+The output layer's form follows the task. A regression uses a linear output; a binary classification uses a sigmoid, which gives a probability; a multi-class classification uses a softmax, which gives a probability distribution over the classes.
+
+TRAINING
+
+The training minimises a loss function: the mean squared error for regression, the cross-entropy for classification. The minimisation is by gradient descent, in which the parameters are adjusted in the direction that reduces the loss, and the gradients are computed by backpropagation, which is the chain rule applied systematically.
+
+The stochastic gradient descent uses a small batch of data for each update, which makes the computation feasible and adds a beneficial noise to the optimisation. The variants with momentum and adaptive learning rates are the practical standard.
+
+The training's behaviour depends on the learning rate, the batch size, the initialisation and the architecture, and the tuning of these is a craft. The practical approach is to start from a known architecture for the data type, and to tune the learning rate first.
+
+The training's progress is monitored by the loss on the training and validation sets. If the training loss falls while the validation loss rises, the model is overfitting, and the remedies are more data, regularisation, a smaller model, or early stopping.
+
+OVERFITTING AND REGULARISATION
+
+The overfitting is the fitting of the noise rather than the relation, and it is the central risk of flexible models.
+
+The remedies are: more data, which is the best; the weight decay, which penalises large weights; the dropout, which randomly disables neurons during training, forcing redundancy; the early stopping, which halts the training when the validation loss rises; the data augmentation, which creates plausible variations of the training data; and the architecture's simplification.
+
+The underfitting is the opposite: the model is too simple or the training insufficient, and both the training and the validation losses are high. The remedies are a larger model, better features, or longer training.
+
+The bias-variance trade-off describes the balance: a model with high bias is too simple and misses the relation; one with high variance is too flexible and fits the noise. The validation curve, which plots the training and validation errors against the model's complexity, shows where the balance lies.
+
+CONVOLUTIONAL NETWORKS
+
+A convolutional layer applies a set of small filters across the input, computing a weighted sum over a local window at each position. The same filter is applied at every position, which is the property of translation invariance, and it drastically reduces the parameters relative to a fully connected layer.
+
+For sensor signals, the one-dimensional convolution is the natural tool: it learns the shapes that matter in the waveform, such as the QRS complex in an electrocardiogram or the impulse in a vibration signal, and it does so without being told where they are.
+
+The pooling layers reduce the resolution by taking the maximum or the average over a window, which increases the receptive field and reduces the computation. The architecture typically alternates convolution and pooling, and ends with a small fully connected layer for the output.
+
+For images, the two-dimensional convolution is the standard, and the same principles apply with the additional structure of the spatial dimensions.
+
+RECURRENT NETWORKS AND SEQUENCE MODELS
+
+A recurrent network processes a sequence one step at a time, maintaining a hidden state that summarises the past. It is the natural architecture for signals whose meaning depends on their history, such as a slowly evolving process or a waveform's temporal pattern.
+
+The plain recurrent network suffers from the vanishing gradient, which makes it hard to learn long-range dependencies. The gated variants, the long short-term memory and the gated recurrent unit, address this with gates that control the state's update and forgetting, and they are the standard recurrent architectures.
+
+The one-dimensional convolution can also model sequences, with a receptive field set by the kernel sizes and the depth, and it is often faster and easier to train than a recurrent network. The attention-based transformer, which we meet briefly, models long-range dependencies with a mechanism that weights the relevance of each past element, and it has become dominant in sequence tasks with large data.
+
+For most sensor applications with modest data, a one-dimensional convolutional network or a feature-based classical model is the pragmatic choice, and a recurrent network is justified when the temporal structure is essential and the data are sufficient.
+
+THE DATA'S SCALE
+
+The deep learning's advantages emerge with large datasets. With a few thousand examples, a classical model with engineered features is often as good or better, and is easier to validate and to explain.
+
+The practical strategies for small data are: the transfer learning, in which a model trained on a large related dataset is fine-tuned on the small one; the data augmentation, in which the training data are expanded by plausible transformations, such as the addition of noise, the shifting of the time axis, or the scaling of the amplitude, each chosen to preserve the label; and the use of the physics, in which the model's architecture encodes the known structure, such as a known symmetry or a known frequency response.
+
+The last is the most powerful and the least used. A network whose first layer is a known filter, or whose architecture reflects the physics of the measurement, needs less data and fails more sensibly than a generic one.
+
+REAL-LIFE PRACTICAL: THE NETWORK THAT LEARNED THE LABELLER
+
+A group trained a convolutional network to classify surface defects from camera images, and achieved an accuracy of ninety-seven per cent, substantially better than the human inspectors' agreement.
+
+The analysis of the errors found that the network had learned a cue that the human labellers had not intended: the images from one production line had a characteristic lighting gradient, and most of the defects of a particular class had come from that line. The network had learned the line, not the defect.
+
+When the model was applied to images from a second line, its accuracy fell to seventy per cent. The remedy was to normalise the lighting, to balance the data across the lines, and to validate on a line that was not in the training set.
+
+The lesson: a flexible model will use any signal that correlates with the label, including the artefacts of the data collection, and the only defence is the validation's design.
+
+HANDS-ON ACTIVITY: A SMALL NETWORK, CAREFULLY
+
+Take a signal dataset, such as a public set of vibration, electrocardiogram or spectral data. Build three models: a feature-based classical classifier; a one-dimensional convolutional network; and the same network with a physically-motivated first layer, such as a band-pass filter. Evaluate all three with a grouped split and with a temporal split, and report the accuracy, the sensitivity at a fixed false-positive rate, and the training data's requirement. Then examine the misclassifications for evidence of shortcut learning, and state what you would change in the data collection.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a convolutional layer need far fewer parameters than a fully connected layer for the same input? Answer: because the same filter is applied at every position, so the parameters are the filter's coefficients rather than a separate weight for every input-output pair, which reduces the count by a factor of the input's size.
+
+====================================================================
+MODULE SIX: TIME SERIES, SPECTRA AND FEATURE ENGINEERING
+====================================================================
+
+Sensor signals have structure in time and frequency, and the representation determines what a model can learn.
+
+THE FRAME
+
+A time-series problem must be framed: what is the input window, what is the output, and what is the prediction's horizon?
+
+The input window's length must cover the phenomenon. A vibration signature of a bearing fault requires a window of several revolutions; a thermal response requires a window of hours; an electrochemical transient requires a window of milliseconds.
+
+The output may be a class, a value at the window's end, a value at a future time, or a sequence of values. The forecasting problem, which predicts the future, is different from the classification problem, which assigns a label to the window, and from the smoothing problem, which estimates the present from noisy data.
+
+The horizon must respect the use. A prediction of a failure in an hour is useful; a prediction of a failure in a millisecond is not; and a prediction with a horizon longer than the process's dynamics is a guess.
+
+FEATURES
+
+The time-domain features are the simplest: the mean, the standard deviation, the root-mean-square, the peak, the crest factor, the skewness, the kurtosis, the zero-crossing rate, and the rate of change. Each has a physical meaning, and the kurtosis in particular is a sensitive indicator of impulsive faults in rotating machinery.
+
+The frequency-domain features are computed from the spectrum: the power in bands, the spectral centroid, the spectral spread, the spectral entropy, and the amplitudes at known frequencies. For a machine, the characteristic frequencies are the shaft's rotation and its harmonics, the gear meshing frequency and its sidebands, and the bearing defect frequencies, each of which is computed from the geometry and the speed. A model given these features can learn the fault's signature with far less data than one given the raw spectrum.
+
+The time-frequency features are computed from the short-time Fourier transform, the wavelet transform or the empirical mode decomposition. They capture the evolution of the spectrum, which is essential for transient phenomena and for signals whose frequency content changes within the window. The spectrogram is the standard display, and the two-dimensional representation is the natural input to a convolutional network.
+
+The wavelet transform deserves a mention because it is the natural tool for signals with structures at multiple scales: a defect that appears as a brief impulse in a long record is localised in time and spread in frequency, and the wavelet's variable resolution captures it. The choice of the mother wavelet and the scale range is part of the feature's specification.
+
+The cepstral features, computed from the logarithm of the spectrum's inverse transform, are used in speech and in machine diagnostics for the periodic structures in the spectrum.
+
+WHICH REPRESENTATION
+
+The choice is a modelling decision with consequences for the data's requirement.
+
+A raw waveform given to a convolutional network can in principle learn everything, but it needs a great deal of data. A physically-motivated feature vector encodes the knowledge of the signal's structure, needs less data, is interpretable, and allows the model's behaviour to be checked against expectation. The general principle, which is the same as in Module Five, is to encode what is known and to learn what is not.
+
+A practical approach for a new problem is to start with the physical features, establish the baseline, and then test whether a raw-signal model improves on it. If it does not, the features are adequate; if it does, the improvement must justify the data and the maintenance.
+
+RESAMPLING AND ALIGNMENT
+
+Sensor signals from different sources have different rates, different clocks and different delays. The combined analysis requires the resampling and the alignment, and each introduces its own error.
+
+The resampling must respect the Nyquist limit, as in EMI 902: downsampling without an anti-alias filter folds the high-frequency content into the low, and the error is invisible unless the spectrum is examined.
+
+The alignment must account for the delays: the transport delay of a process, the filter's group delay, the sampling's phase, and the clock's offset. The cross-correlation between two signals estimates the delay, and the estimate's uncertainty is a part of the analysis.
+
+DRIFT AND NON-STATIONARITY
+
+A sensor's signal may drift, and a model trained on one period may fail on another. The remedies are the differencing, which removes the slow component; the high-pass filtering, which does the same in the frequency domain; the detrending by a fitted function; and the inclusion of the drift's proxy as an input.
+
+The non-stationarity, in which the signal's statistics change, is a harder problem. The model must be either retrained periodically, or designed to be invariant to the changing statistics, which is the domain of domain adaptation and is an active research area. The practical approach is the monitoring: the detection of the change, and the response, which may be a retraining or a flag.
+
+REAL-LIFE PRACTICAL: THE BEARING FAULT THAT NEEDED THE RIGHT WINDOW
+
+A vibration-based bearing monitor used a one-second window and the root-mean-square as its feature. It detected severe faults reliably and missed incipient ones.
+
+The analysis of the raw data with a longer window showed that the incipient fault's signature was a periodic impulse train whose repetition rate was the bearing's defect frequency, of the order of a hundred hertz, and whose amplitude was small relative to the machine's overall vibration. The root-mean-square averaged the impulses into the background, and the one-second window captured about a hundred impulses, which was enough for the statistics but not for the separation.
+
+The remedy was the envelope analysis: the signal was band-pass filtered around the bearing's resonance, the envelope was computed, and the envelope's spectrum revealed the defect frequency. This is a physically-motivated feature, and it detected the incipient faults that the root-mean-square had missed.
+
+The lesson: the right feature often comes from the physics of the fault, and no amount of model capacity substitutes for it.
+
+HANDS-ON ACTIVITY: THE REPRESENTATION COMPARISON
+
+Take a signal dataset with a known physical structure, such as vibration from a rotating machine, an electrocardiogram, or a chemical sensor's response. Compute three representations: a time-domain feature vector; a spectral feature vector; and a time-frequency image. Train the same classifier family on each, with the same split, and compare the accuracy and the data requirement. Then compute the physically-motivated features, such as the defect frequencies or the band powers, and compare again. Report which representation gave the best result per unit of data, and explain why.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does the envelope analysis reveal a bearing fault that the overall vibration level obscures? Answer: because the fault produces a series of impulses that excite a structural resonance, so the signal carries a high-frequency carrier modulated by the defect's repetition rate, and demodulating the envelope moves that repetition rate to low frequencies where it can be detected even when the impulses are small relative to the machine's overall vibration.
+====================================================================
+MODULE SEVEN: UNCERTAINTY, TRUST AND THE LIMITS OF PREDICTION
+====================================================================
+
+A learned instrument that reports a number without an interval is not an instrument. This module treats the quantification of a model's uncertainty and the detection of the conditions in which it should not be trusted.
+
+THE TWO KINDS OF UNCERTAINTY
+
+The first is aleatoric uncertainty, which arises from the randomness inherent in the measurement: the noise in the sensor, the variation in the object, the irreducible scatter. It cannot be reduced by more data, because it is a property of the world.
+
+The second is epistemic uncertainty, which arises from the model's ignorance: the parameters are estimated from finite data, and the model's form may be wrong. It can be reduced by more data, or by a better model.
+
+The distinction matters because the responses differ. Aleatoric uncertainty is reported and lived with; epistemic uncertainty is a reason to collect more data or to refuse to predict. A well-designed instrument reports both, or at least the total with an indication of which dominates.
+
+For sensor data, the aleatoric uncertainty is often heteroscedastic: it varies with the input. A chemical sensor's noise may grow with concentration; an optical measurement's may grow with distance; a soft sensor's may grow near the edges of a process's range. A model that reports a constant interval is therefore wrong in a way that matters, and the heteroscedastic models, which predict the variance as well as the mean, are the correct tool.
+
+METHODS FOR THE PREDICTIVE INTERVAL
+
+The first method is the analytical, for linear models with known error structure, as in EMI 914's calibration formula. It is exact under its assumptions and it is the reference for the others.
+
+The second is the bootstrap, which resamples the training data, refits the model, and computes the prediction for each fit. The spread of the predictions estimates the epistemic uncertainty, and the residual scatter estimates the aleatoric. It is simple and general, and it is computationally affordable for most models.
+
+The third is the ensemble's spread, in which several models are trained with different initialisations, subsets or architectures, and the spread of their predictions estimates the uncertainty. The random forest's individual trees give this for free, and the deep ensembles give it for neural networks.
+
+The fourth is the Bayesian approach, in which the model's parameters have a posterior distribution, and the prediction is the posterior predictive distribution. The Gaussian process gives this exactly, and the Bayesian neural networks give an approximation. The advantage is the principled handling of the epistemic uncertainty; the cost is the computation and the choice of priors.
+
+The fifth is the quantile regression, in which the model is trained to predict a stated quantile rather than the mean. Two models, for the lower and upper quantiles, give the interval directly, without an assumption about the distribution's shape. It is robust and easy to implement, and it is a good default for heteroscedastic data.
+
+The sixth is the conformal prediction, which we treat separately because it has a property the others lack.
+
+CONFORMAL PREDICTION
+
+The idea is to use a calibration set, separate from the training, to compute the distribution of the model's errors on that set, and then to widen the prediction by a quantile of that distribution.
+
+The procedure for a regression is: fit the model on the training data; compute the absolute residuals on the calibration set; take the quantile of those residuals corresponding to the desired coverage, adjusted for the calibration set's size; and report the prediction plus and minus that quantile.
+
+The property is a finite-sample guarantee: if the calibration and test data are exchangeable, the interval covers the true value with at least the stated probability, without any assumption about the model's form or the distribution of the errors. This is a strong guarantee, and it is exactly what a metrologist wants from an interval.
+
+The conditions are the exchangeability, which fails when the test data are shifted relative to the calibration, and the calibration set's size, which determines the guarantee's tightness. The extension to a locally adaptive interval, in which the quantile is normalised by a predicted measure of the difficulty, handles the heteroscedastic case.
+
+The practical use in instrumentation is compelling: the model can be any black box, the calibration set is a set of reference measurements, and the resulting interval has a guarantee that can be quoted. The caveat is that the guarantee is over the exchangeable distribution, so the validity's conditions must be stated, and the monitoring of the shift is still required.
+
+VALIDATING THE UNCERTAINTY
+
+An uncertainty statement is itself a claim, and it must be validated.
+
+The coverage check is the basic test: on a test set, compute the fraction of cases whose true value lies within the stated interval. If the model claims ninety-five per cent and achieves eighty, the intervals are too narrow, which is the dangerous direction. The check should be done overall and by subgroup, because a model can be well calibrated on average and badly calibrated for a subpopulation.
+
+The sharpness check is the complement: the intervals should be as narrow as the coverage allows. A model that achieves ninety-five per cent coverage with intervals a factor of ten wider than a competitor's is worse, not better.
+
+The reliability diagram for regression, plotting the observed coverage against the nominal level, shows the calibration across the range of levels.
+
+The comparison with the metrological uncertainty is the final test, and it is often neglected. The model's interval must be consistent with the uncertainty derived from the calibration and the sensor's specification, and a model that claims an uncertainty smaller than the sensor's fundamental noise is claiming to have beaten physics.
+
+OUT-OF-DISTRIBUTION DETECTION
+
+The model's behaviour outside its training distribution is the central risk, and the detection is the central mitigation.
+
+The methods fall into three families. The first is the distance-based: the new input's distance from the training data, in the feature space or in a learned representation, with a threshold. The second is the density-based: an estimate of the input's probability under the training distribution, with a threshold. The third is the model-based: a classifier trained to distinguish the training distribution from the out-of-distribution data, or the use of the model's own confidence, which for a well-calibrated model is informative and for a poorly calibrated one is not.
+
+The practical detector combines several signals: the input's distance, the prediction's uncertainty, the residuals against a physical model, and the comparison with the other sensors. A single detector is fragile; the combination is robust.
+
+The response to a detection must be designed, and the options are: to flag the prediction as unreliable, to widen the interval, to fall back to a physical model, to use the last valid value with a flag, or to refuse to report. The choice depends on the consequence, and it must be part of the specification rather than an afterthought.
+
+THE LIMITS
+
+Two limits should be stated plainly.
+
+The first is that no uncertainty statement can account for a distribution shift that the model has never seen and the detector has not been designed for. The uncertainty quantifies the ignorance the designer anticipated; it cannot quantify the ignorance the designer did not.
+
+The second is that a model's explanation is not its justification. The feature importance, the saliency map and the counterfactual answer the question "what influenced this prediction", not "is this prediction correct". The two are different, and a plausible explanation of a wrong prediction is the most dangerous output a model can produce.
+
+REAL-LIFE PRACTICAL: THE INTERVAL THAT WAS TOO NARROW
+
+A soft sensor for a product's quality reported a prediction with an interval derived from the training set's residual scatter.
+
+In service, the interval's coverage was measured by comparing the predictions with the laboratory analyses, and it was seventy per cent at a nominal ninety-five per cent level. The intervals were too narrow by a factor of about two.
+
+The cause was that the field conditions included a range of feedstocks that the training data had underrepresented, so the model's errors in the field were larger than in the training. The calibration set had been drawn from the same distribution as the training, and the conformal guarantee's exchangeability had failed.
+
+The remedy was to construct the calibration set from a stratified sample of feedstocks, to re-derive the intervals from it, and to monitor the coverage in service as a routine quality metric.
+
+The lesson: an uncertainty statement is a claim about a distribution, and the distribution must be the one in which the instrument operates.
+
+HANDS-ON ACTIVITY: THREE INTERVALS, ONE DATASET
+
+Take a regression dataset. Build a model, and estimate its predictive interval by three methods: the residual quantile, a deep ensemble's spread, and conformal prediction on a held-out calibration set. Validate each by its coverage on a test set, overall and by subgroup, and by its sharpness. Then shift the test set deliberately, by selecting an extreme region of the inputs, and repeat the validation. Report which method's guarantee survived and which did not, and write the uncertainty statement you would put on a certificate.
+
+SELF-CHECK FOR MODULE SEVEN
+
+What property does conformal prediction have that the residual-quantile method lacks? Answer: it provides a finite-sample coverage guarantee under exchangeability, valid for any model and any error distribution, whereas a residual quantile computed on the training data is a heuristic whose coverage is not guaranteed.
+
+====================================================================
+MODULE EIGHT: DEPLOYMENT ON EMBEDDED AND EDGE HARDWARE
+====================================================================
+
+A model that runs on a workstation must be made to run on the instrument, and the process changes the model. This module treats the transformation and its verification.
+
+THE CONSTRAINTS
+
+The first is memory. A microcontroller may have tens or hundreds of kilobytes of random-access memory and a few megabytes of flash, and the model must fit in both, with room for the rest of the firmware.
+
+The second is computation. The processor may run at tens of megahertz with no floating-point unit, and the inference's time must fit the measurement's cycle.
+
+The third is energy. As EMI 912 established, every operation costs charge, and the inference's energy must be in the budget. A model that doubles the average current halves the battery's life.
+
+The fourth is determinism. The instrument's timing must be predictable, and an inference that occasionally takes ten times longer than usual is a problem for a real-time system.
+
+The fifth is verifiability. The deployed model must be shown to implement the validated model, which requires a test comparing their outputs on a set of inputs.
+
+THE TECHNIQUES
+
+The quantisation reduces the model's parameters from thirty-two-bit floating point to eight-bit integers, which reduces the memory by four times and often speeds the inference by several times. The process is: calibrate the ranges of the activations using a sample of the training data, convert the weights and the activations to integers with scale factors, and implement the arithmetic with integer operations and a fixed-point rescaling.
+
+The accuracy's loss from quantisation is usually small for a well-trained model, but it must be measured, not assumed. The comparison is the prediction's distribution on a test set before and after, and the relevant metric is the one that matters for the application, not the average.
+
+The pruning removes the connections or the neurons whose contribution is small, which reduces the model's size and computation. The structured pruning, which removes whole filters or channels, gives a real speed-up on the hardware; the unstructured pruning gives a sparse model that requires hardware support to benefit.
+
+The knowledge distillation trains a small model to reproduce the outputs of a large one, which transfers the large model's knowledge to a model that fits the instrument. The small model is trained on the large model's predictions on a large unlabelled set, which is often available.
+
+The architecture's design for the hardware is the most effective technique: the depthwise separable convolutions, the small kernels, the early downsampling and the avoidance of the operations the hardware handles poorly. The model is designed for the deployment from the start, and the accuracy's comparison is made against the requirement rather than against the largest model.
+
+The fixed-point arithmetic is a return to the practices of EMI 902 and EMI 912: a defined format, a known range, the saturation rather than the overflow, and the tests that cover the extremes.
+
+THE PIPELINE
+
+The deployment's pipeline should be reproducible: the training code, the data, the hyperparameters and the random seeds recorded; the conversion performed by a scripted process; the resulting model saved with its version and its checksum; and the test that compares the deployed model's outputs with the reference's, on a fixed set of inputs stored with the model.
+
+This is the same discipline as a firmware build, which we met in EMI 912, applied to a model. Without it, the instrument's behaviour cannot be matched to a version, and a discrepancy cannot be investigated.
+
+THE MONITORING IN SERVICE
+
+The deployed model's performance must be monitored, and the measures are: the input's distribution, compared with the training's; the prediction's distribution; the uncertainty's distribution; the coverage, where the truth is occasionally available; and the downstream outcome, where it is not.
+
+The monitoring's design must be modest in its resource use, because the instrument's budget is tight. A few summary statistics per interval are enough, and they are transmitted with the data.
+
+MODEL UPDATES
+
+A model's update is a firmware update with additional hazards, and the hazards are these.
+
+The update changes the instrument's behaviour, so the measurements before and after are not directly comparable, and the change must be recorded with its date and its version, so that a time series spanning the update can be interpreted.
+
+The update must be validated before deployment, on data that represent the deployment's current conditions, and the validation's results must be recorded.
+
+The update must be reversible, so that a regression can be undone, and the previous model must be retained.
+
+The update must be secure, as we discussed in EMI 916, with a signature and an atomic application.
+
+And the update must be justified, because every update costs the fleet's maintenance and adds a discontinuity. A model that is retrained monthly for no measured reason is a model whose behaviour is not understood.
+
+REAL-LIFE PRACTICAL: THE QUANTISED MODEL THAT SHIFTED ITS THRESHOLD
+
+A classifier was trained in floating point, validated at an accuracy of ninety-four per cent, and quantised to eight bits for deployment on a microcontroller.
+
+The deployed model's accuracy was ninety-one per cent, which was acceptable, and it was accepted. But the class probabilities were distorted near the decision threshold, so the cases with a score close to the threshold were assigned differently, and the false-positive rate rose from four to seven per cent.
+
+The error was found when the alarm rate in service was higher than the validation had predicted. The remedy was to recalibrate the quantised model's threshold on a calibration set that had been processed through the quantised pipeline, not the floating-point one.
+
+The lesson: the deployed model is the model that matters, and the validation must be performed on the artefact that is deployed, not on the model before conversion.
+
+HANDS-ON ACTIVITY: QUANTISE AND VERIFY
+
+Take a small trained model, convert it to a quantised integer form, and deploy it on a microcontroller or simulate the arithmetic in fixed point. Measure: the model's size, the inference's time and energy, and the difference in the predictions from the reference on a fixed test set. Then recalibrate the decision threshold on the quantised outputs, and recompute the sensitivity and the false-positive rate. Write the verification report that would accompany the deployment.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must the validation be repeated after quantisation rather than assumed to carry over? Answer: because the quantisation changes the arithmetic, so the model's outputs and particularly the values near the decision threshold change, and the metrics computed on the floating-point model do not describe the deployed model's behaviour.
+====================================================================
+MODULE NINE: ASSURANCE, DOCUMENTATION AND REGULATION
+====================================================================
+
+A learned instrument that cannot be defended is not deployable in any setting where the measurement matters. This module treats the practices and the regulatory framework that make it defensible.
+
+VERIFICATION AND VALIDATION
+
+The verification asks whether the model was built correctly: whether it implements its specification, whether its code is correct, whether its training process is reproducible. The validation asks whether the right model was built: whether it meets the requirement in the conditions of use.
+
+The distinction is the classical one from software and systems engineering, and it applies unchanged to a learned component.
+
+The verification's evidence is the test suite: the unit tests of the data processing, the test of the training's determinism, the test of the deployment's equivalence to the reference, and the tests of the edge cases and the failure modes.
+
+The validation's evidence is the experiment: the design of the validation set, the metrics and their rationale, the results with their uncertainty, and the analysis of the errors and the subgroups. The subgroups matter, because a model can be excellent overall and poor for a subpopulation, and the subpopulation's failure is a systematic harm.
+
+The validation's design must be pre-registered, in the sense that the metrics and the acceptance criteria are chosen before the results are seen. Otherwise the analysis becomes a search for a favourable metric, which is the analogue of EMI 914's p-hacking.
+
+DOCUMENTATION
+
+The documentation's core is the model card, a short structured description that accompanies a model. Its sections are: the model's details, including the version, the date and the owner; the intended use and the out-of-scope uses; the factors relevant to performance, such as the conditions and the subpopulations; the metrics and their evaluation; the training data's description; the ethical considerations; the limitations and the recommendations.
+
+Alongside the model card, two further documents are needed: the dataset's documentation, which we met in Module Two, and the validation report, which contains the experiment's design, results and analysis.
+
+The three together answer the questions a reviewer will ask: what was it trained on, what does it do, how well, under what conditions, with what failures, and how would we know if it stopped working.
+
+The documentation's form should be machine-readable where possible, so that the instrument's model card can be retrieved by its version and stored with the data it produced. This links the measurement to the model, which is the traceability requirement of EMI 913 applied to a learned instrument.
+
+EXPLAINABILITY
+
+The explanation is required for several purposes: to allow a human to check the model's reasoning; to satisfy a regulatory requirement for transparency; to allow the debugging of a failure; and to allow a subject affected by a decision to understand it.
+
+The methods are the feature importance, which ranks the inputs' contribution globally; the local explanation, such as the Shapley values, which attributes a single prediction to the inputs; the counterfactual, which states what would have had to differ for a different outcome; and the saliency, which shows which parts of an input the model used.
+
+The honesty about their limits is essential. A Shapley value describes the model, not the world. A saliency map shows where the model looked, not what it understood. An explanation can be plausible and the prediction wrong, and the two are independent: a model can be right for the wrong reason and wrong for the right reason.
+
+The practical use is therefore diagnostic rather than justificatory: the explanation is a tool for finding the shortcut learning, the spurious correlation and the data artefact, not a certificate of correctness.
+
+THE REGULATORY FRAMEWORK
+
+The regulation of learned components is developing rapidly, and the student should know the shape of it.
+
+In medical devices, the regulators have published guidance for machine learning in device software, emphasising the risk-based approach, the data's representativeness, the validation's rigour, the transparency and the post-market monitoring, and the concept of the predetermined change control plan, which describes in advance how the model may be updated without a new submission.
+
+In the European Union, the Artificial Intelligence Act establishes a risk-based framework: the prohibited practices, the high-risk systems with their requirements for risk management, data governance, documentation, transparency, human oversight, accuracy, robustness and cybersecurity, and the transparency obligations for certain systems. A medical device incorporating a learning component falls under both the medical device regulation and the artificial intelligence framework, and the interactions are a field of active interpretation.
+
+In general industry, the standards for artificial intelligence management systems and for the assessment of the trustworthiness of systems provide frameworks rather than requirements, and they are useful as the structure of a governance programme.
+
+For a research instrument, the regulation does not usually apply, but the practices do, because the results will be published and used. The reviewers and the readers will ask the questions that the regulation formalises, and the documentation that answers them is the documentation that makes the work defensible.
+
+REPRODUCIBILITY
+
+A learned model's result is not reproducible unless the model, the data and the process are recorded.
+
+The minimum record is: the data's identity and version, the split's definition, the preprocessing's parameters, the model's architecture and hyperparameters, the training's random seeds and the software's versions, the resulting model's checksum, and the evaluation's code.
+
+The containerisation of the environment is the practical way to record the software's versions, and the versioned data storage is the practical way to record the data. Neither is glamorous, and both are what makes the difference between a result that can be checked and one that cannot.
+
+A useful discipline is to run the whole pipeline from the raw data to the final metrics as a single reproducible script, with a fixed seed, and to record its output. If the pipeline takes a day, it is still worth running once at the end, because a pipeline that cannot be re-run is a pipeline whose results are believed on trust.
+
+FAILURE ANALYSIS AND RED TEAMING
+
+The failure analysis asks how the model can fail, and the answers are the material for the monitoring.
+
+The failure modes include: the distribution shift, the sensor's fault, the sensor's drift, the input's corruption or truncation, the missing input, the adversarial input, the model's update's error, the data pipeline's error, and the human's misinterpretation.
+
+The red teaming is the deliberate attempt to make the model fail: the search for inputs that cause a confident wrong prediction, the perturbation of the inputs within their plausible range, and the review of the cases where the model's output disagrees with the physical expectation.
+
+For a measurement application, the most valuable red teaming is the physical: to feed the instrument the signals it will see in the field, including the unusual ones, and to check that its behaviour is sensible and its uncertainty is honest.
+
+HUMAN OVERSIGHT
+
+The final control is the human, and its design is a subject in itself.
+
+The human must be able to see the model's output, its uncertainty and its validity's status; to understand the model's role; to override it; and to know when to do so.
+
+The design of the interface determines whether this is possible. A display that shows a number without its uncertainty invites over-trust. A display that shows the uncertainty and the flags invites appropriate scepticism. And an alarm that fires constantly destroys the human's attention, which we met in Module Four.
+
+The automation bias, in which the human defers to the machine even when the machine is wrong, and the opposite, in which the human ignores the machine even when it is right, are both documented phenomena, and the interface's design affects which dominates.
+
+REAL-LIFE PRACTICAL: THE MODEL CARD THAT PREVENTED A MISUSE
+
+A group published a model for classifying soil types from spectral measurements, with a model card that stated the training data's geographic range and the model's intended use.
+
+A second group applied the model to soils from a different continent, and obtained poor results. Because the model card stated the range and the limitation, the second group understood the failure as a distribution shift rather than a bug, and used the model as a starting point for a fine-tuning exercise with local data, which succeeded.
+
+The lesson: the documentation's value appears when the model is used by someone else, which is the normal fate of a published model, and the documentation is the difference between a tool that can be used responsibly and one that misleads.
+
+HANDS-ON ACTIVITY: THE MODEL CARD AND THE VALIDATION REPORT
+
+For the model you built in an earlier activity, write the complete documentation: the model card, the dataset's documentation and the validation report. Then give the documentation to a colleague who was not involved, and ask them to answer three questions from it: under what conditions the model is valid, what its accuracy is, and how to tell if it has stopped working. Their answers are the test of the documentation, and the gaps they find are the sections to rewrite.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is the distinction between verification and validation essential for a learned component? Answer: because a model can be implemented correctly and yet be the wrong model for the application, so the verification confirms that the implementation matches the specification while the validation confirms that the specification meets the need, and the two require different evidence.
+
+====================================================================
+MODULE TEN: CASE STUDY — A SPECTRAL SOFT SENSOR WITH UNCERTAINTY, AND LABORATORY EXERCISES
+====================================================================
+
+We now build a complete learned instrument, from the requirement to the deployment, with its uncertainty and its failure analysis.
+
+THE REQUIREMENT
+
+A food processing plant must estimate the moisture content of a product as it leaves a dryer, within two minutes, to an accuracy of zero point three percentage points, so that the dryer's control can be adjusted. The reference method is an oven-drying analysis that takes two hours, and it is the basis of the product's release.
+
+The current practice is to take a sample every hour, analyse it, and adjust the dryer with a two-hour delay, which produces excursions at the start and the end of each batch.
+
+Step one: the measurement's role. The learned model is a soft sensor, used for control and for early warning, not for release. The release remains the laboratory's analysis. This framing is essential: it defines the model's risk category and its validation's stringency, because an error in a control signal is corrected by the next analysis, whereas an error in a release decision would be a product recall.
+
+Step two: the inputs. The available measurements are the dryer's inlet and outlet air temperatures, the air flow, the product's feed rate, the ambient humidity and a near-infrared spectrum of the product at the dryer's outlet. The spectrum is the richest input, because it carries the moisture's signature, and the process variables add the context.
+
+Step three: the labels. The reference analysis is performed on a sample taken at the outlet, and its time is recorded. The pairing must account for the transport delay between the sampling point and the analysis, and for the fact that the sample's moisture may change slightly during the transport if it is not sealed. The label's uncertainty is about zero point one percentage points, from the reference method's repeatability, which is a third of the requirement's tolerance, which is acceptable but not generous.
+
+Step four: the data. The plant collects a year's data, with the process variables sampled every minute and the spectra every fifteen minutes, and the laboratory analyses every hour. The conditions covered include the product's variations, the seasonal ambient humidity and the dryer's settings. The gaps are the shutdowns, which must be excluded, and the periods when the analyser was out of service.
+
+Step five: the split. The split must be temporal, because the model will be used on future batches, and grouped, because the spectra from the same batch are correlated. The design is: train on the first eight months, validate on the next two, and test on the last two, with a gap of a week between the sets to avoid the autocorrelation's leakage.
+
+Step six: the baseline. The physical baseline is a model of the drying process, with the moisture's change estimated from the air's temperature and humidity and the product's residence time. Its accuracy is about zero point eight percentage points, which does not meet the requirement but establishes a floor and a fallback.
+
+Step seven: the model. A two-stage model is appropriate: the spectrum is reduced by a principal component analysis or a small convolutional network to a few features, and those features are combined with the process variables in a regression, such as a gradient-boosted ensemble or a Gaussian process. The Gaussian process's uncertainty is valuable here, because the control needs to know when the model is extrapolating.
+
+Step eight: the uncertainty. The epistemic uncertainty comes from the Gaussian process or from an ensemble; the aleatoric from the residual scatter, which is heteroscedastic, because the moisture's prediction is harder at the extremes. The calibration is performed with conformal prediction on a held-out set drawn from the validation period, and the intervals' coverage is verified overall and by product type.
+
+Step nine: the evaluation. The metrics are the mean absolute error against the requirement, the coverage of the intervals, the error's distribution by product and by season, and the worst-case error in the conditions of use. The evaluation includes the failure analysis: the model's behaviour when the spectrum is missing, when the analyser is drifting, and when a new product is introduced.
+
+Step ten: the deployment and the monitoring. The model runs in the plant's control system, not on the instrument, because the inputs are aggregated there. Its uncertainty is displayed with the prediction, and the control uses the prediction only when the uncertainty is below a stated limit; otherwise it falls back to the physical baseline. The monitoring includes the input's distribution, the prediction's uncertainty's distribution, the coverage against the hourly analyses, and a monthly review of the errors by product.
+
+THE FAILURES AND THEIR DETECTION
+
+The spectrum's analyser drifts, and its drift is detected by the comparison with the reference spectra and by the model's residuals' trend. The product changes, and the change is detected by the input's distribution's shift and by the uncertainty's increase. The process variables' sensor fails, and the failure is detected by the missing input and by the physical model's disagreement. And the model's performance degrades slowly, and the degradation is detected by the coverage's decline, which is the most sensitive indicator because it uses the labels that are available.
+
+WHAT THE CASE TEACHES
+
+The framing of the model's role determined the validation's rigour. The label's timing and uncertainty were the first things to establish. The split respected the time and the grouping. The physical baseline was the fallback and the benchmark. The uncertainty was quantified, validated and used in the control's logic. And the monitoring was designed around the failures that the analysis had identified.
+
+This is what a defensible learned instrument looks like, and it is not very different from a defensible classical instrument. The differences are the source of the performance's numbers and the additional failure modes that the model introduces.
+
+Now the laboratory exercises.
+
+Exercise one: the justification. Write the justification and the specification for a learned model for a measurement problem of your choice, as in Module One.
+
+Exercise two: the split. Take a dataset with grouping and time, and demonstrate the effect of leakage, as in Module Two.
+
+Exercise three: the baseline. Establish a physical baseline and compare three learned models against it, as in Module Three.
+
+Exercise four: the decision. Build a classifier, choose its operating point from a cost matrix, and validate its calibration, as in Module Four.
+
+Exercise five: the representation. Compare time-domain, spectral and time-frequency representations, as in Module Six.
+
+Exercise six: the uncertainty. Estimate the predictive interval by three methods and validate the coverage, as in Module Seven.
+
+Exercise seven: the deployment. Quantise a model and verify its equivalence, as in Module Eight.
+
+Exercise eight: the documentation. Write the model card, the dataset's documentation and the validation report, as in Module Nine.
+
+Write exercises one to eight up as a single project report, with an introduction that states the measurement problem, and a conclusion that states the conditions under which you would and would not deploy your model. This is the practical examination for the course.
+
+REAL-LIFE PRACTICAL: THE SOFT SENSOR THAT KNEW WHEN IT DID NOT KNOW
+
+The moisture soft sensor described above was deployed with its uncertainty displayed, and the control used the prediction only when the uncertainty was below its limit.
+
+In the first month, the uncertainty exceeded the limit during the start-up of each batch, when the dryer was not at steady state, and the control fell back to the physical model. The operators noticed that the fallback coincided with the excursions they had always experienced, and the uncertainty's display made the cause visible for the first time.
+
+The plant's engineers changed the start-up procedure, and the excursions fell. The model had not only measured the moisture; its honest uncertainty had diagnosed a process problem.
+
+The lesson: an uncertainty that is displayed and used is not a caveat but a measurement in its own right, and it can be more valuable than the prediction it qualifies.
+
+HANDS-ON ACTIVITY: THE FULL PIPELINE
+
+Build a complete pipeline for a measurement problem of your choice: the data's documentation, the split, the baseline, the model, the uncertainty, the evaluation by subgroup, the deployment's conversion, and the documentation. Then write a two-page summary for a non-specialist manager, stating what the model does, how accurate it is, when it can be trusted, and what would make you withdraw it. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why was the model's role as a control aid rather than a release decision the first thing to establish? Answer: because the role determines the consequence of an error, and therefore the rigour of the validation, the acceptable uncertainty and the requirements for monitoring and human oversight, so establishing it first ensures the rest of the design is proportionate.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have added a new kind of instrument, and we have held it to the standards of the old kind.
+
+We asked when to learn and what to learn, and we found that learning is justified when the physics is unknown or too complex, the data can be obtained, the conditions can be represented, the consequences are tolerable and the model can be maintained. We treated the data as a component, with its coverage, its labels, its timing and its governance, and we named leakage as the recurrent failure and the split as its remedy. We built regression models, starting from the physical baseline, and we saw that the Gaussian process is the natural metrological model because its uncertainty grows where its knowledge ends. We built classifiers and learned that the operating point must come from the costs, that the precision depends on the prevalence, and that the calibration of probabilities is part of the instrument. We surveyed neural networks, and we insisted that the architecture should encode what is known and learn what is not. We treated the representation of time-series and spectral data, and we saw that the physically-motivated feature often outperforms the raw-signal model per unit of data. We quantified the uncertainty by several methods, and we found in conformal prediction a guarantee that metrology can quote. We deployed models on constrained hardware, and we learned that the deployed model is the model that matters. And we documented, validated, explained and governed the result, because a learned instrument that cannot be defended is not an instrument.
+
+The single sentence I would like you to remember: a learned model is a calibration, valid over the distribution it was fitted to, and it must carry its validity's conditions and its uncertainty as explicitly as any certificate.
+
+For the examination, expect three kinds of question. First, quantitative: compute the effect of leakage on a performance estimate; compute the precision from the sensitivity, the specificity and the prevalence; compute the expected cost of a decision at a stated threshold; compute the coverage of an interval; compute the memory and the energy of a quantised model. Second, diagnostic: given a validation result, identify the likely leakage or shift; given a model's failure, identify the cause and the control. Third, design and defence: specify a learned instrument for a stated need; design its validation; write its documentation; defend it against a reviewer's objections.
+
+A final word, and it is the one that matters for your third year. The tools of machine learning will make you able to fit almost anything to almost any data. That ability is a temptation, and the discipline of this course is the counterweight. The question is never whether the model fits the data you have; it is whether the measurement will be true in the conditions where it will be used, and whether you will know when it is not. Ask that question first, and answer it with evidence, and you will build instruments that deserve to be trusted. That is the standard the rest of your career will be measured against.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Aleatoric uncertainty: the uncertainty arising from randomness inherent in the measurement, which cannot be reduced by more data.
+
+Anomaly detection: the identification of observations that differ from a learned model of normality, without a labelled catalogue of the anomalous.
+
+Automatic differentiation: the algorithmic computation of derivatives through a computational graph, the basis of backpropagation.
+
+Calibration (of a classifier): the agreement between predicted probabilities and observed frequencies.
+
+Conformal prediction: a method that constructs prediction intervals with a finite-sample coverage guarantee under exchangeability.
+
+Cross-validation: the estimation of a model's performance by fitting and testing on successive partitions of the data.
+
+Data augmentation: the expansion of training data by plausible transformations that preserve the labels.
+
+Deep ensemble: a set of independently trained models whose spread estimates the predictive uncertainty.
+
+Distribution shift: the difference between the data distribution in deployment and in training.
+
+Domain adaptation: the adjustment of a model to perform in a distribution different from its training distribution.
+
+Epistemic uncertainty: the uncertainty arising from the model's ignorance, which can be reduced by more data or a better model.
+
+Feature: a quantity computed from the raw data and used as an input to a model.
+
+Gaussian process: a probabilistic model of a function defined by a mean and a covariance function, whose posterior gives a prediction with its uncertainty.
+
+Gradient boosting: an ensemble method that fits successive models to the residual of the previous ensemble.
+
+Hyperparameter: a parameter of the model's configuration that is chosen rather than fitted.
+
+Leakage: the presence of information in the training data that will not be available at prediction time or that comes from the test set.
+
+Model card: a structured document describing a model, its intended use, its performance, its limitations and its ethical considerations.
+
+Operating point: the threshold at which a classifier's score is converted into a decision.
+
+Out-of-distribution detection: the identification of inputs that differ from those on which a model was trained.
+
+Overfitting: the fitting of noise rather than the relation, revealed by a gap between training and validation performance.
+
+Precision: the proportion of flagged cases that are genuinely positive.
+
+Quantisation: the reduction of a model's numerical precision, typically from floating point to integer, to reduce memory and computation.
+
+Regularisation: the addition of a penalty or constraint to a model's fitting that reduces overfitting.
+
+Sensitivity: the proportion of genuine positives that are correctly flagged.
+
+Soft sensor: a model that estimates a quantity from other, more easily measured quantities.
+
+Specificity: the proportion of genuine negatives that are correctly cleared.
+
+Transfer learning: the adaptation of a model trained on one task or dataset to another.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Give three forms of leakage in a sensor dataset and the remedy for each.
+
+Model answer. Preprocessing before splitting, remedied by fitting the preprocessing on the training set only; grouping, where repeated measurements of the same object span the split, remedied by splitting by group; and temporal ordering, where a random split lets the model see the future, remedied by a temporal split with a gap.
+
+Question two. Why is accuracy a poor metric for a rare-event classifier?
+
+Model answer. Because a classifier that always predicts the majority class achieves an accuracy equal to the majority's prevalence, which is high when the event is rare, so the metric rewards a useless model; the appropriate metrics are the sensitivity at a fixed false-positive rate and the precision-recall curve.
+
+Question three. Explain why the precision falls when the prevalence falls, for fixed sensitivity and specificity.
+
+Model answer. Because the false positives are a fixed fraction of the large number of negatives, while the true positives are a fixed fraction of the small number of positives, so as the prevalence falls the false positives grow relative to the true positives, and the proportion of flags that are correct falls.
+
+Question four. What is the difference between aleatoric and epistemic uncertainty, and why does the distinction matter?
+
+Model answer. Aleatoric uncertainty is the randomness inherent in the measurement, which no amount of data reduces; epistemic uncertainty is the model's ignorance, which more data or a better model can reduce. The distinction matters because the responses differ: the first is reported and designed around, the second is a reason to collect more data or to refuse to predict.
+
+Question five. What property does conformal prediction provide, and under what condition?
+
+Model answer. It provides a finite-sample guarantee that the prediction interval covers the true value with at least the stated probability, under the condition that the calibration and test data are exchangeable, and for any model and any error distribution.
+
+Question six. Why does a Gaussian process regression's uncertainty increase away from the training data?
+
+Model answer. Because the posterior variance depends on the kernel's similarity between the new input and the training inputs, so an input far from the data has low similarity and the posterior reverts towards the prior's variance, which is larger.
+
+Question seven. Why must a model be revalidated after quantisation?
+
+Model answer. Because the integer arithmetic changes the model's outputs, particularly near the decision threshold, so the metrics computed on the floating-point model do not describe the deployed model's behaviour, and the threshold and the calibration may need to be adjusted for the quantised artefact.
+
+Question eight. Why is the model card valuable even for a model that will only be used internally?
+
+Model answer. Because it forces the explicit statement of the intended use, the conditions of validity, the performance and the limitations, which are the questions that arise when the model is maintained, reused or investigated after a failure, and because it allows a person who was not involved to judge the model's suitability.
+
+Question nine. Why are explanations such as feature attributions not a justification of a model's correctness?
+
+Model answer. Because they describe the model's internal use of the inputs rather than the truth of its predictions, so a model can produce a plausible explanation for a wrong prediction, which is the most dangerous output a model can produce.
+
+Question ten. Why should the physical baseline be established before a learned model is built?
+
+Model answer. Because it provides a reference against which the learned model's benefit can be judged, a model that extrapolates and fails visibly, and a fallback for the conditions in which the learned model is untrustworthy.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Measurement problem, the model's role and the specification it must meet.
+Data: source, collection, coverage, labels and their uncertainty and timing, split and its rationale.
+Preprocessing: the steps, the parameters and where they were fitted.
+Baseline: the physical model, its form, its parameters and its performance.
+Model: the architecture or method, the hyperparameters, the training's procedure, the seeds and the software versions.
+Validation: the metrics, the acceptance criteria, the results overall and by subgroup, the uncertainty's coverage and sharpness.
+Failure analysis: the identified failure modes and their detection.
+Deployment: the conversion, the memory, the latency, the energy, and the equivalence test's result.
+Monitoring: the measures recorded in service and their limits.
+Documentation: the model card, the dataset's documentation and the validation report, with their versions.
+Limitations and the conditions under which the model must be withdrawn.
+Signature and reviewer.
+
+End of EMI 917.
