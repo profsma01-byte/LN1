@@ -1,0 +1,1025 @@
+====================================================================
+EMI 921: ELECTROMAGNETIC COMPATIBILITY
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Electromagnetic Compatibility. This course is about something that every instrument builder meets and few instrument builders enjoy: the fact that an electronic device both disturbs its neighbours and is disturbed by them, and that the disturbance travels through paths you cannot see.
+
+There are two reasons this matters to a measurement scientist in particular. The first is regulatory: an instrument sold into a regulated market must meet the emission and immunity standards, and a product that fails cannot be sold. The second, and the one this course cares about more, is metrological: even when an instrument passes its tests, an electromagnetic disturbance that arrives during a measurement can corrupt the reading in ways that are invisible in the data. A data logger with a sixteen-bit converter and a well-designed front end can be made to read a constant offset that changes whenever a nearby motor starts, and nothing on the display suggests that anything is wrong.
+
+So the course has two threads. The engineering thread is the physics of interference: where it comes from, how it couples, how it is suppressed and how it is tested. The metrological thread is the consequence: how a disturbance becomes a measurement error, why some errors average away and others do not, and what an instrument's specification should say about the electromagnetic environment in which its accuracy holds.
+
+There is a design philosophy that runs through the whole course, and I will state it at the beginning because it is the difference between a product that passes on the first attempt and one that is redesigned three times. Electromagnetic compatibility is not achieved by adding filters at the end. It is achieved by the layout, the grounding, the return paths, the shielding and the partitioning, which are decided in the first week of a design and which are almost impossible to change afterwards. The filter's role is to deal with the residue, and it can only do that if the residue is small.
+
+A word on the standards. The standards are numerous, they change, and the details matter for a compliance project. This course describes their structure and the physics behind the tests, so that you understand what the test is doing and why a particular failure occurs. For an actual compliance project, you must work from the current editions of the applicable standards and with an accredited test house. Nothing here substitutes for that.
+
+HOW TO USE THESE NOTES
+
+Read them aloud. For every mechanism, keep three questions: what is the source's spectrum, what is the coupling path's impedance, and what is the victim's susceptibility? If you can answer those three for a given problem, you can predict whether it will matter and how to fix it.
+
+The activities use equipment that is available in most laboratories: a spectrum analyser or a software-defined radio, a near-field probe made from a loop of wire, a signal generator, an oscilloscope, and a device under test. A pre-compliance scan in a modest laboratory is a valuable education, and it is described in Module Seven.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats electromagnetic compatibility as it applies to electronic instruments and measurement systems. It covers the sources of electromagnetic disturbance and their spectra, the coupling mechanisms by which disturbance reaches a victim, the grounding, shielding, filtering and layout practices that control it, the design of printed circuit boards and systems for compatibility, the emission and immunity test methods and their standards, and the treatment of electromagnetic effects as a contribution to measurement uncertainty.
+
+AIMS
+
+To give the student the ability to predict whether an electromagnetic disturbance will affect a circuit or a measurement; to design the grounding, shielding, filtering and layout that prevent it; to plan and interpret the compliance testing of an instrument; and to quantify the effect of the electromagnetic environment on a measurement's uncertainty.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Explain the two directions of electromagnetic compatibility and the four coupling mechanisms, and identify the dominant mechanism in a given situation.
+
+Two. Estimate the spectrum of a disturbance source from its waveform, and the susceptibility of a victim from its bandwidth and impedance.
+
+Three. Design the grounding and return-current paths of a system so that the loops are controlled and the common-mode currents are minimised.
+
+Four. Select and apply shielding, filtering and suppression components with an understanding of their limits at high frequency.
+
+Five. Design a printed circuit board for electromagnetic compatibility, including the stackup, the partitioning, the return paths, the decoupling and the input and output's placement.
+
+Six. Plan the emission and immunity testing of an instrument, interpret the results, and design the fixes for the common failures.
+
+Seven. Analyse the effect of an electromagnetic disturbance on a measurement, distinguishing the effects that average away from those that produce a bias.
+
+Eight. State the electromagnetic environment for which an instrument's accuracy is specified, and design the provisions that maintain it.
+
+Nine. Apply the regulatory framework for the electromagnetic compatibility of instruments, and document the evidence.
+
+Ten. Produce an electromagnetic compatibility control plan and a verification report for a measurement system, and defend them.
+
+====================================================================
+MODULE ONE: THE PROBLEM, THE PATHS AND THE REGULATION
+====================================================================
+
+THE TWO DIRECTIONS
+
+Electromagnetic compatibility has two directions, and a device must satisfy both.
+
+Emissions are what the device sends out. They are measured as the conducted disturbance on the power and signal cables in the band from a hundred and fifty kilohertz to thirty megahertz, and as the radiated field in the band from thirty megahertz to one gigahertz or beyond. A switching power supply, a digital clock and a motor drive all emit, and the limits exist so that a device does not disturb its neighbours, particularly the radio services that share the spectrum.
+
+Immunity is what the device can withstand. It is measured by subjecting the device to a defined disturbance and observing whether it continues to perform. The disturbances are the electrostatic discharge, the radiated radio-frequency field, the electrical fast transient, the surge, the conducted radio-frequency disturbance, the power-frequency magnetic field, and the supply's voltage dips and interruptions.
+
+A device that meets the emission limits and fails the immunity tests is a device that will misbehave in the field. A device that meets the immunity tests and fails the emissions is a device that will be a nuisance, and possibly a hazard if it disturbs a safety system.
+
+THE MEASUREMENT SCIENTIST'S STAKE
+
+For an instrument, the immunity matters more than the emissions, because the consequence is a wrong measurement rather than a complaint from a neighbour.
+
+The consequence has three forms, and they differ in how visible they are.
+
+The first is a gross failure: a reset, a lock-up, a corrupted display. It is obvious, and it is at least detectable.
+
+The second is a temporary error: a reading that jumps during a disturbance and returns. It is detectable if the disturbance's timing is known, and invisible if it is not.
+
+The third, and the worst, is a bias: a small, systematic shift in the reading that persists as long as the disturbance does and that the operator has no reason to suspect. A rectification at a junction, a change in an amplifier's operating point, a shift in a reference: each can produce a bias that is a fraction of a per cent and that invalidates a comparison between two datasets taken in different environments.
+
+This third form is why the course treats electromagnetic effects as part of the measurement's uncertainty rather than as a compliance formality.
+
+THE FOUR COUPLING MECHANISMS
+
+The disturbance travels from the source to the victim by one or more of four paths, and identifying the path is the first step of any fix.
+
+The conducted path is a direct electrical connection, through a cable, a ground, a power line or a common impedance. The disturbance is a voltage or a current that arrives at the victim through a conductor that is intended.
+
+The capacitive path is an electric field coupling between two conductors at different potentials. Its strength depends on the capacitance and on the rate of change of the voltage, so a fast voltage step couples strongly.
+
+The inductive path is a magnetic field coupling between two loops. Its strength depends on the mutual inductance, the loop areas and the rate of change of the current, so a fast current step couples strongly.
+
+The radiated path is an electromagnetic wave that propagates from the source to the victim, and it dominates when the distance is a substantial fraction of a wavelength.
+
+At low frequencies and short distances, the conducted and the near-field capacitive and inductive paths dominate; at high frequencies and long distances, the radiated path dominates. The transition is at about a wavelength divided by two pi, which at a hundred megahertz is about half a metre, and at thirty megahertz about one and a half metres. That is why a cable that is a metre long behaves as an antenna at the frequencies of interest, and why a device without any intentional antenna can still radiate and receive.
+
+THE COMMON-MODE AND DIFFERENTIAL-MODE DISTINCTION
+
+A current on a cable flows either in the intended loop, out on one conductor and back on the other, which is the differential mode, or on both conductors in the same direction, returning through the ground or the chassis, which is the common mode.
+
+The distinction is fundamental because the fixes differ. A differential-mode filter's components are in series with each conductor and across the pair; a common-mode filter's component is a choke that presents a high impedance to the common-mode current while presenting a low impedance to the differential current, which is why the common-mode choke is wound bifilar.
+
+The common-mode current is the usual culprit in radiated emissions: a small common-mode current on a long cable radiates far more effectively than a large differential current in a short loop, because the cable is an efficient antenna.
+
+And the common-mode voltage is the usual culprit in immunity: a disturbance that appears as a common-mode voltage on both inputs of a differential amplifier is rejected only to the extent of the amplifier's common-mode rejection, which falls with frequency.
+
+THE REGULATORY FRAME
+
+The framework has three layers.
+
+The first is the generic standard, which applies when no product-family standard exists, and which specifies the environments: the residential, the commercial and light-industrial, and the industrial. The industrial environment's limits are looser for the emissions and tougher for the immunity, because the environment itself is harsher.
+
+The second is the product-family standard. For electrical equipment for measurement, control and laboratory use, the family standard is IEC 61326, which refers to the basic standards for the test methods and specifies the limits and the performance criteria for this class of equipment. Its structure is: the emissions requirements, by environment; the immunity requirements, by port and by environment; and the performance criteria, which define what "continues to perform" means.
+
+The third is the basic standard, which specifies a single test's method and instrumentation: the IEC 61000-4 series for the immunity tests, and the CISPR series for the emission measurements.
+
+Beyond these, each region has its own framework: the European Union's electromagnetic compatibility directive and its harmonised standards, the United Kingdom's equivalent, the United States' federal communications commission rules, and the national schemes elsewhere. The conformity assessment's route differs, and the documentation's requirements differ, but the physics of the tests is the same.
+
+THE COST CURVE
+
+The cost of fixing an electromagnetic compatibility problem rises steeply with the stage at which it is found.
+
+A fix at the layout stage costs a day and a few components. A fix at the prototype stage costs a week and a board's revision. A fix at the compliance test costs a month, a board's revision, a re-test and a delay to the product's launch. A fix after the product is in the field costs a recall, and possibly a reputation.
+
+The practical consequence is that the design's review must include the compatibility, and that the pre-compliance testing must be done before the formal test. The pre-compliance test in a modest laboratory, with a spectrum analyser and a near-field probe, finds most of the gross problems at a fraction of the cost.
+
+REAL-LIFE PRACTICAL: THE LOGGER THAT COUNTED THE LIGHTS
+
+A building's energy logger reported a step change in a channel's reading whenever the fluorescent lights in the room were switched on.
+
+The logger's input was a thermistor with a long cable, and the disturbance was the conducted radio-frequency noise from the lights' electronic ballasts, which coupled into the cable and was rectified by the input's junction, producing a small offset.
+
+The logger's immunity test had been performed with the cable coiled and the disturbance applied to the enclosure, and it had passed. The installed configuration, with the cable run alongside the lighting's supply, was not the tested configuration.
+
+The lesson: an immunity test is a test of a configuration, and a change of the cabling or the installation can invalidate it. The design must be robust to the installation's variations, not merely to the test's set-up.
+
+HANDS-ON ACTIVITY: THE PATH'S IDENTIFICATION
+
+Take a device that misbehaves in the presence of a disturbance: a radio, a mobile phone, a switching supply or a motor. Identify the coupling path by three experiments: with the disturbance's source far away and the victim's cables shortened; with the victim's cables screened; and with the victim's enclosure screened. Each experiment removes one path, and the change in the misbehaviour identifies the dominant one. Report the path and the evidence.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a small common-mode current on a long cable a greater emission problem than a larger differential current in a short loop? Answer: because the long cable, with its return path far away, forms an efficient antenna whose radiation is proportional to its length relative to the wavelength, while the short loop's radiation is proportional to its area relative to the wavelength squared.
+
+====================================================================
+MODULE TWO: THE SOURCES AND THEIR SPECTRA
+====================================================================
+
+To design against a disturbance, you must know its spectrum, and the spectrum follows from the waveform.
+
+THE FUNDAMENTAL RELATION
+
+A waveform's spectrum is determined by its shape and its edges. A trapezoidal pulse with a rise time t and a width d has a spectrum whose envelope is flat below a corner frequency of about one over pi times d, falls at twenty decibels per decade between that corner and a second corner at about one over pi times t, and falls at forty decibels per decade beyond it.
+
+The consequence is that the rise time sets the high-frequency content: a faster edge radiates more at high frequency. A logic gate with a nanosecond rise time has significant energy to three hundred megahertz; a gate with a hundred-picosecond rise time has significant energy to three gigahertz.
+
+This is why the modern low-voltage logic, whose edges are faster to reduce the power and the delay, is a more difficult emission's source than the older slower logic, and why the slew-rate control, which slows the edges, is an emission's remedy.
+
+THE SOURCES IN AN INSTRUMENT
+
+The switching power supply is usually the largest conducted source. Its switching frequency is tens to hundreds of kilohertz, and its edges are fast, so its spectrum extends to tens of megahertz. The differential-mode noise comes from the switching current's loop, and the common-mode noise comes from the switching node's capacitance to the chassis and the transformer's inter-winding capacitance.
+
+The digital section is the largest radiated source. The clocks and the data buses carry fast edges, and the harmonics extend to hundreds of megahertz. The clock's fundamental is usually the strongest single frequency, and its harmonics are the comb that a near-field probe reveals.
+
+The motor drive is the source in industrial environments: a pulse-width-modulated inverter with kilovolt switching, whose spectrum extends to tens of megahertz and whose conducted emissions are large. The cables to the motor are a common-mode antenna and must be screened.
+
+The electromechanical devices are the source of transients: a relay's coil's interruption produces a voltage spike of hundreds of volts and a burst of radio-frequency energy; a contactor's bounce produces a train of fast transients; an electrostatic discharge produces a current pulse of tens of amperes with a rise time of a nanosecond.
+
+The radio transmitters are the source of the radiated immunity's field: a portable transmitter at a metre produces a field of a few volts per metre, and a mobile phone at arm's length produces more, which is why the immunity tests specify ten volts per metre from eighty megahertz to several gigahertz.
+
+THE EXTERNAL DISTURBANCES
+
+The instrument also meets disturbances that are not of its own making.
+
+The mains supply carries the harmonics, the dips, the interruptions, the surges and the bursts. The harmonics come from the non-linear loads; the dips come from the faults and the motor starting; the surges come from the lightning and the switching; the bursts come from the contactor's arcing.
+
+The electrostatic discharge comes from the operator, whose body's capacitance of a hundred picofarads charges to several kilovolts and discharges into the instrument with a current of tens of amperes.
+
+The lightning's electromagnetic pulse couples into the cables and produces the surges that the surge test simulates.
+
+The radio-frequency fields come from the broadcast, the mobile and the radar's transmitters, and the instrument must function in the fields that its environment produces.
+
+THE SPECTRUM'S ESTIMATION
+
+For a first estimate, the envelope's rule is enough: a disturbance's spectral amplitude at a frequency is bounded by the waveform's amplitude divided by the frequency and the rise time's relation.
+
+A practical method is to measure the spectrum with a spectrum analyser and a near-field probe, and to compare it with the limits. The probe's calibration is not absolute, but the comparison between the device's states is informative, and the frequency's identification tells you which part of the circuit is responsible.
+
+The time-domain view is complementary: an oscilloscope with a wide bandwidth and a current probe shows the waveform's shape, and the shape tells you the spectrum's envelope. A current probe on a cable is the most useful single diagnostic for a conducted problem, because it shows the common-mode current directly.
+
+REAL-LIFE PRACTICAL: THE CLOCK THAT RADIATED THROUGH THE CABLE
+
+A data acquisition unit failed the radiated emission test at a hundred and twenty-five megahertz, which was close to a clock's harmonic.
+
+The investigation, with a near-field probe, showed that the clock's harmonic was present at the board and, more strongly, on the cable's shield. The clock's return current was flowing through the connector to the cable's shield, which acted as an antenna.
+
+The remedy was a ground's connection at the connector's shell, a better decoupling of the clock's supply, and a series resistor to slow the clock's edge. The emission fell by fifteen decibels, which was enough.
+
+The lesson: the source is on the board, and the antenna is often the cable, and the fix is to keep the current on the board by giving it a return path there.
+
+HANDS-ON ACTIVITY: THE SPECTRUM OF A WAVEFORM
+
+Generate a square wave at a known frequency, and measure its spectrum with a spectrum analyser or a software-defined radio. Then vary the rise time by adding a series resistor or a capacitor, and measure the spectrum's change. Compare with the trapezoidal envelope's prediction: the corner's frequency from the rise time, and the twenty and forty decibels per decade's slopes. Report the agreement, and explain the deviation.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a faster edge produce more high-frequency emission? Answer: because the spectrum's envelope reaches its high-frequency corner at a frequency of about the inverse of pi times the rise time, so a shorter rise time pushes the corner higher and the energy at high frequency is greater.
+====================================================================
+MODULE THREE: THE COUPLING MECHANISMS IN DETAIL
+====================================================================
+
+The coupling path is where the fix is applied, and this module treats each mechanism with the numbers that decide whether it matters.
+
+CONDUCTED COUPLING THROUGH A SHARED IMPEDANCE
+
+When two circuits share a conductor, the current of one produces a voltage that the other sees. The shared conductor may be a power's rail, a ground's plane, a cable's shield or a connector's pin.
+
+The magnitude is the product of the shared current and the shared impedance. The impedance of a wire is its resistance at low frequency and its inductance's reactance at high frequency, and a wire of a centimetre has an inductance of about ten nanohenries, which at a hundred megahertz is an impedance of about six ohms.
+
+The consequence is that a shared ground of a milliohm is negligible at DC and significant at high frequency, which is why the high-frequency design's ground must be a plane and the return current must be allowed to flow directly beneath the signal.
+
+The fix is the separation of the paths: the victim's return current must not share the conductor with the aggressor's. In a ground plane, the fix is the correct placement of the circuits so that their return currents occupy different regions of the plane.
+
+CONDUCTED COUPLING THROUGH THE COMMON-MODE PATH
+
+A cable that connects a device to the outside world carries both the intended differential signal and an unintended common-mode current, which returns through the earth or the chassis.
+
+The common-mode current is driven by a voltage difference between the device's ground and the earth, which arises from the power supply's leakage, the capacitive coupling to the chassis and the external disturbance.
+
+The common-mode current is the dominant emission's mechanism and the dominant immunity's mechanism, and its control is the subject of Modules Four and Five.
+
+CAPACITIVE COUPLING
+
+Two conductors at different potentials form a capacitance, and a changing potential on one drives a current into the other. The coupled current is the capacitance times the rate of change of the voltage, so a fast transient couples strongly even through a small capacitance.
+
+The capacitance's magnitude: two parallel wires of a millimetre's diameter at a millimetre's separation have a capacitance of about ten picofarads per metre; two plates of a square centimetre at a millimetre's separation have about a picofarad; a printed circuit's trace over a ground plane has about a picofarad per centimetre.
+
+The coupled current's effect on the victim depends on the victim's impedance: the same current produces a larger voltage across a high impedance. A high-impedance input is therefore more susceptible to the capacitive coupling, which is why an electrometer's input is guarded and shielded.
+
+The fixes are the reduction of the coupling capacitance by the distance and the shielding, and the reduction of the victim's impedance by a buffer or a filter.
+
+INDUCTIVE COUPLING
+
+A changing current in a loop produces a magnetic field, and a changing magnetic field through another loop induces a voltage in it. The induced voltage is the mutual inductance times the rate of change of the current.
+
+The mutual inductance's magnitude: two loops of a square centimetre at a centimetre's separation have a mutual inductance of a few nanohenries, and the induced voltage for a current of an ampere changing in a hundred nanoseconds is a few tenths of a volt, which is a substantial disturbance for a millivolt signal.
+
+The fixes are the reduction of the loop's area, the increase of the distance, the orientation of the loops so that their fields do not link, and the use of a twisted pair so that the induced voltages in the two conductors cancel.
+
+The twisting is the elegant fix: a twisted pair's successive loops have opposite areas, so the induced voltages alternate and cancel, which is why the twisted pair is the standard for a signal that must survive a magnetic field.
+
+THE NEAR FIELD AND THE FAR FIELD
+
+The fields near a source are dominated by the electric and the magnetic components, which decay rapidly with distance and whose ratio depends on the source. The fields far from a source are a propagating wave whose electric and magnetic components are related by the impedance of free space, about three hundred and seventy-seven ohms.
+
+The boundary is at about a wavelength divided by two pi.
+
+The practical consequence is that the shielding's effectiveness differs between the near and the far field, and that a source that is a high-voltage, low-current circuit produces a predominantly electric near field, while a source that is a low-voltage, high-current circuit produces a predominantly magnetic near field. The first is shielded by a conductor connected to ground; the second requires a magnetic material or a thick conductor with a large area.
+
+THE VICTIM'S SUSCEPTIBILITY
+
+The victim's response depends on its bandwidth, its impedance and its non-linearity.
+
+The bandwidth determines which frequencies reach the sensitive circuit, and the filtering's role is to reduce the bandwidth to the signal's.
+
+The impedance determines how a coupled current becomes a voltage, and the low-impedance circuits are less susceptible to the capacitive coupling and more to the inductive.
+
+The non-linearity is the most insidious, because it converts a disturbance at a high frequency into a response at a low frequency, where it cannot be filtered. A semiconductor junction rectifies; a transistor's operating point shifts with the disturbance's envelope; an amplifier's input stage demodulates the radio-frequency signal. The result is a bias that no filter after the event can remove, and it is the reason the immunity's design must prevent the disturbance from reaching the non-linear element.
+
+THE AUDIO RECTIFICATION
+
+The classic case is the audio rectification in an amplifier: a radio-frequency signal is rectified by the input stage's junction, producing a demodulated signal in the audio band, which appears as a hum, a buzz or a whistle.
+
+In an instrument, the same mechanism produces a DC offset if the modulation is slow, or an audio-frequency noise if it is not. The remedy is the filtering at the input's connector, with the filter's components placed so that the radio-frequency current does not flow through the sensitive circuit.
+
+THE THERMOCOUPLE'S RECTIFICATION
+
+A junction of dissimilar metals can rectify a radio-frequency signal, and a connector's contact can behave as a diode at high frequency. The result is a small DC voltage in the microvolt range, which is enormous for a thermocouple's measurement.
+
+This is a specific hazard for a low-level measurement in a strong radio-frequency field, and its remedy is the exclusion of the field by the shielding and the filtering, and the choice of the connectors with a good contact.
+
+REAL-LIFE PRACTICAL: THE STRAIN GAUGE THAT READ THE RADIO
+
+A strain measurement in a structure near a broadcast transmitter read a constant offset that changed with the transmitter's modulation.
+
+The bridge's excitation and the amplifier's input formed a loop that was a few centimetres long, and the field induced a radio-frequency voltage in it. The amplifier's input stage rectified the radio-frequency, producing a DC offset that followed the modulation's envelope.
+
+The remedies were a twisted pair for the bridge's leads, a shield connected at the amplifier's end, and a low-pass filter at the input's connector. The offset fell to the noise's level.
+
+The lesson: a rectifying junction converts a radio-frequency disturbance into a DC error, and no amount of low-frequency filtering after the junction removes it, so the disturbance must be excluded before the junction.
+
+HANDS-ON ACTIVITY: THE COUPLING'S QUANTIFICATION
+
+Build two loops of wire of known dimensions on a bench, one driven by a signal generator and one connected to an oscilloscope. Measure the induced voltage against the separation and the orientation, and compute the mutual inductance from the measurements. Then replace the receiving loop with a twisted pair and repeat, and quantify the cancellation. Report the results and the design rule you would take from them.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a twisted pair reduce the magnetic coupling? Answer: because the successive loops of the twisted pair have opposite areas, so the voltages induced in successive twists have opposite signs and cancel, provided the twist's pitch is short relative to the wavelength of the interfering field.
+
+====================================================================
+MODULE FOUR: GROUNDING, RETURN PATHS AND SHIELDING
+====================================================================
+
+These are the practices where most electromagnetic compatibility is won or lost, and where most of the folklore lives. This module replaces the folklore with physics.
+
+GROUND IS A RETURN PATH
+
+The word ground suggests a reservoir of zero potential, and the suggestion is misleading. A ground is a conductor through which the return currents flow, and its potential varies with the currents and the impedance.
+
+The design's question is therefore not where to connect the ground but where the return current flows, and the answer must be a defined path.
+
+For a high-frequency signal, the return current flows in the conductor that is nearest, because the inductance is minimised by the smallest loop. On a printed circuit board with a ground plane, the return current flows directly beneath the signal's trace, within a distance comparable to the trace's width and the plane's spacing.
+
+For a low-frequency signal, the return current flows in the path of least resistance, which may be a different path from the high-frequency's. The design must therefore provide both paths, or the circuit must be designed so that both are the same.
+
+THE CONTINUITY OF THE RETURN PATH
+
+The single most important rule of the printed circuit board's design for electromagnetic compatibility is that the return path must be continuous beneath every signal's trace.
+
+A slot, a gap or a split in the ground plane beneath a signal's trace forces the return current to divert around it, which increases the loop's area and therefore the emission and the susceptibility. The diverting current also flows through the plane in a path that may couple to other circuits.
+
+The consequence is that the plane must not be split under a signal, and that a signal that must cross a split must have a stitching capacitor or a via to the other side's plane at the crossing point.
+
+Ian's classic demonstration, in which a ground plane's slot was cut beneath a trace and the emission rose by twenty decibels, is the canonical illustration, and it is worth knowing by name.
+
+SINGLE-POINT AND MULTIPOINT GROUNDING
+
+The single-point ground, in which every circuit's ground returns to one point, prevents the ground loops at low frequency. It is appropriate for the low-frequency circuits, the audio and the precision analogue, where the currents are small and the impedances are dominated by the resistance.
+
+The multipoint ground, in which every circuit connects to a plane at its nearest point, minimises the impedance at high frequency. It is appropriate for the high-frequency and the digital circuits, where the inductance dominates and the single-point's long connections would be antennas.
+
+The conflict between the two is resolved by the partition: the low-frequency analogue's ground is a region of the plane, the digital's is another, and the two are joined at a single point, which is chosen so that the digital's currents do not flow through the analogue's region.
+
+The chassis's ground is a third, and it is joined to the signal's ground at a point chosen for the safety and the shielding. The connection's impedance must be low at the frequencies of interest, which means a short, wide connection, not a wire.
+
+THE GROUND LOOP
+
+A ground loop occurs when the signal's circuit is connected to earth at more than one point, and a current flows through the signal's conductor as a result.
+
+The loop is driven by the potential difference between the earth points, which arises from the mains' currents and the external fields, and by the magnetic field through the loop.
+
+The remedies are the isolation, the differential input with a high common-mode rejection, the common-mode choke, and the single-point connection. The first is the most effective and the most expensive.
+
+CABLE SHIELDING
+
+A cable's shield protects the conductors from the electric field, and it carries the return current for the common-mode disturbance.
+
+The shield's effectiveness depends on how it is terminated. A shield connected at one end only is an electrostatic shield and provides no protection against the magnetic field. A shield connected at both ends carries the ground loop's current, which may be large, but provides the magnetic protection and the radio-frequency's return path.
+
+The best practice for the radio-frequency is the connection at both ends, with the loop's current controlled by the isolation or by the choke, and with the shield's connection made with a low impedance: a pigtail's wire is a high inductance and defeats the shield, whereas a three-hundred-and-sixty-degree clamp is the proper termination.
+
+The shield's transfer impedance quantifies its effectiveness: the ratio of the voltage induced inside to the current on the outside, as a function of frequency. A good shield's transfer impedance is a milliohm per metre at a megahertz, and a poor one, such as a braid with a sparse coverage, is much worse.
+
+THE ENCLOSURE'S SHIELDING
+
+A conductive enclosure shields by reflection and by absorption. The reflection dominates at low frequency for a thin enclosure, and its effectiveness depends on the impedance's mismatch; the absorption dominates at high frequency and depends on the material's thickness relative to the skin depth.
+
+The enclosure's effectiveness is limited by its apertures: a slot or a hole whose largest dimension approaches a half wavelength allows the field to pass. The rule is that the aperture's largest dimension must be much smaller than the wavelength at the highest frequency of concern, and the practical consequence is that the seams and the vents are the limiting features.
+
+The remedies are the gaskets, the conductive finger stock, the honeycomb vents and the mesh screens. The seams must be bonded at intervals shorter than the wavelength, and the fasteners' spacing is a design parameter.
+
+The cable's entry is the other limit: a cable that enters the enclosure without a proper termination carries the disturbance inside, and the enclosure's effectiveness at that point is zero. The practical remedy is the filtered connector or the ferrite at the entry point, which makes the cable's shield the enclosure's extension.
+
+REAL-LIFE PRACTICAL: THE PLANE THAT WAS SPLIT
+
+A mixed-signal board had a ground plane that was split into an analogue and a digital region, with the converter's digital output crossing the split.
+
+The board failed the radiated emission test with a broad spectrum of harmonics. The investigation found that the digital return current had to divert around the split, producing a large loop and radiating.
+
+The remedy was to keep the plane continuous beneath the converter's digital signals and to join the analogue and digital regions at the converter, which is the correct practice: the split is made where the currents do not need to cross it, and the crossing point is bridged.
+
+The lesson: a split plane is a design decision about where the currents flow, and it must be matched to the signals' paths, not applied as a general rule.
+
+HANDS-ON ACTIVITY: THE RETURN PATH'S DEMONSTRATION
+
+On a breadboard or a simple board, drive a signal along a trace and measure the emission with a near-field probe. Then cut a slot in the ground plane beneath the trace, and measure again. Then bridge the slot with a capacitor or a wire at the signal's crossing, and measure again. Record the three spectra and explain the differences in terms of the return path's loop area.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a pigtail's connection of a cable's shield defeat the shield's effectiveness? Answer: because the pigtail's inductance is high at radio frequency, so the shield's current encounters a large impedance at the connection and the shield's effectiveness is limited by that impedance rather than by the shield's own transfer impedance.
+====================================================================
+MODULE FIVE: FILTERING AND SUPPRESSION
+====================================================================
+
+Filters are the last line of defence, and they fail for reasons that are instructive.
+
+THE FILTER'S TASK
+
+A filter at a port must prevent the disturbance from passing while passing the intended signal.
+
+For an emission's problem, the filter blocks the device's noise from leaving through the cable. For an immunity's problem, it blocks the external disturbance from entering. The two tasks are the same, and the filter's design is the same, because a filter is reciprocal.
+
+The filter's performance is specified by its insertion loss against frequency in a stated impedance. The insertion loss is the ratio of the voltages at the load with and without the filter, in decibels, and it depends on the source and the load impedances: a filter designed for a fifty-ohm system has a different insertion loss in a system of a different impedance, which is why the datasheet's curve is often misleading.
+
+THE COMPONENTS
+
+The capacitor shunts the disturbance to the return. Its impedance falls with frequency until its self-resonance, above which its inductance dominates and its impedance rises. A ceramic capacitor of a hundred nanofarads resonates at about ten megahertz in a typical package, and above that its impedance is inductive.
+
+The consequence is that a single capacitor cannot filter a wide band, and the practical filter uses several capacitors of different values, each covering a band, with the smallest and the fastest placed nearest the disturbance's entry.
+
+The inductor blocks the disturbance in series. Its impedance rises with frequency until its self-resonance, above which its capacitance dominates and its impedance falls. A ferrite bead is an inductor whose loss is designed to be high at the frequencies of interest, and its impedance is resistive there, which dissipates the disturbance rather than reflecting it.
+
+The common-mode choke has two windings on one core, wound so that the differential current's flux cancels and the common-mode current's flux adds. Its impedance to the common mode is high, and its impedance to the differential mode is low. Its limitation is the leakage inductance, which is the differential impedance, and the saturation, which the differential current can cause if the choke is not designed for it.
+
+The capacitor's class matters: the class two ceramics, such as the X seven R, have a high capacitance per volume but a voltage and temperature dependence that can reduce the capacitance by half; the class one, such as the C zero G, are stable but have a low capacitance. For a filter's capacitor, the stability matters, and the voltage's derating is part of the design.
+
+THE X AND Y CAPACITORS
+
+The capacitors across the line, from line to line, are the X type, and their failure mode is a short, which would be a fire's hazard, so they are designed and rated for it.
+
+The capacitors from the line to earth are the Y type, and their failure mode must be an open, because a short would connect the line to the chassis, and their capacitance is limited by the leakage current's safety limit, which for a medical device is much lower than for an industrial one.
+
+The Y capacitor's leakage current is the reason a medical device's filter is larger and more expensive, and it is the reason an isolated supply is used where the leakage must be minimal.
+
+THE FILTER'S FAILURE AT HIGH FREQUENCY
+
+A filter that measures well on the bench in a fifty-ohm system can fail completely in the equipment, and the reasons are instructive.
+
+The first is the parasitic coupling around the filter: the disturbance couples from the input's side to the output's side through the parasitic capacitance between the components and the tracks, which is why the filter must be placed at the entry point, with the input and output separated and the ground connection short.
+
+The second is the ground's connection: a filter whose capacitor's ground return is a long track has an inductance in series with the capacitor, which defeats the filter at high frequency. The remedy is the connection of the capacitor's ground to the chassis at the entry point, with a short, wide connection.
+
+The third is the filter's own resonances: the combination of the capacitors and the inductors forms a network with resonances, and at a resonance the insertion loss can be negative, which means the filter amplifies.
+
+The fourth is the impedance's mismatch: a filter designed for a high-impedance source and a low-impedance load, placed in the opposite situation, has a poor insertion loss.
+
+The design's rule is that the filter must be designed for the actual source and load impedances, placed at the entry point, grounded at the entry point, and verified in the equipment rather than on the bench.
+
+THE TRANSIENT SUPPRESSORS
+
+The transient's suppression is a different problem from the filter's: the disturbance is a large pulse of energy, and the suppressor must absorb or divert it without failing.
+
+The metal-oxide varistor clamps the voltage at a level that depends on the current, and it degrades with each surge. Its capacitance is large, which limits its use on a signal's line.
+
+The transient voltage suppressor diode clamps faster and more precisely, and it has a lower capacitance, but its energy's capability is smaller.
+
+The gas discharge tube diverts a large current and has a very low capacitance, but its response is slow and its clamping voltage is high, so it is combined with a faster device behind it.
+
+The thyristor's surge suppressor crowbars the voltage, which is effective and can leave the circuit disconnected, which may be unacceptable for a safety's function.
+
+The combination's design is a cascade: the slow, high-energy device at the entry, a series impedance, and the fast, low-energy device at the protected circuit. The series impedance's role is to give the first device the time to respond and to limit the current that reaches the second.
+
+THE SPARK'S SUPPRESSION
+
+A relay's coil's interruption produces a voltage spike that is limited by the coil's suppression: a diode across the coil, a resistor and a capacitor, or a varistor.
+
+The diode is the most effective at limiting the spike, and it slows the relay's release, which may be unacceptable for a fast operation. The resistor and capacitor's network limits the spike and allows a faster release. The choice is a trade-off between the suppression and the speed, and the coil's suppression must be part of the relay's specification.
+
+The contact's arcing is suppressed by a capacitor and a resistor across the contact, or by a varistor, and the suppression's design must consider the leakage through the capacitor when the contact is open, which can be a hazard for a circuit that must be isolated.
+
+REAL-LIFE PRACTICAL: THE FILTER THAT WORKED ON THE BENCH
+
+A power supply's filter met the conducted emission's limits on the test bench, with the filter mounted on a separate board and connected by wires.
+
+In the product, with the filter on the main board and the wires replaced by tracks, the emissions failed. The difference was the filter's grounding: on the bench, the filter's ground was a short strap to the chassis; in the product, it was a track to the board's ground plane, which was connected to the chassis at the far end, so the filter's return path was a long, inductive loop.
+
+The remedy was to mount the filter at the connector, with the ground's connection to the chassis directly at the entry, and to keep the input and output's tracks separated. The emissions passed.
+
+The lesson: a filter's performance is determined by its connections, not by its components, and the bench's test does not reproduce the product's layout.
+
+HANDS-ON ACTIVITY: THE INSERTION LOSS
+
+Measure the insertion loss of a simple filter, a capacitor and a ferrite, in a fifty-ohm system, with a signal generator and a spectrum analyser or a network analyser. Then repeat with the filter's ground connected by a long wire, and observe the loss of performance at high frequency. Then repeat with the filter's input and output's leads parallel and close, and observe the coupling's effect. Report the frequency at which the filter ceases to work and the reason.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a capacitor's impedance rise above its self-resonant frequency? Answer: because above the resonance the capacitor's parasitic inductance dominates its impedance, so the impedance increases with frequency instead of falling, and the component no longer behaves as a capacitor.
+
+====================================================================
+MODULE SIX: PRINTED CIRCUIT BOARD DESIGN FOR EMC
+====================================================================
+
+The board is where the compatibility is decided, and the decisions are made in the first hours of the layout.
+
+THE STACKUP
+
+The stackup determines the return paths and the shielding between the layers.
+
+A four-layer board with a signal's layer, a ground's plane, a power's plane and a signal's layer has a continuous return path for both signal layers, and it is the minimum for a design with any high-frequency content.
+
+A six-layer board can provide two ground planes, which allows the shielding of the sensitive signals between the planes, and the separation of the analogue and the digital.
+
+The planes' spacing determines the impedance and the coupling: a thinner dielectric between a signal's layer and its plane gives a smaller loop's area and a lower impedance, which reduces both the emission and the crosstalk.
+
+The rule is that every signal's layer must be adjacent to a plane, and that the planes must be continuous.
+
+THE PARTITION
+
+The board's regions are the analogue's, the digital's, the power's and the interface's, and the partition's purpose is to keep the noisy currents away from the sensitive circuits.
+
+The partition is not a moat; it is the placement of the components so that their return currents occupy different regions of the plane. The digital's components are grouped, the analogue's are grouped, and the converter is placed at the boundary, with its digital's side facing the digital region and its analogue's side facing the analogue.
+
+The connector's placement is part of the partition: the input and output's connectors are at the board's edges, so that the cables do not cross the board, and the noisy connectors, such as the power's, are separated from the sensitive ones.
+
+THE CLOCK'S AND THE HIGH-SPEED'S ROUTING
+
+The clock's trace is the board's most efficient antenna, and its routing determines the emission.
+
+The rules are: keep the clock's trace short and direct; route it over a continuous plane; do not route it near the board's edge or the connector; do not route it parallel to another signal for a long distance; and, where possible, use a source's series termination to slow the edge and to reduce the ringing.
+
+The high-speed's buses are the same, with the addition that the skew between the lines matters for the timing and for the emission.
+
+The differential pairs must be routed with a constant spacing and a matched length, over a continuous plane, and their return path must be the plane beneath them, not a split.
+
+THE DECOUPLING
+
+The decoupling's capacitor supplies the transient current that the integrated circuit demands, and its placement and its connection are what matter.
+
+The capacitor must be as close as possible to the power's pin, with a short, wide connection to the ground, and the loop's area between the capacitor and the pin must be small. A capacitor placed a centimetre away has an inductance that defeats it at high frequency.
+
+The values' selection: a large capacitor for the low-frequency's bulk, a medium for the mid-band, and a small for the high. The parallel combination's resonances are the design's concern, and the small capacitors' placement at the pins is the priority.
+
+THE EDGE'S CONTROL
+
+The slew-rate control reduces the emission at the source. The series resistor on a clock's or a data's line slows the edge, and the integrated circuit's programmable drive strength does the same. The cost is the timing's margin, and the design must ensure that the slower edge still meets the set-up and hold's requirements.
+
+The spread-spectrum clocking modulates the clock's frequency slowly, which spreads the emission over a band and reduces the peak. It is effective for the passing of the limits and controversial for the measurement, because the modulation can appear as a noise in a measurement that uses the clock.
+
+THE ANTENNA'S VIEW OF A TRACE
+
+A trace that carries a high-frequency current radiates, and its efficiency depends on its length relative to the wavelength. A trace that is a significant fraction of a quarter wavelength is an efficient antenna, and at a hundred megahertz a quarter wavelength is seventy-five centimetres in free space, but only a few centimetres in a dielectric.
+
+The consequence is that even a short trace is an antenna at the higher harmonics, and the emission's control is the control of the current's loop, not merely of the trace's length.
+
+THE ELECTROSTATIC DISCHARGE ON THE BOARD
+
+The electrostatic discharge's current must be given a path to the chassis that does not pass through the sensitive circuits.
+
+The design provides the discharge's path at the connector's shell and the board's mounting holes, with a low impedance to the chassis, and the sensitive circuits are placed away from that path. The transient's suppressor at the connector diverts the discharge, and the series impedance limits the current that reaches the circuit.
+
+The board's edge and the connector's area are the discharge's entry, and the layout must treat them as such.
+
+REAL-LIFE PRACTICAL: THE DECOUPLING THAT WAS TOO FAR
+
+A microcontroller's board failed the radiated emission's test at the clock's harmonics.
+
+The investigation found that the decoupling's capacitors were placed in a row along the board's edge, a centimetre from the integrated circuit's power pins, and that the connection's inductance made them ineffective above thirty megahertz.
+
+The remedy was to place the small capacitors directly at the pins, on the underside of the board, with the vias to the planes adjacent to the pins. The emission fell by twelve decibels.
+
+The lesson: a decoupling's capacitor's effectiveness is determined by its connection's inductance, and the placement is the design.
+
+HANDS-ON ACTIVITY: THE BOARD'S AUDIT
+
+Take a printed circuit board, yours or a commercial one, and audit it against the rules: the stackup and the planes' continuity; the partition; the clock's routing; the decoupling's placement; the connector's placement; the return paths under the high-speed's signals; and the discharge's path. Then make a list of the five changes that would most improve the compatibility, with the reason for each.
+
+SELF-CHECK FOR MODULE SIX
+
+Why must a decoupling capacitor be placed close to the integrated circuit's power pin? Answer: because the connection's inductance is in series with the capacitor, and at high frequency it dominates the capacitor's impedance, so a distant capacitor cannot supply the transient current that the circuit demands at the frequencies where the decoupling is needed.
+====================================================================
+MODULE SEVEN: EMISSION TESTING
+====================================================================
+
+The emission test is where the design's compliance is measured, and understanding the measurement is what allows the diagnosis of a failure.
+
+THE CONDUCTED EMISSION'S MEASUREMENT
+
+The test measures the disturbance that the device places on its power's cable, in the band from a hundred and fifty kilohertz to thirty megahertz.
+
+The measurement's instrument is the line impedance stabilisation network, which presents a defined impedance to the device's power port and measures the disturbance's voltage across it. The network also isolates the device from the mains' own disturbance, which is why it is called a stabilisation network as well as a measuring one.
+
+The detector matters. The quasi-peak detector weights the pulses according to their repetition rate, so that a pulse that repeats rapidly is weighted more than one that repeats slowly, which approximates the interference's subjective effect on a radio's reception. The average detector weights all the pulses equally. The peak detector is the fastest and gives the highest reading. The limits are specified for the quasi-peak and the average, and the peak is used for the pre-compliance's speed.
+
+The result is a spectrum against the limit's curve, and the margin is the difference.
+
+THE RADIATED EMISSION'S MEASUREMENT
+
+The test measures the electric field that the device radiates, in the band from thirty megahertz to a gigahertz or beyond.
+
+The measurement's site is the open area test site, which is a ground plane of a defined size with no reflecting objects nearby, or the semi-anechoic chamber, which simulates the open area with a conducting floor and absorbers on the walls and the ceiling. The site's quality is verified by the normalised site attenuation, which measures the site's deviation from an ideal one.
+
+The antenna is a broadband type, such as a biconical or a log-periodic or a hybrid, and it is placed at a defined distance, usually three or ten metres, at a defined height, and the device is rotated and the antenna's height is scanned to find the maximum.
+
+The measurement's uncertainty is significant: the site's imperfection, the antenna's factor, the cable's loss, the receiver's accuracy and the device's orientation all contribute, and the combined uncertainty is a few decibels. The limits' margins must therefore be several decibels for confidence.
+
+THE SPECTRUM ANALYSER'S SETTINGS
+
+The resolution bandwidth determines the noise floor and the resolution: a wider bandwidth gives a faster sweep and a higher noise floor. The standards specify the bandwidth for each band, and the pre-compliance must use the same or a narrower one with a correction.
+
+The detector's choice, as above, determines the reading's relation to the limit.
+
+The preamplifier improves the noise floor, at the risk of the overload if a strong signal is present.
+
+The trace's average and the max-hold's modes are used to see the peaks and the steady components.
+
+THE PRE-COMPLIANCE'S SCAN
+
+A pre-compliance's scan in a modest laboratory is a valuable and inexpensive step.
+
+The conducted emission's pre-compliance uses a line impedance stabilisation network or a simpler network, a spectrum analyser, and a scan with the quasi-peak or the peak detector. The result is not accredited, and it identifies the frequencies of the problem.
+
+The radiated emission's pre-compliance uses a near-field probe, a loop or a dipole, moved over the board and the cables, and a spectrum analyser. The probe's absolute calibration is not needed for the diagnosis, because the comparison between the device's states and the identification of the source's location are what matter.
+
+The pre-compliance's value is the diagnosis, not the compliance: it finds the clock's harmonics, the supply's switching's components, the cable's resonances and the slots' leakage, and it allows the fixes to be designed before the formal test.
+
+THE COMMON FAILURES AND THEIR FIXES
+
+The failures cluster, and each cluster has a characteristic cause.
+
+The harmonics of a clock, appearing as a comb at multiples of the clock's frequency, indicate the clock's routing or its decoupling. The fixes are the source's termination, the shorter trace, the better decoupling and, if necessary, the spread-spectrum's clocking.
+
+The components at the switching supply's frequency and its harmonics indicate the supply's layout and its input and output's filters. The fixes are the smaller switching loop, the snubber, the input's filter at the connector and the transformer's shield.
+
+The broad spectrum with no obvious structure indicates a cable's common-mode current or a ground plane's discontinuity. The fixes are the common-mode choke at the cable's entry, the shield's termination and the plane's continuity.
+
+The narrowband spikes at specific frequencies indicate resonances of the cables or the enclosure. The fixes are the ferrite at the cable's end, the cable's routing's change and the enclosure's seams' bonding.
+
+The failures at the low frequencies of the conducted band indicate the supply's harmonics and the power factor's correction's circuit. The fixes are the filter and the supply's design.
+
+REAL-LIFE PRACTICAL: THE MARGINAL PASS THAT FAILED RETEST
+
+A product passed the conducted emission's test with a margin of about one decibel at two frequencies.
+
+A year later, the product was retested with a component's supplier's change, and it failed at those frequencies by two decibels. The change was a capacitor's dielectric, which reduced the capacitance at the filter's position.
+
+The lesson: a marginal pass is not a pass; it is a design that is sensitive to the components' tolerances and the test's uncertainty. The margin must be sufficient for the production's variation and the measurement's uncertainty, and the design must be robust to the components' substitution.
+
+HANDS-ON ACTIVITY: THE PRE-COMPLIANCE'S SCAN
+
+With a spectrum analyser and a near-field probe, scan a device's board and cables over the band from ten megahertz to a gigahertz: the probe over the integrated circuits, over the traces, over the connectors, and a current probe on the cables. Identify the frequencies that exceed a limit chosen from a standard, and locate the source. Then apply one fix, such as a ferrite on the cable or a capacitor at a pin, and repeat the scan. Report the change and the diagnosis.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the quasi-peak detector used for the emission limits? Answer: because it weights the disturbance according to its repetition rate, which approximates the subjective interference that a pulsed disturbance causes to a radio's reception, whereas the peak detector would over-penalise the infrequent pulses and the average would under-penalise them.
+
+====================================================================
+MODULE EIGHT: IMMUNITY TESTING
+====================================================================
+
+The immunity tests subject the device to defined disturbances and observe whether it continues to perform. This module treats each test and the performance criteria.
+
+THE PERFORMANCE CRITERIA
+
+The standards define three criteria, and their meaning is the key to interpreting a result.
+
+Criterion A: the device continues to perform as intended during and after the disturbance, within its specification. No degradation is permitted.
+
+Criterion B: the device's performance is temporarily degraded during the disturbance, but it recovers by itself afterwards and returns to its specification. The degradation is permitted, and the user may notice it.
+
+Criterion C: the device's function is lost during the disturbance, and it recovers by the operator's intervention or by a reset. The loss is permitted, and the recovery must be possible without damage.
+
+For an instrument, the criterion is a specification of the measurement's continuity, and the choice matters. A precision instrument's immunity is usually specified at criterion A, because a temporary error in a measurement is a lost measurement. A domestic appliance may be specified at criterion B or C.
+
+THE ELECTROSTATIC DISCHARGE
+
+The test simulates a person's discharge into the device. The standard specifies the discharge's current waveform: a rise time of under a nanosecond, a peak of thirty amperes for a contact discharge at eight kilovolts, and a total duration of tens of nanoseconds with a secondary peak.
+
+The test applies the discharge to the accessible parts and the coupling planes, with the contact and the air discharge's methods, at the levels specified for the environment, typically four kilovolts contact and eight kilovolts air for the industrial environment.
+
+The device's failure modes are the reset, the latch-up, the corruption of the memory and the permanent damage. The remedies are the discharge's path to the chassis, the transient's suppressor at the entry, the filtering and the software's recovery.
+
+THE RADIATED RADIO-FREQUENCY FIELD
+
+The test subjects the device to a radiated field, usually from eighty megahertz to one gigahertz, extended to several gigahertz by the recent editions, at a level of three or ten volts per metre, amplitude modulated at a kilohertz with a high modulation depth.
+
+The field is produced in an anechoic chamber by an antenna, and the device is placed on an insulating table with its cables in a defined arrangement.
+
+The device's failure modes are the rectification in a semiconductor junction, the shift of an operating point, the noise in a high-impedance's input and the demodulation of the modulation, which appears as an audio-frequency signal in the measurement.
+
+The remedies are the filtering and the shielding at the enclosure and the cables, the reduction of the loop's areas and the choice of the components with a good radio-frequency's immunity.
+
+THE ELECTRICAL FAST TRANSIENT
+
+The test applies bursts of fast transients to the power and the signal's lines, with a rise time of five nanoseconds, a repetition of kilohertz and a burst duration of milliseconds, at levels up to a few kilovolts.
+
+The transients simulate the arcing of the contactors and the switching of the inductive loads.
+
+The device's failure modes are the corruption of the data, the reset, the latch-up and the damage. The remedies are the filter at the entry, the transient's suppressor, the software's checks and the isolation of the sensitive circuits.
+
+THE SURGE
+
+The test applies a high-energy pulse, with a rise time of microseconds and a duration of tens of microseconds, at levels up to a few kilovolts, with a low source impedance.
+
+The surge simulates the lightning's indirect effect and the switching of the large loads.
+
+The device's failure modes are the damage to the components and the flashover. The remedies are the cascade of the suppressors, the series impedance and the adequate creepage's and clearance's distances.
+
+THE CONDUCTED RADIO-FREQUENCY DISTURBANCE
+
+The test injects a radio-frequency voltage or current into the cables, in the band from a hundred and fifty kilohertz to eighty megahertz, at a level of a few volts.
+
+The injection's method is a coupling and decoupling network, which applies the disturbance to the cable while isolating the auxiliary equipment.
+
+The device's failure modes and the remedies are the same as the radiated field's.
+
+THE SUPPLY'S VOLTAGE DIPS AND INTERRUPTIONS
+
+The test applies the dips to the supply's voltage, to a stated percentage and for a stated duration, and the interruptions for a stated time.
+
+The device's failure modes are the reset, the loss of the data and the corruption of the memory. The remedies are the hold-up capacitance, the supply's monitoring and the orderly shutdown.
+
+THE MAGNETIC FIELD
+
+The test applies a magnetic field at the power's frequency, at a level of tens of amperes per metre, to the device.
+
+The device's failure modes are the interference in the magnetic sensors, the cathode ray tube's distortion and the transformer's saturation. The remedy is the shielding with a high-permeability material, the distance and the orientation.
+
+THE TESTING'S PRACTICALITIES
+
+The test's set-up is prescribed in detail, and the details matter: the device's position, the cables' arrangement, the grounding, the auxiliary equipment and the performance's monitoring.
+
+The performance's monitoring is the test's most important design. The device must be exercised during the test, and its performance must be observed, because a device that is not operating cannot fail. The monitoring's means must itself be immune, or the test measures the monitoring rather than the device.
+
+The test's repeatability is imperfect: the discharge's path, the field's distribution and the device's state all vary, and a failure may appear in one run and not in the next. The practice is to repeat the test and to treat an intermittent failure as a failure.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT ONLY FAILED WHEN IDLE
+
+A data logger passed the radiated immunity's test when it was logging, and failed when it was in its configuration's mode.
+
+The failure was the corruption of the configuration's memory, which occurred when the memory was being written during the field's application. The logging mode wrote less often and did not coincide with the field's application.
+
+The lesson: the device's state determines its susceptibility, and the test must exercise all the states, including the configuration and the maintenance's modes, which are often overlooked.
+
+HANDS-ON ACTIVITY: THE DISCHARGE'S PATH
+
+With an electrostatic discharge simulator or a simulation, apply the discharge to a device's connector's shell, to its enclosure and to its cable, and observe the device's behaviour. Then add a transient's suppressor at the connector and a filter, and repeat. Report the failure's mode, the current's path and the fix's effect. If a simulator is unavailable, analyse the device's layout for the discharge's path and write the test plan.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must a device be exercised during an immunity test? Answer: because a device that is not performing its function cannot exhibit a functional failure, so without the monitoring of its performance during the disturbance the test can pass a device that would fail in service.
+====================================================================
+MODULE NINE: EMC IN THE MEASUREMENT ENVIRONMENT
+====================================================================
+
+This module turns the engineering into metrology: how the electromagnetic environment enters the measurement's uncertainty, and how a system is managed so that it stays compatible.
+
+THE ENVIRONMENT AS A SPECIFICATION'S CONDITION
+
+Every instrument's accuracy is specified under conditions, and the electromagnetic environment is one of them.
+
+The specification should state the environment: the generic environment, the field's level, the conducted disturbance's level, the discharge's level and the supply's quality. An instrument specified for the industrial environment may be less accurate in a residential one if the residential environment's emissions are higher in a band that matters, and the reverse can also be true.
+
+The practical consequence is that a measurement made in a plant with welders, variable-speed drives and contactors has an uncertainty that includes the instrument's immunity's residual, and that uncertainty is not in the calibration's certificate. It must be estimated, and it must be stated.
+
+THE MECHANISMS OF A MEASUREMENT ERROR
+
+An electromagnetic disturbance becomes a measurement error by several mechanisms, and their signatures differ.
+
+The rectification produces a DC offset that follows the disturbance's envelope, and it is the most insidious because it is indistinguishable from a real signal.
+
+The demodulation produces a low-frequency signal at the modulation's frequency or the disturbance's beat, which appears as a noise or a periodic error.
+
+The shift of an operating point produces a gain's or an offset's change that lasts as long as the disturbance.
+
+The corruption of the data produces a discrete error in one sample, which a filter may remove and a trend may reveal.
+
+The timing's error produces a jitter in the sampling, which appears as a noise that grows with the signal's frequency, as we met in EMI 920.
+
+The reset or the latch-up produces a gap, which is visible if the system records its own state.
+
+THE ESTIMATION OF THE EFFECT
+
+The effect's magnitude can be estimated by an experiment: apply the disturbance at a stated level while measuring a known quantity, and record the change.
+
+The experiment's design matters. The known quantity should be a stable source, so that the change is attributed to the disturbance. The disturbance should be applied at the frequencies and the levels the environment produces, and at the coupling paths the installation creates, which means the cable's routing and the enclosure's position.
+
+The result is a set of changes against the disturbance's level, and the environment's distribution gives the uncertainty's contribution. The calculation is the same as any other influence quantity's, as we met in EMI 918: a rectangular distribution over the plausible range, or a distribution estimated from the measurements.
+
+THE MEASUREMENT'S DESIGN FOR A HARSH ENVIRONMENT
+
+The design's provisions are the ones we have studied, applied with the environment's levels in mind.
+
+The cables are screened and routed away from the power's cables, and their screens are terminated at the entry.
+
+The signals are differential, so that the common-mode disturbance is rejected, and the input's impedance is low enough that a coupled current does not produce a large voltage.
+
+The bandwidth is limited to the signal's, so that the radio-frequency's disturbance is filtered before the non-linear element.
+
+The conversion's timing is synchronised to a clock that is not correlated with the disturbance, where possible, so that a synchronous disturbance does not appear as a fixed pattern.
+
+The system monitors its own environment and its own state, so that a disturbance's event is recorded with the measurement.
+
+THE MEASUREMENT'S VERIFICATION IN SITU
+
+An instrument verified in a laboratory may behave differently in the plant, and the in-situ verification is the remedy.
+
+The verification's method is to measure a known artefact in the installed position, or to compare the installed instrument with a portable reference, and to record the difference.
+
+The difference's structure is diagnostic: a constant offset suggests a rectification; a periodic error suggests a demodulation; a noise's increase suggests a coupling.
+
+THE SYSTEM'S LEVEL
+
+A measurement system's compatibility is not the sum of its instruments' compliance, because the installation creates the coupling paths.
+
+The rules for the system's level are: the segregation of the power's and the signal's cables; the separation of the sensitive instruments from the noise's sources; the single-point bonding of the screens and the chassis; the routing of the cables away from the large currents' paths; and the protection of the interfaces with the surge's suppressors at the boundaries between the zones.
+
+The lightning's protection's zones are a useful framework: the system is divided into zones of decreasing electromagnetic severity, and every conductor that crosses a boundary is protected at the boundary. The framework's value is that it forces the protection to be placed where the energy enters, rather than at the sensitive circuit.
+
+THE EMC MANAGEMENT
+
+A project's compatibility is managed, not discovered.
+
+The control plan states: the applicable standards, the environments, the design's rules, the responsibilities, the review's points, the pre-compliance's plan, the test's plan and the documentation's requirements.
+
+The design's review checks the layout, the grounding, the filtering and the shielding at each stage, and it is cheaper than the test's failure.
+
+The test's plan allocates the tests to the stages: the pre-compliance at the prototype, the formal compliance at the production's representative sample, and the verification at each change.
+
+The documentation's evidence: the test reports, the design's analysis, the components' specifications, the production's controls and the change's records. The evidence is what an auditor examines, and its absence is a nonconformity even when the product works.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT WAS ACCURATE IN THE LABORATORY
+
+A precision temperature transmitter was calibrated and verified in the laboratory, and its accuracy was as specified.
+
+In the plant, its readings were offset by a tenth of a degree during the operation of a nearby variable-speed drive. The offset was attributed to the process, and the process's control was adjusted, which made the product's quality worse.
+
+The investigation found that the transmitter's input's filter had a resonance at the drive's switching's harmonic, and that the amplifier rectified the residual. The remedy was a redesigned input's filter and a screened cable with its screen bonded at the transmitter's entry.
+
+The lesson: the instrument's accuracy in the laboratory is not its accuracy in the plant, and the electromagnetic environment is part of the instrument's operating conditions.
+
+HANDS-ON ACTIVITY: THE IN-SITU VERIFICATION
+
+In a location with a known disturbance, such as a workshop with the motor drives, measure a stable reference with a portable instrument and with the installed one, and record the difference over several disturbance's events. Then apply a fix, such as a ferrite on the cable or a change of the screen's termination, and repeat. Report the difference's structure, the diagnosis and the fix's effect.
+
+SELF-CHECK FOR MODULE NINE
+
+Why does a rectification produce a bias that cannot be filtered out? Answer: because the rectification converts the radio-frequency's disturbance into a DC or a low-frequency component within the measurement's band, where it is indistinguishable from the signal, so no filter after the non-linear element can separate it.
+
+====================================================================
+MODULE TEN: CASE STUDY — THE EMC OF A MULTI-CHANNEL LOGGER, AND LABORATORY EXERCISES
+====================================================================
+
+We now follow a complete project, and then set the exercises.
+
+THE PRODUCT
+
+A battery-powered multi-channel data logger, with eight analogue inputs, an SD card, a Bluetooth radio and a switching supply for the sensor's excitation. It must meet the industrial environment's requirements: the emissions at the industrial limits, and the immunity at the industrial levels, with criterion A for the measurement's channels.
+
+Step one: the requirements. The applicable family standard's industrial environment's requirements, the immunity's levels and the performance's criteria. The measurement's channels are specified at criterion A, which means that no change in the reading is permitted during the disturbance.
+
+Step two: the architecture. The analogue's front end on the left of the board, the digital's section on the right, the radio at the top edge, the connectors at the bottom edge, the supply at the left edge. The partition is drawn before the layout, and the converter is placed at the boundary.
+
+Step three: the stackup and the planes. A four-layer board with a ground's plane and a power's plane, continuous beneath the analogue's and the digital's signals, with the analogue's region separated and joined at the converter.
+
+Step four: the switching supply. The switching's loop is minimised, the inductor and the capacitors are placed close to the integrated circuit, the input's filter is at the connector, and the supply's output is filtered before the analogue's section. The supply's frequency is chosen away from the measurement's sampling's frequency and its harmonics.
+
+Step five: the analogue's front end. The inputs are filtered at the connector with a common-mode choke and a low-pass filter, the amplifier's input's impedance is kept low at the radio-frequency by a capacitor at the input, and the amplifier's supply is decoupled. The screening of the input's cables is provided for the installation.
+
+Step six: the radio. The antenna is at the board's edge, away from the analogue's section, and the radio's supply is separate and filtered. The radio's transmission coincides with the measurement's conversion, and the design either avoids the coincidence by timing or accepts the disturbance and filters it.
+
+Step seven: the electrostatic discharge. The discharge's path is provided at the connector's shell, the mounting holes and the enclosure's seams, with a low impedance to the chassis. The sensitive circuits are away from the path, and the transient's suppressors are at the external connectors.
+
+Step eight: the pre-compliance. The conducted emission's scan at the supply's input, the radiated emission's scan with the near-field probe, and the immunity's spot checks with a hand-held radio and an ESD simulator. The scan identifies the switching's harmonics and the clock's harmonics, and the fixes are applied before the formal test.
+
+Step nine: the formal tests. The emissions and the immunity at the test house, with the monitoring of the measurement's channels by a stable source. The results and the failures are recorded, with the fixes and the re-tests.
+
+Step ten: the documentation. The test reports, the design's analysis, the control plan and the change's records, and the statement of the environment for which the accuracy is specified.
+
+THE FAILURES THAT THIS DESIGN WILL STILL HAVE
+
+Expect these: a margin problem at the lowest conducted frequencies from the switching supply's fundamental; a radiated emission at a clock's harmonic through the SD card's cable; an immunity's failure at the radio's frequency of the Bluetooth's own band; and an ESD failure at the enclosure's seam. Each is a known failure of this class of product, and each has a known fix. The design's quality is that the fixes are cheap at this stage and expensive later.
+
+THE MEASUREMENT'S CONSEQUENCE
+
+The most important lesson of the case is that the compliance's test is not the measurement's test.
+
+The compliance's test asks whether the device continues to function. The measurement's test asks whether the reading changed by more than its uncertainty.
+
+The second test is the one the metrologist must design: a stable source, the disturbance at the environment's levels, and the reading's change recorded against the disturbance. Its result is the environment's contribution to the uncertainty, and it belongs in the instrument's documentation.
+
+Now the laboratory exercises.
+
+Exercise one: the paths. Identify the coupling path of a disturbance, as in Module One.
+
+Exercise two: the spectra. Measure the spectrum of a waveform and its dependence on the edge, as in Module Two.
+
+Exercise three: the coupling. Quantify the mutual inductance and the twisted pair's effect, as in Module Three.
+
+Exercise four: the return path. Demonstrate the effect of a plane's slot, as in Module Four.
+
+Exercise five: the filter. Measure the insertion loss and its dependence on the connections, as in Module Five.
+
+Exercise six: the board. Audit a board against the design's rules, as in Module Six.
+
+Exercise seven: the pre-compliance. Perform a near-field scan, as in Module Seven.
+
+Exercise eight: the immunity. Analyse the discharge's path and the device's state's dependence, as in Module Eight.
+
+Exercise nine: the in-situ. Measure the environment's effect on a measurement, as in Module Nine.
+
+Write exercises one to nine up as a portfolio, with an introduction that states the product, and a conclusion that states the three design decisions that most determined the compatibility, and why.
+
+REAL-LIFE PRACTICAL: THE PRODUCT THAT PASSED AND THE MEASUREMENT THAT FAILED
+
+A logger passed all its compliance's tests and was deployed in a plant.
+
+Its measurements showed a small daily pattern that correlated with the plant's shift changes, and the investigation found that the pattern corresponded to the operation of a large drive, whose radio-frequency's emission was rectified in the logger's input.
+
+The compliance's test had been performed with the standard's modulation and the standard's levels, and the plant's drive produced a different frequency and a different modulation, which the logger's filter did not attenuate.
+
+The remedy was an additional filter at the input's connector, designed for the drive's frequency, and a screening of the cable. The lesson is the one that governs this whole course: the compliance is a floor, not a guarantee, and the measurement's compatibility must be designed and verified for the environment in which the measurement is made.
+
+HANDS-ON ACTIVITY: THE EMC CONTROL PLAN
+
+Write an electromagnetic compatibility control plan for a measurement system of your choice: the standards and the environments, the design's rules, the review's points, the pre-compliance's plan, the test's plan, the measurement's immunity's verification and the documentation. Then identify the three highest risks and the provisions for them. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is the compliance's test not sufficient to demonstrate the measurement's immunity? Answer: because the compliance's test asks whether the device continues to function under the standard's disturbances, whereas the measurement's immunity requires that the reading does not change by more than its uncertainty under the disturbances of the actual environment, which may differ in frequency, modulation and level from the standard's.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have studied the invisible paths, and we have found them in the physics of the loop, the plane and the shield.
+
+We defined the problem in both directions, and we insisted that the measurement's stake is the bias that nobody notices. We surveyed the sources and their spectra, and we learned that the edge's speed sets the high-frequency content and that the common-mode current makes the cable an antenna. We treated the coupling mechanisms with their numbers: the shared impedance, the capacitive coupling's rate of change, the inductive coupling's area, and the near and far field's transition at a wavelength over two pi. We treated the grounding and the return path, where the word ground conceals the physics, and where the continuity of the plane and the termination of the shield decide the outcome. We treated the filtering and the suppression, and we found that the connections defeat the components, and that the filter must be designed for the actual impedances and placed at the entry. We treated the board's design, with the stackup, the partition, the decoupling's placement and the edge's control. We treated the emissions' testing, with the detectors, the sites and the pre-compliance's scan, and we treated the immunity's testing, with the criteria that define what "continues to perform" means. And we treated the environment as a condition of the measurement's specification, and the management that keeps a project compatible.
+
+The single sentence I would like you to remember: the disturbance travels by a path you can identify and control, and the measurement's immunity is a property of the installation as much as of the instrument.
+
+For the examination, expect three kinds of question. First, analytical: estimate a spectrum from a waveform's edges; compute a coupling's magnitude from a capacitance or a mutual inductance; compute a shield's effectiveness from its transfer impedance; compute a filter's insertion loss in a stated impedance. Second, diagnostic: given a failure's frequency and behaviour, identify the source, the path and the fix; given a board's layout, identify the compatibility's defects. Third, design and management: design the grounding, the filtering and the board for a stated product; write the control plan and the test's plan; state the measurement's immunity and its uncertainty's contribution.
+
+A final word. The engineers who are good at this are the ones who see the currents. When they look at a layout, they see where the return current will flow; when they look at a cable, they see the loop it forms; when they look at a connector, they see the discontinuity in the shield. That way of seeing is learnable, and it is the most valuable thing this course can give you. Practise it on every board and every cable you meet, and it will become automatic.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Anechoic chamber: a test room lined with absorbers that simulates free-space conditions for radiated measurements.
+
+Common-mode current: the current that flows in the same direction on all conductors of a cable, returning through the ground or the chassis.
+
+Conducted emission: the disturbance that a device places on its cables, measured at the power port in the standard's band.
+
+Coupling and decoupling network: the network that injects a conducted disturbance into a cable while isolating the auxiliary equipment.
+
+Criterion A, B and C: the performance criteria of an immunity test, defining the permitted degradation during and after the disturbance.
+
+Differential-mode current: the current that flows out on one conductor and back on the other, forming the intended signal loop.
+
+Electrical fast transient: a burst of fast transients applied to the cables, simulating the arcing of contactors.
+
+Electrostatic discharge: the transfer of charge between a charged body and a device, simulated by the standard's current waveform.
+
+Insertion loss: the ratio, in decibels, of the voltages at a load with and without a filter, in a stated impedance.
+
+Line impedance stabilisation network: the network that presents a defined impedance to a device's power port and measures its conducted emission.
+
+Near-field probe: a small loop or dipole used to locate the sources of an electromagnetic field on a board or a cable.
+
+Quasi-peak detector: a detector that weights a disturbance according to its repetition rate, used for emission limits.
+
+Radiated emission: the electromagnetic field that a device radiates, measured at a defined distance and orientation.
+
+Return path: the conductor through which a signal's current returns to its source, whose continuity and impedance determine the emission and the susceptibility.
+
+Shield's transfer impedance: the ratio of the voltage induced inside a cable's shield to the current on its outer surface, as a function of frequency.
+
+Spread-spectrum clocking: the modulation of a clock's frequency to spread its emission over a band and reduce its peak.
+
+Surge: a high-energy transient applied to a port, simulating the lightning's indirect effect or the switching of large loads.
+
+Y capacitor: a capacitor from a line to earth, whose failure mode must be an open and whose capacitance is limited by the leakage current's safety limit.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the common-mode current usually the dominant mechanism of radiated emission?
+
+Model answer. Because the common-mode current flows on a cable whose return path is far away, so the cable forms a large loop and acts as an efficient antenna, whereas a differential current flows in a small loop whose radiation falls with the square of the loop's area relative to the wavelength.
+
+Question two. Why does a faster logic edge increase the emission?
+
+Model answer. Because the spectrum's high-frequency corner is at about the inverse of pi times the rise time, so a shorter edge pushes the corner higher and increases the energy available at the frequencies where the cable and the trace radiate.
+
+Question three. Why must the return path be continuous beneath a high-speed signal?
+
+Model answer. Because the return current flows in the plane directly beneath the trace to minimise the loop's inductance, and a discontinuity forces it to divert, increasing the loop's area and therefore both the emission and the susceptibility.
+
+Question four. Why does a pigtail defeat a cable's shield?
+
+Model answer. Because the pigtail's inductance is large at radio frequency, so it dominates the impedance of the shield's connection and limits the shield's effectiveness, which is determined by the termination's impedance rather than by the shield's transfer impedance.
+
+Question five. Why must a filter be placed at the entry point of the enclosure?
+
+Model answer. Because otherwise the disturbance can couple from the unfiltered side to the filtered side within the enclosure by parasitic capacitance, and the filter's attenuation is bypassed.
+
+Question six. What is the difference between the common-mode and the differential-mode filter?
+
+Model answer. A common-mode filter presents a high impedance to the current that flows in the same direction on both conductors, using a choke whose differential flux cancels, while a differential-mode filter acts on the intended loop with components in series and across the pair.
+
+Question seven. Why does the quasi-peak detector give a lower reading than the peak for a pulsed disturbance?
+
+Model answer. Because it charges quickly but discharges slowly, so an infrequent pulse is weighted lower than a frequent one, whereas the peak detector records the maximum regardless of the repetition rate.
+
+Question eight. What does criterion A mean for an instrument's measurement?
+
+Model answer. It means that the reading must remain within its specification during and after the disturbance, so no temporary error is permitted, which for a precision instrument is the appropriate requirement because a disturbed reading is a lost measurement.
+
+Question nine. Why can a device pass the radiated immunity test and fail in a plant?
+
+Model answer. Because the test applies a specified field at specified frequencies and modulation, while the plant may produce a different frequency, a different modulation and a different coupling path through the installation's cables, so the test's conditions do not cover the environment.
+
+Question ten. Why is a rectified radio-frequency disturbance not removable by a low-pass filter?
+
+Model answer. Because the rectification occurs at a non-linear element and converts the disturbance into a DC or low-frequency component within the measurement's band, after which no filter can distinguish it from the signal.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Product and the environment for which it is specified.
+Applicable standards, limits, immunity levels and performance criteria.
+Sources of disturbance identified, with their spectra and levels.
+Coupling paths identified, with the evidence for each.
+Grounding and return path design: the planes, the partition and the bonding.
+Shielding: the enclosure, the seams, the cable's screens and their terminations.
+Filtering: the components, the placement, the ground's connection and the measured insertion loss.
+Board's design review: the stackup, the clock's routing, the decoupling and the connectors.
+Pre-compliance's results: the frequencies, the levels and the sources located.
+Formal test's results: the failures, the diagnoses and the fixes.
+Measurement's immunity: the source used, the disturbance's levels and the reading's change.
+Uncertainty contribution from the electromagnetic environment.
+Documentation and the change's records.
+Signature and reviewer.
+
+End of EMI 921.
