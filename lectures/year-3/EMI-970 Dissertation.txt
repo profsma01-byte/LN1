@@ -1,0 +1,1307 @@
+====================================================================
+EMI 970: DISSERTATION
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to the dissertation. This is the course that has no new physics in it, and it is the hardest course of the programme.
+
+Everything you have studied for three years has been preparation for one thing: an original contribution to knowledge, produced by you, defended by you, and accepted by examiners who are experts in the field and who owe you nothing. That contribution is the dissertation. This course is about how it is made.
+
+I want to say at the beginning what the dissertation is not. It is not a long report. It is not a collection of the projects you did. It is not a demonstration that you can follow a method. It is not a literature review with an experiment attached. Examiners have seen all of those, and they fail them, sometimes kindly and sometimes not.
+
+The dissertation is an argument. It says: here is a question that the field cannot currently answer; here is why the field's existing methods cannot answer it; here is a method that can; here is the evidence that the method was applied correctly; here is the answer; and here is what changes because of it. Every chapter serves that argument, and every chapter that does not serve it is a chapter that should be shorter.
+
+THE THREE IDEAS THAT RUN THROUGH THE COURSE
+
+There are three ideas that I will repeat until you are tired of them, and I would like to state them now.
+
+The first is that the contribution must be statable in one sentence. Not the topic, not the area, not the activity. The contribution. "This thesis shows that a resonant sensor's drift can be separated from its measurand by driving it at two frequencies and using the ratio, which reduces the thermal drift by a factor of twenty without a reference sensor." That is a sentence that a contribution can be stated in. If you cannot say it, you do not yet know what your contribution is, and the examiners will discover that in the first ten minutes of the viva.
+
+The second is that the dissertation's quality is the quality of the weakest link in the chain from question to claim. A brilliant idea tested with an uncalibrated instrument is a bad thesis. A modest idea tested rigorously, with the uncertainty quantified and the limits stated, is a good one. The examiners are not measuring the ambition of the idea; they are measuring whether the claim is supported by the evidence and whether the evidence was produced to a professional standard.
+
+The third is that the dissertation is a document that must survive being read by someone who is sceptical, tired and short of time. That is not a complaint about examiners; it is a description of the conditions under which almost all technical writing is judged. The structure, the signposting, the figures and the summaries exist to make the argument robust to that reader. A thesis that requires a sympathetic reader to be understood is a thesis that has not been finished.
+
+THE STANDARD
+
+What is the standard? The standard is that the work is publishable, in part, in a peer-reviewed journal of the field, and that the candidate can defend it. Those two conditions are the operational definition of the doctorate, and they are worth remembering when the work feels endless.
+
+The publishability is not a vanity. It means that at least one part of the work is new enough and sound enough that experts who do not know you would accept it as a contribution. The defensibility means that you understand what you did, why it works, what it does not cover and how it could be wrong.
+
+Note what is not in the standard. It is not required that the work be important in a historical sense. Most good doctorates are small, careful extensions of knowledge, and the field advances by accumulation. It is not required that the work succeed in the sense of confirming the hypothesis; a well-conducted study that refutes its hypothesis, with the measurement to prove it, is a contribution. It is not required that the thesis be long. Some of the best are short.
+
+HOW TO USE THIS COURSE
+
+This course differs from the others in the programme in that its content is a set of procedures you will apply to your own project over two or three years.
+
+Read a module when you reach its stage, and read it again a month later. Module Three, the proposal and the confirmation, will be useful in your first six months. Module Eight, the writing, in your last year. Module Nine, the viva, in your last month. But read the whole course once now, at the beginning, because the decisions you make in the first six months determine what is possible in the last.
+
+Keep a dissertation log, separate from your laboratory log, that records the decisions about the project: the scope changes, the supervisor's advice and your response, the milestones, the risks, and the moments when you changed direction and why. That log will become your methods chapter's introduction and, in the viva, the evidence that you directed the project rather than drifted through it.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course accompanies the doctoral candidate through the conception, execution, writing and defence of an original dissertation in electronic measurement and instrumentation. It treats the dissertation as a sustained argument from a question to a claim, and it addresses the governance of a multi-year project: the selection of the topic and the management of the supervisory relationship, the proposal and the confirmation of candidature, the construction of the literature and methodology chapters, the planning and conduct of the experimental programme, the extraction and defence of the claim of novelty, the architecture and writing of the thesis, the preparation for the viva, and the publication of the results. Throughout, the course connects the dissertation's argument to the metrological standards of the programme, so that the contribution is not merely novel but demonstrably valid.
+
+AIMS
+
+The aims of the course are, first, to enable you to define a doctoral contribution that is original, significant, achievable and defensible. Second, to enable you to govern a long project: to plan, to manage risk, to work with a supervisor and a committee, and to recognise and respond to the points at which the project must change. Third, to develop the skills of constructing the thesis as a coherent argument rather than a sequence of chapters. Fourth, to embed the programme's metrological discipline into the thesis's central claim, so that the novelty is supported by evidence whose uncertainty is quantified. Fifth, to prepare you for the examination, the viva and the publication of the work.
+
+LEARNING OUTCOMES
+
+On completion of the course you should be able to do the following.
+
+One. State your contribution in one sentence, and justify it against the literature with citations.
+
+Two. Produce a research proposal and a confirmation document that define the scope, the method, the milestones, the risks and the criteria of success.
+
+Three. Manage the supervisory relationship and the committee's process, including the negotiation of the scope and the escalation of a disagreement.
+
+Four. Construct a literature chapter that establishes the gap rather than merely summarising the field.
+
+Five. Construct a methodology chapter in which the design, the instruments, the calibration and the uncertainty are justified as choices rather than described as facts.
+
+Six. Plan and conduct an experimental programme over multiple iterations, including the response to a failed experiment and the decision to pivot.
+
+Seven. Extract the claim of novelty from the results, express it quantitatively, and defend it against the alternative explanations.
+
+Eight. Write a dissertation whose chapters form one argument, and structure it for a sceptical and hurried examiner.
+
+Nine. Prepare for and conduct a viva, including the demonstration, the defence of the measurement's validity, and the response to the examiners' corrections.
+
+Ten. Convert the thesis into publications that establish the work in the field.
+
+The tenth outcome is the one that decides whether the doctorate has done its job. A thesis that is examined and shelved has satisfied the regulations. A thesis that is examined, published and cited has added to knowledge, which is what the degree is for.
+
+====================================================================
+MODULE ONE: WHAT A DOCTORAL DISSERTATION IS
+====================================================================
+
+A dissertation is a claim to have added to knowledge, supported by evidence, made in public, and defended before experts. Every part of that sentence matters, and the first year of a doctorate is largely spent discovering what the first clause means.
+
+ORIGINALITY, AND WHAT IT DOES NOT MEAN
+
+The regulations speak of an original contribution to knowledge, and the word original frightens candidates into two opposite errors.
+
+The first error is to think that originality means novelty of the entire field: that one must invent a new kind of sensor, a new physical principle, a new mathematics. Almost no doctorate does that, and the ones that claim to usually have not.
+
+The second error is to think that originality is a formality, satisfied by doing something that has not been done in exactly this way before. A study of a standard sensor under a slightly different condition is technically original and intellectually empty, and the examiners will say so.
+
+The truth is between them. Originality in an engineering doctorate usually takes one of five forms, and it is worth knowing them because you will need to say which yours is.
+
+A new method: a way of measuring, fabricating, calibrating or analysing that did not exist.
+
+A new application: the demonstration that a known method works, or fails, in a domain where it had not been tried, with the reasoning that makes the demonstration non-obvious.
+
+A new understanding: the explanation of a phenomenon that was observed but not explained, or the identification of a mechanism that the field had assumed was negligible.
+
+A new synthesis: the combination of methods from different fields into a coherent approach that none of them provides alone.
+
+A new evidence: the measurement that settles a question the field has been arguing about, or the data that invalidate an assumption on which a body of work rests.
+
+Note that four of the five are not inventions. They are contributions of knowledge, and the doctorate's currency is knowledge and not novelty for its own sake.
+
+THE SIZE OF A DOCTORATE
+
+How big is a doctorate? The question is unanswerable in the abstract and answerable in the concrete, and the concrete answer has a shape.
+
+A doctorate is the amount of work that a competent researcher can do, with supervision, in three to four years of full-time effort, and that amounts to a contribution that a specialist journal would publish.
+
+That is the whole of the calibration. It is not a fixed number of experiments, and it is not a fixed number of words. It is the amount of new, defensible knowledge that fits in the time, given the equipment and the candidate's starting point.
+
+The practical implication is that the scope must be set by the time, not by the ambition. Most failed doctorates fail not because the work was bad but because the scope was set for a career rather than for a degree. The candidate who attempts three contributions and completes none has less than the candidate who attempts one and completes it.
+
+THE ANATOMY OF A CONTRIBUTION
+
+A contribution has four parts, and they map onto the thesis's structure.
+
+The problem: what cannot be done, explained or decided at present. This is the gap, and it must be established with evidence rather than asserted.
+
+The obstacle: why the problem has not been solved. This is the part that most candidates omit and that most distinguishes a strong thesis. A gap that anyone could have filled with a week's work is not a gap; it is an oversight. The obstacle is the reason the field has not filled it: the physics that defeats the obvious approach, the cost, the ambiguity that the existing methods cannot resolve, the assumption that everyone inherited.
+
+The approach: what you did that overcame the obstacle, and why it works.
+
+The demonstration: the evidence that it works, with the uncertainty, and the limits of the claim.
+
+A thesis whose chapters are the problem, the obstacle, the approach and the demonstration is a thesis with an argument. A thesis whose chapters are the introduction, the literature, the method, the results and the conclusion may have an argument, or may have five chapters, and the difference is whether the obstacle and the approach are visible in every one of them.
+
+THE EXAMINERS AND WHAT THEY ARE LOOKING FOR
+
+Two examiners will read your thesis, usually one internal and one external, and one of them will have written a paper you cite. They are looking for five things, and knowing them is not gaming the system; it is understanding the purpose.
+
+First, whether there is a contribution, and whether it is the candidate's. The second part is as important as the first, and it is why the thesis must distinguish your work from your group's work, your supervisor's ideas from your implementation, and the instrument you inherited from the instrument you built.
+
+Second, whether the contribution is sound. This is where the metrology lives: the calibration, the uncertainty, the validation and the limits.
+
+Third, whether the candidate understands the field. The literature chapter and the viva both test this, and the viva tests it by asking what the neighbouring approaches would do and why they were not used.
+
+Fourth, whether the candidate can work independently. This is judged from the thesis's coherence: a thesis that is a sequence of tasks set by the supervisor reads differently from a thesis that is a sustained argument.
+
+Fifth, whether the writing is of a professional standard. This is the least important criterion and the most likely to cause delay, because a thesis that is hard to read is hard to examine, and the examiners' goodwill is a finite resource.
+
+THE DIFFERENCE FROM THE MASTER'S DEGREE
+
+It is worth stating the difference explicitly, because candidates who do not understand it write master's theses and are surprised by the outcome.
+
+A master's thesis demonstrates that the candidate can apply the research method to a defined problem, under supervision, and report the result competently. The contribution may be small, and the problem may be given.
+
+A doctoral thesis demonstrates that the candidate can define a problem, select and justify a method, produce the evidence, and articulate the contribution, and that the contribution is new to the field. The problem is not given; the definition of the problem is part of the work.
+
+The practical consequence is that the doctoral candidate is expected to have opinions about the field: to know why the standard method is inadequate, to have considered and rejected the alternatives, and to be able to defend the choice. In the viva, the phrase "my supervisor told me to" is an answer that ends the discussion badly.
+
+THE PHD AS A TRAINING AND AS A PRODUCT
+
+Finally, a word about what the degree is for, because the answer changes how you spend the time.
+
+The doctorate is a training in research, and the thesis is the evidence of the training. That means the skills you develop matter as much as the result: the ability to design an experiment, to build an instrument, to write, to present, to manage a project, to work with people, to fail and recover.
+
+It also means that the thesis does not have to be the best work of your life. It has to be good enough to demonstrate that you can do work of that quality independently, and the best work usually comes afterwards, when you have the training and the confidence.
+
+Candidates who treat the doctorate as a performance, in which every result must be impressive, tend to over-engineer and under-finish. Candidates who treat it as a training, in which the point is to become capable, tend to finish, and to finish with a thesis that is honest about what was achieved, which is what the examiners reward.
+
+REAL-LIFE PRACTICAL: THE CANDIDATE WHO HAD THREE THESES
+
+A candidate came to her confirmation with a proposal containing three projects: a new transduction's principle, a new signal-processing method, and a field study of the instrument's deployment.
+
+Each was a good idea. Each was a doctorate's worth of work, if it worked.
+
+The committee asked her which one she would do if only one could succeed, and she could not answer, because she had not decided. The proposal was three proposals in a folder.
+
+We spent a week on the question. Which of the three, if it failed, would still leave her with a thesis? The answer was the signal-processing method, because the field study depended on the instrument's deployment and the transduction's principle might not work at all.
+
+She chose the signal-processing method, kept the field study as its validation, and dropped the transduction's principle to a paragraph in the future work.
+
+She submitted in three years and eight months, with a thesis that had one argument and three published papers. The other two projects, she told me later, would have taken her six years and produced a confused thesis.
+
+The lesson: the scope is a decision, not a collection. A doctorate is one contribution, made well, and the discipline of choosing is the first research skill the dissertation demands.
+
+HANDS-ON ACTIVITY: THE CONTRIBUTION'S SENTENCE
+
+Write your contribution in one sentence, using this form: "This thesis shows that [the finding or the method], which [the obstacle it overcomes], so that [what becomes possible]."
+
+Then write the obstacle's paragraph: why the field has not done this already. If you cannot, you have a topic and not a contribution, and the rest of this course will help you find one.
+
+Finally, list the three alternative approaches you could have taken, and one sentence each on why you did not. That list is the seed of your methodology chapter.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a gap that anyone could have filled in a week not a research gap? Answer: because the existence of an easy route means the field would have taken it, so the absence of the work indicates that the obstacle is elsewhere, and a thesis that claims the easy gap has not understood the field.
+
+What is the operational definition of the doctoral standard? Answer: that a part of the work is publishable in a peer-reviewed journal of the field and that the candidate can defend the whole of it, including its limits and its uncertainty.
+
+====================================================================
+MODULE TWO: THE TOPIC, THE SUPERVISION AND THE PROJECT'S GOVERNANCE
+====================================================================
+
+A doctorate is done by one person, and it is governed by several. Understanding that structure is as important as understanding the physics.
+
+CHOOSING THE TOPIC
+
+The topic's choice is the most consequential decision of the doctorate, and it is usually made under constraints: the supervisor's interests, the funding's project, the equipment, the candidate's background.
+
+Within those constraints, four criteria should be applied.
+
+The topic must have a contribution in it. Some funded projects are engineering's work with no research question, and a candidate attached to one will struggle. The question to ask is: what could we discover here that would surprise us?
+
+The topic must be feasible with the available equipment and the candidate's skills. A project that requires a cleanroom the group does not have, or a skill the candidate will need two years to acquire, is a project with a hidden schedule.
+
+The topic must be one the supervisor can supervise. A brilliant topic outside the supervisor's expertise is a topic without the judgement that makes the difference between a thesis and an adventure.
+
+The topic must be one the candidate can sustain for three years. Interest is a resource, and it depletes. A topic chosen because it was available, rather than because it was interesting, produces a candidate who is competent and unhappy, and unhappy candidates take longer.
+
+THE SUPERVISORY RELATIONSHIP
+
+The supervisor is not a teacher and not a manager. The supervisor is the senior colleague who provides the judgement, the access and the protection that a junior researcher cannot provide for themselves, and who is also the person who will sign that the thesis is ready to be examined.
+
+The relationship works when the expectations are explicit, and it fails when they are assumed. What does the supervisor expect to see, how often, and in what form? What does the candidate expect in the way of direction, availability and feedback? How long may a draft take to come back? Who decides when a paper is submitted?
+
+I recommend that these be written down, once, in a page, and revisited at the annual review. It feels bureaucratic and it prevents the two failure modes that dominate: the candidate who is not seen for six months and the candidate who is seen every day and never becomes independent.
+
+The supervisor's advice is not infallible. The supervisor may be wrong about the physics, out of date about the literature, or attached to a view that the candidate's data contradict. The candidate's obligation is to present the evidence and argue; the supervisor's obligation is to listen. What is not acceptable is the silent non-compliance, where the candidate does something different and does not say so, because that produces a thesis that the supervisor cannot defend and a viva that the candidate faces alone.
+
+THE COMMITTEE AND THE MILESTONES
+
+Most programmes surround the candidate with a committee, or a panel, that meets annually and reviews the progress against the milestones.
+
+The committee's function is the protection of the candidate as much as the monitoring. A committee that sees the project at twelve, twenty-four and thirty-six months can catch the drift early, can advise on the scope, and can intervene if the supervision is failing. The candidate who treats the committee as an obstacle is depriving themselves of the only external judgement they will get before the viva.
+
+The milestones are the programme's structure: the proposal, the confirmation, the annual reviews, the submission and the viva. Each has a document and a meeting, and each document is a draft of a thesis chapter. A candidate who writes the proposal as a formality and the confirmation as a formality writes the thesis from nothing; a candidate who writes them as chapters assembles the thesis from the work.
+
+PLANNING: THE GANTT CHART AND ITS LIES
+
+Every proposal contains a Gantt chart, and almost every Gantt chart is a fiction. The chart shows the tasks in sequence, each with a duration, and the doctorate as a straight line from the start to the submission.
+
+The reality has three features the chart does not show.
+
+The iterations. The experiment fails, the design changes, the instrument is rebuilt, and the same task is done three times with different content. A realistic plan has the experiment's tasks in a loop rather than a line.
+
+The dependencies that are invisible until they bite. The sample's supplier's lead time. The cleanroom's booking queue. The ethics's approval. The component that is obsolete and must be redesigned. The plan should have the critical path identified and the float measured, and most candidate plans have neither.
+
+The writing, which is not a task at the end but a thread throughout. A plan that leaves six months for writing assumes that the writing is transcription, and it is not.
+
+I recommend a plan with four layers: the milestones, fixed by the programme; the work packages, of about three months each; the current month's tasks, reviewed weekly; and the risk register, which is the next topic.
+
+THE RISK REGISTER
+
+A risk register lists what could go wrong, how likely it is, how bad it would be, and what you would do about it. It is a standard tool of project management and it is rare in doctoral planning, which is one reason doctorates over-run.
+
+The risks of an instrumentation doctorate are predictable, and a list of the common ones is worth carrying in your head.
+
+The key component becomes unavailable or its specification changes. The mitigation is the second source and the early purchase, and the lesson is that the critical component should be bought in the first month.
+
+The instrument does not achieve the specification. The mitigation is the staged design, with the specification tested on a subscale before the full build.
+
+The sample is not what it was claimed to be. The mitigation is the independent characterisation, and it is the most commonly skipped step in materials' work.
+
+The effect is smaller than the resolution. The mitigation is the feasibility's test from Module Four of EMI 923, performed before the build.
+
+The supervisor leaves, or the funding ends, or the laboratory moves. The mitigation is the documentation of the work in a form another supervisor could adopt, and the relationship with the committee.
+
+The candidate's health, or the family's circumstances, interrupt the work. The mitigation is the honest conversation early, the programme's provisions, and the plan's float.
+
+The scope drifts. The mitigation is the written scope in the confirmation document and the discipline of asking, at each new idea, whether it is in scope.
+
+A risk register with fifteen entries, reviewed at each committee meeting, is worth a month of the schedule.
+
+THE SECOND SYSTEM EFFECT
+
+One risk deserves its own name because it is specific to engineering and it has sunk many projects: the second system effect.
+
+The first version of an instrument is built to work. It is simple, it is ugly and it works. The second version is built to work better, and it accumulates every improvement that was thought of during the first: the extra channel, the better casing, the automated calibration, the new software.
+
+The second system is late, it is fragile and it may not work at all, and the candidate discovers this in the third year.
+
+The defence is the discipline of the minimum viable instrument: build the simplest thing that answers the question, take the data, and improve the instrument only when the improvement is required by the measurement. A thesis needs one working instrument and the data it produced, not the best instrument that was imagined.
+
+REAL-LIFE PRACTICAL: THE SUPERVISION THAT NOBODY WROTE DOWN
+
+A candidate spent two years building a rig to his own specification, and his supervisor assumed he was building the rig that the group had specified, which was a different rig for a different measurement.
+
+Neither had written down the specification. Both had assumed the other agreed.
+
+The discovery came at the twenty-four-month review, when the candidate presented the rig's performance against the measurement he intended, and the supervisor said, "why are you measuring that?"
+
+The recovery was possible and expensive. The rig was adapted, the measurement was re-scoped, and the candidate submitted eleven months late. The thesis was good, and the eleven months were the cost of two assumptions that could have been resolved in a meeting in the first month.
+
+The lesson: the expectations must be written, and they must be written early, and the specification of the rig is the clearest case of all. What is being measured, to what uncertainty, over what range, and why? If the candidate and the supervisor write those four answers separately and compare them, the meeting takes twenty minutes, and the doctorate is not derailed.
+
+HANDS-ON ACTIVITY: THE GOVERNANCE'S PAGE
+
+Write three things on one page.
+
+First, the expectations: what you will produce for your supervisor, how often, in what form, and what you need in return.
+
+Second, the critical path: the five tasks without which the thesis cannot exist, in order, with the dependency of each.
+
+Third, the risk register's top five: the risk, the likelihood, the impact, the mitigation, and the trigger that tells you the risk has occurred.
+
+Show the page to your supervisor, and ask whether their version matches. If it does not, you have found the most valuable disagreement of your first year.
+
+SELF-CHECK FOR MODULE TWO
+
+Why is a plan with no float a plan that will fail? Answer: because every estimate of duration has uncertainty, and without float the first delay consumes the schedule of everything that follows, so the plan's completion date becomes unachievable.
+
+What is the second system effect, and how is it avoided? Answer: the accumulation of every improvement into the second version of an instrument, which makes it late and fragile, and it is avoided by building the minimum instrument that answers the question and improving only what the measurement requires.
+====================================================================
+MODULE THREE: THE PROPOSAL AND THE CONFIRMATION OF CANDIDATURE
+====================================================================
+
+The proposal is the document in which you promise a contribution, and the confirmation is the examination in which you prove that the promise is credible. Both are drafts of the thesis, and both are worth doing properly.
+
+WHAT THE PROPOSAL MUST CONTAIN
+
+A doctoral proposal is a short document, typically ten to twenty pages, and its purpose is to convince a committee that the question is worth asking, that the approach can answer it, and that the candidate can execute the approach.
+
+It contains, in essence, seven things.
+
+The question, stated as a question, with the contribution's sentence from the last module.
+
+The context: the field, the problem and the obstacle, with the citations that establish them.
+
+The gap's justification: the evidence that the problem is open, drawn from the literature, with the search described.
+
+The approach: the method, the design, the instruments and the analysis, with the reasoning for each choice against its alternatives.
+
+The plan: the work packages, the milestones, the resources and the risk register.
+
+The criteria of success: what evidence would show that the approach works, and what evidence would show that it does not.
+
+The ethics and the safety: the approvals required and the assessment made.
+
+The third, the fourth and the sixth are the ones that distinguish a good proposal from a bad one, and they are the three that candidates most often under-write.
+
+THE PROPOSAL AS AN ARGUMENT
+
+A proposal is read by a committee that has read many proposals, and the committee's reaction falls into one of three categories.
+
+The first is "this is a good question and a credible plan". The second is "this is a good question and an unexamined plan". The third is "this is not a question".
+
+The transition from the second to the first is made by the argument that connects the method to the question. The committee will ask: why this method rather than the three alternatives? Why this instrument rather than the standard one? Why this sample rather than the available one? Every answer must be a reason rooted in the measurement's physics and the question's demand, not in the convenience.
+
+"Why did you choose the lock-in amplifier?" "Because it was in the laboratory" is a convenience. "Because the signal is at twenty kilohertz with a bandwidth of nought point one hertz and an amplitude of ten nanovolts, so the noise's density requires an averaging of ten thousand and the drift requires the modulation" is a reason.
+
+THE CONFIRMATION OF CANDIDATURE
+
+The confirmation, which is called by different names in different countries — the upgrade, the transfer, the qualifying examination — is the point at which the candidate is judged capable of completing the doctorate.
+
+Its form varies: a document, a presentation, a viva with a panel, or a combination. Its substance does not. The panel is asking whether the project has a contribution, whether the candidate understands it, whether the plan is feasible, and whether the candidate is the person to do it.
+
+The confirmation is the most useful examination of the doctorate, because it is the one where the corrections are cheap. A panel that tells you in month twelve that your contribution is not new has saved you two years. A panel that tells you in the viva has not.
+
+The document should therefore be written as a thesis's first chapters: the introduction, the literature's review and the methodology. Many candidates reuse them directly, which is the practical reason to write them well.
+
+THE FEASIBILITY'S ARGUMENT
+
+The panel's hardest question is usually the feasibility, and there is only one good answer: the numbers.
+
+What is the effect that you expect? What is the instrument's resolution? What is the uncertainty that your calibration can achieve? What is the ratio? How many samples, at what cost, in what time? What is the critical path and what is its float?
+
+A proposal with those numbers is a proposal that the panel can approve with confidence, because the panel can check them. A proposal without them is a proposal that asks the panel to take the candidate's optimism on trust, and panels do not.
+
+THE PIVOT, AND HOW TO PLAN FOR IT
+
+Every long project changes. The question that made sense in month six may be answered by someone else in month twelve; the instrument may not achieve the specification; the effect may be smaller than the resolution; the field may move.
+
+The confirmation document should therefore contain not one plan but one plan and two alternatives, each with a trigger.
+
+The plan A is the main approach. The plan B is the alternative approach to the same question, used if the instrument's specification is not met. The plan C is the alternative question, used if the main question is answered elsewhere or the effect does not exist.
+
+The triggers should be stated in terms of the evidence: if the prototype's noise does not reach the specification by the ninth month, the plan B is adopted; if the literature reports the answer before the eighteenth month, the plan C is adopted.
+
+This is not pessimism. It is the recognition that a project with alternatives can be steered, and a project without them can only be abandoned. And the panel will be impressed, because it shows that the candidate has thought about the failure modes.
+
+SCOPE'S CONTROL
+
+The scope's drift is the commonest cause of a late doctorate, and it has a specific mechanism: every new idea looks small, and each is added to the plan without a corresponding subtraction.
+
+The defence is the written scope and the subtraction's rule. When a new idea arrives, the question is not "is it good?" (it usually is) but "what will I remove to make room?" If nothing can be removed, the idea goes on the future work's list.
+
+I recommend keeping that list. It is called the parking lot, and it is where the paper after the thesis comes from. The ideas are not lost; they are deferred, and the deferral is what allows the thesis to be finished.
+
+REAL-LIFE PRACTICAL: THE CONFIRMATION THAT SAVED TWO YEARS
+
+A candidate proposed a study of a new electrode's material for a capacitive sensor, and the proposal was confident: the material would improve the sensitivity by a factor of three, and the study would characterise it.
+
+The panel asked one question: what is the evidence that the factor of three is achievable?
+
+The candidate had extrapolated from a paper on a similar material in a different geometry. The panel asked for the calculation, and the calculation showed that the geometry's change would cost a factor of two in the field's uniformity, so the net improvement was one point five at best, and the uncertainty of the material's dielectric constant was not known.
+
+The candidate's project was re-scoped at the confirmation: instead of the material's study, a study of the field's uniformity in the electrode's geometry, with the material as a secondary variable. The re-scoped project produced a method for the uniformity's correction that was published in a good journal, and the material's study became the follow-on work of a later student.
+
+The candidate was disappointed for a month and grateful for the rest of her career.
+
+The lesson: the panel's question is the cheapest form of peer review that exists, and a proposal that survives the numbers is a proposal that is likely to produce a thesis.
+
+HANDS-ON ACTIVITY: THE FEASIBILITY'S SHEET
+
+Write the feasibility's argument for your project on one page, with the following numbers.
+
+The effect you expect, in the response's units. The resolution of your instrument, in the same units. The uncertainty that your calibration can achieve, in the same units. The ratio of the effect to the uncertainty. The number of samples required, from the power's calculation. The time per sample, from a pilot. The total experimental time. The critical path's duration and its float.
+
+If any number is a guess, mark it, and write what you would do to replace it with a measurement. That list is your first year's experimental plan.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the confirmation the most useful examination of the doctorate? Answer: because it occurs early enough that the corrections are cheap, so a panel's judgement about a missing contribution or an infeasible plan can redirect the work before the investment has been made.
+
+Why should the proposal contain the alternatives and the triggers? Answer: because a project with a plan B and a plan C can be steered when a risk occurs, whereas a project with one plan can only be continued into failure or abandoned.
+
+====================================================================
+MODULE FOUR: THE LITERATURE AND THE STATE OF THE ART CHAPTER
+====================================================================
+
+The literature chapter is the chapter that decides whether the examiners believe you know the field, and it is the chapter most often written as a catalogue.
+
+WHAT THE CHAPTER IS FOR
+
+The literature chapter has four jobs, and the thesis's argument depends on all of them.
+
+It establishes the field's current state, so that the reader can place your work.
+
+It establishes the gap, by showing what the field has not done and why.
+
+It establishes the obstacle, by showing what has been tried and what defeated it.
+
+It establishes your position, by showing which methods, standards and results you build on.
+
+A chapter that does only the first is a summary. A chapter that does all four is an argument, and it ends with a paragraph that the rest of the thesis depends on: "the field can do X, it cannot do Y, the obstacle to Y is Z, and this thesis addresses Y by W."
+
+THE ORGANISING PRINCIPLE
+
+A literature review must be organised by ideas and not by papers, and the difference is visible in the first page.
+
+The chronological organisation — "in 1998 Smith proposed, in 2003 Jones improved" — is the weakest, because it makes the reader reconstruct the argument that the chronology implies.
+
+The paper-by-paper organisation is worse, because it reduces the chapter to a sequence of abstracts and gives the reader no structure to hold.
+
+The problem-organised review is the strongest. It divides the field into the approaches that have been taken to the problem, treats each as a solution to a difficulty, compares them on the criteria that the thesis's question makes relevant, and concludes with the gap.
+
+For the thesis's example of the pressure transient's sensor, the sections might be: the failure mechanisms of the piezoresistive diaphragm; the accelerated life testing of the pressure sensors; the transient loading and its measurement; the prognostic's indicators for the sensors. Each section ends with what it establishes, and the chapter ends with the gap.
+
+THE COMPARATIVE TABLE
+
+A device that turns a review into an argument is the comparative table, and it is worth the effort.
+
+The rows are the studies or the approaches. The columns are the criteria that the thesis's question makes relevant: the measurand, the resolution, the uncertainty, the range, the conditions, the calibration, the validation. The cells contain what the study reported, and the empty cells are the most informative, because they are the field's omissions.
+
+If the table shows that no study has reported the uncertainty at the temperature that your application requires, then the table has established the gap, and the examiners can see it in one glance.
+
+THE SOURCES AND THE STANDARDS
+
+Two classes of source are frequently neglected in engineering reviews and should not be.
+
+The standards. A measurement's method is often specified by a standard, and a thesis that proposes a method without addressing the standard is a thesis that the field's practitioners cannot adopt. The standards' bodies' publications are not always in the databases and must be searched separately.
+
+The patents. The patent literature contains the practical detail that the papers omit, and it is the record of what the industry has thought worth protecting. A search of the patents can reveal that your idea was patented in another country, which is better to know in year one than in the viva.
+
+The grey literature deserves a mention as well: the theses, the technical reports, the conference's presentations and the manufacturers' application notes. They are not peer-reviewed and they are often the only source for the practical parameters, and their use should be labelled as such.
+
+THE LIVING REVIEW
+
+The literature chapter is not written once. The field continues while you work, and the chapter must be updated as it does.
+
+The practice that works is the literature log: a database of the papers, with the citation, the key finding, the relevance and the date read, updated continuously. When the writing begins, the log becomes the chapter's skeleton, and when the viva arrives, the log is the evidence that you kept up.
+
+The log's most valuable field is the note in your own words, because it is what allows you to write the chapter without going back to the papers, and what protects you from the accidental plagiarism that comes from writing with the sources open.
+
+THE REVIEW'S VICES
+
+Four vices recur in the literature chapters of theses, and they are worth naming so that you can find them in your own draft.
+
+The first is the citation as decoration: a reference after every sentence to show that the author has read, without the citation doing any work. The cure is to ask, for each citation, what claim it supports and what the sentence would lose without it.
+
+The second is the appeal to authority instead of the evidence: "as is well known", "it is widely accepted", "the literature agrees". The cure is the citation of the primary evidence, with the number.
+
+The third is the unchallenged transmission: the repetition of a claim from a review without checking the primary source. This is how errors propagate through a field, and a thesis that catches one is a thesis with a contribution.
+
+The fourth is the missing critical judgement: the review that reports all the studies as equally valid. The examiners expect you to distinguish the well-founded from the suggestive, and the distinction must be justified on methodological grounds, as EMI 923 taught.
+
+THE CHAPTER'S ENDING
+
+The literature chapter should end with the gap's statement, in one or two paragraphs, that the rest of the thesis will answer.
+
+The statement has a form: "The field has established A, B and C. It has not established D, because of the obstacle E. The approach F has been tried in the context G and failed for the reason H. This thesis therefore addresses D by I, with the expectation J."
+
+A chapter that ends with that paragraph, and a thesis whose introduction points to it and whose conclusion answers it, has an argument. The examiners will find it, and they will be grateful.
+
+REAL-LIFE PRACTICAL: THE REVIEW THAT FOUND THE OBSTACLE
+
+A candidate's literature chapter was a competent summary of fifty papers on the ultrasonic's measurement of the wall's thickness, and it had no gap, because the field was mature and there seemed to be nothing left.
+
+Her supervisor asked her the question that changed the chapter: why does nobody measure the thickness of the pipe under the insulation?
+
+The answer, which took three weeks of reading, was that the insulated pipe's outer surface is a poor acoustic path: the insulation is a mismatch, the cladding is thin and resonant, and the coupling is unreliable. The field had adopted the approach of removing the insulation, which is expensive and sometimes impossible.
+
+That was the obstacle, and it was the thesis. The candidate's work became the measurement through the cladding with a dry-coupled transducer and a compensation for the cladding's resonance, and the review's chapter was rewritten around the obstacle rather than the summary.
+
+The thesis was examined without corrections, and the first paper was cited by the standard's committee.
+
+The lesson: the gap is not the absence of papers. It is the presence of an obstacle that the field has worked around, and finding it is the review's highest purpose.
+
+HANDS-ON ACTIVITY: THE GAP'S PARAGRAPH
+
+Write the paragraph that ends your literature chapter, in the form given above: what the field has established, what it has not, why not, what has been tried and failed, and what you will do.
+
+Then build the comparative table: six to ten studies, six criteria, and the empty cells highlighted. If the table does not show a gap, the gap is somewhere else, and you have just saved yourself a year.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the problem-organised review stronger than the chronological one? Answer: because it presents the field as a set of solutions to difficulties rather than a sequence of events, so the reader can compare the approaches on the criteria that matter and see the gap as a consequence.
+
+What is the most informative feature of a comparative table? Answer: the empty cells, because they record what the field has not reported, which is often the gap that the thesis addresses.
+
+Why must the review's claims be traced to the primary sources? Answer: because reviews misreport and errors propagate, so a claim that has been repeated through five reviews may still be wrong, and the thesis that checks it may find its contribution.
+====================================================================
+MODULE FIVE: THE METHODOLOGY CHAPTER AND THE METROLOGICAL CORE
+====================================================================
+
+The methodology chapter is where the thesis's credibility is won or lost, because it is where the examiners decide whether the evidence could support the claim.
+
+A CHAPTER OF JUSTIFICATIONS
+
+The weak methodology chapter is a description: the instrument, the circuit, the software, the procedure. The strong one is a justification: the requirement, the design that follows from it, the alternatives that were rejected and why, and the uncertainty that the design achieves.
+
+The difference is the presence of the word because.
+
+"I used a lock-in amplifier" is a description. "The signal's amplitude was ten nanovolts at twenty kilohertz, which is below the input noise of the digitiser in a bandwidth of ten kilohertz; the lock-in was therefore required to reduce the bandwidth to nought point one hertz, giving a noise floor forty times below the signal" is a justification, and it demonstrates that the candidate understands the measurement rather than having inherited it.
+
+The chapter should therefore be structured as a chain of requirements. The measurand and its uncertainty's requirement; the transduction and its rationale; the signal's conditioning and its noise's budget; the acquisition and its resolution's requirement; the calibration and its traceability; the environment's control and its justification; the sample's preparation and its independence.
+
+THE MEASUREMENT'S REQUIREMENT AS THE ORGANISING PRINCIPLE
+
+Everything in the methodology chapter should derive from the requirement, and the requirement should be stated as a number with a reason.
+
+Suppose the thesis is about the detection of a small leak in a pipeline by the acoustic's emission. The requirement might be: the detection of a leak of one litre per hour at a distance of fifty metres, which corresponds to an acoustic's emission's power of about ten microwatts, which at the sensor's sensitivity corresponds to a signal of about one microvolt against a background of ten microvolts per root hertz.
+
+Now the design follows. The bandwidth must be narrow enough to lift the signal above the noise; the sensor's resonance must be chosen to match the emission's spectrum; the array's aperture must be large enough to localise the source to the required distance; the sampling must be fast enough for the frequency's band; and the calibration must be performed in situ because the pipe's material and the coupling dominate the sensitivity.
+
+A chapter written from the requirement has a logic that the examiners can follow, and a chapter written as a description has a list that they must reconstruct.
+
+THE UNCERTAINTY'S BUDGET AS A CHAPTER'S SECTION
+
+Every thesis in this programme should contain an uncertainty's budget for its principal measurement, and the budget should be a section of the methodology rather than a paragraph of the results.
+
+The budget states the sources, the estimates, the distributions, the sensitivities and the combined uncertainty, in the form of EMI 913. Its presence in the methodology chapter signals that the uncertainty was designed rather than estimated afterwards.
+
+The budget's diagnostic value is in the dominant term. If the dominant term is the calibration, the thesis's claim is limited by the reference's uncertainty, and the discussion must say so. If the dominant term is the sample's variability, the claim is about a population and the thesis must state which. If the dominant term is the environment, the thesis must justify the control or correct for it.
+
+The examiners will ask which term dominates and what you did about it. A candidate who can answer in one sentence, with the number, is a candidate who has done the work.
+
+THE TRACEABILITY'S SECTION
+
+The traceability is the chain from the measurement to the national standard, and the thesis must document it.
+
+The documentation is a table: the instrument, the calibration's certificate, the laboratory, the reference's artefact, the uncertainty, the date and the interval. The table is short, and its presence is the difference between a measurement and an assertion.
+
+The in-situ measurement requires more care, because the calibration performed in the laboratory does not transfer to the field's conditions. The thesis must describe the field's calibration, whether by a portable reference, by a comparison with a second method, or by a model of the installation's effect that is validated.
+
+THE DESIGN OF THE EXPERIMENTS
+
+The methodology chapter describes the design of the experiments, and the description should be in the language of EMI 923: the factors, the levels, the units, the randomisation, the blocking, the replication and the power.
+
+For an instrumentation's thesis, there is a specific design's issue that recurs: the measurement's own uncertainty is often a factor. The instrument's configuration, the gain, the averaging, the filter's setting are the design's variables as much as the physical conditions are, and the thesis should state whether they were fixed or varied, and why.
+
+The chapter should also state what was not done, and why. The sample's range that was not covered, the temperature that was not reached, the condition that was excluded. The honesty about the boundary is what makes the claim's boundary credible.
+
+THE MODELLING'S SECTION
+
+Most instrumentation's theses contain a model, and the model's section must distinguish the verification from the validation, as EMI 923 taught.
+
+The model's purpose, its equations, its parameters and their sources, the numerical method, the mesh or the step, the convergence's evidence, the verification's cases, and the validation's data with the independence of the data from the fitting.
+
+The section's most common deficiency is the validation on the fitting's data, and the examiners will look for it. A sentence that states that the model's parameters were fitted on one dataset and validated on another, with the two datasets named, is worth a page of agreement's plots.
+
+THE ENVIRONMENT AND THE NUISANCE VARIABLES
+
+The chapter must describe the environment's control and the nuisance variables' handling, because these are where the systematic errors live.
+
+The temperature, the humidity, the vibration, the electromagnetic environment, the supply's stability, the air's flow: each should be stated with its measured variation and its effect on the measurement.
+
+The section is also where the drift is addressed: the reference's measurement, the bracketing, the randomisation's order and the correction's model. A thesis that describes the drift's handling has pre-empted one of the examiner's favourite questions.
+
+THE CHAPTER'S HONESTY
+
+Finally, the methodology chapter must be honest about its limits, and the honesty is a strategic asset rather than a liability.
+
+A chapter that states "the calibration at eighty degrees Celsius was performed with a reference whose uncertainty is three times that at ambient, which dominates the budget at that condition" is a chapter that the examiners will trust, because the candidate has found the weakness before them.
+
+A chapter that conceals the weakness is a chapter that will be found out, and the finding damages the whole thesis's credibility rather than the single measurement's.
+
+REAL-LIFE PRACTICAL: THE METHOD THAT NOBODY HAD JUSTIFIED
+
+A thesis's methodology chapter described a measurement of the thermal conductivity by the transient's hot wire, with the apparatus, the procedure and the analysis, and it was technically correct.
+
+The examiner asked a single question: why the hot wire rather than the guarded hot plate, which is the standard method?
+
+The candidate answered that the hot wire was the apparatus in the laboratory.
+
+The examiner's next question was whether the candidate knew the hot wire's limitation, which is the convection in the fluid at high temperature, and whether the measurements above sixty degrees were affected. The candidate did not know, and the chapter was returned for a major correction.
+
+The revised chapter contained three pages on the methods' comparison, the reason for the hot wire's choice (the sample's geometry, which could not be cut to the plate's size), the convection's limit and the experiment that bounded it. The thesis passed, and the candidate said afterwards that the three pages taught her more than the rest of the thesis.
+
+The lesson: the methodology's choice is part of the contribution's claim, and an unjustified choice is a hole that the examiner will find. The three pages of the comparison are not padding; they are the evidence that the method was chosen and not inherited.
+
+HANDS-ON ACTIVITY: THE REQUIREMENT'S CHAIN
+
+Write your methodology's chain in one page.
+
+The measurand and the required uncertainty. The transduction and the reason. The conditioning and the noise's budget. The acquisition and the resolution. The calibration and the traceability. The environment and the control. The sample and the independence.
+
+Then write the sentence that states the dominant uncertainty and what you did about it. If you cannot, the budget is not finished, and the chapter is not ready.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why must the methodology chapter be organised by the requirement? Answer: because the requirement determines the design's choices, so a chapter organised around it demonstrates that each choice was derived rather than inherited, which is what the examiners are assessing.
+
+Why should the uncertainty's budget appear in the methodology rather than the results? Answer: because it shows that the uncertainty was designed into the measurement rather than estimated afterwards, and it establishes the resolution against which the results will be judged.
+
+====================================================================
+MODULE SIX: THE EXPERIMENTAL PROGRAMME
+====================================================================
+
+The experimental programme is the middle of the doctorate, and it is where the schedule is usually lost. This module is about running it.
+
+THE ITERATION'S STRUCTURE
+
+An instrumentation's programme is not a sequence; it is a spiral.
+
+The first loop builds the instrument to a rough specification and takes the first data, badly. Its purpose is to discover what the instrument must be, which cannot be known in advance.
+
+The second loop improves the instrument to the discovered requirement and takes the data properly.
+
+The third loop takes the data across the full range, with the calibration, the replication and the controls.
+
+Most candidates plan two loops and need three, and the plan should say so. A programme with three loops of four months is a programme that finishes; a programme with one loop of twelve months is a programme that discovers in month eleven that the first design was wrong.
+
+THE PILOT AND THE SHAKEDOWN
+
+The first data must be taken as early as possible, even if the instrument is crude, because the first data reveal the problems that no amount of design will.
+
+The shakedown's run is the run in which everything goes wrong: the amplifier oscillates, the cable picks up the mains, the sample's holder resonates, the software's timestamp is the file's creation, the thermal's drift is larger than the signal.
+
+The shakedown's purpose is to have those failures while the schedule can absorb them, and its output is a list of problems, each with a fix and a priority. A programme without a shakedown has its shakedown in the middle of the real experiment.
+
+THE LOG'S DISCIPLINE
+
+The laboratory log is the thesis's evidence, and it must be written in a form that another person could use.
+
+The practice that works is the structured entry: the date, the objective, the configuration, the conditions, the data's files, the observations, the deviations and the next step. The entry is written during the session and not after it, because the memory reconstructs.
+
+The log's most valuable content is not the successful runs but the failed ones and the reasons. In the viva, the examiners will ask why a particular configuration was abandoned, and the log is the answer.
+
+THE FAILED EXPERIMENT
+
+Experiments fail, and the failure has three forms, each with its own response.
+
+The instrument fails: the noise, the drift or the resolution does not meet the specification. The response is the diagnosis, the redesign and the schedule's revision. The failure's documentation is part of the thesis, because the design's iteration is part of the contribution.
+
+The measurement succeeds and the effect is absent. The hypothesis is refuted by a well-conducted experiment. This is a result and not a failure, and the thesis must present it as such, with the evidence that the experiment was capable of detecting the effect. The capability's evidence is the power's analysis and the positive control, and without it the null result is indistinguishable from an insensitive experiment.
+
+The measurement succeeds and the effect is different from the expected. This is the most common and the most valuable outcome, and it is the origin of most good theses, because the discrepancy is the new knowledge. The discipline is to resist explaining it away and to investigate it.
+
+THE POSITIVE CONTROL
+
+The positive control is the measurement of a known effect with the same apparatus, and it is the single most valuable practice in experimental research.
+
+If your instrument is supposed to detect a defect and it detects nothing in the samples, the positive control tells you whether the instrument works at all. If your model predicts a result and the experiment disagrees, the positive control tells you whether the experiment is sound.
+
+The positive control is often neglected because it is not interesting, and its absence is the reason that null results are so often uninterpretable.
+
+THE MID-COURSE REVIEW
+
+At about the halfway point, the project should be reviewed against the confirmation document's plan, and the review should be honest.
+
+What has been achieved? What has not? Is the contribution still achievable in the remaining time? Does the scope need to change?
+
+The mid-course review is the point at which the pivot is cheapest. A candidate who discovers at month thirty that the original plan cannot be finished has no options; a candidate who discovers at month eighteen has several.
+
+The review's output should be a revised plan, agreed with the supervisor and minuted with the committee. The revision is not a failure; it is the governance working.
+
+WHEN TO STOP
+
+There is a moment in every doctorate when the work is good enough and the candidate wants to improve it. The judgement of when to stop is a research skill, and it is not the same as the judgement of when the work is perfect.
+
+The criterion is the contribution's completeness, not the work's perfection. Is the claim stated? Is the evidence sufficient to support it? Is the uncertainty quantified? Are the limits stated? Are the alternative explanations addressed? If the answers are yes, the thesis can be written, and the further improvement belongs to the papers that follow.
+
+Candidates who cannot stop do not finish, and the cost of not finishing is not paid by the work but by the person.
+
+REAL-LIFE PRACTICAL: THE NULL RESULT THAT WAS THE THESIS
+
+A candidate's project was to detect the early corrosion of the reinforcing steel in concrete by the electrochemical's noise's method, and the hypothesis was that the noise's amplitude would rise before the corrosion became visible.
+
+The instrument was built, calibrated and validated on the artificial samples. The measurement was performed on sixty specimens over eighteen months, and the hypothesis failed: the noise's amplitude did not rise, or rose in only a minority of the specimens and not before the visible corrosion.
+
+The candidate was in despair, and his supervisor's advice was the right one: prove that the instrument could have detected the effect if it had been there.
+
+The candidate performed the positive control: the specimens with an imposed current, which corroded faster and did produce the noise's rise. The instrument detected the rise in every one. The null result was therefore a result: the electrochemical's noise does not predict the natural corrosion's onset in that concrete, at that sensitivity, in that period, whereas it does follow the imposed corrosion.
+
+The thesis was written around that conclusion, with the sensitivity's limit stated as the bound: the method could have detected an amplitude's rise of a factor of one point five, and the natural process did not produce one.
+
+The thesis was examined with minor corrections and the paper was published in a corrosion journal, where it was cited by the people who had been promoting the method, because it defined the method's limits.
+
+The lesson: the null result is a contribution when the experiment's capability is demonstrated, and the positive control is what makes the demonstration.
+
+HANDS-ON ACTIVITY: THE PROGRAMME'S PLAN
+
+Write your experimental programme as three loops.
+
+For each loop: its purpose, its instrument's configuration, its data's output, its duration and its exit criterion.
+
+Then write the shakedown's list: the five things you expect to go wrong, and the fix for each. Then write the positive control: the known effect you will measure to prove that the instrument works.
+
+If you cannot name a positive control, the programme is not ready, because you will not be able to interpret a null result.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a null result only interpretable with a positive control? Answer: because the absence of a detected effect is consistent both with the effect's absence and with the instrument's inability to detect it, and the positive control distinguishes the two.
+
+Why should the experimental programme be planned as loops rather than a sequence? Answer: because the instrument's requirement is discovered from the first data, so the design necessarily changes after the first iteration, and a plan that assumes a single pass will be overtaken by that change.
+====================================================================
+MODULE SEVEN: RESULTS, ANALYSIS AND THE CLAIM OF NOVELTY
+====================================================================
+
+The results are the evidence, and the claim of novelty is the argument that the evidence supports. Keeping the two apart is the discipline of this module.
+
+THE RESULTS CHAPTER'S JOB
+
+The results chapter presents the evidence without interpretation, and the interpretation belongs to the discussion. The separation is not a stylistic convention; it is a protection against the confusion of the evidence with the claim.
+
+The chapter's order should follow the argument and not the chronology. The chronological order, in which the results appear in the order the experiments were done, is the order of the candidate's experience and not of the reader's need.
+
+The results should be organised by the question they answer. The first section establishes the instrument's performance, because the reader must know the tool's quality before believing the measurement. The second establishes the effect. The third establishes the mechanism, or the discrimination between the mechanisms. The fourth establishes the limits.
+
+Each section should end with the sentence that states what it has established, in one line. Those sentences are the argument's steps, and the discussion will assemble them.
+
+THE FIGURES AND THE TABLES
+
+The figures carry the thesis, and the examiner will look at them before reading the text. Their quality is therefore the thesis's first impression, and it is worth the time.
+
+Every figure should have a purpose that can be stated in one sentence, and that sentence should be the caption's first line. A figure whose purpose cannot be stated is a figure that should be deleted.
+
+The axes must be labelled with the quantity, the symbol and the unit. The uncertainty must be shown, and the caption must say what the bars, the bands or the shading represent. The conditions must be stated in the caption or the legend. The scale's range must be chosen to show the effect honestly, with the zero's inclusion or exclusion justified where it matters.
+
+The tables are for the numbers that the reader will want to compare, and they should be designed as a comparative table: the rows are the cases, the columns are the quantities, the units are in the headers and the empty cells are explained.
+
+The specific warning for the instrumentation's thesis is the plot of the calibration, where the residuals must be shown. A straight line through the points demonstrates the fit; the residuals' plot demonstrates the model. The second is the one the examiner wants.
+
+THE ANALYSIS'S TRANSPARENCY
+
+The analysis's method must be described well enough to be repeated, and the code's version must be recorded.
+
+The thesis should state the statistical's method, the assumptions, the diagnostics and the software. Where the analysis is novel to the field, the derivation belongs in an appendix and the code in the deposit. Where the analysis is standard, the citation suffices with the parameters stated.
+
+The reproducibility's statement, which is increasingly required, should say where the data and the code are deposited, under what licence and with what restrictions. It is the practical form of the claim that the results are real.
+
+THE CLAIM OF NOVELTY
+
+The claim of novelty is the sentence that the thesis exists to support, and it must be extracted from the results rather than announced in the introduction.
+
+The extraction has a method. List the results that are new. For each, ask what was known before, with the citation, and what is now known, with the number. The difference is the contribution, and it must be stated with a quantity and a condition.
+
+"This thesis shows that a dual-frequency drive reduces the thermal drift of the resonant sensor from three hundred parts per million per kelvin to fifteen, over the range from minus twenty to eighty degrees Celsius, without a reference sensor, at the cost of a factor of two in the measurement's time."
+
+That sentence says what is new, by how much, over what range, at what cost. It is defensible, because each clause can be checked.
+
+A claim that cannot be reduced to that form is not yet a claim. "A novel method for drift compensation" is a description of an activity; it does not state what is known now that was not known before.
+
+DEFENDING THE CLAIM AGAINST THE ALTERNATIVES
+
+The claim is only as strong as its resistance to the alternative explanations, and the examination will test them.
+
+The alternative explanations are predictable, and they should be addressed in the discussion before the examiners ask.
+
+The improvement is an artefact of the sample: the comparison used a different batch, a different preparation or a different operator. The defence is the controlled comparison, with the randomisation and the blinding.
+
+The improvement is an artefact of the measurement: the new method's resolution flatters it, or the reference's calibration favours it. The defence is the independent measurement of the comparison by a third method.
+
+The improvement is a consequence of a known effect that the thesis has rediscovered: a thermal compensation that is standard in another field. The defence is the literature, and the honesty to say that the mechanism is known and the application is new.
+
+The improvement is within the uncertainty: the difference is smaller than the combined uncertainty of the two methods. The defence is the budget, and the honest conclusion that the methods are indistinguishable at that condition.
+
+A discussion that addresses those four is a discussion that has done the examiners' work, and it is the mark of a candidate who has become a researcher.
+
+THE NEGATIVE AND THE UNEXPECTED RESULTS
+
+The thesis must report the results that do not fit, and the reporting is not a weakness.
+
+The unexpected result may be the thesis's best material, because it is the point at which the field's understanding is incomplete. The discipline is to present it clearly, to propose the explanation, to test the explanation if the time allows, and to state the remaining uncertainty if it does not.
+
+The results that contradict the thesis's own hypothesis must be reported with the same prominence as the ones that support it. A thesis that buries them is a thesis that the examiners will not trust, and the suspicion will extend to the results that are presented proudly.
+
+THE CONTRIBUTION'S SUMMARY
+
+The thesis should contain, in the discussion or the conclusion, a summary of the contribution in numbered form, and each item should be a claim with its evidence's location.
+
+"First, a method for the dual-frequency drive, described in Chapter Four and validated in Chapter Six, which reduces the drift by a factor of twenty. Second, the demonstration that the method's cost is a factor of two in the measurement's time, quantified in Section Six point four. Third, the identification of the residual drift's mechanism as the dielectric's loss, evidenced by the temperature's dependence in Figure Six point twelve."
+
+That list is what the examiner will test against the thesis, and a candidate who can produce it has the viva's script.
+
+REAL-LIFE PRACTICAL: THE IMPROVEMENT THAT WAS THE SAMPLE'S
+
+A candidate reported a twenty per cent improvement in a sensor's sensitivity from a new annealing's schedule.
+
+The comparison was between the new samples and the group's previous samples, which had been made eighteen months earlier, from a different batch of the substrate and with a different furnace's tube.
+
+The examiner asked whether the improvement could be the batch. The candidate had no answer, because the comparison had not been controlled.
+
+The remedy, performed after the viva and before the corrections were submitted, was to make a new set of samples from the current batch, split into two halves, one annealed by the new schedule and one by the old, measured blind. The improvement fell to six per cent, with an interval from four to eight.
+
+The thesis's claim was revised to the six per cent, with the controlled comparison described, and the panel accepted the correction. The paper that followed reported the six per cent, which was still an improvement and which has been reproduced by another group.
+
+The lesson: the comparison must be contemporaneous and controlled, because the batch, the furnace and the season are confounders that the archive cannot remove. The twenty per cent was a comparison between two years, and the six per cent was a comparison between two halves of one batch.
+
+HANDS-ON ACTIVITY: THE CLAIM'S EXTRACTION
+
+Write your claim of novelty in the quantified form: what is now known, by how much, over what range, at what cost, and how it was demonstrated.
+
+Then write the four alternative explanations and the evidence that rules each out. If any cannot be ruled out, that is either a limitation to state or an experiment to do, and the choice depends on the time remaining.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why must the results be separated from the interpretation? Answer: because the separation allows the reader to judge the evidence independently of the claim, and it protects the thesis from the confusion of what was observed with what the candidate believes it means.
+
+Why must a claim of novelty be quantified? Answer: because a quantified claim can be checked against the evidence, whereas a qualitative claim cannot be distinguished from an aspiration or from a restatement of the field's assumptions.
+====================================================================
+MODULE EIGHT: WRITING THE DISSERTATION
+====================================================================
+
+Writing is not the recording of the work. It is the completion of it, because it is where the argument is made explicit and where the gaps become visible.
+
+THE THESIS AS ONE ARGUMENT
+
+A thesis is one argument in eight chapters, and the argument's thread must be visible from the contents page to the conclusion.
+
+The thread has four stations: the question, the obstacle, the approach and the demonstration. The introduction states the question and the obstacle. The literature establishes the obstacle's reality. The methodology states the approach and its justification. The results and the discussion present the demonstration. The conclusion returns to the question with the answer.
+
+The test of the thread is the chapter's first paragraph. Each chapter should begin by stating what it must establish and how it relates to the chapter before, in two or three sentences. A reader who reads only the first paragraphs of the chapters should have the argument.
+
+THE ARCHITECTURE
+
+The conventional architecture is not mandatory, and it is a good default. Six to nine chapters, of which the introduction and the conclusion are short, the literature and the methodology are substantial, and the results and the discussion carry the evidence.
+
+The introduction, of five to eight pages, contains the context, the problem, the gap, the aim and the objectives, the contribution's summary and the thesis's structure. It is the last chapter to be finalised, because it must describe a thesis that exists.
+
+The literature's chapter, of twenty to forty pages, is the argument that the gap is real, organised by the problem, as Module Four described.
+
+The methodology's chapter, of twenty to forty pages, is the justification of the approach, as Module Five described.
+
+The results's chapter, or chapters, of thirty to sixty pages, are the evidence, in the order of the argument.
+
+The discussion, of ten to twenty pages, interprets, compares, and bounds the claim.
+
+The conclusion, of three to five pages, answers the question, lists the contribution, states the limits and points to the future work.
+
+The appendices contain the material that supports the thesis without being read: the circuits, the code's listings, the calibration's certificates, the detailed data tables.
+
+The word's budget is a real constraint, and the distribution matters more than the total. A thesis whose literature is forty per cent of its length and whose results are ten per cent has its emphasis wrong, whatever the regulations permit.
+
+THE WRITING'S PROCESS
+
+The process that works is not the process that most candidates use.
+
+The candidate who writes from the beginning, polishing each chapter before moving on, writes a beautiful first chapter and runs out of time.
+
+The candidate who writes everything at the end writes a document of impressive length and no argument.
+
+The process that works is the parallel one: the writing begins in the first year with the literature's log and the proposal; continues with the papers, each of which becomes a chapter's core; and concentrates in the last six months on the integration, the discussion, the introduction and the conclusion.
+
+The integration's pass is the one that makes the thesis coherent, because it is where the chapters are made to refer to each other, the notation is unified, the figures are numbered in one sequence and the argument's thread is checked. Most theses need two integration's passes, and the second is the one that finds the contradictions.
+
+THE SENTENCE AND THE PARAGRAPH
+
+The thesis is written in sentences, and the sentences must be short enough to be understood on one reading and precise enough to be checkable.
+
+The vices are the passive's obscurity, the nominalisation that hides the agent, the hedge that removes the claim, and the sentence that contains three ideas.
+
+"Irradiation of the samples was carried out" leaves the reader asking by whom and for how long. "I irradiated the samples for four hours at one hundred and twenty degrees" is a sentence that can be reproduced.
+
+"An improvement in sensitivity was observed" is a hedge. "The sensitivity rose from two point one to two point six millivolts per kilopascal" is a finding.
+
+The paragraph should contain one idea, stated in its first sentence, supported in the middle sentences and concluded in its last. The examiner's eye moves down the first sentences, and a paragraph whose first sentence is a summary is a paragraph that will be read.
+
+THE NOTATION, THE UNITS AND THE FIGURES
+
+The thesis's consistency is the examiner's first impression of the candidate's care, and it is cheap to achieve.
+
+The notation must be defined once and used consistently, with a symbols' table in the front matter. The units must be SI, with the exception of the conventions of the field, and the exception must be stated. The figures must be numbered in one sequence, the tables in another, and the cross-references must be to the numbers and not to the positions.
+
+The figures must be legible at the printed size, with the fonts no smaller than the body's, and the colour's choice must survive the greyscale printing. The captions must be self-contained, as we said in Module Seven.
+
+The references must be in one style, complete and consistent. A thesis that uses three styles is a thesis that was assembled in a hurry, and the examiner knows it.
+
+THE FRONT AND BACK MATTER
+
+The front matter is the thesis's formal apparatus: the title page, the declaration, the abstract, the acknowledgements, the contents, the lists of figures and tables, the symbols and the abbreviations.
+
+The declaration is the statement of originality and of the collaboration, and it must be accurate. If the work was done with others, the declaration must say which part is yours. If a chapter was published, it must be stated, with the citation and the permission.
+
+The abstract is the thesis in one page: the problem, the method, the principal results with the numbers and the uncertainty, and the contribution. It is the part that is read most and written last.
+
+The acknowledgements are the occasion for the thanks, and they should be proportionate and specific, and they should not claim the intellectual contribution of others as a mere assistance.
+
+The back matter is the appendices, the references and, where required, the data and code's statement.
+
+THE EDITING
+
+The editing is where the thesis's quality doubles, and it has three passes.
+
+The structural pass reads the contents, the chapter's first paragraphs and the conclusions of each chapter, and asks whether the argument is there. It changes the order and the length, and it is done before the sentence is polished, because polishing a chapter that should be merged is wasted work.
+
+The substantive pass reads each chapter for the argument's completeness: the claim, the evidence, the alternative, the limitation. It finds the places where the thesis asserts what it has not shown.
+
+The line's pass is the grammar, the punctuation, the consistency and the typography, and it is done last, and it is done by a reader who has not written the text, because the author reads what they intended.
+
+THE READER'S TEST
+
+The final test of a thesis is a reader who is competent in the field but not in the thesis's specific topic, and who is asked to summarise the contribution after one reading.
+
+If the reader's summary matches the claim's sentence, the thesis is finished. If the reader's summary is about the method rather than the contribution, the argument is buried. If the reader cannot summarise, the thesis is not finished, whatever the word count.
+
+REAL-LIFE PRACTICAL: THE THESIS THAT WAS TWO THESES
+
+A candidate submitted a draft of two hundred and forty pages, and the examiners' preliminary read found two arguments that did not connect: the first on the instrument's design, in the first four chapters, and the second on a signal-processing method, in the last four, with a chapter in between that was the report of a collaboration.
+
+The instrument's chapters were good. The signal-processing's chapters were good. The thesis was not, because it did not say what the connection was, and the examiners could not tell whether the second half existed to validate the first, to replace it, or alongside it.
+
+The candidate's revision took four months and was a lesson in integration. He wrote one paragraph that stated the connection, which was that the signal-processing method was required because the instrument's noise floor was above the signal, so the second half was the enabling method and the first half was the platform. He then rewrote the introduction, the chapter transitions and the conclusion around that paragraph, and he moved the collaborative chapter to an appendix.
+
+The thesis went from two hundred and forty pages to one hundred and eighty, and from two arguments to one. It was examined without corrections, and the examiners' report said that the thesis's argument was clear and the contribution well defined.
+
+The lesson: length is not the thesis's measure, and the connection between the parts is not the reader's job. A thesis whose halves do not speak to each other is a candidate who has not yet decided what the thesis is about, and the decision is a paragraph's work and a year's consequence.
+
+HANDS-ON ACTIVITY: THE THREAD'S TEST
+
+Write the first paragraph of each of your chapters, as they would appear in the final thesis: two or three sentences stating what the chapter establishes and how it connects to the one before.
+
+Then read the paragraphs in sequence and ask whether the argument is visible. If a paragraph could be moved to another chapter without loss, the chapter is not doing its job.
+
+Then write the abstract, one page, with the numbers. If the abstract does not match the chapters' paragraphs, one of them is wrong.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why should the editing be done in three passes rather than one? Answer: because the structural, the substantive and the line's changes operate at different levels, and polishing a sentence in a chapter that should be merged is wasted effort, so the order must be from the largest structure to the smallest.
+
+Why is the abstract written last? Answer: because it must state the contribution that the thesis has actually made, which is known only when the thesis is complete.
+====================================================================
+MODULE NINE: THE VIVA AND THE DEFENCE
+====================================================================
+
+The viva is the examination in which the candidate defends the thesis in person. It is feared out of proportion to its difficulty, and the fear is usually the product of poor preparation rather than of a hostile examiner.
+
+WHAT THE VIVA IS FOR
+
+The viva has three purposes, and knowing them removes most of the mystery.
+
+It verifies the authorship. The examiners need to be satisfied that the thesis is the candidate's work, which is established by the candidate's ability to discuss the decisions, the alternatives and the failures in a way that only the author could.
+
+It tests the understanding. The examiners probe the parts of the thesis where the argument is thin, the claim is broad, or the method's justification is missing. Their questions are not traps; they are the questions that a competent reader would ask, and the thesis had the chance to answer them in advance.
+
+It settles the corrections. The examiners decide the outcome and, in most cases, the list of corrections that will make the thesis acceptable. The viva is the negotiation of that list, and a candidate who engages with it constructively leaves with a shorter list than one who defends everything.
+
+THE PREPARATION
+
+The preparation has four parts, and the first is the rereading of your own thesis.
+
+The rereading is not a skim. It is a reading with the examiner's eyes: the abstract's claims against the chapters' evidence, the introduction's promises against the conclusion's delivery, the methods' justification, the uncertainty's handling, the limits.
+
+The second part is the list of the questions you would ask if you were the examiner, and the answers written out. The list will contain the questions that the examiners ask, because the weaknesses are visible to anyone who looks.
+
+The third part is the demonstration. If the thesis contains a device or a software's tool, be prepared to demonstrate it or to show the recording. The demonstration is a risk and an opportunity: a working device is convincing, and a failing one is memorable for the wrong reason. Test it the week before, and have a recording as the fallback.
+
+The fourth part is the rehearsal. Present the thesis's argument in fifteen minutes to a colleague who is not in the field, and answer their questions. Then present it to a colleague who is in the field, and answer theirs. The two rehearsals find different weaknesses, and both are necessary.
+
+THE QUESTIONS THAT ALWAYS COME
+
+Certain questions appear in almost every viva in this field, and the candidate should have an answer prepared for each.
+
+What is your contribution, in one sentence?
+
+What would have refuted your hypothesis, and what did you do when the result did not match the expectation?
+
+Why did you choose this method rather than the standard one, and what are its limitations?
+
+What is the dominant uncertainty in your principal measurement, and how do you know?
+
+How do you know that your instrument measured what you claim, and not something else?
+
+Which of your results would you trust least, and why?
+
+What is the weakest part of the thesis?
+
+What would you do differently if you started again?
+
+What is the next experiment?
+
+The last two are the ones that separate the candidate who has finished from the candidate who has stopped. A candidate who can say what they would do differently, with the reason, is a candidate who has learned; and a candidate who can name the next experiment is a candidate who sees the field beyond the thesis.
+
+THE DEFENCE OF THE MEASUREMENT
+
+For a thesis in this programme, the examiners will test the metrology, and the defence has a structure.
+
+The measurand and its operational definition. The instrument and its calibration. The traceability's chain. The uncertainty's budget and its dominant term. The validation against an independent method. The limits of the claim, in the units of the measurement.
+
+A candidate who can walk through that structure in five minutes, with the numbers, has passed the metrological part of the viva. A candidate who cannot has a thesis whose central claim is vulnerable, whatever its other merits.
+
+THE QUESTIONS YOU CANNOT ANSWER
+
+Every candidate will be asked something they do not know. The response matters more than the knowledge.
+
+The wrong responses are the invention, the bluff and the collapse. The first damages the credibility of everything else; the second is usually detected; the third wastes the opportunity.
+
+The right response is the honest one, followed by the reasoning: "I have not measured that. My expectation would be blank, because blank, and the experiment that would settle it is blank." That answer demonstrates the scientific habit that the examiners are testing, and it is almost always accepted.
+
+THE DISAGREEMENT
+
+Sometimes the examiner is wrong. It happens, and the candidate must handle it without either capitulating or becoming combative.
+
+The method is to separate the factual claim from the interpretation. If the examiner says the measurement is invalid for a reason that is factually mistaken, the candidate should present the evidence calmly and precisely: "the calibration was performed at that temperature, as Section Five point three describes, with the certificate in Appendix C; the uncertainty at that condition is stated in Table Five point two."
+
+If the disagreement is about the interpretation, the candidate should acknowledge the alternative, state the evidence for their own view and its limits, and accept that the examiner may weigh the evidence differently. The thesis's claim should be stated no more strongly than the evidence supports, which means that a reasonable disagreement should be possible, and a claim that admits no disagreement is a claim that is too strong.
+
+THE OUTCOMES
+
+The outcomes are, in ascending order of severity: the pass without corrections; the pass with minor corrections; the pass with major corrections, with a resubmission; the referral for a further period of work and a re-examination; and the fail.
+
+The pass with minor corrections is the most common outcome for a good thesis, and the corrections are typically the typographical errors, the missing references, the clarifications and occasionally an analysis that should be redone.
+
+The major corrections are given when the thesis's argument is sound and its execution has gaps: a chapter that must be rewritten, an experiment that must be repeated, a claim that must be reduced.
+
+The referral is given when the work is insufficient and can be completed with more time. It is not a failure, and it is not a compliment; it is an extension of the candidature with a new deadline.
+
+The corrections must be addressed item by item, with a covering letter that states the change and its location, in the manner of the response to the reviewers that EMI 923 described. The examiners will check, and the check is where a candidate who has rushed the corrections loses the goodwill that the viva earned.
+
+AFTER THE VIVA
+
+The viva is followed by the corrections, the deposit, and the publication.
+
+The deposit is the formal lodgement of the thesis in the institutional repository, with the access's conditions. The publication is the conversion of the chapters into papers, which should have begun before the viva, because a paper submitted in the last year is a paper that will be published while the candidate still remembers the details.
+
+The doctoral graduate's obligation to the field includes the honesty about what was and was not achieved, which is what the thesis's limitations section and the published papers' discussion sections are for.
+
+REAL-LIFE PRACTICAL: THE VIVA THAT TURNED ON ONE CALIBRATION
+
+A candidate's thesis reported a new method for the measurement of a thin film's thickness by the ellipsometry's variant, with an impressive agreement with the reference method on a set of standard films.
+
+The external examiner asked one question: what was the reference's calibration?
+
+The reference was a spectroscopic ellipsometer in the candidate's own laboratory, calibrated by the manufacturer eighteen months before, and the standard films were the manufacturer's, whose thicknesses were certified against the manufacturer's internal standard.
+
+The examiner asked whether the candidate had verified the reference against an independent standard. The candidate had not, and the thesis's agreement was therefore an agreement between two instruments that might share a systematic error.
+
+The viva's outcome was a major correction: the reference had to be verified against a certified reference material from a national laboratory. The candidate did so over three months, found a two per cent offset in the reference's scale, corrected the results, and re-presented. The method's agreement with the corrected's reference was still good, and the thesis passed.
+
+The candidate said afterwards that the correction had cost three months and had been the most valuable three months of the project, because it had turned the thesis's central comparison from an assertion into a demonstration.
+
+The lesson: the metrological chain must reach an independent reference, and the examiners will test it. A comparison between two instruments in the same laboratory is not a validation, and the candidate who has thought about that before the viva has a stronger thesis and a shorter examination.
+
+HANDS-ON ACTIVITY: THE VIVA'S REHEARSAL
+
+Write the thirty questions you would ask if you were the examiner, and the answers. Then mark the ones you could not answer, and for each, decide whether it is a gap in the thesis or a gap in your preparation, and address it accordingly.
+
+Then give a fifteen-minute presentation of the argument to a colleague outside the field, and ask them to state your contribution afterwards in one sentence. If their sentence is not yours, the argument needs work.
+
+SELF-CHECK FOR MODULE NINE
+
+What is the right response to a question you cannot answer? Answer: to say so, to state what you would expect and why, and to describe the experiment that would settle it, which demonstrates the scientific habit rather than concealing a gap.
+
+Why is a comparison with an instrument in the same laboratory not a validation? Answer: because the two instruments may share a systematic error from a common calibration or a common assumption, so the agreement does not establish the correctness, whereas an independent reference does.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now follow one doctorate from the first conversation to the award, and then set the exercises.
+
+THE BEGINNING
+
+A candidate joins a group working on the structural health monitoring of wind turbine blades. The group's instrument is an acoustic emission's system that detects the fibre's breakage, and the group's problem is the false alarms: the system reports the damage when the blade is merely noisy from the rain, the hail or the mechanical's rubbing of the lightning's conductor.
+
+The supervisor's suggestion is a new sensor. The candidate's first instinct is to accept it.
+
+The first month's reading produces a different proposal. The literature shows that the sensors are adequate; the problem is the classification, because the acoustic emission's signals from the damage and from the noise overlap in the amplitude and the rate, and the discrimination has been attempted with the amplitude's thresholds, which fail in the field.
+
+The candidate's question becomes: can the damage be discriminated from the noise by the waveform's features rather than the amplitude, and can the discrimination survive the transfer from the laboratory to the blade?
+
+THE CONFIRMATION
+
+The proposal is written, the panel is held at month ten, and the panel's questions are three.
+
+What is the evidence that the waveform's features discriminate? The candidate presents the laboratory's data on the coupon's tests, with the features' separation measured and the classifier's performance.
+
+What is the effect's size that you must detect? The candidate presents the calculation: the damage's events are rare, so the classifier must achieve a false-positive's rate below one in ten thousand events to be useful, which is a much harder requirement than the laboratory's ninety-five per cent accuracy.
+
+What is the plan if the transfer fails? The candidate presents the plan B, which is an adaptive classifier that is retrained on the blade's own noise, and the plan C, which is a hybrid of the waveform's features and the sensor's array's localisation.
+
+The panel approves with a recommendation: the false-positive's rate must be the primary metric, not the accuracy, because the application's cost is dominated by the false alarms.
+
+THE PROGRAMME
+
+The first loop builds the acquisition: a four-channel system, forty megahertz's sampling, with the trigger's logic and the timestamping. The shakedown reveals the ground's loop between the channels and the timing's skew of three samples. Both are fixed, and the log records them.
+
+The second loop runs the coupon's tests: three hundred specimens, three damage's modes, with the noise's sources reproduced. The features are extracted, and the classifier is trained on two hundred and tested on a hundred. The false-positive's rate is eight in ten thousand at the detection's rate of ninety per cent, which is close to the requirement and not within it.
+
+The third loop is the blade's test: a full-scale blade on the test stand, with the rain's simulation and the damage introduced at a known location. The classifier trained on the coupons transfers at a false-positive's rate of four in a hundred, which is a hundred times worse than the requirement.
+
+THE DISCOVERY
+
+The failure of the transfer is the thesis's best material.
+
+The investigation shows that the blade's noise contains a class of events that the coupon's tests did not reproduce: the rubbing of the lightning's conductor inside the blade, which produces the acoustic emission's bursts with the waveform's features close to the fibre's breakage.
+
+The candidate's response is the adaptive classifier: a small set of the blade's noise is used to update the classifier's boundary, which requires the labels, which are obtained from the periods when the blade is known to be undamaged. The false-positive's rate falls to three in ten thousand, at a detection's rate of eighty-eight per cent.
+
+The method is validated on a second blade, of a different manufacturer, and the rate holds at five in ten thousand.
+
+THE THESIS
+
+The thesis's argument is one sentence: the damage and the noise are discriminable by the waveform's features if the classifier is adapted to the structure's own noise, and the adaptation is what allows the method to survive the transfer from the laboratory to the field.
+
+The chapters follow: the introduction with the problem of the false alarms; the literature on the acoustic emission's classification and its transfer's failure; the methodology with the acquisition, the features, the classifier and the adaptation's method; the results in three chapters for the coupons, the blade and the second blade; the discussion with the alternative explanations and the limits; and the conclusion with the contribution's three items.
+
+THE VIVA
+
+The examiners' questions follow the pattern of Module Nine.
+
+What is the contribution? The adaptation's method, the demonstration of the transfer's failure's mechanism, and the quantified performance on two blades.
+
+What is the dominant uncertainty? The classifier's false-positive's rate, which is estimated from a finite sample of the events, and the thesis states the interval by the binomial's method.
+
+How do you know the labels are right? The labels come from the imposed damage and from the known-undamaged periods, and the imposed damage's location is verified by the ultrasonic's inspection.
+
+What would have refuted the hypothesis? A transfer that held without the adaptation, or an adaptation that did not improve the rate, and the thesis reports both tests.
+
+What is the weakest part? The second blade's test is one blade, and the rate's interval is wide; the thesis says so.
+
+The outcome is the pass with minor corrections: the interval's method to be stated more fully, two references to be added, and one figure's caption to be corrected.
+
+THE PUBLICATION
+
+Two papers are published before the viva, one on the features and the classifier, one on the adaptation, and a third after it, on the field's trial. The third is cited by the manufacturer's engineering team, and the method enters the blade's monitoring's specification.
+
+WHAT THE CASE TEACHES
+
+The question came from the field's failure and not from the supervisor's suggestion, and the candidate had the courage to propose the different question at month two. The confirmation's panel changed the primary metric and improved the thesis. The programme's three loops, with the shakedown's discoveries and the transfer's failure, produced the contribution. The viva's questions were predictable from the thesis's weaknesses, and the corrections were minor because the thesis had stated its own limits.
+
+That is the shape of a doctorate: a question that the field needs, a method that answers it, a failure that is investigated rather than hidden, and a claim that is stated no more strongly than the evidence supports.
+
+Now the exercises.
+
+Exercise one: the contribution's sentence and the obstacle's paragraph. (Module One.)
+
+Exercise two: the governance's page, with the expectations, the critical path and the risk register. (Module Two.)
+
+Exercise three: the feasibility's sheet, with the effect, the resolution, the uncertainty and the ratio. (Module Three.)
+
+Exercise four: the gap's paragraph and the comparative table. (Module Four.)
+
+Exercise five: the requirement's chain for the methodology. (Module Five.)
+
+Exercise six: the programme's three loops and the positive control. (Module Six.)
+
+Exercise seven: the claim's extraction, with the four alternative explanations. (Module Seven.)
+
+Exercise eight: the thread's test, with the chapters' first paragraphs and the abstract. (Module Eight.)
+
+Exercise nine: the viva's thirty questions and the fifteen-minute presentation. (Module Nine.)
+
+Assemble the nine into a portfolio, and add a one-page statement of what the dissertation will contribute, written as if the work were complete. That statement is the document you will return to at every milestone, and it will change as the work does, and the changes are the record of your thinking.
+
+SELF-CHECK FOR MODULE TEN
+
+Why was the transfer's failure the thesis's best material? Answer: because it identified a mechanism that the laboratory's tests had not reproduced, and the explanation of that mechanism, with the adaptation that overcame it, was the contribution that the field's application needed.
+
+Why were the corrections minor? Answer: because the thesis had already stated its own limits, including the second blade's single trial and the interval's width, so the examiners' concerns were answered in advance.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the dissertation as a single argument, sustained over years, from a question the field cannot answer to a claim the field accepts.
+
+We began with what a doctorate is, and with the five forms of originality and the contribution's four parts: the problem, the obstacle, the approach and the demonstration. We treated the governance of the project, with the supervisory relationship written down, the milestones, the Gantt chart's lies, the risk register and the second system effect. We treated the proposal and the confirmation, with the feasibility's numbers, the plans B and C, and the trigger that tells you when to pivot. We treated the literature chapter as the argument that the gap is real, organised by the problem and ending in the obstacle. We treated the methodology as a chain of justifications from the requirement, with the uncertainty's budget and the traceability in the chapter and not in the appendix. We treated the experimental programme as three loops, with the shakedown, the log, the positive control and the discipline of stopping. We treated the results and the claim of novelty, with the quantified claim and the four alternative explanations. We treated the writing, with the thread, the architecture, the three passes of the editing and the reader's test. And we treated the viva, with the questions that always come, the defence of the measurement and the honest answer to the question you cannot answer.
+
+The sentence I would like you to remember is the one that governs every chapter: the dissertation is an argument, and every paragraph in it is either part of the argument or should be deleted.
+
+For the examination of this course, which is your confirmation and then your viva, expect the questions that this course has taught you to ask yourself. What is the contribution? What was the obstacle? Why this method? What is the dominant uncertainty? What would have refuted you? What is the weakest part? What is the next experiment?
+
+Answer with the numbers and the reasons, and with the honesty that states the limits before the examiner finds them.
+
+A final word. The doctorate is the last time in your career when you will be paid to think about one problem for three years, with the guidance of someone who has done it before, and with the expectation that you will become the world's leading expert in something small and specific. That is an extraordinary privilege, and it is easy to lose sight of it in the middle years, when the instrument does not work and the paper is rejected and the schedule has gone. On those days, remember the sentence that got you here: you are trying to find out something that nobody knows, and the finding out is the work.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Abstract: the one-page summary of the thesis that states the problem, the method, the principal results and the contribution.
+
+Confirmation of candidature: the examination, usually in the first or second year, at which the candidate's project and capability are judged sufficient for the doctorate.
+
+Contribution: the new knowledge that the thesis establishes, stated as a claim with its quantity, its range and its evidence.
+
+Corrections: the changes required by the examiners after the viva, classed as minor or major according to their extent.
+
+Critical path: the sequence of dependent tasks that determines the project's duration, with no float.
+
+Dependency: a relationship in which one task cannot begin until another is complete.
+
+Examiners: the internal and external academics who assess the thesis and conduct the viva.
+
+Float: the amount by which a task can be delayed without delaying the project.
+
+Gantt chart: a bar chart of the project's tasks against time, useful as a summary and misleading as a plan.
+
+Gap: the absence of knowledge that the thesis fills, established by the literature and explained by the obstacle.
+
+Integration's pass: the revision in which the chapters are made to refer to each other, with the notation and the numbering unified.
+
+Literature log: the running database of the sources read, with the notes in the candidate's own words.
+
+Milestone: a scheduled point at which a defined deliverable is reviewed by the programme.
+
+Obstacle: the reason the field has not filled the gap, which the thesis's approach must overcome.
+
+Pilot study: a small-scale version of the experiment, performed to reveal the practical problems and estimate the variability.
+
+Positive control: the measurement of a known effect with the same apparatus, used to demonstrate that the instrument can detect what it is claimed to detect.
+
+Proposal: the document that defines the question, the approach, the plan, the risks and the criteria of success.
+
+Risk register: the list of the project's risks, with their likelihoods, impacts, mitigations and triggers.
+
+Second system effect: the accumulation of improvements into the second version of an instrument, making it late and fragile.
+
+Shakedown: the first run of a new apparatus, whose purpose is to reveal the failures while the schedule can absorb them.
+
+Supervisor: the senior academic who provides the judgement, the access and the protection, and who certifies the thesis as ready for examination.
+
+Traceability: the property of a measurement whose value is related to a reference through an unbroken chain of calibrations, each with a stated uncertainty.
+
+Viva: the oral examination in which the candidate defends the thesis before the examiners.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why must the contribution be statable in one sentence?
+
+Model answer. Because the sentence is the thesis's argument in its most compressed form, and a candidate who cannot state it has not identified what is new, which leaves the examiners to construct the contribution for themselves and usually to conclude that there is none.
+
+Question two. Why is the obstacle as important as the gap?
+
+Model answer. Because the gap alone does not explain why the field has not filled it, and without the obstacle the examiners will ask why the work was not done in a week, whereas the obstacle justifies the approach and defines the contribution's difficulty.
+
+Question three. What is the purpose of the confirmation of candidature?
+
+Model answer. To assess, early enough for the corrections to be cheap, whether the project has a contribution, whether the plan is feasible and whether the candidate can execute it.
+
+Question four. Why should a proposal contain plans B and C with triggers?
+
+Model answer. Because the risks of a long project are certain to occur in some form, and a project with alternatives can be steered when a trigger is met, whereas a project with one plan can only be continued into failure or abandoned.
+
+Question five. Why is the methodology chapter organised by the requirement?
+
+Model answer. Because the requirement determines each design's choice, so a chapter organised around it shows that the instrument, the conditioning, the acquisition and the calibration were derived rather than inherited.
+
+Question six. Why is the positive control essential to the interpretation of a null result?
+
+Model answer. Because the absence of a detected effect is consistent both with the effect's absence and with the instrument's inability to detect it, and only the positive control demonstrates the instrument's capability.
+
+Question seven. Why must the claim of novelty be quantified?
+
+Model answer. Because a quantified claim can be checked against the evidence and compared with the literature, whereas a qualitative claim cannot be distinguished from a restatement of what the field already assumed.
+
+Question eight. Why is the comparison with an instrument in the same laboratory insufficient as a validation?
+
+Model answer. Because the two instruments may share a systematic error from a common calibration or assumption, so their agreement establishes the consistency and not the correctness, which requires an independent reference.
+
+Question nine. Why are the results and the interpretation separated into different chapters?
+
+Model answer. Because the separation allows the reader to judge the evidence independently of the claim, and it protects the thesis from presenting what the candidate believes as what was observed.
+
+Question ten. What does a pass with minor corrections indicate about a thesis?
+
+Model answer. That the argument and the evidence were sound and the deficiencies were in the presentation, the completeness of the references or the statement of the method, rather than in the contribution or the execution.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The objective of the session, in one sentence, as a question if possible.
+The stage of the programme: the loop, the work package and the milestone.
+The configuration: the instrument, the settings, the calibration's status, the sample's identity.
+The conditions: the temperature, the humidity, the supply, the operator, the environment.
+The procedure performed, with the deviations from the plan and the reason for each.
+The data recorded: the files, the formats, the metadata and the location.
+The observations, including the anomalies that do not fit the expectation.
+The preliminary analysis and the questions it raises.
+The decisions taken and their justification.
+The next session's objective.
+The supervisor's comment, where relevant.
+Signature and the reviewer's check.
+
+End of EMI 970.
