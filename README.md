@@ -34,8 +34,8 @@ electives are written leaner).
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
 **Year 2 complete:** EMI 909–916, all eight courses delivered (132,810 words).
-Year 3 underway: EMI 917–919 delivered (48,540 words).
-Programme total so far: 306,930 words across 19 courses.
+Year 3 underway: EMI 917–920 delivered (63,304 words).
+Programme total so far: 321,694 words across 20 courses.
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
@@ -58,7 +58,7 @@ Programme total so far: 306,930 words across 19 courses.
 | EMI 917 | Machine Learning in Instrumentation | 3 | 16,611 | complete |
 | EMI 918 | Metrology and Measurement Uncertainty | 3 | 16,159 | complete |
 | EMI 919 | Non-Destructive Testing Techniques | 3 | 15,770 | complete |
-| EMI 920 | High-Performance Measurement Systems | 3 | — | pending |
+| EMI 920 | High-Performance Measurement Systems | 3 | 14,764 | complete |
 | EMI 921 | Electromagnetic Compatibility | 3 | — | pending |
 | EMI 922 | Advanced Imaging Techniques | 3 | — | pending |
 | EMI 923 | Advanced Research Methodology | 3 | — | pending |

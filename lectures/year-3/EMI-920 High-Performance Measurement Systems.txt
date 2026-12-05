@@ -1,0 +1,1056 @@
+====================================================================
+EMI 920: HIGH-PERFORMANCE MEASUREMENT SYSTEMS
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to High-Performance Measurement Systems. Every course so far has, in one way or another, been about making a measurement that is fit for its purpose. This course is about making a measurement at, or near, the limit of what is physically possible, and about understanding why that limit is where it is.
+
+The limits are different for different quantities, and each has its own story. The limit of a DC voltage measurement is the thermal noise of the source resistance and the thermal electromotive forces in the circuit, and it is around the nanovolt in a good laboratory. The limit of a current measurement is the bias current and the insulation resistance, and it is around the femtoampere for the best electrometers. The limit of a sampled waveform is the clock's jitter, which sets a signal-to-noise ratio that no amount of resolution can exceed. The limit of a resistance ratio is the bridge's sensitivity and the resistor's temperature coefficient. The limit of a power measurement is the phase accuracy between the voltage and the current channels, which becomes dominant as the power factor falls.
+
+What these have in common is that the limit is never the converter. In every case, the limit is a physical effect in the analogue domain: a noise, a drift, a stray coupling, a timing error, a thermal gradient. The converter's resolution may be twenty-four bits, but the system's accuracy is set by what happens before it. This is the central lesson of the course, and it is a lesson that is learnt repeatedly and forgotten repeatedly: the last few digits belong to the physics, not to the electronics.
+
+There is a second theme. A high-performance system is not a collection of high-performance components. It is a system whose components have been chosen so that their imperfections are in the right proportion, and whose layout, shielding, grounding, thermal design and calibration have been arranged so that the dominant imperfection is the one you have characterised. A twenty-four-bit converter in a poorly laid-out board delivers sixteen bits; a sixteen-bit converter in a carefully designed system can deliver close to its specification. The design is where the performance is won.
+
+A third theme is verification. A system that claims parts per million must be able to demonstrate them, and the demonstration is itself a measurement of the highest order. The verification's reference must be better than the system by a factor, its uncertainty must be known, and the comparison must be designed to reveal the systematic effects rather than to confirm the expectation. A large part of this course is about how you know that your system does what you claim.
+
+HOW TO USE THESE NOTES
+
+Read them aloud, and keep a budget in front of you as you go: for each limit discussed, ask what the term would be in a system you might build, and whether it would dominate. The activities are design exercises and measurements on equipment you can obtain, from a low-noise amplifier and a good multimeter to a digitiser and a lock-in amplifier.
+
+A word of realism. Not every laboratory can afford a Josephson voltage standard or a cryogenic current comparator. The course describes the top of the field so that you know what the top looks like, and it spends most of its effort on the techniques that bring a modest laboratory within a factor of ten of it. That factor of ten is usually available to anyone who understands the physics, and it is usually worth more than an order of magnitude of equipment.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the design, analysis and verification of measurement systems operating near the limits of resolution, speed, bandwidth, dynamic range and stability. It covers the definition and the origins of the performance metrics, noise-floor engineering, low-level DC and current measurement, precision timing and synchronisation, high-speed digitisers, high-resolution conversion, phase-sensitive detection, high-voltage and high-current measurement, and the system-level integration, environmental control and verification that allow a claimed performance to be demonstrated.
+
+AIMS
+
+To give the student the ability to analyse a high-performance measurement system's limits from first principles; to design a system whose dominant imperfection is identified and controlled; to select and characterise the converters, amplifiers and timing that the application requires; and to verify a claimed performance against a reference with a known uncertainty.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Define the performance metrics of a measurement system, including resolution, effective number of bits, signal-to-noise and distortion ratio, spurious-free dynamic range, noise density and stability, and explain the physical origin of each.
+
+Two. Analyse a system's noise floor from its components, identify the dominant term, and design the source resistance, the gain and the bandwidth to minimise it.
+
+Three. Design a low-level DC measurement with attention to thermal electromotive forces, guarding, insulation, cable effects and grounding, and quantify the residual errors.
+
+Four. Analyse the effect of clock jitter and phase noise on a sampled measurement, and design the clocking and synchronisation of a multi-channel system.
+
+Five. Evaluate a high-speed digitiser's architecture, characterise its errors including interleaving mismatch, and calibrate it.
+
+Six. Design a high-resolution conversion chain, including the choice between delta-sigma and other architectures, the gain and filtering, and the linearity's verification.
+
+Seven. Apply phase-sensitive detection to recover a signal below the noise, and design its parameters for a stated measurement time and accuracy.
+
+Eight. Select and characterise the transducers for high-voltage and high-current measurement, and analyse the errors that dominate at high power factors and high frequencies.
+
+Nine. Design the environment, the shielding, the grounding and the thermal control of a high-performance system, and verify its performance against a reference.
+
+Ten. Produce a complete performance budget, verification plan and uncertainty statement for a high-performance system, and defend it.
+
+====================================================================
+MODULE ONE: WHAT HIGH PERFORMANCE MEANS, AND WHERE THE LIMITS COME FROM
+====================================================================
+
+Let us define the metrics precisely, because they are used loosely and the looseness causes design errors.
+
+RESOLUTION, ACCURACY AND EFFECTIVE BITS
+
+The resolution is the smallest change the system can represent, and it is set by the converter's bit count and the full-scale range. A sixteen-bit converter on a ten-volt range has a resolution of about a hundred and fifty microvolts.
+
+The accuracy is the closeness to the true value, and it is set by the calibration, the linearity, the gain and offset errors, the reference's stability and the noise.
+
+The effective number of bits is the resolution that the system actually delivers, computed from its noise and distortion. The formula is the signal-to-noise and distortion ratio in decibels, minus one point seven six, divided by six point zero two. A converter with twelve nominal bits and a signal-to-noise and distortion ratio of sixty-eight decibels delivers about eleven effective bits; a converter with twenty-four nominal bits in a noisy system may deliver sixteen.
+
+The relationship is worth internalising: each effective bit is about six decibels of dynamic range, and six decibels is a factor of two in amplitude. A system that claims twenty-four bits but achieves ninety decibels of signal-to-noise and distortion has fourteen effective bits, and the claim's remaining ten bits are marketing.
+
+THE METRICS OF A CONVERTER
+
+The signal-to-noise ratio is the ratio of the signal's power to the noise's power, with the noise integrated over the Nyquist band and excluding the harmonics.
+
+The signal-to-noise and distortion ratio includes the harmonics, and it is the more honest figure for a measurement.
+
+The spurious-free dynamic range is the ratio of the signal's power to the largest spurious component's power, which for a converter is usually the largest harmonic or a clock feedthrough.
+
+The total harmonic distortion is the ratio of the harmonics' power to the signal's.
+
+The intermodulation distortion appears when two or more tones are present, and it produces products at the sums and differences of the tones' frequencies, which are often in-band and cannot be filtered.
+
+The integral non-linearity is the maximum deviation of the converter's transfer characteristic from a straight line, expressed in least significant bits or as a fraction of full scale. The differential non-linearity is the deviation of each step's width from one least significant bit, and it determines the missing codes and the noise's shape at low signal levels.
+
+The aperture jitter is the uncertainty in the sampling instant, and it sets a limit on the signal-to-noise ratio that rises with the signal's frequency. We treat it in Module Four, and it is the dominant limit in high-speed digitisers.
+
+The noise density is the noise per unit bandwidth, usually in nanovolts per root hertz, and it is the right metric for a low-level measurement because it allows the noise to be computed for any bandwidth, as we met in EMI 911.
+
+THE STABILITY'S METRICS
+
+The stability is the change of the reading over time with the input held constant, and it is expressed as a drift per unit time or as an Allan deviation at a stated averaging time, which we met in EMI 914.
+
+The temperature coefficient is the change per degree, and the humidity coefficient, where relevant, per per cent of relative humidity.
+
+The stability is often the binding constraint for a high-performance system, because it is the term that cannot be reduced by averaging, and it is the term that determines how often the system must be calibrated or referenced.
+
+THE AXES OF PERFORMANCE
+
+A system's performance is a point in a multi-dimensional space, and the axes trade against each other.
+
+Resolution trades against speed: a converter that averages for a second can resolve more than one that samples in a nanosecond, because the noise falls with the bandwidth. A twenty-four-bit converter may take a hundred milliseconds per reading; a twelve-bit converter may take a nanosecond.
+
+Bandwidth trades against noise: the noise's power is proportional to the bandwidth, so a ten-times wider band has three times the noise.
+
+Dynamic range trades against linearity: a system that covers a wide range with a single gain setting must have a linearity that supports the smallest signal, whereas a system that ranges its gain can use each gain's optimum linearity.
+
+Channel count trades against synchronisation: a hundred channels must share a clock, a trigger and a time base, and the sharing's imperfections grow with the count.
+
+And all of them trade against cost, size and power, which is why the design is a judgement about which axis matters.
+
+THE ORIGINS OF THE LIMITS
+
+For each quantity, the limit has a physical origin, and knowing it is what allows the design to approach it.
+
+For a DC voltage, the limits are the source's thermal noise, which is proportional to the square root of the source resistance and the bandwidth; the amplifier's voltage and current noise; the thermal electromotive forces in the circuit, which are of the order of a microvolt per degree of temperature difference at a dissimilar metal junction; the offset's drift; and the reference's stability.
+
+For a DC current, the limits are the amplifier's bias current, the insulation resistance's leakage, the cable's triboelectric and piezoelectric currents, and the humidity, which changes the surface's conductivity.
+
+For a resistance, the limits are the resistor's temperature coefficient and its thermal time constant, the self-heating, and the measurement current's stability.
+
+For a sampled waveform, the limits are the converter's noise and linearity, the clock's jitter, the front end's bandwidth and settling, and the trigger's accuracy.
+
+For a phase or a frequency, the limits are the reference's stability and the comparison's noise.
+
+The pattern is that each quantity's limit is a physical effect in the analogue domain, and the design's task is to make the right effect dominant, characterise it, and reduce it if the application requires.
+
+REAL-LIFE PRACTICAL: THE TWENTY-FOUR-BIT SYSTEM THAT DELIVERED SIXTEEN
+
+A laboratory built a data acquisition system around a twenty-four-bit converter, with a claimed resolution of a fraction of a microvolt on its lowest range.
+
+The measured noise was about twenty microvolts, which corresponded to sixteen effective bits. The investigation found three causes: the reference's noise, which was specified at ten microvolts and which the design had not filtered; the converter's input's noise, which was higher on the low range because of the input's structure; and the printed circuit board's layout, which allowed the digital section's currents to flow through the analogue ground.
+
+The remedies were a filtered, low-noise reference; an external low-noise amplifier ahead of the converter on the lowest range; and a separated ground plane with a single-point connection. The noise fell to three microvolts, which was close to the converter's specification.
+
+The lesson: the converter's resolution is a ceiling, not a floor, and the design's noise is what determines the performance.
+
+HANDS-ON ACTIVITY: THE METRICS OF YOUR SYSTEM
+
+Take any measurement system you have, and determine: its resolution from its specification; its noise from a measurement with a shorted input, integrated over its bandwidth; its effective number of bits from the signal-to-noise and distortion; its integral non-linearity from a comparison with a reference at several points; and its stability from a measurement over an hour. Then compare the effective bits with the nominal, and identify the largest gap's cause.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is the effective number of bits often much lower than the nominal resolution? Answer: because the nominal resolution is set by the converter's bit count and full-scale range, while the effective value is set by the system's noise, distortion and linearity, which are dominated by the reference, the input stage, the layout and the environment rather than by the converter's ideal resolution.
+
+====================================================================
+MODULE TWO: NOISE-FLOOR ENGINEERING
+====================================================================
+
+The noise floor is the foundation of every high-performance measurement, and it is engineered rather than bought.
+
+THE NOISE SOURCES, RESTATED
+
+The thermal noise of a resistance is the voltage whose mean square is four times Boltzmann's constant times the temperature times the resistance times the bandwidth. At room temperature, a one kilo-ohm resistor produces about four nanovolts per root hertz, and a hundred kilo-ohm resistor about forty, and a one mega-ohm resistor about a hundred and thirty.
+
+The consequence is the first design rule: the source resistance matters, and it is often the dominant term. A sensor with a high output impedance is inherently noisier than one with a low output impedance, and the amplifier's current noise, flowing through the source impedance, adds a voltage noise that grows with the impedance.
+
+The shot noise arises from the discreteness of charge carriers, and its mean square current is twice the charge times the current times the bandwidth. It dominates in a photodetector, in a semiconductor junction and in a low-current measurement.
+
+The flicker noise, or one-over-f noise, has a power density inversely proportional to frequency, and it dominates at low frequencies. Its origin is different in different devices, and its magnitude depends on the device's design and the technology. It is the reason a DC measurement's stability is worse than its noise at a higher frequency, and the reason chopping and phase-sensitive detection are used.
+
+The burst noise, or popcorn noise, is the random switching between discrete levels, and it is a defect in a device rather than a fundamental effect. It is identified by its amplitude's distribution and its spectrum's shape, and the remedy is the replacement of the device.
+
+The interference is not noise in the statistical sense, but it appears in the same band and must be controlled by the shielding, the grounding and the rejection, as we treat in Modules Three and Nine.
+
+THE OPTIMUM SOURCE RESISTANCE
+
+For a given amplifier, there is a source resistance at which the total noise is minimised: the thermal noise of the source rises with the resistance, and the current noise's contribution also rises, while the voltage noise is constant. The optimum is where the source's thermal noise equals the current noise's contribution, and it is the resistance whose thermal noise voltage equals the amplifier's voltage noise multiplied by the ratio of the voltage noise to the current noise.
+
+The practical consequence is that an amplifier designed for a low source resistance has a low voltage noise and a high current noise, and one designed for a high source resistance has the opposite. Matching the amplifier to the source is the first step of a low-noise design, and using the wrong amplifier for the source can cost an order of magnitude.
+
+For a sensor with a very high source impedance, the transformer coupling can help: a transformer with a turns ratio n transforms the source impedance by n squared and its voltage by n, so the effective source's noise is increased relative to the amplifier's voltage noise. The transformer's own losses set the limit.
+
+PARALLELING AND AVERAGING
+
+Independent noise sources add in power, so paralleling n identical amplifiers reduces the voltage noise by the square root of n, provided their noise is independent. This is the principle of the paralleled low-noise amplifier, and it is used in the best meters and in the design of low-noise front ends with discrete transistors.
+
+The averaging over n samples reduces the random noise by the square root of n, and its limit is the drift and the flicker noise, which do not average away. This is why an averaging measurement's uncertainty falls initially and then flattens.
+
+CHOPPING AND AUTO-ZEROING
+
+The chopping interrupts the signal at a rate above the flicker noise's corner and demodulates it after the amplifier, so that the signal is processed at a frequency where the amplifier's noise is white. The result is the removal of the offset and the flicker noise, at the cost of the chopping's artefacts: the charge injection, the residual offset, and the intermodulation with the signal's own content.
+
+The auto-zeroing samples the offset and subtracts it, which removes the offset but folds the wideband noise into the baseband, which is worse than chopping for a low-frequency measurement.
+
+The chopper-stabilised amplifier combines both: a chopper for the low-frequency path and a wideband path for the high frequencies. It is the standard for precision DC amplification, and its residual is the ripple at the chopping frequency, which the output filter removes.
+
+The practical consequence for a high-performance system is that the amplifier's DC stability and the flicker noise's corner must be known, and the chopping frequency must be chosen above the signal's band and away from the interference's frequencies.
+
+THE MEASUREMENT BANDWIDTH
+
+The noise's power is proportional to the bandwidth, so the narrowest bandwidth that passes the signal is the lowest noise. The filtering's choice is the trade-off between the noise and the response time, and the optimal filter for a step's response is the one whose bandwidth matches the measurement's duration, which is the basis of the lock-in's time constant and the boxcar's gate.
+
+The equivalent noise bandwidth of a filter is the bandwidth of a rectangular filter with the same noise's power, and it differs from the minus-three-decibel bandwidth by a factor that depends on the filter's order. For a single-pole filter, the equivalent noise bandwidth is about one point five seven times the minus-three-decibel bandwidth, which is a common source of a factor-of-one-and-a-half error in a noise calculation.
+
+THE ENVIRONMENT'S NOISE
+
+The environment contributes noise that the electronics cannot remove: the temperature's fluctuation, which changes the offsets; the vibration, which changes the capacitances and the contacts; the humidity, which changes the leakage; and the electromagnetic fields, which couple into the loops.
+
+The temperature's fluctuation's effect is what the temperature coefficient multiplies, and the remedy is the thermal mass, the insulation and the control, as we treat in Module Nine. A system with a one-millikelvin stability and a one-microvolt-per-degree coefficient has a ten-nanovolt drift, which is the floor of its DC stability.
+
+REAL-LIFE PRACTICAL: THE AMPLIFIER THAT WAS RIGHT FOR THE WRONG SENSOR
+
+A group built a low-noise front end for a piezoelectric sensor, using an amplifier selected for its very low voltage noise of one nanovolt per root hertz.
+
+The measured noise was far above the prediction. The sensor's capacitance at the frequency of interest presented an impedance of about ten mega-ohms, and the amplifier's current noise, which was high in the low-voltage-noise design, produced a voltage noise of hundreds of nanovolts across that impedance.
+
+The remedy was an amplifier with a higher voltage noise and a much lower current noise, which gave a total noise five times lower for that sensor.
+
+The lesson: the amplifier's noise must be matched to the source's impedance, and the lowest voltage noise is not the lowest total noise.
+
+HANDS-ON ACTIVITY: THE NOISE BUDGET'S VERIFICATION
+
+Take an amplifier and a set of resistors, and measure the noise at the output with the input terminated by each resistor in turn, from ten ohms to ten mega-ohms. Compute the predicted noise from the resistor's thermal noise and the amplifier's specified noise, and compare. Then identify the resistance at which the measured noise is minimum, and explain the result in terms of the amplifier's voltage and current noise.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the total noise have a minimum at a particular source resistance? Answer: because the source's thermal noise rises with the resistance while the amplifier's voltage noise is constant and its current noise's contribution also rises with the resistance, so at low resistances the voltage noise dominates and at high resistances the current noise dominates, with a minimum where their contributions are comparable.
+====================================================================
+MODULE THREE: LOW-LEVEL DC AND ULTRA-LOW CURRENT MEASUREMENT
+====================================================================
+
+At the nanovolt and the femtoampere level, the measurement is dominated by effects that are invisible at ordinary levels. This module treats them systematically.
+
+THERMAL ELECTROMOTIVE FORCES
+
+Whenever two dissimilar metals meet, a thermocouple is formed, and a temperature difference across the junction produces a voltage. The coefficients are of the order of a few microvolts per degree for common metal pairs, and the worst offenders in a laboratory are the junctions between copper and solder, copper and brass, and copper and the nickel plating of a connector.
+
+The consequence is that a temperature difference of a tenth of a degree between two junctions in the signal's path produces a fraction of a microvolt, which is a hundred times the resolution of a good nanovoltmeter. The thermal electromotive force is therefore the dominant error in a low-level DC measurement, and the remedies are the design's and the procedure's.
+
+The design's remedies are: keep all junctions at the same temperature by symmetry and by copper-to-copper connections wherever possible; use low-thermal-electromotive-force terminals and connectors; avoid solder joints in the signal's path by using crimped or welded connections of the same metal; and place the junctions in an isothermal block with a thermal mass.
+
+The procedure's remedies are: allow the system to reach thermal equilibrium before measuring, which may take an hour; reverse the connection's polarity and average the two readings, which cancels the thermal electromotive force if it is stable but doubles the measurement time; and use a reversing switch with a low thermal electromotive force, which the best instruments incorporate.
+
+The last point is worth emphasising: the reversal technique measures the signal plus the offset in one polarity and the signal minus the offset in the other, and the difference of the two readings is twice the signal, while the offset cancels. It is the standard technique for nanovolt measurement, and it works only if the offset is stable during the two readings.
+
+INSULATION AND LEAKAGE
+
+At the picoampere level, the insulation's resistance is a signal path. A hundred giga-ohms of insulation across a one-volt source produces ten picoamperes, which is the signal.
+
+The remedies are: the materials, such as polytetrafluoroethylene and polystyrene, which have high resistivity and low dielectric absorption; the cleaning, because a fingerprint's salts reduce the surface's resistance by orders of magnitude; the humidity's control, because the surface's conductivity rises steeply with humidity; and the guarding, which we treat next.
+
+The dielectric absorption is the slow release of charge from the insulation, and it produces a drift after a voltage's step. It is characterised by the material, and it is the reason a low-current measurement waits after a range's change.
+
+GUARDING
+
+The guard is a conductor that surrounds the signal's path and is driven to the same potential, so that no current flows through the insulation between the signal and the guard, and the leakage that would flow to the low side is diverted.
+
+The guard's use requires the source to be able to supply the guard's current, and it requires the guard to be connected at the right point in the circuit. For a current measurement, the guard surrounds the input's node and is driven by the amplifier's guard output; for a resistance measurement, the guard surrounds the resistor and is driven by the guard's potential.
+
+The guard's benefit is enormous for high-impedance sources: a leakage of a picoampere without a guard becomes a fraction of a femtoampere with it.
+
+The triaxial cable is the practical implementation: the inner conductor carries the signal, the inner shield is the guard, and the outer shield is the ground. The cable's specification includes its insulation's resistance, its capacitance and its triboelectric behaviour.
+
+THE CABLE'S OWN EFFECTS
+
+A cable is not a passive conductor at these levels. It produces a current when it is bent or vibrated, which is the triboelectric effect, and a current when it is compressed, which is the piezoelectric effect of some dielectrics. It produces a current when its temperature changes, which is the pyroelectric effect. And it produces a current when the humidity changes.
+
+The remedies are: the low-noise cable, which has a conductive layer that prevents the charge's accumulation; the mechanical restraint, so that the cable does not move during the measurement; the isothermal environment; and the wait, so that the cable's polarisation settles.
+
+The cable's movement during a measurement is one of the most common causes of an inexplicable drift in a low-current measurement, and it is diagnosed by repeating the measurement with the cable in a different position.
+
+GROUNDING AND LOOPS
+
+A ground loop occurs when the signal's circuit is connected to earth at more than one point, and the earth's potential difference drives a current through the loop, which appears as a noise.
+
+The remedy is the single-point ground: the signal's reference is connected to earth at exactly one point, and the rest of the circuit is floating relative to earth except through that point.
+
+In a system with several instruments, the single-point ground requires care, because each instrument has its own connection to the mains' earth. The remedies are the isolation of the instruments' interfaces, the use of a differential input, and the common-mode choke.
+
+The ground loop's diagnosis uses the classic test: measure the voltage between the two earth points with a voltmeter, and if it is nonzero, the loop exists. The voltage is often tens of millivolts, which in a nanovolt measurement is enormous.
+
+MEASURING ULTRA-LOW CURRENTS
+
+The current is usually measured by passing it through a resistor and measuring the voltage, or by using an integrating amplifier, in which the current charges a capacitor and the voltage's rate of change gives the current.
+
+The feedback's resistor's value determines the sensitivity and the bandwidth, and the resistor's thermal noise and the amplifier's voltage noise set the noise floor. The feedback's capacitor sets the stability and the bandwidth, and the combination is a transimpedance amplifier whose response must be analysed for its stability, as in EMI 911.
+
+The electrometer's bias current, which is the amplifier's input current, must be far below the signal. The best electrometers achieve a bias current of a fraction of a femtoampere, usually with a MOSFET or a special junction field-effect transistor input, and often with a cooled input to reduce the leakage.
+
+The measurement's technique includes the polarity's reversal, the guarding, the shielding, and the waiting. The background current's measurement with the source disconnected is the reference, and the signal must be larger than it.
+
+THE REFERENCE AND THE SUPPLY
+
+The reference's stability and its noise are the measurement's anchor, and at the ppm level, the reference is the dominant term in many systems.
+
+The options are the Zener reference, which has a low noise and a moderate stability; the buried Zener, which is better; the bandgap, which is cheaper and less stable; and the Josephson array, which is the primary standard and is used in the best laboratories.
+
+The reference's temperature must be controlled, and its noise must be filtered. The filtering's capacitor must be chosen for the reference's stability margin, or the reference will oscillate.
+
+The supply's noise and its line rejection matter, and the remedies are the linear regulation, the filtering and the battery's operation, which removes the mains' noise entirely.
+
+REAL-LIFE PRACTICAL: THE NANOVOLT THAT WAS A DRAFT
+
+A laboratory measured a thermocouple's output of about twenty microvolts with a resolution of ten nanovolts, and the readings drifted by a microvolt over an hour.
+
+The drift was attributed to the amplifier and to the thermocouple's own drift, and the investigation replaced both without effect. A thermal camera showed that the laboratory's air-conditioning produced a draught across the terminal block, and that the draught's effect on one terminal's temperature produced a thermal electromotive force of about a microvolt.
+
+The remedy was a simple enclosure around the terminals, and the drift fell to tens of nanovolts.
+
+The lesson: at the nanovolt level, the room is part of the circuit, and the thermal environment's control is a measurement technique rather than a facility's convenience.
+
+HANDS-ON ACTIVITY: THE REVERSAL AND THE DRAUGHT
+
+Set up a nanovolt-level measurement of a low resistance or a thermocouple, and record the reading over an hour. Then apply the reversal technique and compare the offset's cancellation. Then deliberately create a temperature gradient across the terminals, using a warm object near one terminal, and record the change. Finally, screen the terminals from draughts and record the improvement. Report the magnitudes and the remedies you would standardise.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does the reversal technique cancel the thermal electromotive force but not the amplifier's noise? Answer: because the thermal electromotive force appears with the same sign in both polarities and therefore cancels in the difference, whereas the amplifier's noise is random and independent in the two readings, so it adds in the difference and is reduced only by averaging.
+
+====================================================================
+MODULE FOUR: PRECISION TIMING, JITTER AND SYNCHRONISATION
+====================================================================
+
+At high speed and high resolution simultaneously, the timing becomes the limit. This module treats the clock, the jitter and the synchronisation of many channels.
+
+THE JITTER'S EFFECT
+
+A sampled measurement's value depends on the signal's value at the sampling instant. If the instant is uncertain by an amount t, the sample's error is the signal's rate of change times t. For a sinusoid of frequency f and amplitude A, the error's root mean square is about two pi f A t divided by the square root of two, and the resulting signal-to-noise ratio is limited to about the inverse of two pi f t, squared.
+
+The consequence is dramatic. At a signal's frequency of ten megahertz and a jitter of one picosecond, the signal-to-noise ratio is limited to about ninety decibels, which is fifteen effective bits. At a frequency of a hundred megahertz, the same jitter limits the system to seventy decibels, which is eleven bits. No converter's resolution can exceed this limit, and this is why a high-speed digitiser's effective bits fall as the input's frequency rises.
+
+The formula is worth memorising in its practical form: the signal-to-noise ratio in decibels is about minus twenty times the logarithm of two pi f t, so each doubling of the frequency or the jitter costs six decibels, which is one effective bit.
+
+THE JITTER'S SOURCES
+
+The sampling clock's phase noise is the fundamental source, and it is characterised by its single-sideband phase noise against the offset frequency, or by its integrated jitter over the band of interest.
+
+The clock's distribution adds jitter, through the buffers, the cables and the connectors, and the added jitter is a function of the distribution's noise and the slew rate of the clock's edges.
+
+The converter's aperture uncertainty is its own contribution, and it is specified in the datasheet.
+
+The trigger's jitter affects a single-shot measurement's timing, and the clock's jitter affects the sampling's regularity; the two are different, and a system may have a good sampled signal and a poor trigger.
+
+THE CLOCK'S DESIGN
+
+The clock's source is a crystal oscillator, and its phase noise depends on the crystal's quality factor and the oscillator's design. The oven-controlled oscillator has a better stability and a worse phase noise at close offsets than some others; the choice depends on the timescale of interest.
+
+The clock's multiplication by a phase-locked loop multiplies the phase noise by the square of the multiplication factor inside the loop's bandwidth, which is why a direct synthesis from a higher frequency is preferred for the lowest jitter.
+
+The clock's distribution must preserve the phase noise, and the practical rules are: use a differential signalling for the clock's distribution, avoid the fan-out's cascades, terminate the lines properly, and keep the clock's traces away from the digital's switching currents.
+
+The clock's cleaning, using a narrow-band filter or a second phase-locked loop, can reduce the jitter at the cost of the lock time and the complexity.
+
+SYNCHRONISING MANY CHANNELS
+
+A multi-channel system requires the channels to sample at the same instants, or at instants whose relationship is known.
+
+The shared clock is the simplest arrangement: one clock's source distributes to all the converters, and the converters' sampling is aligned by a synchronisation signal.
+
+The alignment's residual is the skew between the channels, and it must be measured and, if necessary, corrected. The skew's sources are the clock's distribution's path differences, the converters' internal delays and the front ends' group delays.
+
+The skew's measurement is done by applying the same signal to all the channels and measuring the phase differences, or by a time-domain reflectometry of the clock's paths.
+
+The time stamping is the alternative for the systems where the channels are not co-located: each sample is stamped with its time, and the stamps' accuracy determines the alignment. The precision time protocol achieves sub-microsecond accuracy on a local network, and the white rabbit extension achieves sub-nanosecond by combining the protocol with a synchronous ethernet and a phase measurement.
+
+TRIGGERS AND THE SINGLE-SHOT MEASUREMENT
+
+A single-shot measurement's timing is set by the trigger, and the trigger's jitter is the uncertainty in the instant at which the acquisition begins.
+
+The trigger's sources are the level crossing of a signal, the external event and the software. The level crossing's jitter depends on the signal's slope and the noise, and it is reduced by a faster edge and a lower noise. The external event's jitter depends on the cable's delay and the receiver's threshold.
+
+The trigger's interpolation, which estimates the crossing time between the samples, improves the timing's resolution beyond the sampling interval, and its accuracy depends on the signal's shape and the interpolation's model.
+
+THE TIME BASE
+
+The time base's accuracy is the accuracy of the sampling interval, and it is set by the clock's frequency's accuracy, which is a crystal's, typically a few parts per million without calibration and a fraction of a part per million with.
+
+The time base's stability determines the long records' accuracy, and the phase noise determines the short-term.
+
+For a measurement of a frequency or a phase, the time base's accuracy enters directly, and the reference's traceability is the chain's link, as we met in EMI 913.
+
+REAL-LIFE PRACTICAL: THE DIGITISER THAT COULD NOT BEAT ELEVEN BITS
+
+A laboratory's digitiser, with a nominal twelve bits and a sample rate of a gigahertz, delivered about ten effective bits at a low input frequency and eight at a high one.
+
+The investigation found that the clock's phase noise, integrated over the converter's bandwidth, corresponded to about two picoseconds, which at a hundred megahertz limits the signal-to-noise ratio to about sixty decibels, which is ten bits. The converter's own aperture jitter added a similar amount, and the front end's noise added more.
+
+The remedy was a better clock's source with a lower phase noise and a differential distribution, which improved the effective bits by one and a half, and a front end with a lower noise, which improved it by half a bit. The remaining gap was the converter's own aperture jitter, which could not be changed.
+
+The lesson: the jitter's limit is often the binding one, and it must be computed before the converter is chosen.
+
+HANDS-ON ACTIVITY: THE JITTER'S BUDGET
+
+For a digitiser and a signal's frequency of your choice, compute the signal-to-noise ratio's limit from the clock's jitter, the converter's aperture jitter and the front end's noise. Then measure the system's signal-to-noise and distortion at that frequency and compare. If the measured value is lower, identify the missing term, and propose the change that would recover it.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does the signal-to-noise ratio's jitter limit fall by six decibels for each doubling of the input's frequency? Answer: because the sample's error is proportional to the signal's rate of change, which is proportional to the frequency for a given amplitude, so the error's root mean square doubles and the signal-to-noise ratio falls by a factor of two in amplitude, which is six decibels.
+====================================================================
+MODULE FIVE: HIGH-SPEED DIGITISERS AND OSCILLOSCOPES
+====================================================================
+
+The high-speed digitiser is the instrument of the fast measurement, and its errors are architectural. This module treats the architectures, their characteristic artefacts and their calibration.
+
+THE ARCHITECTURES
+
+The flash converter compares the input with a bank of comparators in parallel, and it is the fastest and the most power-hungry. Its resolution is limited by the comparators' matching, and it is used for the fastest converters.
+
+The pipelined converter uses a sequence of stages, each resolving a few bits and passing the residue to the next with a gain. Its throughput is high, its latency is a few clock cycles, and its resolution is up to fourteen bits. Its errors include the inter-stage gain's mismatch and the residue amplifier's non-linearity, which are calibrated by the manufacturer's digital correction.
+
+The successive approximation converter compares the input with a reference in a binary search, one bit at a time. It is not the fastest, but it is efficient and accurate, and it is the workhorse for medium speeds and medium resolutions.
+
+The delta-sigma converter, which we treat in Module Six, is the choice for high resolution at low speeds.
+
+The time-interleaved converter uses several converters sampling in turn, which multiplies the aggregate rate by the number of converters. It is the standard architecture for the fastest digitisers, and it brings its own errors.
+
+THE TIME-INTERLEAVING'S ERRORS
+
+The interleaving requires the converters' clocks to be evenly spaced, their gains and offsets to be matched, and their bandwidths to be matched. Each mismatch produces a characteristic artefact.
+
+The offset's mismatch produces spurs at the sampling rate divided by the number of converters, and its harmonics. The gain's mismatch produces spurs at the same frequencies, modulated by the signal's frequency. The timing's mismatch produces spurs at the same frequencies, whose amplitude grows with the signal's frequency.
+
+The consequence is that the spurs' frequencies are predictable from the architecture's number of converters, and their identification is the diagnostic: a spur at exactly the sample rate divided by four, in a four-way interleaved system, is an interleaving artefact and not a property of the signal.
+
+The remedies are the manufacturer's digital calibration, the design's matching, and the dither, which randomises the mismatches at the cost of a slightly higher noise floor.
+
+REAL-TIME AND EQUIVALENT-TIME SAMPLING
+
+A real-time digitiser samples every point of the waveform, and its bandwidth is limited by the sample rate to half the Nyquist frequency, and by the front end's analogue bandwidth.
+
+An equivalent-time digitiser, or a sampling oscilloscope, samples one point per trigger event, with a delay that increases by a fine step, and reconstructs the waveform from many events. Its effective bandwidth is very high, because the sampling's aperture can be very short, but it requires the signal to be repetitive and the trigger to be stable.
+
+The distinction matters for the measurement's validity: an equivalent-time measurement of a non-repetitive signal is meaningless, and a real-time measurement of a fast signal may be aliased if the front end's bandwidth exceeds the sample rate's Nyquist limit.
+
+THE FRONT END
+
+The digitiser's front end is the amplifier and the attenuator before the converter, and its contributions are the bandwidth, the settling, the noise and the non-linearity.
+
+The bandwidth's specification must be read carefully: the minus-three-decibel bandwidth is the frequency at which the response has fallen by three decibels, and the measurement's accuracy at that frequency is poor. A digitiser specified at a hundred megahertz and used at ninety has an amplitude error that may be two decibels, and a phase error that is large, which matters for a correlated measurement such as power.
+
+The settling is the time after a step for the front end to reach the final value within a stated tolerance, and it limits the accuracy of a fast measurement of a changing signal.
+
+The attenuator's linearity and its frequency response's variation with the range are the sources of the range-dependent errors, and the calibration must cover each range.
+
+PROBES AND CONNECTIONS
+
+The probe is part of the measurement, and its loading, its bandwidth and its compensation determine the result.
+
+A passive probe with a ten-to-one division presents a high impedance at low frequencies and a capacitance of about ten picofarads at high, which loads the circuit and limits the bandwidth. The probe's compensation must be adjusted to match the instrument's input, and its ground lead's inductance resonates with the probe's capacitance, producing a ringing that is often mistaken for the signal.
+
+The active probe presents a much lower capacitance and a higher bandwidth, at a higher cost.
+
+The connection's inductance matters at high frequencies: a ground lead of a few centimetres has an inductance of tens of nanohenries, which at a hundred megahertz is an impedance of tens of ohms, enough to produce a significant error. The remedy is the shortest possible ground path, using a probe's tip and barrel, or a coaxial connection.
+
+THE CALIBRATION
+
+The digitiser's calibration has several parts.
+
+The gain and offset are calibrated at DC, with a reference source, on each range.
+
+The frequency response is calibrated with a sinusoidal source at several frequencies, and the result is the magnitude and phase against frequency, which are used to correct the measurement.
+
+The linearity is calibrated with a stepped source over the range, and the integral non-linearity's curve is stored and applied.
+
+The interleaving's mismatches are calibrated by the manufacturer's algorithm, usually with an internal or an external reference, and the calibration's residual is specified.
+
+The time base is calibrated against a frequency reference, and the trigger's timing is characterised.
+
+The calibration's verification, which is the check of the calibration's validity, is performed with a reference signal, and the result is recorded.
+
+REAL-LIFE PRACTICAL: THE SPUR THAT WAS THE ARCHITECTURE
+
+A laboratory's digitiser showed a spur thirty decibels below the signal at a frequency that did not correspond to any harmonic.
+
+The investigation identified the spur's frequency as the sample rate divided by eight, which was the number of the interleaved converters. The spur's amplitude depended on the input's frequency, which confirmed the timing's mismatch. The lab's application was a spectral measurement, and the spur was in the band of interest.
+
+The remedy was to use the manufacturer's calibration routine at the operating temperature, and to average over several acquisitions with different trigger phases, which spread the spur into noise.
+
+The lesson: a spur's frequency is a fingerprint of its cause, and an architectural artefact must be recognised before it is attributed to the signal.
+
+HANDS-ON ACTIVITY: THE DIGITISER'S CHARACTERISATION
+
+Characterise a digitiser with the means available: measure the signal-to-noise and distortion at several input frequencies, the spurs' frequencies and amplitudes, the integral non-linearity with a stepped source, and the frequency response with a sinusoidal source. Identify the artefacts that are consistent with the architecture, and compute the effective bits against the frequency. Then compare the effective bits with the jitter's limit, and state which term dominates.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does a time-interleaved digitiser produce spurs at the sample rate divided by the number of converters? Answer: because the mismatches between the converters, in offset, gain and timing, repeat with the period of the interleaving's cycle, so they modulate the signal at the cycle's frequency, which is the sample rate divided by the number of converters.
+
+====================================================================
+MODULE SIX: HIGH-RESOLUTION CONVERSION AND DELTA-SIGMA
+====================================================================
+
+At the other end of the trade-off, the requirement is resolution and linearity at a modest speed, and the delta-sigma converter dominates.
+
+THE PRINCIPLE
+
+The delta-sigma converter samples the input at a rate far above the signal's band, computes the difference between the input and the feedback's approximation, integrates it, and feeds the result back through a one-bit or a multi-bit converter.
+
+The loop's feedback forces the average of the output to equal the input, and the noise that the quantiser introduces is shaped by the loop so that it is pushed to high frequencies, where it can be removed by a digital filter.
+
+The two mechanisms, oversampling and noise shaping, give the resolution. The oversampling by a factor of four gives one extra bit if the noise is white; the noise shaping, which is the loop's contribution, gives more, at a rate that depends on the loop's order: a second-order loop gives about two and a half bits per doubling of the oversampling ratio, and a higher order gives more, at the cost of the stability's margin.
+
+THE ARCHITECTURES
+
+The discrete-time delta-sigma uses switched capacitors, and its sampling's artefacts include the charge injection and the clock's feedthrough.
+
+The continuous-time delta-sigma uses an integrator with a resistor and a capacitor, and it is faster and lower in power for the same bandwidth, at the cost of a sensitivity to the clock's jitter and the process's variation.
+
+The multi-bit delta-sigma uses a multi-bit quantiser in the loop, which improves the stability and the resolution, at the cost of the feedback's digital-to-analogue converter's linearity, which must be calibrated or dynamically matched.
+
+The band-pass delta-sigma shapes the noise away from a band that is not at DC, and it is used for the radio's intermediate frequencies.
+
+THE DIGITAL FILTER
+
+The converter's output is a high-rate bit stream, and the digital filter removes the out-of-band noise and decimates the rate.
+
+The filter's type determines the response's shape and the settling's behaviour. The sinc filter is simple and has a slow settling; the sinc-cubed filter is common and has a settling of three output periods; the finite-impulse-response filter with a flat passband is used where the passband's flatness matters.
+
+The filter's group delay and its settling time are the cost of the resolution, and they determine the multiplexing's rate in a multi-channel system: a converter with a hundred-millisecond settling can scan ten channels per second, not more.
+
+THE LINEARITY
+
+The delta-sigma's integral non-linearity is typically a few parts per million of full scale, and it is the dominant error at the low end of the range, where the signal is small and the linearity's error is a large fraction of it.
+
+The remedies are the calibration of the non-linearity's curve, which the better instruments do internally, and the use of a range that places the signal in the middle of the scale.
+
+The offset and the gain's drift are the other errors, and the chopping removes the offset's drift at the cost of the speed.
+
+THE MULTIPLEXING
+
+A multi-channel high-resolution system usually multiplexes several inputs into one converter, and the multiplexing's errors are the charge injection, the settling and the crosstalk.
+
+The charge injection is the charge that the switch transfers when it opens, which appears as a step on the next channel's input if the source's impedance is high.
+
+The settling is the time for the input to settle after the switch's closure, which must be shorter than the converter's settling.
+
+The crosstalk is the coupling between the channels, which is reduced by the guarding and the separation.
+
+THE RATIO-METRIC MEASUREMENT
+
+A measurement of a ratio, such as a resistance's ratio or a sensor's ratiometric output, is made by measuring the two quantities with the same reference, so that the reference's error cancels.
+
+The technique is the basis of the bridge and of the ratio-metric converter, and it is the reason that a bridge's accuracy can exceed the accuracy of the source that excites it.
+
+The resistance bridge's sensitivity is proportional to the excitation and to the bridge's unbalance, and its limit is the detector's noise and the resistors' temperature coefficients.
+
+THE PRECISION'S VERIFICATION
+
+A high-resolution converter's performance must be verified with a source that is better than it, and the verification has its own design.
+
+The linearity's verification uses a stepped source with a known ratio, such as a resistive divider with a known ratio and a stable reference, or a Josephson array for the best work. The steps' ratios must be known to better than the converter's linearity, which is the difficulty.
+
+The noise's verification uses a shorted input and a long record, and the analysis of the Allan deviation, as in EMI 914.
+
+The stability's verification uses a reference and a long observation, and it separates the drift from the noise.
+
+REAL-LIFE PRACTICAL: THE CHANNEL THAT READ THE PREVIOUS ONE
+
+A multi-channel system with a multiplexed converter showed a small but consistent correlation between adjacent channels' readings.
+
+The investigation found that the multiplexer's switch injected a charge that was proportional to the previous channel's voltage, and that the settling time was too short to absorb it, so each channel's reading carried a fraction of the previous channel's value.
+
+The remedy was a longer settling time before each conversion, and a buffer amplifier at each input to absorb the charge's injection.
+
+The lesson: in a multiplexed system, the channels are coupled through the switch, and the settling's time is a measurement parameter, not a convenience.
+
+HANDS-ON ACTIVITY: THE CONVERTER'S RESOLUTION AND ITS LIMITS
+
+With a high-resolution converter and a stable source, measure: the noise with a shorted input and with a low-noise source; the resolution near zero and near full scale; the integral non-linearity using a resistive divider; and the settling time by switching between two sources. Then compute the effective resolution at the low end and compare with the nominal, and identify the limiting term.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does oversampling alone give only half a bit per doubling of the sample rate, while delta-sigma gives more? Answer: because oversampling alone spreads the white quantisation noise over a wider band, halving its density for each doubling and thus gaining half a bit in the signal's band, whereas the delta-sigma loop additionally shapes the noise away from the band, so the in-band noise falls faster with the oversampling's ratio.
+====================================================================
+MODULE SEVEN: SIGNAL RECOVERY — LOCK-IN, BOXCAR AND THE LIMITS OF AVERAGING
+====================================================================
+
+When the signal is buried in noise, the remedy is not a better converter but a better strategy. This module treats the strategies.
+
+THE PROBLEM'S STRUCTURE
+
+A signal that is buried in noise can be recovered if something about it is known. The lock-in exploits the knowledge that the signal is at a known frequency; the boxcar exploits the knowledge that it occurs at a known time relative to a trigger; and the averaging exploits the knowledge that it is repetitive.
+
+The general principle is the matched filter: the filter that maximises the signal-to-noise ratio for a known signal's shape is the signal's shape itself, reversed in time. Each of the practical techniques is an approximation to the matched filter under a particular kind of knowledge.
+
+THE LOCK-IN AMPLIFIER
+
+The principle. The signal is multiplied by a reference at the signal's frequency, and the product is low-pass filtered. The multiplication shifts the signal's component at the reference's frequency to DC, and the noise's components at other frequencies to other frequencies, where the filter removes them.
+
+The two-phase detection. A single multiplication by a cosine gives a result that depends on the signal's phase relative to the reference, and it vanishes if they are in quadrature. The remedy is the two-phase detection: the signal is multiplied by the cosine and by the sine of the reference, giving two outputs, X and Y, whose combination gives the amplitude and the phase regardless of the relative phase.
+
+The impedance's display. The pair X and Y is the signal's complex amplitude, and plotting it on the impedance plane, as we met in EMI 919's eddy current, gives a display in which the phase's rotation identifies different physical effects.
+
+THE TIME CONSTANT AND THE NOISE BANDWIDTH
+
+The low-pass filter's time constant determines the noise's bandwidth, and the noise's reduction is proportional to the square root of the time constant, as the square-root-of-n law implies.
+
+The equivalent noise bandwidth of a single-pole filter is one over four times the time constant, and the signal-to-noise ratio's improvement is proportional to the inverse square root of the bandwidth.
+
+The consequence is the classic trade-off: a longer time constant gives a lower noise and a slower response, and the measurement time must be several time constants for the filter to settle after a change.
+
+The output's noise falls as the inverse square root of the measurement time, so to halve the noise, the measurement time is quadrupled. This is the practical reality of every signal-recovery measurement, and it is why a measurement at the nano-scale takes minutes.
+
+THE DYNAMIC RESERVE
+
+The lock-in's input may contain a large interfering signal at a different frequency, and the instrument must not be overloaded by it. The dynamic reserve is the ratio of the largest tolerable interfering signal to the full-scale signal, and it is achieved by the input's filtering, the amplifier's range and the demodulator's linearity.
+
+A high dynamic reserve is essential when the interference is large, which is common when the signal is small and the excitation's leakage is large.
+
+THE REFERENCE
+
+The reference must be coherent with the signal, which means that it must come from the same source as the excitation. The reference's phase must be adjustable, and its stability must be better than the measurement's requirement.
+
+The reference's harmonics matter: a reference that is not a pure sinusoid contains harmonics, which demodulate the signal's harmonics to DC and produce an error. The phase-locked loop's reference, derived from the excitation, is the standard.
+
+THE APPLICATION
+
+The lock-in's ability to recover a signal of nanovolts from a noise of microvolts is the basis of many measurements: the optical absorption, the photoluminescence, the impedance of a cell, the thermal conductivity, the magnetic susceptibility, and the resistance's measurement with a small current to avoid the self-heating.
+
+The technique's limit is the drift, not the noise: the signal's slow change and the instrument's own drift set the floor of the long measurements, and the remedy is the modulation at a frequency above the drift's band.
+
+THE BOXCAR AVERAGER
+
+The principle. The signal is sampled at a fixed delay after a trigger, and the samples are averaged. The delay is scanned to reconstruct the waveform, or fixed to measure a single point's average.
+
+The gated integrator is the implementation: the input is integrated over a window that is defined relative to the trigger, and the result is averaged over many triggers.
+
+The application is the measurement of a fast, repetitive waveform that is too fast for a real-time digitiser or too weak for a single-shot measurement. The boxcar's time resolution is set by the gate's width, and its sensitivity by the number of averages.
+
+The limitations are the signal's repetition's stability and the trigger's jitter. A trigger's jitter of a picosecond blurs a feature of a picosecond, which is the boxcar's resolution's limit.
+
+THE AVERAGING'S LIMITS
+
+The averaging's benefit is limited by three effects.
+
+The first is the drift: a slow change in the signal or the instrument's offset is not averaged away, and it appears as a bias. The remedy is the modulation, the reversal, or the shorter measurement with the drift's estimation.
+
+The second is the correlation: the samples are not independent if the noise is not white, and the effective number of independent samples is smaller, as we met in EMI 914.
+
+The third is the flicker noise: its power grows at low frequencies, so the averaging over a long time accumulates it, and the Allan deviation's minimum is the optimum's averaging time.
+
+The consequence is that there is an optimum measurement time for every system, and beyond it the measurement gets worse. The Allan deviation's plot is the tool that finds it, and the practical rule is to measure at the optimum and to repeat the measurements rather than to extend one.
+
+REAL-LIFE PRACTICAL: THE LOCK-IN THAT MEASURED ITS OWN REFERENCE
+
+A laboratory measured a photodiode's response with a lock-in amplifier, and obtained a signal that was larger than expected and that did not respond to a change in the light's intensity.
+
+The investigation found that the reference's signal had leaked into the input through a common ground, and that the lock-in was demodulating its own reference, which is a perfect coherent signal and therefore appears at DC regardless of the light.
+
+The remedy was to break the ground loop and to drive the light source from an isolated source.
+
+The lesson: the lock-in's coherence is its strength and its vulnerability, and any path by which the reference reaches the input produces a false signal that is indistinguishable from a real one.
+
+HANDS-ON ACTIVITY: THE RECOVERY'S LIMITS
+
+Using a lock-in amplifier and a modulated source, measure a signal at several time constants and record the noise and the response time. Compute the signal-to-noise ratio against the measurement time, and verify the inverse-square-root law. Then extend the measurement time and observe the deviation from the law, and compute the Allan deviation to identify the optimum. Finally, introduce a deliberate reference's leak and observe its effect, then remove it and record the difference.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does the lock-in's noise fall only as the inverse square root of the measurement time? Answer: because the low-pass filter's bandwidth is inversely proportional to the time constant, so the noise's power falls in proportion to the bandwidth and its amplitude falls as the inverse square root of the time constant, which is the same square-root-of-n law that governs any averaging.
+
+====================================================================
+MODULE EIGHT: HIGH VOLTAGE, HIGH CURRENT AND POWER
+====================================================================
+
+The measurement of large quantities has its own physics, and the errors are dominated by the transducers and the isolation rather than the electronics.
+
+HIGH VOLTAGE
+
+The measurement's methods are the resistive divider, the capacitive divider, the compensated divider and the transformer.
+
+The resistive divider's ratio is set by the resistors' values, and its errors are the resistors' tolerances, their temperature coefficients, their voltage coefficients, and their self-heating. At the highest voltages, the resistor's voltage coefficient becomes significant, and the divider's non-linearity is a real effect.
+
+The capacitive divider's ratio is set by the capacitors, and it is used for the alternating voltages. Its errors are the stray capacitances and the dielectric's losses.
+
+The compensated divider combines the resistive and the capacitive, so that the ratio is constant over a wide frequency's range. The compensation's adjustment is the critical step, and it is performed with a square wave or a frequency sweep.
+
+The transformer's ratio is set by the turns, and it is accurate and stable for the alternating voltages, at the cost of the saturation at the low frequencies and the resonance at the high.
+
+The safety is paramount: the divider's failure would expose the operator to the full voltage, and the design must include the redundancy, the earthing and the interlocks, and the procedure must follow the standards for the high-voltage work.
+
+HIGH CURRENT
+
+The shunt is a resistor in the current's path, and its voltage gives the current. The errors are the resistance's temperature coefficient, the self-heating, the skin effect at high frequencies, and the inductance.
+
+The current transformer's secondary current is proportional to the primary, and its errors are the ratio and the phase's errors, which are specified at the burden and the frequency.
+
+The Rogowski coil is an air-cored coil whose output is proportional to the current's rate of change, and it is integrated to give the current. Its advantages are the linearity, the absence of saturation, the wide bandwidth, and the non-intrusive installation; its errors are the integration's accuracy and the coil's positioning's sensitivity.
+
+The Hall effect sensor measures the magnetic field that the current produces, and its advantages are the DC response and the isolation; its errors are the offset's drift, the temperature's dependence and the field's non-uniformity.
+
+The fluxgate and the zero-flux current transducer use a feedback to null the field, and they are the most accurate for the DC and the low frequencies.
+
+POWER MEASUREMENT
+
+The active power is the average of the product of the voltage and the current, and its measurement's errors are the amplitude's and the phase's.
+
+The phase's error's effect is the dominant one at low power factors: the measured power is the apparent power times the cosine of the phase, and a phase error of a milliradian changes the cosine by an amount that is proportional to the sine of the phase, which is large when the phase is near ninety degrees.
+
+The consequence is the specification of the power analyser's phase accuracy in milliradians or in a power error at a stated power factor, and the comparison of the analysers at low power factors is the discriminating test.
+
+The harmonics' contribution: a distorted current's power includes the products of the voltage's and current's harmonics at the same order, so the analyser's bandwidth and its channel matching across the frequency's range determine the measurement's accuracy on a distorted load.
+
+The calibration uses a power standard, which is a source of known voltage, current and phase, and its own uncertainty is the chain's link.
+
+THE HIGH-PRECISION BRIDGES
+
+At the top of the field, the measurements are made by bridges and comparators rather than by direct sampling.
+
+The direct-current comparator measures the ratio of two currents by comparing their magnetic fields in a transformer's core, with a detection winding and a feedback. Its ratio's accuracy is at the level of parts in a hundred million.
+
+The cryogenic current comparator uses a superconducting shield to improve the ratio's accuracy by orders of magnitude, and it is the standard for the resistance's and the current's calibration at the national institutes.
+
+The transformer bridge measures the ratio of two impedances by comparing their currents or their voltages with a transformer's accurate ratio, and it is the standard for the capacitance's and the inductance's calibration.
+
+The quantum standards, the Josephson voltage array and the quantum Hall resistance, provide the references, and the bridges compare the working standards with them.
+
+REAL-LIFE PRACTICAL: THE POWER THAT DOUBLED AT LOW POWER FACTOR
+
+A laboratory's power measurement agreed with a reference at unity power factor and differed by five per cent at a power factor of zero point two.
+
+The investigation found that the analyser's phase error was about three milliradians, which at unity power factor produces a negligible error and at a power factor of zero point two produces an error of about one point five per cent, and the difference between the two channels' phase errors added to it.
+
+The remedy was the calibration of the phase's error at the working frequency, and the correction of the measurement, and the specification of a phase-matched pair of channels.
+
+The lesson: the error's structure follows the physics, and a measurement that agrees at one operating point can be badly wrong at another, which is why the verification must cover the conditions of use.
+
+HANDS-ON ACTIVITY: THE DIVIDER AND THE PHASE
+
+Measure a high voltage with a compensated divider at three frequencies, and determine the compensation's adequacy from the ratio's variation. Then measure a power at three power factors with a reference and your instrument, and compute the phase error that the differences imply. Report the phase's correction and its uncertainty, and state the conditions under which the correction is valid.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why does a small phase error produce a large power error at a low power factor? Answer: because the active power is the apparent power times the cosine of the phase, and near ninety degrees the cosine's derivative with respect to the phase is large relative to the cosine's value, so a fixed phase error changes the power by a fraction that grows as the power factor falls.
+====================================================================
+MODULE NINE: SYSTEM INTEGRATION, ENVIRONMENT AND VERIFICATION
+====================================================================
+
+A high-performance system is made by its integration, and it is proven by its verification. This module treats both.
+
+THE INTEGRATION'S DISCIPLINE
+
+The integration's first principle is the budget: every imperfection is a term, the terms are compared, and the dominant one is designed around. A system whose dominant term is unknown is a system whose performance is unknown, even if it measures well on the bench.
+
+The second principle is the separation: the analogue and the digital, the high-level and the low-level, the quiet and the noisy. The separation is physical, in the layout, the shielding and the grounding, and it is enforced by the design's review.
+
+The third principle is the single reference: the system's ground and reference are defined once, and every signal is referred to them, with the loops avoided by design rather than by luck.
+
+The fourth principle is the verification at each stage: the subassemblies are characterised before the integration, so that a fault is attributed to the right part.
+
+THE LAYOUT AND THE GROUNDING
+
+The ground's current is the source of most of the mystery in a high-performance system. A ground plane is not an equipotential; it has an impedance, and the currents that flow in it produce voltages that appear in the signal.
+
+The layout's rule is that the signal's return current flows in the same path as the signal, which for a high-frequency signal means directly beneath it, and for a low-frequency signal means the path of least resistance. The return's path is the design's responsibility, and a split ground plane under a signal forces the return current to take a long path, producing a loop and a radiation.
+
+The analogue and digital grounds should be separated and joined at a single point, and the point should be chosen so that the digital currents do not flow through the analogue's reference.
+
+The star's ground, in which every circuit's ground returns to a single point, is appropriate for the low-frequency circuits and inappropriate for the high-frequency, where the impedance of the connection matters.
+
+The shielding must be connected at the right points, and the shield's current must be given a return path. A shield connected at one end is an electrostatic shield; connected at both ends, it is also a magnetic shield, at the risk of the ground loop.
+
+THE THERMAL ENVIRONMENT
+
+The thermal environment's effects are the offset's drift, the gain's drift, the reference's drift and the thermal electromotive forces.
+
+The remedies are the thermal mass, the insulation, the control and the symmetry.
+
+The thermal mass reduces the rate of the change, and the insulation reduces the amplitude; together they reduce the fluctuation that the temperature coefficient multiplies.
+
+The control, using a heater and a controller, holds the temperature to a millikelvin or better for the most demanding instruments, and its own noise must be considered.
+
+The symmetry, in which the critical components are arranged so that the temperature's gradient's effect cancels, is the most elegant remedy and the least used. A differential pair of junctions arranged symmetrically in a thermal gradient produces no net thermal electromotive force, because the two junctions' contributions cancel.
+
+The thermal time constants matter: a system that is switched on takes hours to reach equilibrium, and a measurement taken earlier is a measurement of a transient.
+
+THE MECHANICAL ENVIRONMENT
+
+The vibration's effects are the piezoelectric currents in the cables, the capacitance's changes, the connectors' contact resistance's changes and the microphonics of the components.
+
+The remedies are the rigidity, the damping, the mechanical isolation and the cable's restraint.
+
+The acoustic environment matters for the same reasons: a sound wave is a pressure wave, and it moves the surfaces.
+
+THE ELECTROMAGNETIC ENVIRONMENT
+
+The interference's coupling is capacitive, inductive or conductive, and the remedies differ.
+
+The capacitive coupling is reduced by the shielding, the distance and the guard.
+
+The inductive coupling is reduced by the loop's area, the twisting, the distance and the orientation.
+
+The conductive coupling is reduced by the filtering, the isolation and the single-point ground.
+
+The interference's frequency identifies the source: the mains' harmonics, the switching supplies' frequencies, the digital clocks and the radio transmitters. The identification is the first step of the remedy, and it is performed by measuring the spectrum with the system's input shorted.
+
+THE VERIFICATION
+
+The verification is the demonstration that the system's performance meets its specification, and it has several levels.
+
+The self-test is the system's own check of its internal references and paths, and it is a daily or per-use check that detects a gross failure.
+
+The calibration's verification is the comparison with a reference at a set of points, and it detects the drift and the change.
+
+The characterisation is the measurement of the performance's parameters, and it is done at the installation and after any change.
+
+The uncertainty's realisation is the construction of the budget from the characterisation's results, which is the subject of EMI 918.
+
+THE REFERENCE'S HIERARCHY
+
+The verification's credibility depends on the reference's chain.
+
+The working reference is calibrated against the laboratory's standard, which is calibrated against the national institute's, which is compared internationally, as we met in EMI 913 and EMI 918.
+
+The ratios should be adequate: the reference should be better than the system by a factor of at least four, and preferably ten, so that the verification's uncertainty does not dominate.
+
+The reference's own stability must be characterised, and its checks between calibrations must be recorded.
+
+THE ROUND ROBIN AND THE COMPARISON
+
+A comparison with another laboratory or another instrument is the most informative verification, because it captures the errors that a self-verification cannot see.
+
+The comparison's analysis is the one we met in EMI 914 and EMI 918: the differences, the normalised deviations and the consistency's test.
+
+The comparison's value is the diagnosis, not the score: a difference's structure across the range identifies the cause, and a systematic difference identifies a bias that the self-verification had missed.
+
+THE GOLDEN STANDARD
+
+A "golden standard" is a reference artefact or instrument kept for the comparisons, and its use is a discipline.
+
+The artefact must be stable, its stability must be characterised, and it must be used sparingly so that its own history is clean.
+
+The artefact's comparison with the working standard is the check that detects the working standard's drift, and it is the single most valuable practice in a laboratory that claims high performance.
+
+REAL-LIFE PRACTICAL: THE SYSTEM THAT MEASURED ITS OWN CLOCK
+
+A high-resolution system's readings showed a periodic pattern with a period of exactly one millisecond, which corresponded to the converter's clock.
+
+The investigation found that the converter's clock's return current flowed through the analogue ground plane to the digital's supply, and that the resulting voltage appeared in the signal path, where it was sampled synchronously with the clock and therefore appeared as a fixed pattern rather than as noise.
+
+The remedy was to route the clock's return to the digital ground and to keep the analogue ground's plane continuous beneath the analogue signal.
+
+The lesson: a synchronous interference is worse than a random one, because it does not average away, and its period identifies its source.
+
+HANDS-ON ACTIVITY: THE SYSTEM'S INTERFERENCE'S SURVEY
+
+With the input shorted and the system at its most sensitive setting, measure the spectrum of the output from DC to the Nyquist frequency: first with everything connected, then with the digital section's power's supply off, then with the clock's cable's route changed, then with the enclosure's lid's position changed. For each change, record the spurs' frequencies and amplitudes, and identify the coupling path. Report the three largest spurs and the design changes that removed them.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is a synchronous interference worse than random noise for a high-resolution measurement? Answer: because random noise averages away with repeated measurements while a synchronous interference produces the same error in every acquisition, so it accumulates as a bias rather than reducing with averaging.
+
+====================================================================
+MODULE TEN: CASE STUDY — A MULTI-CHANNEL NANOVOLT SYSTEM, AND LABORATORY EXERCISES
+====================================================================
+
+We now design a complete high-performance system, and then set the exercises.
+
+THE REQUIREMENT
+
+A materials laboratory must measure the thermoelectric voltage of eight samples simultaneously, over a temperature's range from room temperature to two hundred degrees, with a resolution of ten nanovolts and a stability of a hundred nanovolts over an hour. The samples' resistances are between one ohm and a hundred ohms, and the measurements must be comparable to within a hundred nanovolts between the channels.
+
+Step one: the signal. The thermoelectric voltage is at the microvolt level, and the source's resistance is low, so the thermal noise of a hundred ohms over a one-hertz bandwidth is about one point three nanovolts, and the amplifier's voltage noise must be comparable to give a ten-nanovolt resolution.
+
+The dominant term is the thermal electromotive force of the connections, which is of the order of a microvolt per degree of temperature difference, and the design's first priority is its control.
+
+Step two: the front end. A low-noise, low-drift instrumentation amplifier with a chopper-stabilised input, a voltage noise of a few nanovolts per root hertz, a bias current of a fraction of a nanoampere, and a gain of a thousand. The amplifier's own thermal electromotive force must be controlled by the isothermal block.
+
+Step three: the multiplexing. The eight channels are switched into one converter, and the switch's thermal electromotive force must be low, which means a relay with a low thermal electromotive force rather than a semiconductor's switch. The relay's contact resistance's variation is negligible for the high-impedance input, but the relay's thermal electromotive force is not.
+
+Step four: the reversal. The polarity's reversal at the input, using a relay's bridge, cancels the amplifier's offset and the thermal electromotive force's constant part, and it doubles the measurement's time. The reversal's relays must themselves be isothermal.
+
+Step five: the converter. A twenty-four-bit delta-sigma converter with a settling of a hundred milliseconds, which limits the scanning's rate to about eight channels per second including the reversal. The converter's linearity and noise are verified against the requirement.
+
+Step six: the reference. A low-noise, low-drift reference, filtered and thermally controlled, since the converter's gain's accuracy depends on it.
+
+Step seven: the thermal design. The terminal block, the relays and the amplifiers are on an isothermal copper block, thermally insulated and, if necessary, controlled to a tenth of a degree. The samples' connections are brought to the block with copper wires, and the junctions are made copper-to-copper where possible.
+
+Step eight: the environment. The system is enclosed, the cables are restrained, the draughts are excluded, and the electromagnetic interference is surveyed as in Module Nine.
+
+Step nine: the verification. The system's resolution is verified with a shorted input; its stability with a stable source over an hour; its linearity with a resistive divider; its channel matching by applying the same source to all channels; and its accuracy by comparison with a nanovoltmeter calibrated against a national standard.
+
+Step ten: the uncertainty. The budget includes the reference's, the amplifier's noise and drift, the thermal electromotive force's residual, the converter's linearity, the channel matching's, and the comparison's. The dominant term is identified, and the design's response is stated.
+
+WHAT THE CASE TEACHES
+
+The resolution's requirement was met by a combination of the amplifier and the converter, but the stability's requirement was met only by the thermal design. The channel matching's requirement was met by the common front end and the isothermal block, not by calibrating each channel independently. And the accuracy's requirement was met only by the comparison with a higher-level standard.
+
+This is the pattern of every high-performance system: resolution is the easiest, stability is the hardest, and accuracy is impossible without an external reference.
+
+Now the laboratory exercises.
+
+Exercise one: the metrics. Determine the metrics of a system, as in Module One.
+
+Exercise two: the noise. Measure the noise against the source's resistance, as in Module Two.
+
+Exercise three: the low level. Perform the reversal and the draught's test, as in Module Three.
+
+Exercise four: the jitter. Compute the jitter's budget and measure the signal-to-noise, as in Module Four.
+
+Exercise five: the digitiser. Characterise a digitiser, as in Module Five.
+
+Exercise six: the converter. Characterise a high-resolution converter, as in Module Six.
+
+Exercise seven: the lock-in. Verify the signal recovery's limits, as in Module Seven.
+
+Exercise eight: the high level. Measure with a divider and a power analyser, as in Module Eight.
+
+Exercise nine: the environment. Survey the interference, as in Module Nine.
+
+Write exercises one to nine up as a portfolio, with an introduction that states the system, and a conclusion that identifies the three terms that would have to be reduced to halve the uncertainty, and their cost.
+
+REAL-LIFE PRACTICAL: THE SYSTEM THAT DRIFTED WITH THE SUN
+
+A nanovolt system's readings followed a daily cycle, with a drift of about half a microvolt between morning and afternoon.
+
+The investigation found that the laboratory's window admitted sunlight that fell on one end of the isothermal block, and that the resulting temperature gradient produced a thermal electromotive force in the copper-to-solder junctions.
+
+The remedy was a blind and an enclosure, and the drift fell to tens of nanovolts.
+
+The lesson: at the nanovolt level, the building is part of the instrument, and the environment's control is a design decision, not a facility's afterthought.
+
+HANDS-ON ACTIVITY: THE COMPLETE SYSTEM'S BUDGET
+
+Produce a complete performance budget for a high-performance system of your choice, covering: the signal and the source's impedance; the noise's terms; the drift's terms; the interference's terms; the timing's terms if relevant; the reference's terms; and the verification's uncertainty. Then write the verification plan, with the references, the points and the acceptance criteria, and the uncertainty statement. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is stability harder to achieve than resolution in a high-performance system? Answer: because resolution is set by the converter and the noise, which can be improved by design and averaging, while stability is set by the drift of the offsets, the references and the thermal environment, which no amount of averaging removes and which requires the thermal and mechanical design and the regular re-verification.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have studied the measurement at the limit, and we have found the limit in the physics.
+
+We defined the metrics and their origins, and we found that the limit is never the converter but the analogue effect that precedes it. We engineered the noise floor, with the source's resistance's optimum and the amplifier's matching, the chopping and the auto-zeroing, and the bandwidth's trade-off. We treated the low-level DC and current measurement, where the thermal electromotive forces, the leakage, the guarding and the cable's own effects dominate, and where the reversal and the isothermal block are the techniques. We treated the timing, where the jitter sets a signal-to-noise ratio that no resolution can exceed, and where the clock's design and the synchronisation determine the multi-channel's performance. We treated the high-speed digitiser's architectures and their artefacts, and the interleaving's spurs whose frequencies are the fingerprint of their causes. We treated the high-resolution conversion, with the delta-sigma's oversampling and noise shaping, the digital filter's settling, and the multiplexing's coupling. We treated the signal recovery, with the lock-in's coherence and its time constant, the boxcar's gate, and the averaging's limits in drift and flicker noise. We treated the high-voltage, high-current and power measurement, where the transducer and the phase dominate. And we treated the integration and the verification, where the layout, the ground, the thermal design and the comparison with a higher reference determine whether the system's claim is true.
+
+The single sentence I would like you to remember: a high-performance system is one whose dominant imperfection is known, characterised and controlled, and whose performance is demonstrated against a reference that is better than it by a factor you can defend.
+
+For the examination, expect three kinds of question. First, analytical: compute a noise floor from the components and identify the dominant term; compute the jitter's limit on the signal-to-noise ratio; compute the interleaving's spur frequencies; compute the lock-in's time constant for a stated signal-to-noise ratio; compute the phase error's effect at a stated power factor. Second, design: given a requirement, choose the architecture, the amplifier, the converter and the timing, and justify each by the budget. Third, verification: design a verification plan, choose the reference, and write the uncertainty statement.
+
+A final word. The difference between a good measurement and a great one is rarely the equipment. It is the hour spent with the layout, the reversing switch's thermal design, the clock's distribution, the shield's connection, or the choice of the reference. Those hours are unglamorous and they are where the last digits come from. In your research, when a measurement is almost good enough, remember that the remaining factor is usually available to you through the physics you already know, and that finding it is the most satisfying part of the work.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Aperture jitter: the uncertainty in the sampling instant of a converter, which limits the achievable signal-to-noise ratio at high signal frequencies.
+
+Auto-zeroing: an offset-cancellation technique that samples the offset and subtracts it, folding wideband noise into the baseband.
+
+Boxcar averager: an instrument that samples the signal at a fixed delay after a trigger and averages over many triggers.
+
+Chopping: the modulation of a signal to a frequency above the flicker noise's corner, with demodulation after amplification, to remove the offset and the flicker noise.
+
+Delta-sigma converter: an oversampling converter that shapes the quantisation noise away from the signal's band.
+
+Dielectric absorption: the slow release of charge from an insulator, producing a drift after a voltage step.
+
+Differential non-linearity: the deviation of a converter's step width from one least significant bit.
+
+Dynamic reserve: the ratio of the largest tolerable interfering signal to the full-scale signal in a phase-sensitive detector.
+
+Effective number of bits: the resolution that a system delivers, computed from its signal-to-noise and distortion ratio.
+
+Equivalent noise bandwidth: the bandwidth of a rectangular filter with the same noise power as the actual filter.
+
+Flicker noise: noise whose power density is inversely proportional to frequency.
+
+Guard: a conductor driven to the signal's potential to divert leakage currents.
+
+Integral non-linearity: the maximum deviation of a converter's transfer characteristic from a straight line.
+
+Lock-in amplifier: a phase-sensitive detector that recovers a signal at a known frequency from noise.
+
+Microphonics: the generation of spurious signals by mechanical vibration.
+
+Phase noise: the spectral distribution of a clock's or oscillator's phase fluctuations.
+
+Rogowski coil: an air-cored coil whose output is proportional to the rate of change of the current through its centre.
+
+Settling time: the time for a system's output to reach its final value within a stated tolerance after a step.
+
+Spurious-free dynamic range: the ratio of the signal's amplitude to the largest spurious component's amplitude.
+
+Thermal electromotive force: the voltage generated by a temperature difference across a junction of dissimilar metals.
+
+Time-interleaved converter: a converter architecture that combines several converters sampling in turn to achieve a higher aggregate rate.
+
+Total harmonic distortion: the ratio of the harmonics' power to the signal's power.
+
+Transimpedance amplifier: an amplifier that converts a current to a voltage with a feedback resistor.
+
+Triboelectric effect: the generation of charge by the friction or separation of materials.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the effective number of bits usually lower than the nominal resolution?
+
+Model answer. Because the nominal resolution is set by the converter's bit count and full-scale range, while the effective value is set by the system's noise, distortion and linearity, which are dominated by the reference, the input stage, the layout and the environment.
+
+Question two. Why is the source resistance the key parameter in a low-noise design?
+
+Model answer. Because the source's thermal noise rises with the square root of the resistance and the amplifier's current noise's contribution rises with the resistance, while the amplifier's voltage noise is constant, so the source's value determines which term dominates and where the total noise is minimised.
+
+Question three. How does the reversal technique cancel the thermal electromotive force?
+
+Model answer. Because the thermal electromotive force has the same magnitude and sign in both polarities, while the signal reverses, so the difference of the two readings isolates the signal and cancels the offset, provided the offset is stable during the two readings.
+
+Question four. Why does the jitter's limit on the signal-to-noise ratio depend on the signal's frequency?
+
+Model answer. Because the error introduced by a timing uncertainty is proportional to the signal's rate of change, which is proportional to the frequency for a given amplitude, so the noise rises and the signal-to-noise ratio falls as the frequency rises.
+
+Question five. What causes the spurs in a time-interleaved digitiser?
+
+Model answer. Because the converters' offsets, gains and timing differ, and the mismatches repeat with the interleaving's cycle, so they modulate the signal at the cycle's frequency, producing spurs at the sample rate divided by the number of converters and its harmonics.
+
+Question six. Why does the delta-sigma converter's resolution improve with the oversampling ratio faster than a plain oversampled converter's?
+
+Model answer. Because the loop shapes the quantisation noise away from the signal's band as well as spreading it over a wider band, so the in-band noise falls faster than the inverse square root of the oversampling ratio that plain oversampling achieves.
+
+Question seven. Why is a lock-in amplifier vulnerable to its own reference's leakage?
+
+Model answer. Because the lock-in demodulates any signal coherent with the reference, so a path by which the reference reaches the input produces a signal at zero frequency that is indistinguishable from the measurement.
+
+Question eight. Why does a small phase error produce a large error in power measurement at a low power factor?
+
+Model answer. Because the active power is the apparent power times the cosine of the phase, and near ninety degrees the cosine's derivative is large relative to its value, so a fixed phase error changes the power by a fraction that grows as the power factor falls.
+
+Question nine. Why is a synchronous interference not reduced by averaging?
+
+Model answer. Because it occurs at the same point in every acquisition, so its contribution is identical in each repetition and adds coherently rather than averaging towards zero, appearing as a bias.
+
+Question ten. Why is the verification's reference required to be better than the system by a factor of four or more?
+
+Model answer. Because the verification's uncertainty includes the reference's, and if the reference's uncertainty is comparable to the system's, the verification cannot distinguish the system's performance from the reference's and the test's uncertainty dominates the conclusion.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Quantity and range, with the required resolution, stability and accuracy.
+System's architecture: the front end, the converter, the reference, the timing and the multiplexing.
+Noise's measurement: the input's condition, the bandwidth and the noise density's value.
+Drift's measurement: the duration, the environment's stability and the observed change.
+Linearity's verification: the reference, the points and the residuals.
+Timing's characterisation, if relevant: the clock's source, the jitter and the synchronisation's skew.
+Interference's survey: the spurs, their frequencies and the coupling paths identified.
+Thermal and mechanical environment: the temperature, its stability and the gradient.
+Reference used: its certificate, its uncertainty and its date.
+Comparison's result, if performed: the differences, their uncertainties and the consistency.
+Uncertainty statement: the budget, the dominant term and the coverage factor.
+Deviations and the corrective actions.
+Signature and reviewer.
+
+End of EMI 920.
