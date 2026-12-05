@@ -1,0 +1,1333 @@
+====================================================================
+EMI 923: ADVANCED RESEARCH METHODOLOGY
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Advanced Research Methodology. This is the course that turns you from a person who can measure into a person who can find out.
+
+For three years you have been learning how to make a measurement and how to know how good it is. You can build a bridge circuit, characterise a transducer, write an uncertainty budget, design a filter, calibrate an instrument and defend the number you produce. That is a formidable skill, and it is not yet research.
+
+Research is the organised production of knowledge that did not exist before. The word organised is doing a great deal of work in that sentence. A single clever measurement is not research, just as a single brick is not a wall. Research requires a question that is worth answering, a method that could answer it, an argument that connects the evidence to the answer, and a record honest enough that someone else could repeat the whole thing and get the same result.
+
+This course is about that organisation. It is about the difference between a project that produces data and a project that produces knowledge.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+There are two ideas that I will return to again and again, and I would like to state them now so that you can watch them accumulate.
+
+The first is that a research question must be answerable, and the answer must be able to be wrong. If every possible outcome of your study would confirm your view, then you are not doing research, you are doing advocacy with equipment. The technical term for this property is falsifiability, and it is the single most useful test you can apply to your own proposal. Ask yourself: what result would make me abandon this hypothesis? If you cannot answer that question in a sentence, you do not yet have a research question, you have a hope.
+
+The second is that the evidence must be stronger than the claim. This is the principle that turns a measurement into a finding. You measured a difference of three units with an uncertainty of five units; the claim that there is a difference is not supported, whatever your intuition says. The word stronger here is quantitative. It means the uncertainty has been computed, the confounders have been identified, the sample has been sized, the analysis has been planned, and the claim has been trimmed until it fits what the evidence can carry.
+
+So the course has a single spine: a question that could be answered wrongly, answered by evidence strong enough to carry the answer, recorded well enough to be checked.
+
+WHY THIS COURSE IS TAUGHT IN AN INSTRUMENTATION PROGRAMME
+
+You might reasonably ask why a research methodology course sits at the end of a doctorate in electronic measurement and instrumentation, rather than at the beginning.
+
+The answer is that methodology cannot be taught in the abstract. A student who has never built an instrument cannot appreciate what a confounding variable is, because confounding is a physical phenomenon before it is a statistical one. A student who has never written an uncertainty budget cannot understand why a result needs an interval rather than a number. A student who has never had a sensor drift during a two-hour experiment cannot feel the difference between an error and a blunder.
+
+By now you have done all of those things. So when I say that the instrument is part of the experimental design, you will know what I mean. When I say that a measurement's traceability must be documented in the paper, you will have seen what happens when it is not. This course is the grammar of a language you already speak.
+
+THE SHAPE OF THE COURSE
+
+We begin with the question itself, in Module One, and with the literature that tells you whether the question has already been answered, in Module Two. Module Three is the design: how you arrange the world so that the question can be answered. Module Four returns to measurement as the foundation of the study, and it is the module that is most specific to this programme. Module Five is data: collecting it, keeping it, and keeping it honest. Module Six is the statistical argument, and it is the module most students find hardest, because it is where intuition and mathematics disagree. Module Seven is modelling and simulation, and the validation of both. Module Eight is ethics, which is not a decoration at the end of a proposal but a set of constraints that shape the design from the first day. Module Nine is writing and publishing. Module Ten is a complete case study that runs a project from the first question to the published paper, and then the exercises.
+
+HOW TO USE THESE LECTURES
+
+Read or listen to each module once without stopping, for the shape. Then work through it again with a pen, because methodology is learned by applying it to your own project rather than by memorising it. At the end of every module there is a practical case, an activity and a set of self-check questions. Do the activities with your own research topic in front of you, even if that topic is still vague. The activities are designed so that they sharpen the topic as you do them.
+
+Keep a single document called the research log, and record in it every decision you make about your study, with the date and the reason. By the end of the course that log will be the scaffolding of your proposal, and later it will be the material from which you write your methods chapter. Researchers who keep good logs finish; researchers who rely on memory spend their final year reconstructing what they did.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the methodological competence required to plan, conduct, document and communicate original research in electronic measurement and instrumentation. It treats the research question as the organising principle of a study, and it connects the design of an investigation to the metrological quality of the evidence it produces. The course covers the framing of the question, the systematic review of the literature, the design of experiments and observational studies, the treatment of measurement uncertainty as a design constraint, the management and integrity of data, statistical inference and its abuse, the verification and validation of models and simulations, research ethics, and the writing and publication of results. Throughout, the emphasis is on the argument that connects evidence to claim, and on the documentation that allows an independent researcher to test that argument.
+
+AIMS
+
+The aims of the course are, first, to enable you to formulate a research question that is significant, answerable and falsifiable, and to justify it against the existing literature. Second, to enable you to select and defend a research design appropriate to that question, including the experimental, the observational and the mixed methods. Third, to embed metrological rigour, traceability and uncertainty analysis into the design rather than adding them at the reporting stage. Fourth, to develop the skills of data management, documentation and reproducibility that allow your work to be verified. Fifth, to develop a critical and accurate command of statistical inference and its limits. Sixth, to prepare you for the ethical conduct of research and for the communication of results through the thesis and the peer-reviewed paper.
+
+LEARNING OUTCOMES
+
+On completion of the course you should be able to do the following.
+
+One. Formulate a research question and a set of hypotheses or objectives that are specific, measurable, achievable, relevant and time-bound, and explain why each is falsifiable.
+
+Two. Conduct a systematic and critical review of the literature in your field, identify the gap that your work addresses, and demonstrate that the gap is real rather than a gap in your own reading.
+
+Three. Select a research design, justify it against the alternatives, and specify the sampling, the controls, the randomisation and the replication that it requires.
+
+Four. Construct a measurement plan in which the resolution, the uncertainty, the traceability and the calibration interval are derived from the requirement rather than from convenience.
+
+Five. Design a data management plan that specifies the formats, the metadata, the versioning, the access and the retention of the study's data.
+
+Six. Apply and interpret the appropriate statistical methods, state the assumptions, report the effect sizes and the intervals, and identify and correct for the multiple comparisons.
+
+Seven. Verify and validate a model or a simulation against experimental data, and propagate the uncertainty through the model to the prediction.
+
+Eight. Apply the principles of research ethics and integrity to the design, the conduct and the reporting of a study, including the handling of human participants, personal data and hazardous work.
+
+Nine. Write a thesis and a journal paper that present the argument transparently, and respond to peer review in a way that improves the work rather than merely defending it.
+
+Ten. Reproduce an independent study from its published description, and judge whether the description is sufficient.
+
+The last outcome is the one I care about most, because it is the only one that measures the whole. If someone else can take your paper and repeat your result, you have done research. If they cannot, you have written a report.
+
+====================================================================
+MODULE ONE: THE RESEARCH QUESTION AND THE LOGIC OF ENQUIRY
+====================================================================
+
+Every research project begins with a discomfort. Something in the world does not fit what you believe, or a number you need does not exist, or a method that works in one place fails in another, or a claim in the literature seems too good. That discomfort is the raw material, and the first task of research is to convert it into a question.
+
+CONVERTING A TOPIC INTO A QUESTION
+
+A topic is a region of interest. A question is a demand for an answer. The two are different in kind, and the difference is the most common cause of a stalled project.
+
+Consider the topic "condition monitoring of induction motors". It is a perfectly good topic. It is also unanswerable. No experiment, no analysis, no thesis can answer it, because it does not ask anything. A student who begins there will read for a year and then panic.
+
+Now consider the question "does the amplitude of the fifth harmonic of the stator current increase monotonically with the severity of a broken rotor bar, in a motor operating below half its rated load?" That is a question. It can be answered yes or no. It names the independent variable, which is the severity of the fault, the dependent variable, which is the harmonic's amplitude, and the conditions, which are the load. It implies a measurement, a population of motors, a method of creating the fault and a way of judging whether the relationship is monotonic.
+
+The conversion from topic to question can be done systematically with the same set of prompts that journalists use, adapted for engineering. What is the phenomenon? In what population? Under what conditions? Compared with what? Measured how? And over what range? Answer those six and you have a question.
+
+THE ANATOMY OF A GOOD QUESTION
+
+A good research question has five properties, and I want you to be able to test a candidate question against all five in under a minute.
+
+It is answerable within your resources. A question that requires a synchrotron when you have a bench supply is not a research question for you, it is an aspiration. This is not a counsel of timidity; it is a recognition that research is done by people with finite time and finite equipment, and a question that cannot be answered produces no knowledge.
+
+It is specific. Specificity is measured by whether two competent researchers would agree on what data would count as an answer. If your question is "is the new sensor better?", then one researcher will measure accuracy and another will measure cost, and neither will be able to say the other is wrong, which means the question was never precise enough to be answered.
+
+It is significant. Significance has two forms. The scientific form is that the answer changes what someone else would do: it closes a debate, opens a method, or invalidates an assumption. The practical form is that the answer changes what someone in industry or in the clinic would do. A question that is neither is a hobby, and hobbies are fine, but they are not a doctorate.
+
+It is falsifiable, in the sense we discussed at the beginning. There must be an observation that would count against your hypothesis.
+
+And it is connected to the literature. Not because citations are a ritual, but because the question must be one that the community recognises as open. The next module is about establishing that connection.
+
+HYPOTHESES, OBJECTIVES AND THE DIRECTION OF ENQUIRY
+
+There are two conventions for stating what you intend to find, and they are not interchangeable.
+
+The hypothesis is a statement about the world that the data will test, expressed so that it could be refuted. "The sensitivity of the piezoresistive cantilever decreases by more than five per cent per ten thousand hours at one hundred and fifty degrees Celsius." This is a hypothesis. It predicts a number. It could be wrong.
+
+The objective is a statement of what you will do. "To characterise the drift of the piezoresistive cantilever's sensitivity over one thousand hours at three temperatures." This is an objective. It cannot be wrong; it can only be achieved or not. It is useful for planning and for describing the scope, and it is not a substitute for a hypothesis.
+
+The best proposals contain both: the objectives describe the work, and the hypotheses describe the predictions that the work will test. A proposal with only objectives tends to produce a descriptive report that ends with "further work is needed". A proposal with only hypotheses tends to overreach, because it promises conclusions before the method has been designed.
+
+Note also the vocabulary of the null and the alternative hypothesis, because you will meet it in Module Six. The null hypothesis is conventionally the statement of no effect, and the alternative is the statement of an effect. The statistical machinery tests whether the data are compatible with the null. It does not prove the alternative, and the difference between failing to reject and accepting is one of the most consequential distinctions in the whole of empirical research. We shall treat it carefully.
+
+THE LOGIC OF ENQUIRY: DEDUCTION, INDUCTION AND ABDUCTION
+
+Three kinds of reasoning appear in research, and a good study uses all three in different places.
+
+Deduction moves from the general to the particular. If the theory of the resistive strain gauge says that the fractional change in resistance is proportional to the strain times the gauge factor, then a particular gauge under a particular strain should show a particular resistance change. Deduction generates the prediction that the experiment tests. It is the reasoning of the confirmation.
+
+Induction moves from the particular to the general. You observe that ten motors with a broken bar show the harmonic's signature, and you infer that motors with a broken bar generally show it. Induction is how observations become generalisations, and it is always provisional, because the eleventh motor may not.
+
+Abduction moves from an observation to the best explanation for it. The harmonic's amplitude rose and then fell as the load increased; what explanation fits? Perhaps the fault's signature is masked by the load-dependent saturation at high load. Abduction generates the hypothesis that the next experiment tests.
+
+The practical point is that these three are not rival philosophies; they are stages of the same argument. You use a theory to deduce a prediction, you observe whether it holds, you abduce the explanation of any deviation, and you induce a generalisation that the next study will test. A thesis that does only one of them is thin: a purely deductive thesis tests a theory and never surprises; a purely inductive thesis collects data and never explains.
+
+OPERATIONAL DEFINITIONS
+
+I want to end this module with a habit that separates the amateur from the professional, and it is the operational definition.
+
+An operational definition states how a quantity is measured, precisely enough that someone else could measure it the same way. "Hardness" is not an operational definition. "The diameter of the indentation produced by a Vickers diamond pyramid under a load of one kilogram, applied for fifteen seconds, measured with an optical microscope at four hundred times magnification, converted to a hardness number by the standard's formula" is an operational definition.
+
+Why does this matter so much in research? Because a research claim is only as reproducible as its least well-defined term. If your paper says the sample was "annealed" without stating the temperature, the time and the atmosphere, then no one can repeat the treatment, and the result is not reproducible even if everything else is perfect. If your paper says the sensor was "calibrated" without stating the reference, the range and the uncertainty, then the calibration is an assertion rather than a fact.
+
+The discipline of operational definitions is the discipline of writing your methods before you run them. When you try to write the definition, you discover the ambiguities in your own plan. That discovery, made in week two, is worth six months.
+
+REAL-LIFE PRACTICAL: THE PROJECT THAT HAD NO QUESTION
+
+A doctoral student came to me in the second year with an enormous amount of data and no results. He had spent eighteen months building a test rig and characterising a family of gas sensors under every condition he could control: temperature, humidity, flow rate, the aging of the sensor, the composition of the mixture.
+
+He had produced hundreds of graphs, and he could not say what he had found.
+
+When I asked him what his question was, he said, "The behaviour of these sensors under different conditions." I asked him which behaviour. He said, "All of them." I asked him what result would have made him conclude that the sensors were unsuitable for the application he had in mind, and he was silent for a long time, and then he said, "I suppose I never thought about that."
+
+The problem was not the data. The data were excellent. The problem was that without a question, every measurement had equal status, so no measurement was decisive. He could not aggregate the results into a finding because he had no criterion for what counted as a finding.
+
+We spent two weeks converting the work he had already done into three questions. The first was about the cross-sensitivity to humidity: does the response to the target gas depend on the humidity in a way that a two-point calibration could correct? The second was about the aging: does the sensitivity's drift follow a predictable law that would allow a compensation model? The third was about the response's time: does the rise time depend on the concentration in a way that would allow a concentration estimate from the transient?
+
+All three questions could be answered from data he already had. All three were falsifiable: a humidity-independent response, a random drift and a concentration-independent rise time would each have refuted one. He wrote his thesis in the following year, and it was a good thesis, because the questions turned his archive into evidence and his measurements into findings.
+
+The lesson: data without a question is a filing cabinet. The question is what makes a measurement count.
+
+HANDS-ON ACTIVITY: THE QUESTION'S CONVERSION
+
+Take your research topic, written as a phrase of no more than eight words. Now apply the six prompts: what phenomenon, in what population, under what conditions, compared with what, measured how, over what range. Write one sentence that answers all six. It will be long and clumsy. Now rewrite it in fewer than thirty words. That is your candidate question.
+
+Next, write the refutation. Complete the sentence: "This hypothesis would be refuted if the measured value of blank exceeded blank under the condition of blank." If you cannot fill the blanks, your question is still a topic.
+
+Finally, write the operational definition of your dependent variable, in the form I gave for hardness. If you find that you cannot, you have just discovered the first thing your proposal must specify.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is an objective not a substitute for a hypothesis? Answer: because an objective states what will be done and can only be achieved or not, whereas a hypothesis states what will be found and can be refuted, and only the second gives the study a criterion by which its outcome can count as evidence for or against a claim.
+
+What is the practical test of falsifiability? Answer: the ability to complete the sentence "this claim would be refuted if...", naming an observation that could occur and would count against the claim.
+
+====================================================================
+MODULE TWO: THE LITERATURE AND THE STATE OF THE ART
+====================================================================
+
+The literature is not a formality that a proposal must satisfy. It is the instrument by which you find out whether your question is already answered, partially answered, answered under conditions that do not apply to you, or not answered at all.
+
+THE FOUR THINGS A LITERATURE REVIEW DOES
+
+A literature review serves four distinct purposes, and confusing them is why so many reviews are long and useless.
+
+First, it establishes that the question is open. This is the negative purpose: you are looking for the paper that already did your study. Finding it early is a gift, even though it feels like a disaster, because it saves you a year.
+
+Second, it establishes what is known, so that your work can stand on it rather than duplicate it. This is the positive purpose: the methods, the data, the models and the standards that you will use and cite.
+
+Third, it establishes the vocabulary of the field, which matters more than students expect. If the community calls the phenomenon "electromigration-induced open circuit" and you call it "wire burnout", your paper will be invisible to the people who should read it, because it will not appear in their searches.
+
+Fourth, it establishes the standing of your contribution. A reader who knows the literature will ask what is new; the review is where you answer that question before it is asked.
+
+THE SEARCH: FROM QUESTION TO QUERY
+
+The search begins with the question, not with the database. Decompose your question into its concepts, and for each concept list the synonyms and the variants that the field uses.
+
+Take the earlier example of the broken rotor bar. The concepts are the fault, the machine and the signature. The fault's terms include broken rotor bar, rotor fault, cage fault, cracked bar and bar breakage. The machine's terms include induction motor, asynchronous machine and squirrel cage motor. The signature's terms include stator current, signature analysis, motor current signature analysis and MCSA.
+
+Then combine: one term from each concept joined by the Boolean AND, and the synonyms within a concept joined by OR. Search each database, and record the date of the search, the query as typed and the number of results, because a systematic review must be reproducible and its search is part of its method.
+
+The databases differ in their coverage, and you should use more than one. The engineering indexes cover the journals and the conferences; the citation indexes allow you to move forward in time from a key paper; the standards' bodies are not indexed in the same way and must be searched separately; and the patent literature is a source that engineers frequently ignore and should not, because it often contains the practical detail that the papers omit.
+
+THE THREE MOVEMENTS IN TIME
+
+A thorough search moves in three directions, and the third is the one most students skip.
+
+Backward: from a relevant paper, read its references. This is how you find the foundations.
+
+Forward: from a relevant paper, find the papers that cite it. This is how you find the subsequent work, and it is the only reliable way to find work published after your key paper. Citation databases and the "cited by" function make this possible.
+
+Sideways: from a relevant paper, find the other work by the same authors and the work published in the same special issue. This is how you find the parallel lines of enquiry that the citation's graph misses, because authors who work on the same problem often do not cite each other when they are competing.
+
+THE SCREENING AND THE READING
+
+The search will return more than you can read. The screening reduces it in stages, and each stage must have a stated criterion.
+
+The title's screen removes the clearly irrelevant. The abstract's screen removes the probably irrelevant. The full text's screen removes the irrelevant after inspection. At each stage, record the number removed and the reason, because the flow of the screening is part of the review's method and the reader has a right to see it.
+
+The reading itself has three depths. The survey's reading is the abstract, the figures, the conclusions and the first paragraph of the introduction; it takes five minutes and tells you what the paper claims. The study's reading is the whole paper with attention to the method; it takes an hour and tells you whether the claim is supported. The reproduction's reading is the attempt to redo the key calculation or the key measurement from the description; it takes a day and tells you whether the paper is true.
+
+Most of your reading will be at the first depth, a substantial minority at the second, and a handful of papers at the third. The handful is the one that matters, because those are the papers your work will be compared with.
+
+THE CRITICAL APPRAISAL
+
+Reading is not believing. For each substantial paper, ask the questions that a methodological reviewer would ask.
+
+What was measured, and how? Was the instrument calibrated, and is the uncertainty stated? Was the sample adequate, and was it representative? Were the confounders controlled? Was the comparison fair, that is, were the alternatives given the same treatment? Is the statistical analysis appropriate, and are the effect sizes reported? Are the conclusions supported by the results, or do they exceed them? Are the limitations acknowledged?
+
+Then ask the question that is specific to our field: is the measurement traceable, and is the reported uncertainty consistent with the claimed effect? A paper that claims a five per cent improvement and reports a ten per cent uncertainty has not demonstrated an improvement, whatever the p-value says, and this is one of the most common defects in the instrumentation literature.
+
+THE SYSTEMATIC REVIEW AND THE META-ANALYSIS
+
+A narrative review is an expert's tour of a field. A systematic review is a method with a protocol. The difference is that the systematic review states the question, the search, the inclusion and exclusion criteria, the screening and the appraisal in advance, so that another researcher could repeat it and obtain the same set of studies.
+
+The systematic review's protocol is registered before the search begins, which prevents the review from being shaped by the results. This sounds like bureaucracy and is in fact the same protection as blinding in a trial: it prevents the reviewer from choosing the studies that support the conclusion.
+
+The meta-analysis goes further, combining the effect sizes across the studies into a pooled estimate. It requires that the studies measure the same thing in a comparable way, which in instrumentation is a demanding requirement, because two papers that both report "sensitivity" may mean the response per unit concentration, the response per unit relative concentration, or the response normalised by the baseline. The meta-analysis's quality depends entirely on this comparability, and a pooled estimate from incomparable studies is worse than no estimate at all.
+
+A useful companion to the meta-analysis is the heterogeneity's measure, which quantifies how much of the variation between the studies' results is due to real differences rather than chance. If the heterogeneity is large, the pooled estimate is an average of things that are not the same, and the honest conclusion is that the field's results vary too much to be pooled.
+
+CITATION, ATTRIBUTION AND PLAGIARISM
+
+The mechanics of citation are simple and the ethics are not, so let me state both.
+
+Every claim that is not yours must be attributed, at the point where it is made. The citation must allow the reader to find the source, so it must be complete and accurate. The references' list must contain every work cited and no work that is not cited.
+
+Plagiarism is the presentation of another's work as your own. It includes the verbatim copying of text without quotation and attribution, the close paraphrase that follows the original's structure and wording, the reuse of a figure without permission and attribution, and the reuse of your own previously published work without disclosure, which is called self-plagiarism and is a real offence in publication ethics, because it misrepresents the novelty of the present work.
+
+The practical defence is procedural. When you read, take notes in your own words and record the source's page number beside each note. When you write, write from the notes and not from the paper, and cite as you write rather than afterwards. When you finish, run the text through a similarity check and read every flagged passage, because the check cannot distinguish a quotation from a copy and you must.
+
+There is also a subtler form of misattribution that is worth naming: the citation of a paper for a claim it does not make. This happens when an author cites a review rather than the primary source, and the review's summary has drifted from the original. If you cite a number, cite the paper that measured it.
+
+REAL-LIFE PRACTICAL: THE GAP THAT WAS A GAP IN THE READING
+
+A student proposed a project on the wireless interrogation of passive resonant sensors, and his proposal's justification was that no one had studied the effect of the reader's antenna's position on the measured resonance's frequency.
+
+The claim of novelty was plausible, and it was wrong.
+
+A member of his committee asked him to search three specific phrases that a worker in the field would use, rather than the general phrase he had used. The search returned eleven papers, one of them from sixteen years earlier, that treated exactly that problem, with a geometrical model, an experimental validation and a correction procedure.
+
+The student had searched diligently with the wrong vocabulary. He had used the terms of his own background, which was in circuit design, rather than the terms of the field he was entering, which was in radio frequency identification.
+
+The remedy was twofold and it changed the project for the better. First, he learned the field's vocabulary by reading the eleven papers and their references, and he rebuilt his search. Second, he found the genuine gap, which was not the antenna's position but the effect of the nearby metal in the environment, which the earlier work had explicitly excluded. His project became a study of the metal's effect and its compensation, and it was novel, and it was publishable.
+
+The lesson: a novelty claim is a claim about the literature, and it must be supported by a search that is as rigorous as the experiment. The most dangerous gap is the one that exists only in your own reading, because you will not discover it until the reviewer does.
+
+HANDS-ON ACTIVITY: THE SEARCH AND THE NOVELTY STATEMENT
+
+Take your research question and decompose it into three concepts. For each, list at least five synonyms, including the terms you would not naturally use. Build a query with the Boolean operators, run it in two databases, and record the date, the query and the number of hits.
+
+Screen the first fifty titles and abstracts. Then take the three most relevant papers and perform the three movements: read their references, find the papers that cite them, and find the other work of their authors.
+
+Finally, write your novelty statement in exactly this form: "The work of blank and blank established blank, under the conditions of blank. What remains unknown is blank. This study addresses that by blank." If any of the blanks cannot be filled with a citation, you have found the next thing to read.
+
+SELF-CHECK FOR MODULE TWO
+
+Why must the systematic review's protocol be registered before the search? Answer: because the protocol fixes the inclusion and exclusion criteria in advance, so the review cannot be shaped by a preference for the studies that support a particular conclusion, which is the review's analogue of blinding.
+
+What is the difference between a narrative review and a systematic review? Answer: a narrative review is an expert's account of a field without a predetermined method, while a systematic review states the question, the search, the criteria, the screening and the appraisal in advance, so that it can be repeated and its selection's bias assessed.
+
+Why is citing a review rather than the primary source a risk? Answer: because the review's summary may have drifted from the original's finding, so the citation may attribute a claim that the primary source does not support, and the error propagates through every subsequent citation.
+====================================================================
+MODULE THREE: RESEARCH DESIGN
+====================================================================
+
+Design is the arrangement of the world so that the question can be answered. It is not a form to fill in, and it is not the same for every question.
+
+THE DESIGN MUST FOLLOW THE QUESTION
+
+There are three broad families of design, and the choice among them is dictated by the question and by what is ethically and practically permitted.
+
+The experimental design manipulates an independent variable and observes the effect on a dependent variable while controlling everything else. It is the design that supports causal claims, because the manipulation is what rules out the reverse causation and the third variable. "Does increasing the annealing temperature reduce the gauge factor?" can be answered experimentally, because you can set the temperature.
+
+The observational design observes the variables as they occur, without manipulation. It can establish association and, with care, the direction of an association, but it cannot establish causation without additional assumptions. "Do the motors that fail in service have higher harmonic distortion?" must be observational, because you cannot assign a fault to a customer's motor.
+
+The quasi-experimental design sits between: an intervention occurs, but the assignment is not random. A new calibration procedure is introduced in one plant and not in another; the comparison between the plants is a quasi-experiment. It is common in industry and it is weaker than a randomised experiment because the plants may differ in ways that matter.
+
+Most engineering research is a mixture. You build a rig and manipulate the inputs, which is experimental; you survey the field's failure modes, which is observational; and you validate the model on data from the field, which is observational. The design's description should be honest about which part of the argument rests on which part of the design, because the strength of the conclusion is the strength of its weakest support.
+
+CAUSATION AND THE THREE CONDITIONS
+
+A causal claim requires three conditions, and no statistical technique can supply a missing one.
+
+Temporal precedence: the cause must precede the effect. This sounds trivial and it is the reason a correlation between two simultaneously measured quantities cannot be causal without an argument about the mechanism.
+
+Covariation: the cause and the effect must vary together, which is what the data show.
+
+The exclusion of alternatives: no third variable must explain the association, and no reverse causation must be possible.
+
+The experiment achieves the third condition by manipulation and randomisation. The observational study achieves it by design and argument: by measuring the plausible confounders and adjusting for them, by finding a natural experiment in which the assignment is as good as random, or by an instrumental variable. Each of these is a technique with assumptions, and the assumptions must be stated, because the causal claim is only as good as they are.
+
+CONFOUNDING, AND WHY IT IS A PHYSICAL PROBLEM
+
+A confounder is a variable that affects both the independent and the dependent variable, and it produces an association that is not causal.
+
+In instrumentation research, confounding is usually physical rather than statistical, and you meet it as a nuisance variable that changes when you change the factor of interest.
+
+You are studying the effect of the supply voltage on the sensor's noise. You change the voltage, and the regulator's dissipation changes, so the board's temperature changes, so the sensor's noise changes for a thermal reason. The voltage and the temperature are confounded, and the measured effect of the voltage contains the effect of the temperature.
+
+The remedies are the classical ones. Hold the confounder constant: use an external supply and keep the board's temperature fixed with a Peltier stage. Randomise the order of the levels, so that the drift averages out across the levels rather than being attributed to one. Block: run the experiment in blocks within which the confounder is constant, and compare within the blocks. Measure the confounder, so that you can adjust for it in the analysis.
+
+The methodological point is that the confounder must be identified before the experiment, because after it you have only the data you collected. The habit is to draw the causal diagram: the factor, the response and every variable that plausibly affects both. Draw it on one page, and for each arrow ask whether it is measured, controlled or ignored, and whether ignoring it is defensible. That page is worth more than any amount of post hoc analysis.
+
+RANDOMISATION, REPLICATION AND BLOCKING
+
+These three words are the whole of the classical experimental method, and each has a precise purpose.
+
+Randomisation is the assignment of the experimental units to the treatments by a random mechanism. Its purpose is to make the treatment groups comparable in expectation on every variable, including the ones you did not think of. This is its great virtue: it does not need to know what the confounders are. Its cost is that it requires enough units for the balance to be achieved, and it requires that the randomisation be genuine, which means recorded and unpredictable.
+
+Replication is the repetition of the treatment on independent units. Its purpose is to estimate the variability, without which no effect can be judged. Note the word independent: three readings from the same sample in the same run are not three replications of the treatment, they are three measurements of one unit, and treating them as replications is one of the commonest errors in the literature. The replication's unit must be the unit to which randomness and independence apply, and identifying that unit is a design decision.
+
+Blocking is the grouping of the units into sets within which the nuisance variation is small, and the assignment of the treatments within each block. Its purpose is to remove the nuisance variation from the comparison. If you have four wafers and four process conditions, run all four conditions on each wafer rather than one condition per wafer, because then the wafer-to-wafer variation cancels.
+
+THE DESIGN OF EXPERIMENTS
+
+When several factors vary at once, the design of experiments is the systematic way to learn the most from the fewest runs.
+
+The full factorial design runs every combination of the factors' levels. With three factors at two levels it requires eight runs, and it estimates the three main effects, the three two-factor interactions and the one three-factor interaction. Its virtue is that it can detect the interactions, which the one-factor-at-a-time approach cannot, and this is the reason it is worth the extra runs.
+
+The fractional factorial design runs a selected subset, at the price of confounding the higher-order interactions with the main effects. It is used for screening, when many factors are candidates and few are expected to matter, and its resolution's notation describes what is confounded with what. A resolution four design does not confound the main effects with each other or with the two-factor interactions; a resolution three design confounds the main effects with the two-factor interactions, which is acceptable for a screen and not for a conclusion.
+
+The response surface design fits a quadratic model to find an optimum, with the central composite and the Box and Behnken's designs as the standard forms. It is the design for the tuning problem: several factors, a performance index, and an optimum that is not at a corner of the region.
+
+The robust design, associated with Taguchi, treats the nuisance factors as noise and seeks the settings at which the response is least sensitive to them. It uses an inner array for the control factors and an outer array for the noise factors, and its performance measure penalises the variability as well as the deviation from the target. For instrumentation, this is a natural framework, because the instrument's immunity to the environment is exactly the robustness that the method targets.
+
+The practical warning is that the design of experiments is a tool for a defined response, and the response must be measured with an uncertainty much smaller than the effect being sought. A beautifully designed experiment with a noisy response estimates nothing. This is why the measurement's planning, which is the next module, comes before the design's optimisation.
+
+SAMPLE SIZE AND POWER
+
+How many units do you need? The answer is computed, not guessed, and the computation requires four quantities.
+
+The effect size you want to detect, expressed in the units of the response. The variability of the response, which comes from a pilot study, from the literature or from a preliminary estimate. The significance level, conventionally five per cent, which is the risk of claiming an effect when there is none. And the power, conventionally eighty or ninety per cent, which is one minus the risk of missing an effect that is there.
+
+With those four, the sample size follows from the statistical model, and the computation should be done before the experiment and reported in the protocol. A study that is too small wastes the resources it consumes and, worse, produces a result that is inconclusive and may be published as if it were negative. A study that is much too large wastes resources and may detect effects that are real but trivial.
+
+The reporting of the computation is itself a mark of quality, because it shows that the study was designed to answer its question rather than assembled from what was available.
+
+THE SAMPLING STRATEGY
+
+When the units are drawn from a population, the way they are drawn determines what can be inferred.
+
+The random sample gives every unit an equal chance and supports the inference to the population. The stratified sample divides the population into groups and samples within each, which guarantees the representation of the groups and improves the precision when the groups differ. The systematic sample takes every k-th unit, which is convenient and can be badly biased if the population has a periodicity that matches the interval. The convenience sample takes what is available, which is common in engineering and must be described honestly, because the inference is then to units like those sampled and not to the population.
+
+In instrumentation research, the population is often the set of conditions rather than the set of objects, and the sampling's question becomes: over what range of temperature, humidity, load, alignment and operator is the claim valid? The answer defines the claim's scope, and the design should cover the range rather than cluster at the convenient centre.
+
+VALIDITY AND ITS THREATS
+
+The internal validity is the correctness of the causal inference within the study. The threats are the familiar ones: the history, which is an event between the measurements; the maturation, which is a change in the unit over time; the instrumentation, which is a change in the measurement's calibration; the regression to the mean, which is the tendency of extreme values to be less extreme on the repeat; the selection, which is a difference between the groups before the treatment; and the attrition, which is the loss of units.
+
+The external validity is the generality of the finding beyond the study. The threats are the specificity of the sample, of the setting, of the time and of the measurement's conditions. A result obtained on one motor, at one temperature, with one sensor's batch, is a result about that configuration, and the claim that it generalises requires an argument and preferably a test on a second configuration.
+
+The construct validity is the correspondence between the quantity you measured and the concept you claim to have measured. If you claim to measure "reliability" from a hundred-hour test, the construct's validity depends on whether the failure mechanism in a hundred hours is the same as the one in ten thousand hours, which is often not the case.
+
+The statistical conclusion's validity is the correctness of the inference from the data: the assumptions of the test, the multiple comparisons, the effect of the outliers and the appropriateness of the model.
+
+A good methods chapter discusses all four, briefly and honestly. A weak one discusses none, and the reviewer supplies the discussion.
+
+PILOT STUDIES AND PRE-REGISTRATION
+
+Two practices are worth adopting even when they are not required.
+
+The pilot study is a small version of the full experiment, run to find the problems. It estimates the variability for the power's calculation, it tests the procedure, it reveals the practical difficulties and it calibrates the instruments. Almost every large experiment that fails, fails for a reason that a pilot would have found in a week.
+
+The pre-registration is the deposit of the protocol, with the hypotheses and the analysis's plan, before the data are collected. It prevents the analysis from being chosen to fit the data, which is called the hypothesising after the results are known, and which is the mechanism by which a field accumulates findings that do not replicate.
+
+For an engineering doctorate, the proposal's defence can serve the same purpose if the protocol is written in enough detail, and I would encourage you to write your analysis's plan in the proposal: which response, which test, which comparison, which correction. If you cannot write it before the data, you do not yet know what you are measuring.
+
+REAL-LIFE PRACTICAL: THE EXPERIMENT THAT MEASURED THE ROOM
+
+A research group was comparing two designs of a capacitive proximity sensor. The comparison was done on a bench, one design on Monday and the other on Tuesday, with ten repetitions of each.
+
+The first design appeared to be five per cent more sensitive, with a p-value of nought point nought three, and the paper was written.
+
+A reviewer asked about the temperature. The bench was in a room without air conditioning, and the Monday had been cool and the Tuesday warm. The sensors' capacitance depends on the temperature through the dielectric and the electronics, and the difference between the days was of the same order as the difference between the designs.
+
+The experiment had been confounded by the day, and the confounding was invisible in the data because the day had not been recorded.
+
+The group repeated the experiment with the two designs interleaved, in randomised order, within each session, and with the temperature logged. The sensitivity's difference vanished, and a different difference appeared: the second design's temperature coefficient was half that of the first. That was a real and useful finding, and it was published.
+
+The lesson is the one from the beginning of the module. The design's job is to make the comparison fair, and fairness means that everything except the factor is either the same or randomised. The day is a variable, and if it is not recorded it cannot be adjusted for.
+
+HANDS-ON ACTIVITY: THE DESIGN'S PAGE
+
+Draw the causal diagram for your study on one page. Put the factor on the left, the response on the right, and every variable that plausibly affects both in between. Mark each as measured, controlled or ignored, and write one sentence justifying each ignored variable.
+
+Then answer four questions in writing. What is the experimental unit? How many units, and what is the power calculation? What is randomised, and how? What is held constant, and by what means?
+
+If any of the four cannot be answered, the design is not ready, and the answer will tell you what to build or buy next.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is randomisation valuable even when the confounders are unknown? Answer: because it makes the treatment groups comparable in expectation on every variable, including the unmeasured ones, so no knowledge of the confounders is required for the comparison to be unbiased in expectation.
+
+Why are three readings from one sample not three replications? Answer: because they share the sample's particular characteristics, so their variability measures the instrument's repeatability and not the treatment's effect, and treating them as independent overstates the evidence and understates the uncertainty.
+
+What is the difference between internal and external validity? Answer: internal validity is whether the causal inference is correct within the study, and external validity is whether the finding generalises beyond the study's units, conditions and time.
+
+====================================================================
+MODULE FOUR: MEASUREMENT AS THE FOUNDATION OF THE STUDY
+====================================================================
+
+This module is the one that is specific to your programme, and it is the one that most methodology courses omit. It says that the measurement is not an implementation detail of the research; it is a part of the research design, and it constrains what the study can conclude.
+
+THE REQUIREMENT COMES FIRST
+
+Every measurement in a study exists to answer a question, and the question fixes the requirement.
+
+Suppose your hypothesis is that a coating's thickness affects the thermal resistance by twenty per cent over the range from ten to fifty micrometres. To test it, you must measure the thickness and the resistance well enough to resolve the effect.
+
+The resistance's measurement must resolve twenty per cent of its value, and with the conventional ratio of the uncertainty to the effect, the uncertainty should be a fifth of that or better, so four per cent of the resistance's value.
+
+The thickness's measurement must be good enough to place each sample in its intended group, so the uncertainty should be a small fraction of the group's spacing.
+
+Now the requirement is quantitative, and the instrument's selection follows from it rather than preceding it. This is the discipline that EMI 913 taught for calibration and that EMI 918 taught for decision rules, applied to the research question itself.
+
+THE RESOLUTION, THE UNCERTAINTY AND THE EFFECT
+
+Three quantities must be compared before the experiment begins, and the comparison is the study's feasibility test.
+
+The effect is the smallest change in the response that the hypothesis predicts and that you care to detect.
+
+The resolution is the smallest change the instrument can distinguish, which is set by its noise and its digitiser.
+
+The uncertainty is the interval within which the true value lies, which includes the resolution, the calibration and every other contribution.
+
+If the effect is smaller than the uncertainty, the study cannot succeed as designed, and no amount of analysis will rescue it. If the effect is larger than the uncertainty but comparable to the resolution, the study will succeed but the number of replications must rise, because the averaging reduces the random part but not the systematic part.
+
+The practical rule, which is the same one that EMI 918 gave for the decision's guard bands, is to design for an uncertainty of about a fifth of the effect. That gives the study the ability to distinguish the effect from zero with a comfortable margin, and it leaves room for the surprises that always come.
+
+THE TRACEABILITY CHAIN AS A RESEARCH REQUIREMENT
+
+A measurement's traceability is the property that its value can be related to a reference through an unbroken chain of calibrations, each with a stated uncertainty. In a research context, the chain has a second function: it is what allows the result to be compared with another laboratory's result, and therefore what allows the finding to be a contribution to knowledge rather than a private observation.
+
+The practical consequences are three.
+
+The reference must be named. Not "calibrated", but calibrated against what, by whom, with what uncertainty, on what date.
+
+The calibration's uncertainty must propagate into the result. A result whose dominant uncertainty is the calibration's is a result about the calibrator's artefact rather than about the phenomenon, and the paper must say so.
+
+The conditions of the calibration must match the conditions of use. A calibration at twenty degrees Celsius applied to a measurement at eighty is a calibration of a different instrument.
+
+THE MEASUREMENT SYSTEM'S ANALYSIS
+
+Before the study's measurements are trusted, the measurement system itself must be characterised, and the technique is the gauge's repeatability and reproducibility that we met in EMI 918.
+
+The repeatability is the variation when the same operator measures the same sample with the same instrument. The reproducibility is the variation when different operators or different instruments measure the same sample. Together they give the measurement system's contribution to the total variation, and the standard's advice is that this contribution should be a small fraction, conventionally ten per cent, of the total variation or of the tolerance.
+
+For a research study, the analysis has a further use: it tells you which part of the variability is the measurement's and which is the phenomenon's. A study that reports a variation without this decomposition cannot say whether the sensors differ or the operator's technique differs, and the finding may be about the wrong thing.
+
+ERROR, UNCERTAINTY AND BLUNDER
+
+Three words that students use interchangeably and should not.
+
+An error is the difference between a measured value and the true value, and it is unknowable in principle, which is why we speak of uncertainty rather than error.
+
+An uncertainty is a quantification of the doubt, expressed as an interval with a coverage probability.
+
+A blunder, or a mistake, is a gross fault: a transposed digit, a mis-set range, a mislabelled sample, a wrong unit. Blunders are not in the uncertainty budget, because they are not probabilistic; they are prevented by procedure, by checking, and by the design's redundancies.
+
+The research's implication is that a blunder corrupts a result in a way that no statistical analysis can repair, so the effort spent on the procedure is disproportionately valuable. The double entry of the readings, the second person's check of the setup, the automatic logging with a timestamp, the checksum on the file: these are not clerical fussiness, they are the prevention of the class of error that has ended the most careers.
+
+THE MEASUREMENT PLAN
+
+The measurement plan is a document, one to three pages, that specifies every measurement in the study. It contains, for each measurand, the following.
+
+The quantity and its unit, with its operational definition. The instrument and its identifier. The range and the resolution. The calibration's reference, its date, its uncertainty and the interval. The number of readings and the averaging's rule. The conditions that must be held, with their tolerances. The checks that are performed before and after each session. The data's format and its storage.
+
+Written before the experiment, the plan reveals the gaps. Written after, it is a rationalisation. The plan's discipline is the same as the operational definition's discipline: it forces you to discover the ambiguity while you can still do something about it.
+
+THE STABILITY AND THE DRIFT
+
+Any measurement that takes time is exposed to the drift, and the drift is the enemy of the long experiment.
+
+The instrument drifts for thermal, mechanical and chemical reasons. The sample drifts for the same reasons. The environment drifts, and the drift is often correlated with the measurement's schedule, so it produces an apparent effect that follows the time of day.
+
+The defences are the reference's measurement, the randomisation of the order, and the bracketing. Measure a reference artefact at the start and the end of each session; if the reference has moved, correct or discard the session. Randomise the order of the samples and of the conditions, so that the drift does not map onto the factor. And keep a continuous record of the environment, so that the drift can be modelled rather than merely lamented.
+
+The reference's measurement is the single most valuable habit in experimental work. It costs a few minutes per session and it converts an uninterpretable drift into a quantified correction.
+
+REAL-LIFE PRACTICAL: THE CALIBRATION THAT WAS FOURTEEN MONTHS OLD
+
+A doctoral study compared two types of thermocouple in a furnace's uniform zone, and found a difference of one point eight degrees Celsius between their readings at nine hundred degrees.
+
+The work was careful: three of each type, randomised positions, repeated runs, a full uncertainty budget. The budget's dominant term was the thermocouples' calibration, and the calibration certificates were attached.
+
+A reviewer noticed the dates. The reference thermocouple's certificate was fourteen months old, and the laboratory's own procedure specified a six-month interval for that type at that temperature. The calibration's uncertainty in the budget was the certificate's, which was valid at the date of issue, but the drift over fourteen months at the furnace's thermal cycling was not included and was plausibly larger than the difference that had been claimed.
+
+The student repeated the calibration, at the correct interval, and the difference between the two types fell to nought point four degrees, with an uncertainty of nought point six. The claimed difference was not supported.
+
+The paper that was eventually published reported that the two types were indistinguishable at that temperature within the achievable uncertainty, which was a less exciting result and a true one, and it was more useful to the field than the false difference would have been.
+
+The lessons are three: the calibration interval is part of the measurement's validity, not a piece of administration; the uncertainty must include the drift since the calibration; and a result that survives a reviewer's question about the traceability is worth more than one that does not.
+
+HANDS-ON ACTIVITY: THE MEASUREMENT PLAN
+
+Write the measurement plan for your study's primary response. For each measurand, state the operational definition, the instrument, the range, the resolution, the calibration's reference and interval, the readings' number and the checks.
+
+Then compute the feasibility test: estimate the effect that your hypothesis predicts, estimate the uncertainty that your plan would achieve, and compute their ratio. If the ratio is less than five, revise the plan, or revise the hypothesis, before you build anything.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why must the effect be several times the uncertainty for a study to succeed? Answer: because a claim requires the effect to be distinguishable from zero with a margin, and an effect comparable to the uncertainty cannot be separated from the measurement's doubt by any statistical analysis.
+
+What is the difference between a blunder and an uncertainty? Answer: a blunder is a gross procedural mistake that is not probabilistic and is prevented by procedure and checking, whereas an uncertainty is a quantified doubt arising from the random and the systematic contributions and is expressed as an interval.
+
+Why does the calibration interval affect the validity of a research result? Answer: because the instrument may drift between calibrations, so a calibration performed outside its specified interval no longer bounds the instrument's error, and the uncertainty attributed to the calibration is then an underestimate.
+====================================================================
+MODULE FIVE: DATA — COLLECTION, MANAGEMENT AND INTEGRITY
+====================================================================
+
+A research result is only as good as the data behind it, and the data are only as good as the record that makes them intelligible.
+
+THE DATA ARE NOT THE NUMBERS
+
+Students often think of data as the numbers in the spreadsheet. The data are much more than that: they are the numbers, the conditions under which they were obtained, the identity of the sample, the state of the instrument, the time, the operator and the processing that produced the numbers from the raw signal.
+
+A spreadsheet of voltages without the gain and the calibration's factor is not data; it is a curiosity. A spectrum without the resolution, the integration's time and the lamp's current is not data. The metadata are what turn measurements into evidence, and the metadata must be captured at the time, because memory reconstructs rather than recalls.
+
+THE PROTOCOL AND THE RECORD
+
+The collection's protocol is the operational form of the design. It states who does what, in what order, with what checks, and what is recorded. It should be written so that a person who has never met you could execute it.
+
+The record is the contemporaneous log of what actually happened, and it must be distinguished from the protocol. The protocol says what should happen; the record says what did. The gap between them is where the interesting errors live: the run that was aborted, the sample that was replaced, the gain that was changed to avoid the saturation, and the four hours when the chiller failed.
+
+A log that records only the successful runs is a fiction, and it is a dangerous one, because it hides the conditions that may have produced the result. Record the failures. They are data.
+
+THE ACQUISITION'S INTEGRITY
+
+Automated acquisition is a blessing and a trap.
+
+The blessing is the elimination of the transcription's errors and the ability to record the full rate of the signal rather than a subsample. The trap is that the acquisition's settings are themselves a processing decision, and they are often invisible: the filter that the software applied, the decimation that reduced the rate, the auto-scaling that changed the gain mid-run, the timestamp that was the file's creation rather than the sample's.
+
+The defence is to record the acquisition's configuration with the data, and to understand what the software does before it does it. A student who discovers in the third year that the software applied a high-pass filter with an unknown corner frequency has lost the low-frequency content of two years of data.
+
+The other trap is the saturation. An analog-to-digital converter that is overdriven clips the peaks, and the clipping produces harmonics that look like a real non-linearity. The check is the level's monitoring during the run and the inspection of the histogram for the pile-up at the extremes, and the practice is to set the level so that the peaks are at about seventy or eighty per cent of the range.
+
+THE FILE AND THE FORMAT
+
+A data file must be readable by someone other than the software that produced it, and the safest way to guarantee that is to store the primary data in an open, documented, text-based or well-specified binary format, with a companion file that describes the columns.
+
+The naming must be systematic: the project's identifier, the sample's identifier, the condition, the date and the version, in a fixed order. The naming must not depend on the folder to carry the meaning, because the folders get reorganised and the meaning is lost.
+
+The units must be in the header or the column name. The number of experiments that have been destroyed by a factor of one thousand between millivolts and volts is beyond counting.
+
+The raw data must be preserved, unmodified, separately from the processed data. Every processing step must be a script that can be rerun from the raw data, so that the processed result is reproducible rather than an artefact of a session's manual operations.
+
+VERSION CONTROL AND THE ANALYSIS'S PROVENANCE
+
+The analysis is code, and the code must be versioned, because the analysis changes and the result depends on which version was used.
+
+The minimum practice is a version control system for the scripts, with a tagged version for every result that appears in the thesis or the paper. The stronger practice is a workflow that records, for each figure, the commit of the code, the input's file's hash and the parameters, so that the figure can be regenerated exactly.
+
+This sounds burdensome and it is in fact liberating, because it removes the fear of changing the analysis. When you know that any result can be regenerated, you can improve the analysis without losing the previous result.
+
+THE DATA MANAGEMENT PLAN
+
+A data management plan is a short document that answers the following questions, and it should be written at the start of the project rather than at the end.
+
+What data will be collected, in what formats, and at what volume? Who is responsible for them? Where will they be stored, with what backup and what access control? What metadata will accompany them? What processing will be applied, by which code? What will be retained, for how long, and what will be shared or published? What are the constraints from confidentiality, personal data or intellectual property?
+
+The plan's value is not the document; it is the thinking. The question "what will be shared" forces the question "what could be shared", which forces the question "would my data be intelligible to someone else", which is the question of reproducibility in its most practical form.
+
+THE FINDABLE, ACCESSIBLE, INTEROPERABLE AND REUSABLE PRINCIPLES
+
+The data's principles that the community has settled on are summarised by four words, and they are worth knowing even if your institution does not require them.
+
+Findable: the data have a persistent identifier and descriptive metadata that a search can find them by.
+
+Accessible: the metadata are openly available and the data are retrievable by a standard protocol, with the access's conditions stated.
+
+Interoperable: the formats and the vocabularies are those of the community, so that the data can be combined with others.
+
+Reusable: the provenance, the licence and the conditions of use are clear enough that another researcher can use the data for a new question.
+
+For an instrumentation thesis, the most valuable of these in practice is the metadata's completeness, because the reuse of a measurement dataset without its conditions is the reuse of a rumour.
+
+THE DATA'S INTEGRITY
+
+The integrity of the data is the honesty of the record, and it has both a technical and a moral dimension.
+
+The technical dimension is the protection against the accidental corruption: the checksums, the backups in more than one location, the read-only archive, the documented transfer.
+
+The moral dimension is the refusal to adjust the data to fit the expectation. This includes the selective exclusion of the outliers without a stated criterion, the trimming of a dataset to the range that looks linear, the repetition of a measurement until it agrees with the previous one, and the smoothing that removes the feature that contradicts the model.
+
+The line is not between processing and honesty; processing is necessary. The line is between a processing that is specified, applied uniformly and reported, and a processing that is chosen per point to produce the desired appearance. The first is analysis; the second is fabrication, and the fact that it is often done unconsciously does not change what it is.
+
+The practical safeguard is the blinding where it is possible: the analyst does not know which sample is which until the analysis is complete. This is routine in clinical trials and rare in engineering, and it would prevent a great deal of the literature's troubles if it were less rare.
+
+REAL-LIFE PRACTICAL: THE FOLDER CALLED FINAL TWO
+
+A group published a paper on a sensor's response time, and eighteen months later could not reproduce their own figure.
+
+The data existed, in a folder called final two. There were four versions of the analysis script, two of which had the same name and different contents, and a spreadsheet with a column of corrections that had been applied by hand.
+
+The figure in the paper had been produced by a script that no longer existed, from a dataset that had been superseded, with a correction that the group could not reconstruct.
+
+The group's response was exemplary. They rebuilt the analysis from the raw data with a single versioned script, reproduced the figure to within the plotting's differences, and deposited the data, the metadata and the script with the paper's record. They then wrote a short note to the journal describing the correction, which was minor.
+
+The lessons are three, and they are the practical core of this module.
+
+The first is that the analysis's provenance is part of the result. A result that cannot be regenerated is an anecdote with a graph.
+
+The second is that the naming must carry the meaning. "Final two" carries none, and the folder that is final is never final.
+
+The third is that the correction's culture matters. The group's reputation rose rather than fell, because they found the problem, fixed it and said so. The alternative, which is to hope that no one asks, is a reputation with a fuse.
+
+HANDS-ON ACTIVITY: THE PROVENANCE'S CHAIN
+
+Take one figure from any of your previous work, or from a paper you admire. Trace it back: which data file, which script, which parameters, which version. Write the chain down. If any link is missing, you have just found the size of the problem in your own practice.
+
+Then write your data management plan in one page, answering the eight questions above. Keep it with your research log and revise it at each stage.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why must the raw data be preserved separately from the processed data? Answer: because every processing step embodies a choice, and preserving the raw data allows the choices to be revisited, the processing to be reproduced and the effect of an alternative processing to be tested.
+
+What is the difference between the protocol and the record? Answer: the protocol states what should happen, the record states what did happen, and the difference between them contains the deviations that may explain the result.
+
+Why is the blinding of the analyst valuable in an engineering study? Answer: because the knowledge of which sample is which can bias the processing choices, and the blinding removes that influence in the same way that it does in a clinical trial.
+
+====================================================================
+MODULE SIX: STATISTICAL ANALYSIS AND INFERENCE
+====================================================================
+
+This module is the one where intuition and mathematics part company, and it is worth the effort to follow the mathematics.
+
+WHAT STATISTICS IS FOR
+
+Statistics has two jobs in research, and the second is the one that matters.
+
+The first job is description: to summarise a dataset with a few numbers that convey its centre, its spread and its shape, without distorting it.
+
+The second job is inference: to say what the data imply about the world beyond the data, with a statement of how confident the implication is.
+
+The second job is the one that supports the claim, and it is the one that is most often done badly. The badness is not usually mathematical; it is conceptual. The test is applied to the wrong question, the p-value is read as the probability that the hypothesis is false, the effect size is ignored in favour of the significance, and the multiple comparisons are not corrected.
+
+DESCRIPTION: THE CENTRE, THE SPREAD AND THE SHAPE
+
+The mean is the centre for a symmetric distribution. The median is the centre for a skewed one, and it is more robust to the outliers. The choice must be reported, because the two differ and the difference is informative.
+
+The standard deviation is the spread for a symmetric distribution; the interquartile range is the spread for a skewed one. The standard error of the mean is a different quantity, and it describes the precision of the mean rather than the spread of the data. Confusing the two is one of the commonest errors in the reporting of results, and it flatters the data by a factor of the square root of the number of points.
+
+The shape is described by the skewness and the kurtosis, or better, by looking at the histogram and the quantile plot. A distribution that is bimodal has a mean that describes nothing, and no amount of summary statistics will reveal that until you look.
+
+THE DISTRIBUTION'S ASSUMPTIONS
+
+Every parametric test assumes something about the distribution, and the assumptions must be checked rather than assumed.
+
+The normal distribution's assumption underlies the t-test and the analysis of variance, and it is the assumption about the residuals rather than about the raw data. A group of four measurements cannot be tested for normality, and the test of normality has almost no power at that size, so the assumption is judged from the residuals of the whole model and from the known behaviour of the measurement.
+
+The independence's assumption is more important and less easy to check. Measurements taken in sequence share the drift; measurements from one sample share the sample; measurements by one operator share the operator. When the independence is violated, the effective number of independent observations is less than the number of readings, and the standard error is underestimated, so the significance is overstated. The mixed effects model, with the sample and the session as random effects, is the tool for this situation, and it is the correct default for most engineering data that has any nesting at all.
+
+The homogeneity of variance's assumption is checked by comparing the groups' spreads, and its violation is handled by the transformation or by a test that does not assume it.
+
+HYPOTHESIS TESTING AND WHAT A P-VALUE IS
+
+The hypothesis test's logic is the logic of the proof by contradiction, adapted to uncertainty.
+
+You state a null hypothesis, conventionally of no effect. You compute a test statistic from the data. You ask: if the null were true, how often would a statistic this extreme or more extreme occur? That frequency is the p-value.
+
+A small p-value means that the data are unlikely under the null. It does not mean that the null is unlikely, and it does not mean that the alternative is likely. This distinction is not pedantry; it is the source of a large fraction of the reproducibility crisis in the sciences.
+
+The p-value is the probability of the data given the null, not the probability of the null given the data. Those two are related by Bayes' theorem, and they can differ enormously, especially when the prior probability of the effect is small. If, out of a thousand hypotheses tested, only ten are true, then at a significance level of five per cent you expect about fifty false positives, and the majority of your significant results will be wrong unless the power is very high. This is the base rate's fallacy, and it explains why a field that tests many hypotheses with modest power produces a literature that does not replicate.
+
+EFFECT SIZES AND INTERVALS
+
+The remedy is to report the effect size and the interval.
+
+The effect size is the magnitude of the difference or the association, in the units of the measurement or in a standardised form. It answers the question that the reader actually has, which is how much, not whether.
+
+The confidence interval is the range within which the true effect lies with the stated probability, under the model. It carries the same information as the test and more, because it shows the precision as well as the conclusion. A result whose interval is from nought point one to twelve is significant and uninformative; the interval tells you that, and the p-value does not.
+
+The practice I recommend is to report every comparison as an estimate with an interval and a statement of the effect size, and to treat the p-value as an auxiliary. A result that is stated as "the sensitivity increased by four point two per cent with a ninety-five per cent interval of one point eight to six point six" is a scientific statement. A result stated as "p equals nought point nought one" is a fragment of one.
+
+MULTIPLE COMPARISONS
+
+If you make twenty independent tests at the five per cent level with no true effects, the chance of at least one significant result is about sixty-four per cent. This is not a subtlety; it is arithmetic, and it explains a large part of the spurious findings in exploratory research.
+
+The remedies are two, and they correspond to two different questions.
+
+The family-wise correction, of which the Bonferroni method is the simplest, controls the probability of any false positive across the family of tests. It is conservative and appropriate when a single false claim would be serious. The Bonferroni divides the significance level by the number of tests, and it is easy to apply and easy to defend.
+
+The false discovery rate's correction controls the expected proportion of the false positives among the rejected hypotheses. It is less conservative and appropriate for the exploratory studies with many tests, where the aim is to find a set of candidates for the further work rather than to make a definitive claim about each.
+
+The choice must be stated in advance, because the correction that is chosen after seeing the results is no correction at all.
+
+And the remedy that is better than both is the design: state the primary comparison in the protocol, do it, and treat everything else as exploratory and label it so.
+
+REGRESSION, CORRELATION AND THE MODEL'S ADEQUACY
+
+The regression fits a model of the response as a function of the predictors, and its output is an estimate of each coefficient, its standard error and the model's fit.
+
+The correlation is a measure of the linear association, and its square is the proportion of the variance explained. The correlation coefficient of nought point nine is impressive and may be meaningless if the relationship is non-linear, because the coefficient measures only the linear part.
+
+The model's adequacy is checked by the residuals: their plot against the fitted values should show no structure, their distribution should be approximately normal if the inference depends on it, and their order should show no trend if the data are sequential. A pattern in the residuals is a message from the data that the model is missing something, and the message is almost always right.
+
+The overfitting is the fitting of a model with more parameters than the data can support. It is detected by the validation on held-out data and by the information criteria, and it is the reason for the separation of the data into the training and the test's sets that we met in EMI 917.
+
+THE BAYESIAN VIEW, BRIEFLY
+
+The Bayesian approach treats the parameters as uncertain and the data as fixed, assigns a prior distribution to the parameters, and updates it to a posterior distribution by Bayes' theorem.
+
+Its advantages are that it gives directly the probability that the parameter lies in a range, which is what the practitioner wants, and that it handles the complex models with the hierarchical structure naturally.
+
+Its cost is the prior, which must be chosen and defended, and which is influential when the data are few. For the small experiments that are common in instrumentation, the prior's choice is a real decision and not a formality.
+
+You do not need to use the Bayesian methods in your thesis. You do need to understand that the confidence interval is not a probability statement about the parameter, and that the credible interval is, and that the difference matters when you write the sentence "there is a ninety-five per cent probability that the true value lies in this range".
+
+REAL-LIFE PRACTICAL: THE SIXTY-FOUR PER CENT
+
+A doctoral student compared five sensor coatings on twelve measures of performance: the sensitivity, the offset, the drift, the hysteresis, the response time, the recovery time, the linearity, the noise, the temperature coefficient, the humidity's coefficient, the cost and the manufacturability.
+
+He ran the tests for the significant differences between the coatings on each measure, and found that coating C was significantly better on the hysteresis and the linearity, and coating A was significantly better on the response's time.
+
+The results were reported as findings, and the reviewers were not convinced.
+
+The problem was arithmetic. Twenty tests were effectively performed, between the pairs and the measures, at the five per cent level. With no real differences at all, one would expect about one false positive; with the correlations among the measures, perhaps more. Two or three apparent findings from twenty tests is what the null would produce.
+
+The student's response was the right one. He designated one measure, the hysteresis, as the primary outcome on the grounds that it was the one the application cared most about, and he tested it alone, with an effect size and an interval. The effect survived, at a p-value of nought point nought two with an interval that excluded zero.
+
+The other findings he reported as exploratory, labelled as such, with the note that they required a confirmation on an independent set of samples. Two of them did not confirm; one did.
+
+The lesson: the significant result is not the finding. The finding is the effect, its size, its interval and its confirmation, and the number of tests that produced it is part of its interpretation.
+
+HANDS-ON ACTIVITY: THE ANALYSIS'S PLAN
+
+Write your analysis's plan before you collect data. It must contain the following.
+
+The primary outcome, with its operational definition and its unit. The primary comparison, stated as a contrast. The statistical model, with its assumptions and the diagnostics that will test them. The effect size's measure. The interval's level. The multiple comparisons' correction, if any, and the family to which it applies. The handling of the missing data and of the outliers, stated in advance. The software and its version.
+
+Then run a power's calculation for the primary comparison, and write in one sentence what result would refute your hypothesis. Keep the plan in your log. When the data arrive, run the plan, and report whatever it says.
+
+SELF-CHECK FOR MODULE SIX
+
+What does a p-value of nought point nought three mean? Answer: that if the null hypothesis were true, a test statistic at least as extreme as the one observed would occur in about three per cent of the repetitions of the experiment, and it does not state the probability that the null hypothesis is true.
+
+Why is the standard error of the mean often confused with the standard deviation, and why does it matter? Answer: because the standard error is smaller by the square root of the number of observations, so a figure that displays the standard error shows a narrower spread than the data, and a reader who takes it for the standard deviation underestimates the variability.
+
+Why does testing many hypotheses at once require a correction? Answer: because the chance of at least one false positive rises with the number of tests, so the nominal significance level no longer describes the rate of false claims in the family of tests.
+====================================================================
+MODULE SEVEN: MODELLING, SIMULATION AND VALIDATION
+====================================================================
+
+Much of modern instrumentation research is done with models as much as with instruments, and the question that governs all of it is whether the model is worthy of belief.
+
+VERIFICATION AND VALIDATION
+
+Two words that are used interchangeably in industry and should not be.
+
+Verification asks whether the model was built correctly. Does the code implement the equations that were intended? Does the mesh resolve the gradients? Does the solver converge? Is the conservation of the mass and the energy satisfied to the expected order? Verification is a mathematical and a software activity, and it compares the model with itself.
+
+Validation asks whether the model represents reality. Does its prediction agree with an independent measurement, within the uncertainty of both? Validation is an empirical activity, and it compares the model with the world.
+
+A model can be verified and invalid. A model can be valid within a range and unverified in the numerical sense, which is a risk to its credibility. A research paper must be clear about which of the two it has done, because the two claims are different and the second is the one that the reader usually assumes.
+
+THE MODEL'S PURPOSE DECIDES ITS FIDELITY
+
+A model is built for a purpose, and the purpose sets the fidelity that is required.
+
+A model built to explain the mechanism may be simple and qualitative, as long as it captures the essential physics and predicts the trends. A model built to design an instrument must be quantitatively accurate over the design's range. A model built to certify a structure must be conservative in its prediction of the worst case, which is a different requirement from accuracy at the nominal case.
+
+The purpose must be stated in the paper, because a model that is criticised for being inaccurate in a regime that its purpose does not require is a model that has been misjudged, and a model that is defended as accurate when its purpose required only the trends is a model that has been oversold.
+
+THE HIERARCHY OF MODELS
+
+Engineering models come in a hierarchy, and the research's job is to choose the level and to justify it.
+
+The analytical model is a closed-form solution of the idealised problem: the beam equation, the lumped thermal circuit, the transmission line. It is transparent, it is fast and it is exact only for the idealisation. Its value in research is the insight: it tells you which parameters matter and how the response scales, which is the knowledge that survives when the numbers change.
+
+The numerical model solves the equations of a less idealised problem: the finite element, the finite difference, the finite volume, the method of moments. It is flexible and it is opaque, and its credibility depends on the mesh's convergence, the boundary conditions and the material's data.
+
+The empirical model fits a functional form to the data without a claim about the mechanism: the polynomial calibration, the response surface, the neural network. It is accurate within its range and it extrapolates dangerously, as we discussed in EMI 917.
+
+The hybrid combines them, and it is often the most honest: an analytical model of the dominant physics with an empirical correction for the residual.
+
+THE SENSITIVITY AND THE UNCERTAINTY'S PROPAGATION
+
+A model's prediction is uncertain because its inputs are uncertain, and the propagation of that uncertainty is part of the model's result.
+
+The analytical propagation uses the sensitivity coefficients: the partial derivative of the output with respect to each input, multiplied by the input's uncertainty, combined in quadrature for the independent inputs. It is the method that the GUM prescribes and that you have used since EMI 913.
+
+The Monte Carlo propagation samples each input from its distribution, runs the model many times and examines the distribution of the outputs. It is used when the model is non-linear enough that the linear approximation fails, or when the inputs' distributions are not normal, or when the output's distribution is the quantity of interest, as it is for a tolerance's analysis.
+
+Two practical points. First, the sensitivity's analysis is more valuable than the propagated value, because it tells you which input dominates and therefore what to measure better. Second, the correlation between the inputs must be handled, because two inputs that vary together do not combine in quadrature, and ignoring the correlation can underestimate or overestimate the output's uncertainty substantially.
+
+THE EXPERIMENTAL DESIGN OF A VALIDATION
+
+The validation is an experiment, and it deserves the design that any experiment deserves.
+
+The validation's data must be independent of the data used to build or calibrate the model. The independence is the whole point: a model that agrees with the data it was fitted to has demonstrated only that the fitting works.
+
+The validation's set must span the model's claimed range, and it must include the extremes, because the extrapolation's failure is the failure that matters.
+
+The comparison must be stated in the terms of the uncertainty: the model is validated over the range if the difference between the prediction and the measurement is consistent with the combined uncertainty, and the criterion must be stated in advance.
+
+The validation's plot is the predicted against the measured, with the identity line and the uncertainty's bars, or the residual against the input, with the band of the combined uncertainty. The first shows the overall agreement; the second shows the structure of the disagreement, which is where the model's defect is diagnosed.
+
+DISCREPANCY AND ITS INTERPRETATION
+
+When the model and the measurement disagree, there are three possibilities, and the researcher must distinguish them.
+
+The model is wrong: the physics is missing or the parameters are wrong. This is the interesting case and it is the one that produces knowledge.
+
+The measurement is wrong: the calibration, the alignment or the sample is at fault. This is the case that the researcher is most reluctant to consider and that is more common than expected.
+
+The uncertainty is underestimated: the model's or the measurement's. This is the case that is most often the truth, and it is detected by a disagreement that is consistent in direction across many conditions, which suggests a systematic term that neither budget included.
+
+The disciplined response is to examine the residuals' structure, to repeat the measurement with an independent method, and to expand the budget where the evidence requires it. What is not acceptable is to adjust the model's parameters until the agreement improves without a physical justification, which is the fitting of the model to the validation's data and the destruction of the validation's independence.
+
+SIMULATION AS AN EXPERIMENT
+
+A simulation used to answer a research question must be treated as an experiment with the same discipline.
+
+The random seed must be recorded for a stochastic simulation, and the number of realisations must be justified by the precision required. The convergence must be demonstrated, not asserted. The parameters' values and their sources must be stated. The code must be available, or the model must be described in enough detail to be reimplemented. And the result must be reported with an interval, which for a simulation is the interval across the realisations and across the plausible parameter's values.
+
+The digital twin, which is the simulation that is kept synchronised with a physical asset, raises the same issues in an operational setting, with the additional requirement that the synchronisation's quality be measured and the twin's prediction be reported with its uncertainty as the asset ages.
+
+REAL-LIFE PRACTICAL: THE MODEL THAT AGREED TOO WELL
+
+A student built a finite element model of a piezoelectric harvester and compared its predicted power with the measurements from a shaker's test.
+
+The agreement was excellent: within three per cent at every frequency, over a range of twenty to two hundred hertz, at four acceleration's levels.
+
+The committee was impressed and one member was suspicious. He asked which parameters had been measured and which had been fitted.
+
+The answer was that the piezoelectric coefficient, the elastic modulus and the damping had been measured, and the coupling's coefficient and the dielectric's loss had been fitted to the measured power.
+
+The fit had used the same data as the validation. The model had two adjustable parameters and it was compared with four curves, so it had enough freedom to match the curves by construction. The three per cent agreement was a measure of the fit's quality and not of the model's validity.
+
+The student re-did the validation with data from a second harvester of a different geometry, with the parameters fitted on the first. The agreement was twelve per cent, and the discrepancy's pattern revealed that the damping's model was too simple, because the loss depended on the strain's amplitude in a way that the linear model did not capture.
+
+That discrepancy became a chapter of the thesis, and it was the most valuable chapter, because it identified a limitation of the standard model that the field had not addressed for this class of harvester.
+
+The lesson: a model validated on its own fitting data has demonstrated nothing. The independence of the validation's data is not a methodological nicety; it is the whole of the validation.
+
+HANDS-ON ACTIVITY: THE MODEL'S CARD
+
+Write a model card for your model or simulation, in one page, with the following headings.
+
+Purpose and the question it serves. The physics included and excluded. The parameters, with their values, units, sources and uncertainties. The numerical method, the mesh or the time step, and the convergence's evidence. The verification performed. The validation's data, its independence from the fitting's data, and the criterion of agreement. The claimed range of validity. The known limitations. The code's location and version.
+
+If you cannot fill the section on the validation's independence, your model is not yet validated, whatever its agreement.
+
+SELF-CHECK FOR MODULE SEVEN
+
+What is the difference between verification and validation? Answer: verification establishes that the model is implemented correctly and solves the intended equations, while validation establishes that the model represents the physical reality within a stated range and uncertainty.
+
+Why must the validation's data be independent of the fitting's data? Answer: because a model fitted to a dataset will agree with it by construction, so the agreement demonstrates the fitting's adequacy and not the model's predictive validity.
+
+Why is the sensitivity's analysis more useful than the propagated uncertainty alone? Answer: because it identifies which input dominates the output's uncertainty, and therefore which measurement or parameter must be improved to reduce it.
+
+====================================================================
+MODULE EIGHT: ETHICS, INTEGRITY AND RESPONSIBLE CONDUCT
+====================================================================
+
+Ethics in research is not a chapter at the end. It is a set of constraints on the design, and the constraints are there because research is done on people, with resources, and with consequences.
+
+WHY ETHICS IS PART OF METHODOLOGY
+
+The ethical constraints change the design, and a design that ignores them is not merely rude; it is invalid.
+
+If your study requires the participation of human subjects, the consent process takes time, the recruitment's method affects the sample, and the review's conditions may forbid a comparison that would have been informative.
+
+If your study uses personal data, the data protection's rules determine what you may collect, where you may store it and how long you may keep it, and the anonymisation's method affects what analysis is possible.
+
+If your study involves a hazard, the safety's assessment may forbid the very experiment that would settle the question, and the alternative is a different design rather than a waiver.
+
+The practical consequence is that the ethical review begins with the design, not after it. The application's questions are the questions a good methodologist would ask: what is the benefit, what is the risk, is the risk minimised, is the consent informed, is the data protected, is the design's scientific validity sufficient to justify the burden on the participants.
+
+THE PRINCIPLES
+
+Four principles organise the field, and they are worth knowing by name.
+
+The respect for persons: the participants are autonomous agents whose informed consent is required, and those with diminished autonomy are entitled to protection.
+
+The beneficence: the research should maximise the benefit and minimise the harm.
+
+The justice: the benefits and the burdens should be distributed fairly, which is why the recruitment must not exploit the vulnerable and the results must be shared with the community studied.
+
+The integrity: the research must be conducted and reported honestly.
+
+These are not legal rules; they are the reasoning behind the rules, and they are useful when the rules do not cover the case in front of you.
+
+INFORMED CONSENT
+
+The consent is informed when the participant understands the purpose, the procedures, the risks, the benefits, the alternatives, the voluntariness and the right to withdraw.
+
+The consent is voluntary when it is free of coercion and of the undue influence, which includes the influence of a teacher over a student and of an employer over an employee.
+
+The consent is documented, and the documentation is not the consent: a signature on a form that the participant did not understand is not consent. The process matters, and the process includes the language, the timing and the opportunity for questions.
+
+For the research that uses the data rather than the person, the consent must cover the data's use, including the secondary use and the sharing, or the ethics's approval must state otherwise.
+
+THE HANDLING OF PERSONAL AND SENSITIVE DATA
+
+The data protection's principles are few and they are strict.
+
+Collect only what you need. Use it only for the stated purpose. Keep it only as long as necessary. Store it securely. Be transparent with the person about what you hold.
+
+The anonymisation is the removal of the identifiers, and the pseudonymisation is the replacement of the identifiers with the codes, with the key held separately. The first is stronger and it is often incomplete, because the combination of the quasi-identifiers, such as the age, the postcode and the occupation, can re-identify a person.
+
+The special categories of data, which include the health, the biometric and the genetic data, require a stronger justification and a stronger safeguard, and the review's conditions will state them.
+
+For instrumentation research, the data are often the technical measurements rather than the personal data, and the risk is the opposite one: the data that seems innocuous because it is a signal may contain the information about a person's behaviour, as the load's profile of a household reveals the occupancy and the smart meter's data has been shown to reveal the appliance's use and even the television's programme.
+
+AUTHORSHIP AND CONTRIBUTION
+
+The authorship is the recognition of the intellectual contribution, and it carries the responsibility for the work.
+
+The criteria that the community has settled on require a substantial contribution to the conception, the design, the acquisition, the analysis or the interpretation; the drafting or the critical revision; the approval of the final version; and the agreement to be accountable.
+
+The gift authorship, which is the inclusion of a person who did not contribute, and the ghost authorship, which is the exclusion of a person who did, are both misconduct, and both are common in the cultures where the seniority determines the order.
+
+The order of the authors should be agreed early, and revised when the contributions change, and the contributions should be stated, because the statement removes the ambiguity that produces the disputes.
+
+The acknowledgement is for the contributions that do not meet the authorship's criteria, and the funding's disclosure is separate and mandatory.
+
+FABRICATION, FALSIFICATION AND THE GREY ZONE
+
+The misconduct has three classical forms, and the third is the one that catches the honest.
+
+Fabrication is the invention of the data. Falsification is the manipulation of the data to produce a desired result, which includes the selective deletion, the alteration of the images and the misrepresentation of the methods.
+
+The grey zone is the questionable practice that is not outright fraud and is corrosive: the selective reporting of the outcomes, the exclusion of the outliers without a criterion, the rounding that flatters, the figure that is "representative" in a way that no single dataset was, the citation of a paper that was not read, the p-value that is reported without the test that was actually run, and the hypothesis that was stated after the result was known.
+
+The grey zone is dangerous because it is invisible in the individual case and decisive in the aggregate. A field in which the grey zone is normal produces a literature that does not replicate, and the individual researcher who follows the norm is not lying; they are following a practice that no one has examined.
+
+The defence is the transparency: the pre-registration, the data's availability, the code's availability, the reporting of the excluded observations with the reason, and the reporting of everything that was measured rather than everything that worked.
+
+CONFLICTS OF INTEREST
+
+A conflict of interest is a set of circumstances that creates a risk that the professional judgement will be unduly influenced.
+
+It is not misconduct, and it is not an accusation. The disclosure is the remedy, and the disclosure is required because the reader cannot judge the work without knowing who paid for it and who benefits from its conclusion.
+
+For instrumentation research, the conflicts are common and often benign: the student whose stipend is funded by the manufacturer of the sensor being evaluated, the author who holds a patent on the method being compared, the reviewer who works for a competing laboratory.
+
+The disclosure must be specific: not "the author has a commercial interest" but "the author is a named inventor on the patent and holds shares in the company that manufactures the device". The specificity is what allows the reader to judge.
+
+SAFETY AND THE HAZARDOUS WORK
+
+Instrumentation research involves the hazards that the earlier courses described: the high voltage, the high current, the lasers, the radiation, the pressure, the chemicals, the cryogenics and the machinery.
+
+The safety's obligation is the same as the ethical obligation: the assessment before the work, the controls in the order of the hierarchy, which prefers the elimination and the engineering control to the procedure and the protective equipment, and the record of the assessment and the training.
+
+The specific issue for research is the novel setup. A production line has a procedure that has been refined; a laboratory rig is often built by a student who is not a qualified electrician and is tested at the end of a long day. The majority of the serious accidents in university laboratories happen in the novel, improvised or rushed configuration, and the control is the review by a competent person before the power is applied.
+
+DUAL USE AND THE RESPONSIBILITY FOR THE CONSEQUENCE
+
+Some research produces methods or devices that can be used to harm. The measurement's techniques that improve the sensitivity of a detector may improve the sensitivity of a weapon's detection or of a surveillance's system.
+
+The responsibility is not to refuse the knowledge but to consider the consequence, to disclose the concern to the review's body where the risk is real, and to avoid the publication of the operational detail that would enable the harm without adding the scientific value. The judgement is difficult and the framework is the one of the dual use's review, which exists in the institutions that do the sensitive work.
+
+For most doctoral projects the question does not arise. For the ones where it does, the earlier it is asked the better, because the design can be adapted and the publication's plan can be set before the results exist.
+
+REAL-LIFE PRACTICAL: THE IMAGE THAT WAS REPRESENTATIVE
+
+A paper on a new microscopy's technique showed three images of the same type of specimen, with a caption that said "representative images".
+
+A reader who requested the raw data found that forty specimens had been imaged and that the three in the figure were the three with the clearest features. The other thirty-seven were not shown, and some were poor.
+
+The authors had not fabricated anything. Each image was genuine, and the caption was literally true in the sense that the three were representative of the best results. But the reader's inference, which was that the technique usually produced such images, was false, and the paper's assessment of the technique's reliability was therefore wrong.
+
+The correction that the journal required was not a retraction. It was the addition of a statement of the number of specimens imaged, the number that produced the quality shown, and the criteria by which the images had been selected. The technique's assessment became honest, and it became less impressive and more useful.
+
+The lesson: the selection is a form of reporting, and the unselected population is part of the result. The number forty belongs in the paper as much as the number three does.
+
+HANDS-ON ACTIVITY: THE ETHICS'S SCAN
+
+Scan your project against the following list and write one line for each.
+
+Does it involve human participants, and if so, has the consent and the review been addressed? Does it involve personal data, and what is the lawful basis, the minimisation and the retention? Does it involve animals or biological material, and what is the approval? Does it involve a hazard, and what is the assessment and the control? Who are the authors, what is each contribution, and when will the order be agreed? What are the conflicts of interest, and how will they be disclosed? What data and code will be shared, and what restricts the sharing? Is there any dual use's concern?
+
+If any line reads "we will deal with it later", the item is a risk to the project's completion, because the approvals take longer than the experiments.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why does the ethical review belong at the design stage rather than at the reporting stage? Answer: because the ethical constraints shape what may be measured, how the participants are recruited and how the data are handled, so a design that is submitted for approval after it is fixed may be unapprovable or may require a change that invalidates the plan.
+
+What distinguishes the questionable research practice from the outright misconduct? Answer: the misconduct is the fabrication or the falsification of the data, while the questionable practice is a distortion of the reporting or the analysis that is individually defensible and collectively corrosive, such as the selective reporting of the outcomes.
+
+Why is the number of specimens imaged part of the result? Answer: because the reader's inference about the technique's reliability depends on the proportion of the attempts that produced the shown quality, and a figure that omits that proportion misrepresents the technique's performance.
+====================================================================
+MODULE NINE: WRITING, PUBLISHING AND PEER REVIEW
+====================================================================
+
+Research that is not communicated does not exist, and research that is communicated badly exists as a confusion. Writing is not the transcription of the work; it is the last stage of the thinking, and it is where most of the remaining errors are found.
+
+THE THESIS AND THE PAPER ARE DIFFERENT OBJECTS
+
+A thesis is an examination's document. Its reader is a committee that must be convinced that you can do research independently. It must therefore show the whole of the work, including the parts that failed, the alternative that was tried and abandoned, and the reasoning that connected the question to the method. Its length is a consequence of that completeness.
+
+A paper is a communication. Its reader is a busy researcher who wants to know what you found and whether to believe it. It must therefore be selective and compressed, and it must present one argument with the evidence that supports it and the limitations that bound it.
+
+The common error is to write the thesis as a series of papers, which produces a document with no argument, or to write the paper as a compressed thesis, which produces a document that no one reads.
+
+THE STRUCTURE OF A PAPER
+
+The conventional structure, the introduction, the methods, the results and the discussion, is not arbitrary. It is the shape of the argument.
+
+The introduction establishes the question, the gap and the contribution, in that order, in about a page and a half. Its last paragraph is the most important in the paper, because it states what was done and what was found, and a reader who stops there should know whether to continue.
+
+The methods must be sufficient for the reproduction. This is the section that the instrumentation's papers most often under-write, and it is the section that our programme's students are best equipped to write well. The instrument's model, its calibration, its uncertainty, the sample's preparation, the conditions and the analysis's method all belong here.
+
+The results present the evidence without interpretation. The figures carry the argument, and a figure must be intelligible without the text: the axes labelled with units, the uncertainty shown, the conditions in the caption.
+
+The discussion interprets, compares with the literature, states the limitations and draws the conclusion that the evidence supports and no more. The conclusion's paragraph must answer the question that the introduction asked, and if it does not, the paper is not finished.
+
+THE FIGURE AS AN ARGUMENT
+
+A good figure does in one glance what a page of text cannot.
+
+The principles are few. One idea per figure. The axes labelled with the quantity and the unit. The uncertainty shown, whether as the error bars, the band or the interval, and the meaning of the bars stated in the caption. The symbols and the colours distinguishable in greyscale and to the colour-blind reader. The scale's range chosen to show the effect rather than to flatter it, and the baseline of a bar chart at zero unless the deviation is the point and the caption says so.
+
+The specific warning for our field is the truncated axis. A bar chart whose vertical axis begins at nought point nine eight makes a two per cent difference look like a factor of ten, and it is a form of misleading that is common, often unconscious and always noticed.
+
+THE ABSTRACT AND THE TITLE
+
+The abstract is the paper in miniature: the context in one sentence, the question, the method, the principal result with its number and its uncertainty, and the conclusion. It must contain the numbers, because a reader who cannot see the result in the abstract will not look for it in the paper.
+
+The title must be specific enough to be found. "A novel sensor for gas detection" will be found by no one; "A humidity-independent resistive sensor for methane at concentrations below one hundred parts per million" will be found by the people who need it.
+
+THE RESPONSE TO THE REVIEWERS
+
+The peer review is not an obstacle; it is a free consultation with two experts who have read your work closely, and it is the last chance to correct the errors before they are permanent.
+
+The response should be a letter that addresses every point, in order, with the change quoted and its location given. Where you agree, you say so and you make the change. Where you disagree, you explain why, with evidence, and politely. Where the reviewer has misunderstood, you ask yourself why the paper allowed the misunderstanding, and you fix the paper rather than blaming the reader.
+
+The one response that is never acceptable is the silent non-compliance, where the paper is resubmitted unchanged and the letter claims that the point was addressed.
+
+THE CHOICE OF THE VENUE
+
+The journal's choice matters for the audience and for the credibility.
+
+The signals of a legitimate journal are the indexing in the recognised databases, the membership of the committee of the publication ethics, the presence of the peer review's description, the transparency of the fees and the absence of the promises of the rapid acceptance.
+
+The predatory journals are recognisable by the flattery, the speed, the wide scope, the fees that are requested before the review and the editorial board whose members have never heard of the journal.
+
+For the thesis's chapters, the conference is often the better first venue, because the review's cycle is short and the feedback is direct, and the journal extends the work afterwards. The one rule is that the same result must not be presented as new in both, and the extension must be substantial and disclosed.
+
+OPEN ACCESS, PREPRINTS AND THE DATA
+
+The open access makes the paper free to read, which matters for the readers in the institutions that cannot afford the subscriptions. The choice between the green, the gold and the diamond routes is a matter of the funder's policy and the journal's terms, and the deposit in the institutional repository is usually permitted.
+
+The preprint is the paper posted before the review. It establishes the priority, it invites the comment and it accelerates the field. Its risk is that the unreviewed version is cited as though it were reviewed, and the defence is to cite the published version when it exists and to label the preprint where it does not.
+
+The data and the code's deposit, with the persistent identifier, is increasingly required and always valuable, because it is the practical form of the reproducibility that this whole course has been about.
+
+REAL-LIFE PRACTICAL: THE PAPER THAT WAS REJECTED FOR ITS METHODS
+
+A student's paper was rejected by a good journal with a single paragraph from the editor: the method was insufficiently described for the result to be assessed.
+
+The student was indignant, because the work was careful. I asked him to give the methods's section to a colleague who had not seen the work, and to ask the colleague to repeat the experiment from the description alone.
+
+The colleague could not begin. The sensor's model was named but its variant was not; the calibration's procedure was described as "standard"; the sample's preparation gave the temperature but not the time; the data's processing said "filtered" without the filter.
+
+We rewrote the methods's section in eight hundred words with those details, and added a table of the instrument's specifications with the calibration's dates and uncertainties. The paper was accepted by the same journal on the next submission, with a note from the editor that the revision had addressed the concern.
+
+The lesson: the methods's section is not the paperwork of the work, it is the part that makes the work knowledge. A result that cannot be repeated is a claim, and a claim is not a contribution.
+
+HANDS-ON ACTIVITY: THE METHODS'S TEST
+
+Write the methods's section of your study, of no more than one thousand words, and give it to a colleague who does not know your work. Ask them to write down what they would need to know to repeat it. Every question they ask is a gap in your description, and every gap is a reason that the paper will be rejected or, worse, that no one will try.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must the abstract contain the numbers? Answer: because the abstract is the part that most readers will read, and an abstract without the result's value and its uncertainty does not allow the reader to judge whether the paper is relevant or credible.
+
+What is the right response to a reviewer whose criticism you believe is mistaken? Answer: to consider why the paper allowed the misunderstanding, to change the paper so that the point cannot be misunderstood, and to explain the reasoning politely in the response letter.
+
+====================================================================
+MODULE TEN: CASE STUDY AND LABORATORY EXERCISES
+====================================================================
+
+We now assemble the course into one complete study, from the question to the published paper, and then set the exercises.
+
+THE QUESTION
+
+A company manufactures a piezoresistive pressure sensor for hydraulic systems, and it has a problem: the sensors that are installed in a particular machine's circuit fail at a rate that is ten times the rate predicted by the bench tests.
+
+The engineering team's hypothesis is that the failures are caused by the pressure's transients, the spikes that appear when a valve closes and the fluid's momentum is arrested. The bench tests used a sinusoidal pressure, and the field's pressure is a sinusoid with the spikes superimposed.
+
+The research question is: does the amplitude and the repetition's rate of the pressure's spikes reduce the sensor's life, and by how much, and is there a measurable precursor that predicts the failure?
+
+THE LITERATURE
+
+The search combines the concepts of the sensor's failure, the pressure's transient and the accelerated life testing. The student finds the literature on the fatigue of the silicon diaphragm, on the water hammer's pressure's spikes, on the accelerated life's models and on the prognostic's indicators.
+
+The gap is specific: the fatigue's data exist for the static and the sinusoidal loading, and the transient's data do not. The prognostic's indicators have been developed for the rotating machinery, and the pressure sensor's have not.
+
+THE DESIGN
+
+The design is experimental, with two factors: the spike's amplitude at three levels, and the spike's repetition's rate at three levels, with a control at the sinusoidal loading. Three sensors per cell, so twenty-seven sensors, randomised within each cell and blocked by the batch.
+
+The sample's size is justified by the power's calculation, with the effect's size taken from the fatigue's model and the variability from a pilot on five sensors.
+
+The measurement plan specifies the pressure's calibration against a deadweight tester, the sensor's output's acquisition at ten kilohertz with a sixteen-bit digitiser, the temperature held at sixty degrees for all the tests, and the reference sensor measured at the start and the end of each session.
+
+The response variables are the time to failure, defined as the drift of the offset beyond two per cent of the full scale, and the prognostic's features, which are extracted from the output's noise and the step response measured hourly.
+
+THE MEASUREMENT'S FOUNDATION
+
+The feasibility's test: the predicted effect is a reduction of life by a factor of two between the lowest and the highest spike's amplitude. The uncertainty of the life's measurement is dominated by the sensor-to-sensor variability, which is measured in the pilot at fifteen per cent, and by the pressure's calibration's uncertainty, which is one per cent.
+
+The time to failure is measured with the uncertainty of a few hours in a test of hundreds of hours, so the ratio of the effect to the uncertainty is comfortable.
+
+The pressure's measurement is traceable to the deadweight tester, which is traceable to the national standard, with a calibration's interval of twelve months and the last calibration eight months old.
+
+THE DATA
+
+Every test's run is logged automatically with the timestamp, the pressure's waveform, the temperature and the sensor's output. The configuration is recorded in a file per run, with the software's version and the digitiser's settings. The raw data are archived, and the analysis is a versioned script that regenerates every figure.
+
+The log records the six runs that were aborted when the pump's seal failed, and the two sensors that were replaced because of a handling's damage. Those deviations are in the record, and they are in the thesis.
+
+THE ANALYSIS
+
+The primary outcome is the time to failure, analysed with a Weibull regression on the spike's amplitude and the rate, with the batch as a random effect. The effect's size is expressed as the ratio of the characteristic lives, with the confidence's interval from the model.
+
+The multiple comparisons are avoided by design: the primary comparison is the highest spike's amplitude against the control, and everything else is exploratory and labelled so.
+
+The prognostic's features are analysed separately, as a classification problem, with the training and the test's sets split by the sensor and not by the time, as EMI 917 warned.
+
+THE RESULTS
+
+The characteristic life falls by a factor of two point three from the control to the highest spike's amplitude, with a ninety-five per cent interval from one point seven to three point one. The repetition's rate has an effect that is not significant on its own and interacts with the amplitude, so the high amplitude at the high rate is worse than the product of the two effects.
+
+The prognostic's indicator that works is the low-frequency noise's rise, which precedes the failure by about fifty hours in eighty per cent of the sensors that failed. The other features do not classify better than chance.
+
+THE DISCUSSION AND THE LIMITATIONS
+
+The discussion compares the results with the fatigue's model, and finds that the model's exponent is consistent with the data but the absolute life is optimistic by a factor of one point five, which is attributed to the stress's concentration at the diaphragm's edge that the model does not include.
+
+The limitations are stated: one sensor's design, one temperature, one fluid, a test that is accelerated and therefore extrapolated, and a prognostic's indicator that has been validated on one batch.
+
+The conclusion answers the question: the spikes reduce the life, by a quantified factor with an interval, and the rate matters through its interaction with the amplitude, and the noise's rise is a candidate precursor that requires the confirmation on a second batch.
+
+THE PUBLICATION AND THE RESPONSE
+
+The paper is submitted to a journal of the instrumentation and the reliability. The reviewer asks for the confidence's interval's method, the treatment of the censored data, and a comparison with the manufacturer's field's data.
+
+The student adds the method, explains the censoring, which the model handles, and adds a section comparing the predicted field's life with the observed field's failures, which is the strongest validation in the paper, because it is an independent dataset that the model was not fitted to.
+
+The paper is accepted, and the company changes its test's specification to include the spikes.
+
+WHAT THE CASE TEACHES
+
+The question came from a discrepancy in the field, which is where the best questions come from. The literature revealed the gap. The design made the comparison fair, with the randomisation, the blocking and the replication. The measurement's plan established the traceability before the first test. The data's management made the results reproducible. The analysis stated the primary outcome in advance and corrected the rest. The validation against the field's data made the claim credible. And the response to the review improved the paper.
+
+Every module of the course is in that sequence, and the sequence is what a thesis is.
+
+Now the laboratory exercises. Complete all nine, in the order given, with your own project as the material.
+
+Exercise one: the question's conversion. Convert your topic into a question with the six prompts, write the refutation's sentence and the operational definition of the response. (Module One.)
+
+Exercise two: the search and the novelty statement. Run the structured search, perform the three movements, and write the novelty statement with the citations. (Module Two.)
+
+Exercise three: the design's page. Draw the causal diagram, state the unit, the power's calculation, the randomisation and the blocking. (Module Three.)
+
+Exercise four: the measurement plan. Write the plan, perform the feasibility's test and justify the calibration's interval. (Module Four.)
+
+Exercise five: the data management plan and the provenance's chain for one figure. (Module Five.)
+
+Exercise six: the analysis's plan, with the primary outcome, the model, the diagnostics, the effect's size and the multiple comparisons' policy. (Module Six.)
+
+Exercise seven: the model's card, with the verification, the validation and the sensitivity's analysis. (Module Seven.)
+
+Exercise eight: the ethics's scan and the safety's assessment. (Module Eight.)
+
+Exercise nine: the methods's section, tested on a colleague for reproducibility. (Module Nine.)
+
+Assemble the nine into a portfolio with a one-page introduction and a two-page reflection on which of the nine changed your plan the most and why. That reflection is the most valuable document you will write this year, because it is the evidence that you have become a researcher rather than a performer of research.
+
+SELF-CHECK FOR MODULE TEN
+
+Why was the comparison with the field's data the strongest validation in the case study? Answer: because the field's data were independent of the model's fitting and of the laboratory's tests, so the agreement demonstrated the model's predictive validity rather than its fit.
+
+Why was the primary outcome defined in advance? Answer: because the prior definition prevents the outcome from being chosen after the results are known, which would inflate the apparent significance and weaken the claim.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated research as an argument from a question to a claim, supported by evidence strong enough to carry it and recorded well enough to be checked.
+
+We began with the question, and with the test that distinguishes a research question from a topic: the ability to state what would refute it. We treated the literature, with the structured search and the novelty statement, and with the warning that the most dangerous gap is the one in your own reading. We treated the design, with the causal diagram, the randomisation, the blocking and the replication, and the confounders that are physical before they are statistical. We treated measurement as the foundation, with the feasibility's test that compares the effect, the resolution and the uncertainty before the experiment is built. We treated the data, with the metadata, the provenance, the versioning and the integrity. We treated the statistics, with the p-value's correct meaning, the effect's size, the interval and the multiple comparisons. We treated the models, with the distinction between the verification and the validation and the independence that the validation requires. We treated the ethics as a constraint on the design, with the consent, the data protection, the authorship and the selection that is a form of reporting. We treated the writing, with the methods's section as the part that makes the work knowledge. And we assembled them in a case study that runs from the field's discrepancy to the accepted paper.
+
+The sentence I would like you to remember is this: a claim must be no stronger than the evidence that supports it, and the evidence must be recorded so that someone else can test it.
+
+For the examination, expect three kinds of question. First, the conceptual: what is the difference between an objective and a hypothesis, between the verification and the validation, between the standard deviation and the standard error, between the confidence and the credible interval. Second, the critical: given a paper's abstract and methods, identify the methodological weaknesses and say what would improve them. Third, the design: given a question and a set of resources, produce a design, a measurement plan, an analysis's plan and an uncertainty statement, with the justification of each choice.
+
+In the viva, the examiners will ask you the questions that this course has taught you to ask yourself. What is your question? What would have refuted it? Why this design rather than another? What is the dominant uncertainty and how do you know? What did you do when the result surprised you? What did you exclude, and why? Answer them with the numbers and the reasons, and you will be defending a thesis rather than describing a project.
+
+A final word, and it is the one I give every cohort. Research is slow, and most of it fails, and the failure is not the exception but the method. What distinguishes a researcher is not the number of the successful experiments but the honesty of the record of the unsuccessful ones, because that record is what prevents the next person from repeating the failure and what allows you to recognise the discovery when it arrives disguised as an anomaly.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Abduction: reasoning from an observation to the best explanation for it.
+
+Blinding: the withholding of information about the treatment's assignment from the participant, the operator or the analyst, to prevent bias.
+
+Blocking: the grouping of the experimental units into sets within which a nuisance variable is constant, so that the comparison is made within the blocks.
+
+Confounder: a variable that affects both the independent and the dependent variable, producing an association that is not causal.
+
+Construct validity: the correspondence between the quantity measured and the concept claimed.
+
+Effect size: the magnitude of the difference or the association, in the units of the measurement or standardised.
+
+External validity: the extent to which a finding generalises beyond the study's units, conditions and time.
+
+Falsifiability: the property of a claim that some observation could count against it.
+
+Fractional factorial design: an experimental design that runs a selected subset of the factor combinations, confounding the higher-order interactions to reduce the number of runs.
+
+Homogeneity of variance: the assumption that the groups in a comparison have equal variances.
+
+Internal validity: the correctness of the causal inference within the study.
+
+Meta-analysis: the statistical combination of the effect sizes from multiple studies into a pooled estimate.
+
+Multiple comparisons: the inflation of the false-positive rate when many hypotheses are tested in one study.
+
+Null hypothesis: the statement of no effect that the statistical test evaluates.
+
+Operational definition: the specification of a quantity by the procedure that measures it, precisely enough to be reproduced.
+
+p-value: the probability, under the null hypothesis, of a test statistic at least as extreme as the observed one.
+
+Power: the probability of detecting an effect that is present, equal to one minus the probability of a false negative.
+
+Pre-registration: the deposit of the study's protocol and analysis's plan before the data are collected.
+
+Quasi-experiment: a design with an intervention but without the random assignment.
+
+Randomisation: the assignment of the experimental units to the treatments by a random mechanism.
+
+Replication: the repetition of a treatment on independent units, to estimate the variability.
+
+Reproducibility: the ability of an independent researcher to obtain the same result from the same data and methods.
+
+Systematic review: a review conducted to a protocol that states the question, the search, the criteria and the appraisal in advance.
+
+Traceability: the property of a measurement whose value can be related to a reference through an unbroken chain of calibrations, each with a stated uncertainty.
+
+Validation: the demonstration that a model represents reality within a stated range and uncertainty.
+
+Verification: the demonstration that a model is implemented correctly and solves the intended equations.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why must a research question be falsifiable?
+
+Model answer. Because a claim that no observation could contradict cannot be tested, so the study cannot produce evidence for or against it, and the work becomes advocacy rather than research.
+
+Question two. What is the difference between a systematic review and a narrative review?
+
+Model answer. A narrative review is an expert's account of a field without a predetermined method, while a systematic review states the question, the search, the criteria, the screening and the appraisal in advance, so that it can be repeated and its selection's bias assessed.
+
+Question three. Why is randomisation a defence against the unknown confounder?
+
+Model answer. Because it makes the treatment groups comparable in expectation on every variable, including those that were not measured, so the comparison is unbiased in expectation without requiring that the confounders be identified.
+
+Question four. Why must a study's effect be several times its uncertainty?
+
+Model answer. Because the claim requires the effect to be distinguishable from zero with a margin, and an effect comparable to the uncertainty cannot be separated from the measurement's doubt by any analysis.
+
+Question five. Why must the raw data be kept separately from the processed data?
+
+Model answer. Because each processing step embodies a choice, and preserving the raw data allows the choices to be revisited, the processing to be reproduced and the sensitivity of the result to the processing to be tested.
+
+Question six. What does a p-value of nought point nought one not mean?
+
+Model answer. It does not mean that there is a one per cent probability that the null hypothesis is true, nor that the alternative is ninety-nine per cent likely, because the p-value is the probability of the data under the null and not the probability of the null given the data.
+
+Question seven. Why is the effect's size more informative than the significance?
+
+Model answer. Because it states how large the difference is, which is the question the reader has, whereas the significance states only that the difference is unlikely to be due to chance at the chosen level.
+
+Question eight. Why must a model's validation use data independent of its fitting?
+
+Model answer. Because a model fitted to a dataset agrees with it by construction, so the agreement demonstrates the adequacy of the fitting rather than the model's ability to predict new observations.
+
+Question nine. Why is the selection of the images a form of reporting?
+
+Model answer. Because the reader's inference about the technique's reliability depends on the proportion of the attempts that produced the shown quality, so a figure that omits that proportion misrepresents the performance.
+
+Question ten. Why does the methods's section determine whether a result is knowledge?
+
+Model answer. Because knowledge requires that an independent researcher can repeat the work and obtain the same result, and the methods's section is the only description of how the result was produced.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The question addressed by this session, stated as a question.
+The design's element tested: the factor's levels, the randomisation, the block or the replication.
+The measurement plan's compliance: the instrument, the calibration's date, the checks performed, the reference measured.
+The conditions: the temperature, the humidity, the supply, the operator.
+The data recorded: the files, their identifiers, the metadata captured and the format.
+The deviations from the protocol and their reasons.
+The anomalies and the observations that do not fit the expectation.
+The preliminary analysis performed and its version.
+The decisions taken and the reason for each.
+The next session's plan.
+Signature and the reviewer's check.
+
+End of EMI 923.
