@@ -1,0 +1,1119 @@
+====================================================================
+EMI 922: ADVANCED IMAGING TECHNIQUES
+Year Three, Doctor of Philosophy Programme in Electronic Measurement
+and Instrumentation
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Advanced Imaging Techniques. An image is a measurement in which the measurand is a field: a quantity distributed over space, and often over time and wavelength as well. That change of the measurand's structure changes everything we have learned, because the questions become: what is the smallest feature I can resolve, what is the smallest change in contrast I can detect, where exactly is each feature in space, and how uncertain are the numbers I extract from the picture?
+
+There is a temptation to treat an image as a picture, which is to say as a qualitative object. This course resists that temptation absolutely. Every image is produced by an instrument with a transfer function, a noise floor, a sampling scheme and a calibration, and every number extracted from an image carries an uncertainty that comes from those properties. An image that looks convincing can be quantitatively wrong by twenty per cent because of a lens's distortion, a camera's non-linearity, a reconstruction's artefact or a segmentation's bias.
+
+The course therefore treats imaging as metrology. We will study the formation of the image in each modality as a physical process, the sampling and the reconstruction as signal processing, the artefacts as the signatures of the physics, and the extraction of numbers from images as a measurement with a budget.
+
+And we will keep returning to a single pair of ideas. The first is the point spread function: every imaging system blurs a point into a spot, and that spot is the system's fingerprint. The second is the inverse problem: reconstructing the object from the measurements is an inversion, and inversions are ill-posed, which means that noise is amplified and that the reconstruction needs regularisation, which is a choice that must be declared.
+
+HOW TO USE THESE NOTES
+
+Read them aloud, and for each modality ask three questions: what is the contrast mechanism, what is the resolution, and what is the noise? If you can answer those three, you can predict the image's quality and its limits.
+
+The activities use cameras, lenses, targets and open datasets. A slanted-edge target and a printed grid will let you measure the modulation transfer function and the distortion of any camera you have, and that exercise alone will change how you read an image.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+DESCRIPTION
+
+The course treats the principles and the metrology of imaging systems across the optical, X-ray, acoustic and interferometric modalities. It covers image formation and the point spread function, resolution and contrast, sampling and aliasing, microscopy and super-resolution, tomographic reconstruction and its artefacts, beamforming and acoustic imaging, coherence and interferometric imaging, spectral and fluorescence imaging, quantitative image analysis, and the calibration, standards and uncertainty of image-derived measurements.
+
+AIMS
+
+To give the student the ability to describe an imaging system by its transfer function, resolution, contrast and noise; to select a modality from the measurement's requirement; to recognise and control the artefacts of each modality; and to extract numbers from images with a defensible uncertainty.
+
+LEARNING OUTCOMES
+
+By the end of the course, you should be able to:
+
+One. Describe the imaging chain and express each stage's effect as a transfer function or a noise contribution.
+
+Two. Measure and interpret the resolution of an imaging system through its point spread function and modulation transfer function.
+
+Three. Explain the diffraction limit and the aberrations that limit a real optical system, and select optics and illumination for a stated measurement.
+
+Four. Compare the super-resolution techniques and evaluate their resolution claims critically.
+
+Five. Describe the tomographic reconstruction methods and recognise their characteristic artefacts.
+
+Six. Analyse an acoustic or ultrasonic imaging system's beamforming, resolution and penetration.
+
+Seven. Explain the axial and lateral resolution of a coherence-based imaging system and the phase measurement's role.
+
+Eight. Analyse a spectral or fluorescence image's calibration and its quantitative interpretation.
+
+Nine. Calibrate an imaging system for geometry, radiometry and resolution, and quantify the uncertainty of a measurement extracted from its images.
+
+Ten. Design an imaging-based measurement, and defend its uncertainty statement.
+
+====================================================================
+MODULE ONE: THE IMAGING CHAIN AND ITS METRICS
+====================================================================
+
+THE CHAIN
+
+The imaging chain has five stages, and each contributes a blur, a noise or a distortion.
+
+The source produces the illumination or the excitation, whose spatial and temporal coherence, spectrum and uniformity matter.
+
+The interaction with the object produces the contrast: the absorption, the scattering, the fluorescence, the refraction, the acoustic impedance, the attenuation.
+
+The collection optics or the detector's geometry maps the interaction onto the detector, and it introduces the diffraction, the aberrations, the vignetting and the distortion.
+
+The detector samples the field, and it introduces the pixel's aperture, the sampling's grid, the noise and the non-linearity.
+
+The processing reconstructs, corrects and analyses, and it introduces the reconstruction's artefacts and the analysis's bias.
+
+THE POINT SPREAD FUNCTION
+
+The point spread function is the image of a point object, and it is the system's complete description if the system is linear and shift-invariant.
+
+The linearity means that the image of a sum is the sum of the images, which holds for most optical systems at moderate intensities but fails at saturation and at non-linear detection.
+
+The shift-invariance means that the blur is the same everywhere, which fails at the field's edges because of the aberrations and the vignetting. The practical consequence is that the point spread function should be measured at several positions in the field, and its variation reported.
+
+The image is the convolution of the object with the point spread function, plus the noise. That single equation is the foundation of the whole course: everything else is the consequences of it.
+
+THE MODULATION TRANSFER FUNCTION
+
+The Fourier transform of the point spread function is the optical transfer function, whose magnitude is the modulation transfer function. It expresses the system's ability to transfer the contrast of a sinusoidal pattern at each spatial frequency.
+
+The modulation transfer function falls with the spatial frequency, reaching zero at the system's cutoff. The cutoff for a diffraction-limited system is the aperture's diameter divided by the wavelength times the distance, or equivalently twice the numerical aperture divided by the wavelength.
+
+The modulation transfer function is the right metric because it separates the resolution from the contrast: two systems can have the same cutoff and very different responses at the mid-frequencies, and the one with the higher mid-frequency response will appear sharper.
+
+The measurement of the modulation transfer function is standardised: the slanted edge's method, in which the edge spread function is measured and differentiated to give the line spread function, whose transform gives the modulation transfer function. The slanted edge avoids the aliasing that a knife edge on a pixel grid would produce, and it is the practical method for any camera.
+
+RESOLUTION
+
+The resolution is stated in several ways, and the differences matter.
+
+The Rayleigh criterion is the separation at which the maximum of one point spread function falls on the first minimum of the other, which for a circular aperture is one point two two times the wavelength times the distance divided by the diameter.
+
+The Abbe limit is the half-pitch resolution, half the Rayleigh value, and it is the figure used in microscopy.
+
+The full width at half maximum of the point spread function is the practical measure of the spot's size.
+
+The pixel's resolution is the sampling interval, which is not the optical resolution, and conflating them is a common error: a system with a pixel smaller than the optical spot has more pixels but not more resolution, and a system with a pixel larger than the spot is limited by the sampling.
+
+THE NYQUIST CONDITION FOR IMAGES
+
+The detector samples the image on a grid, and the sampling's theorem applies: the highest spatial frequency that can be represented is half the sampling frequency, which is one cycle per two pixels.
+
+If the optical image contains frequencies above that, they alias into lower frequencies and appear as spurious patterns, such as moire, which cannot be distinguished from real structure.
+
+The remedy is the optical low-pass filter, a birefringent plate that blurs the image slightly to remove the frequencies above the Nyquist limit, or an aperture that limits the optics' cutoff, or a detector whose pixel is matched to the optics' spot.
+
+The consequence of aliasing is not only the appearance of artefacts but the corruption of quantitative measurements, and the aliasing's presence is diagnosed by the image's behaviour under a small change of the object's scale.
+
+CONTRAST, NOISE AND DYNAMIC RANGE
+
+The contrast is the relative difference in the signal between a feature and its background. The detectability of a feature depends on the contrast relative to the noise, which is the signal-to-noise ratio, and on the feature's size relative to the resolution.
+
+The relationship is captured by the detectability index, which for a known signal in white noise is the ratio of the signal's energy to the noise's density, and the observer's performance is often modelled with that quantity.
+
+The dynamic range is the ratio of the largest to the smallest detectable signal, and it is limited at the top by the saturation and at the bottom by the noise.
+
+The camera's noise has several components: the photon's Shot noise, which follows the Poisson distribution and grows with the square root of the signal; the read noise, which is constant; the dark current, which grows with the exposure and the temperature; and the fixed pattern noise, which is a spatial variation that a flat-field correction removes.
+
+The signal-to-noise ratio in the shot-noise-limited regime is the square root of the number of photoelectrons, which is the same counting law we met in EMI 914 and EMI 915.
+
+THE IMAGE AS AN INVERSE PROBLEM
+
+The image is the object convolved with the point spread function, plus noise. Recovering the object is a deconvolution, and deconvolution amplifies the noise at the spatial frequencies where the transfer function is small.
+
+The remedy is the regularisation, as we met in EMI 918's deconvolution: a constraint on the solution's smoothness or its sparsity, with a parameter that trades the resolution against the noise.
+
+The regularisation's choice is a modelling decision that must be declared, because different choices give different images from the same data, and the difference is not merely aesthetic.
+
+REAL-LIFE PRACTICAL: THE PARTICLE SIZER THAT COUNTED THE BLUR
+
+An imaging particle sizer measured the diameters of particles from their images' areas, and its calibration was performed with a target of known circles.
+
+In service, the particles were smaller than the calibration's circles, and the measured diameters were systematically larger. The investigation found that the particles' images were near the system's resolution, so the measured area was the convolution of the particle with the point spread function, and the calibration had not accounted for the blur's contribution.
+
+The remedy was a deconvolution with a measured point spread function, and a calibration with particles of the relevant size, and the reported uncertainty was increased to include the blur's contribution.
+
+The lesson: a feature's measured size is its true size convolved with the point spread function, and the correction matters whenever the feature is comparable to the resolution.
+
+HANDS-ON ACTIVITY: THE SLANTED EDGE
+
+Photograph a slanted edge target with a camera you have, at several apertures and several positions in the field. Compute the edge spread function, differentiate it to get the line spread function, and transform it to get the modulation transfer function. Compare the apertures, and compare the centre with the edge of the field. Report the resolution at which the modulation transfer function falls to ten per cent, and the aperture at which it is optimal.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a pixel smaller than the optical spot not an improvement in resolution? Answer: because the resolution is set by the optics' point spread function, and the sampling with a finer grid only represents the same blurred image more finely, without recovering the detail the optics did not pass.
+
+====================================================================
+MODULE TWO: OPTICAL IMAGE FORMATION
+====================================================================
+
+Diffraction, aberrations, illumination and detectors determine what an optical image can contain.
+
+DIFFRACTION
+
+Light passing through a finite aperture cannot be focused to a point: the wave nature spreads it into a diffraction pattern, whose central maximum is the Airy disk.
+
+The disk's diameter is two point four four times the wavelength times the f-number, which for a wavelength of half a micrometre and an f-number of four is about five micrometres. That is the fundamental limit of resolution for a lens of that aperture in air, and no amount of pixel's refinement exceeds it.
+
+In microscopy, the numerical aperture is the relevant quantity, and the radius of the disk is zero point six one times the wavelength divided by the numerical aperture. For a high numerical aperture of one point four and a wavelength of half a micrometre, the radius is about two hundred nanometres, which is the classical resolution limit.
+
+The immersion's medium matters: an oil immersion raises the numerical aperture above one and shortens the wavelength inside the medium, which is why the highest-resolution objectives are oil or water immersion.
+
+ABERRATIONS
+
+A real lens departs from the perfect focus, and the departures are the aberrations.
+
+The spherical aberration is the variation of the focal length with the aperture's radius, so the rays at the edge focus at a different point from those at the centre. The remedy is the aspheric surfaces and the lens elements' combination.
+
+The coma is the variation of the magnification with the aperture's radius, producing a comet-shaped blur for an off-axis point.
+
+The astigmatism is the difference between the focal lengths in the two perpendicular planes, producing a line-shaped blur.
+
+The field curvature is the variation of the focal plane with the field's position, so an image that is sharp at the centre is blurred at the edge.
+
+The distortion is the variation of the magnification with the field's position, producing the barrel or the pincushion's shape. It is the aberration that matters most for dimensional measurement, because it moves the features' positions, and it is corrected by the calibration with a grid, not by the optics alone.
+
+The chromatic aberration is the variation of the focal length with the wavelength, producing colour fringes; it is corrected by the achromatic or the apochromatic combinations.
+
+The aberrations' balance is the design's art, and a lens that is diffraction-limited at the field's centre may be far from it at the edge, which is why the modulation transfer function must be measured across the field.
+
+FIELD OF VIEW, WORKING DISTANCE AND TELECENTRICITY
+
+The field of view, the working distance and the resolution trade against each other: a larger field at the same resolution requires more pixels, and a longer working distance at the same resolution requires a larger aperture.
+
+The telecentric lens has its aperture stop at the front focal plane, so the chief rays are parallel to the axis. The consequence is that the magnification is independent of the object's distance, which matters for dimensional measurement because a variation in the object's height would otherwise change its apparent size.
+
+The telecentric's cost is the lens's diameter, which must be at least as large as the field, and the device is large and expensive. For a dimensional measurement at the micrometre level, it is often justified.
+
+ILLUMINATION
+
+The illumination determines the contrast's mechanism, and it is often the most important design decision.
+
+The bright field illuminates the object from behind or from the front, and the contrast arises from the absorption or the reflection.
+
+The dark field illuminates from outside the collection's angle, so only the scattered light reaches the detector. The contrast arises from the scattering, and the method is sensitive to the edges, the scratches and the particles, at the cost of a low signal.
+
+The backlight with a diffuse surface produces a silhouette, which is the standard for the dimensional measurement of a part's outline.
+
+The coaxial illumination illuminates along the optical axis through a beam splitter, and it is the standard for a reflective surface's inspection.
+
+The structured illumination projects a pattern, and the pattern's deformation gives the surface's shape, or the pattern's shift gives the sub-pixel resolution in microscopy.
+
+The illumination's uniformity is a calibration requirement: a non-uniform illumination produces a false variation of the contrast, which a flat-field correction removes.
+
+THE DETECTORS
+
+The charge-coupled device transfers the charge from each pixel along a register, and the complementary metal-oxide-semiconductor device addresses each pixel directly. The latter dominates now, because it is cheaper, faster and integrates the processing, at the cost of a rolling shutter's artefact in some designs and a higher read noise in some.
+
+The rolling shutter exposes the rows sequentially, so a moving object is distorted; the global shutter exposes all the pixels at once, which is required for a moving object's measurement.
+
+The pixel's size and the well's capacity determine the dynamic range and the sensitivity. A larger pixel collects more light and has a higher well's capacity, which gives a better dynamic range; a smaller pixel gives a higher sampling's density.
+
+The quantum efficiency is the fraction of the incident photons that produce a photoelectron, and it varies with the wavelength; the back-illuminated sensors have a higher efficiency, especially in the blue and the ultraviolet.
+
+The camera's specification should be read for the read noise, the dark current, the quantum efficiency, the well's capacity, the bit depth and the linearity, and the signal-to-noise should be computed for the application's exposure.
+
+REAL-LIFE PRACTICAL: THE MEASUREMENT THAT CHANGED WITH THE PART'S HEIGHT
+
+A vision system measured the widths of machined parts with a standard lens, and its calibration was performed on a flat target at the focal plane.
+
+When the parts were measured, their heights varied by a millimetre, and the measured widths varied with the height, by about a part in two hundred.
+
+The cause was the lens's perspective: the magnification depended on the object's distance, so a part that was closer appeared larger. The remedy was a telecentric lens, which made the magnification independent of the height, and a re-calibration.
+
+The lesson: a dimensional measurement's calibration must be performed at the object's actual position, or the optics must be insensitive to the position.
+
+HANDS-ON ACTIVITY: THE DISTORTION'S CALIBRATION
+
+Photograph a printed grid with a camera and lens, and measure the positions of the grid's intersections. Fit a model of the radial and the tangential distortion, and compute the residual. Then apply the correction to a photograph of a known object and compare the measured dimensions with the truth. Report the distortion's magnitude and the improvement from the correction.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a telecentric lens give a magnification that is independent of the object's distance? Answer: because its aperture stop is placed at the front focal plane, so the chief rays from every object point are parallel to the optical axis, and the image's position depends only on the object's lateral position, not on its distance.
+====================================================================
+MODULE THREE: MICROSCOPY AND SUPER-RESOLUTION
+====================================================================
+
+Microscopy is the branch of imaging where resolution is the explicit objective, and where the claims must be examined most carefully.
+
+THE WIDEFIELD MICROSCOPE
+
+The widefield microscope illuminates the whole field and images it through the objective. Its resolution is the diffraction limit, and its contrast depends on the specimen's absorption, refraction or fluorescence.
+
+The out-of-focus light is the widefield's weakness: the light from the planes above and below the focal plane reaches the detector and blurs the image, which matters for a thick specimen.
+
+THE CONFOCAL MICROSCOPE
+
+The confocal microscope places a pinhole in the detection path, conjugate with the focal point, so that only the light from the focal plane passes. The consequence is the optical sectioning: the image comes from a thin slab, and a stack of sections gives a three-dimensional reconstruction.
+
+The pinhole's size trades the resolution against the signal: a smaller pinhole improves the sectioning and the lateral resolution slightly, at the cost of the light and the signal-to-noise. The usual choice is about one Airy unit.
+
+The confocal's resolution's improvement is modest, about a factor of one point four in the ideal case, and its main benefit is the sectioning rather than the lateral resolution, which is a point that the marketing often obscures.
+
+The lateral resolution is still the diffraction limit, and the axial resolution is worse by a factor of two or three, which is why a confocal's z-stack has a coarser axial sampling than its lateral sampling.
+
+THE TWO-PHOTON MICROSCOPE
+
+The two-photon microscope excites the fluorophore with two photons of half the energy, which is a non-linear process whose probability depends on the square of the intensity. The consequence is that the excitation is confined to the focal volume, so the sectioning is achieved without a pinhole, and the scattered light can be collected efficiently.
+
+Its advantages are the deeper penetration, because the longer wavelength scatters less, and the reduced photobleaching outside the focal volume. Its disadvantage is the cost and the complexity of the pulsed laser.
+
+THE SUPER-RESOLUTION TECHNIQUES
+
+The super-resolution techniques exceed the diffraction limit by exploiting a physical or a computational trick, and each has a cost and a condition.
+
+Stimulated emission depletion narrows the effective point spread function by using a doughnut-shaped depletion beam to switch off the fluorescence at the periphery of the excitation spot. The resolution improves with the depletion beam's intensity, and the practical resolution is tens of nanometres. The cost is the high intensity, the special fluorophores and the complexity.
+
+Structured illumination microscopy projects a patterned illumination and combines several images to recover the frequencies beyond the limit, giving a factor of two improvement. It is gentle and fast, at the cost of the reconstruction's artefacts and the limited improvement.
+
+Photoactivated localisation microscopy and stochastic optical reconstruction microscopy use the stochastic activation of individual fluorophores, so that each image contains a sparse set of isolated molecules whose positions can be localised to a few nanometres. The super-resolved image is built from thousands of such localisations.
+
+The key point about the localisation techniques is that the resolution is a property of the localisation's precision, which depends on the number of photons collected, not on the optics' diffraction. The precision improves with the square root of the photons, and the reported resolution must state the number of photons and the localisation's algorithm.
+
+The single-molecule localisation's conditions are demanding: the fluorophores must blink, the density must be low enough that the molecules are isolated, and the sample must be stable for the duration of the acquisition.
+
+THE RESOLUTION'S CLAIMS
+
+A super-resolution image's resolution claim must be examined, because the field is prone to overstatement.
+
+The questions to ask: what is the measured point spread function or localisation precision, by what method was it measured, what is the signal-to-noise, and what is the structure's size relative to the claimed resolution? A structure that is a hundred nanometres wide, imaged with a claimed twenty-nanometre resolution, should show the structure's shape; if it appears as a smooth blob, the resolution is not what is claimed.
+
+The Fourier ring correlation is a practical and honest measure: it computes the correlation between two independent halves of the data as a function of the spatial frequency, and the frequency at which the correlation falls to a threshold gives the resolution. It requires the data to be split into independent halves, and it is now the accepted method for a super-resolution image.
+
+QUANTITATIVE PHASE IMAGING
+
+The phase imaging measures the optical path difference introduced by the specimen, which is proportional to its thickness and its refractive index's difference from the medium.
+
+The digital holographic microscopy records the interference between the object's wave and a reference, and reconstructs the complex field numerically, from which the phase is extracted.
+
+The quantitative phase gives a measurement of the specimen's dry mass or its thickness, with a sensitivity of a fraction of a nanometre of optical path, and it is a genuinely quantitative technique.
+
+The phase unwrapping is the difficulty: the phase is measured modulo two pi, and the recovery of the continuous phase requires an unwrapping's algorithm, whose failure produces artefacts at the steep gradients, which are exactly where the specimen's edges are.
+
+THE VOLUMETRIC IMAGING AND THE LIGHT SHEET
+
+A third family of techniques has become central for the living specimens and the thick tissues, and it is worth a short treatment because it solves a problem that the confocal does not.
+
+The confocal rejects the out-of-focus light but it still illuminates the whole depth of the specimen along a cone, so a thick, scattering or photosensitive specimen receives a dose of illumination everywhere, and the fluorescence from above and below the focal plane contributes the background and the bleaching.
+
+The light-sheet microscope illuminates the specimen from the side with a thin sheet of light, so that only the plane in focus is illuminated. The detection is then a widefield camera viewing that plane at right angles.
+
+The consequence is a large reduction in the illumination's dose, because the planes that are not being imaged receive no light, and a large increase in the speed, because a whole plane is captured at once rather than point by point.
+
+The price is the geometry: the illumination's and the detection's axes must be orthogonal, and the specimen must be accessible from two directions, which constrains the sample's mounting. The sheet's thickness must be matched to the detection's depth of field, or the sectioning is lost.
+
+The same principle appears in the clinical and the industrial world as the sheet-of-light triangulation, where a laser's plane illuminates a profile and a camera's viewing angle converts the profile's shape into a displacement, which is the basis of many three-dimensional scanners.
+
+THE DECONVOLUTION IN PRACTICE
+
+The deconvolution deserves a practical warning, because it is the technique most likely to produce an image that looks better and measures worse.
+
+The inverse filter divides by the optical transfer function, which is close to zero at the high frequencies, so the noise at those frequencies is amplified without limit. The result is a sharp image covered in a fine, high-frequency speckle that a naive observer reads as texture.
+
+The regularised methods, such as the Wiener filter and the iterative Richardson and Lucy algorithm, limit the amplification by a term that penalises the noise, and they produce a plausible restoration. But they impose a prior, and the prior's choice determines the result.
+
+The practical advice is threefold. First, deconvolve for the display and the detection, but measure on the raw or the lightly processed data unless the processing is calibrated. Second, measure the point spread function at the same depth and the same wavelength and the same immersion as the specimen, because the point spread function varies with all three. Third, always report the processing, because a reader who does not know that the image was deconvolved cannot judge whether the apparent detail is real.
+
+A specific danger is the deconvolution's tendency to make a small object appear smaller, because the algorithm sharpens the edges and reduces the apparent width of the blurred blob. A particle's size measured on a deconvolved image can be biased low by a significant fraction, and the bias is a property of the algorithm rather than of the particle.
+
+REAL-LIFE PRACTICAL: THE NANOMETRE THAT WAS A SMOOTHED BLOB
+
+A group published images of a cellular structure with a claimed resolution of twenty nanometres, obtained by a localisation technique.
+
+A reviewer asked for the Fourier ring correlation's resolution, and for the number of localisations. The correlation's curve gave a resolution of about eighty nanometres, because the acquisition had collected too few localisations and the drift had not been corrected.
+
+The remedy was a longer acquisition, a drift's correction and a re-analysis, and the structure's shape appeared, confirming that the original image had been over-smoothed.
+
+The lesson: a resolution claim must be supported by a measured criterion, and the localisation techniques' resolution depends on the acquisition's parameters, not on the optics' specifications.
+
+HANDS-ON ACTIVITY: THE RESOLUTION'S MEASUREMENT
+
+Take a fluorescence or a bright-field image of a specimen with known features, such as fluorescent beads of a known diameter. Measure the point spread function from the beads' profiles, and compute the full width at half maximum and the modulation transfer function. Then apply a deconvolution with the measured point spread function, and compare the result with the original. Finally, compute the Fourier ring correlation's resolution from two independent halves of the data, if the data allow.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the confocal microscope's lateral resolution only modestly better than the widefield's? Answer: because the pinhole's rejection of the out-of-focus light improves the sectioning and narrows the effective point spread function by a factor of at most about one point four, while the fundamental diffraction limit of the objective's aperture remains.
+
+====================================================================
+MODULE FOUR: TOMOGRAPHY
+====================================================================
+
+Tomography reconstructs a cross-section from projections, and its metrology is the metrology of an inverse problem.
+
+THE RADON TRANSFORM
+
+A projection is the integral of the object's attenuation along a line. The set of projections at all angles is the Radon transform, and the reconstruction is its inverse.
+
+The projection-slice theorem states that the Fourier transform of a projection at a given angle is a slice through the two-dimensional Fourier transform of the object, at the same angle. The consequence is that the projections sample the object's Fourier space along radial lines, and the reconstruction is a matter of filling the Fourier space and transforming back.
+
+The theorem explains the sampling's requirement: the angular sampling must be fine enough that the radial lines are close together at the object's edge in Fourier space, and the criterion is that the number of projections should be about the number of resolution elements across the object, or more conservatively pi halves of that.
+
+The limited-angle and the sparse-view problems arise when the projections are missing, and the reconstruction becomes more ill-posed, which is why the iterative methods and the prior knowledge are needed.
+
+FILTERED BACK PROJECTION
+
+The classical reconstruction filters each projection with a ramp filter, which compensates for the density of the radial lines in Fourier space, and then back-projects the filtered projections.
+
+The ramp filter amplifies the high frequencies, and therefore the noise, so the practical filter is apodised with a window that trades the resolution against the noise.
+
+The filtered back projection is fast and linear, and it is the standard for the well-sampled case. Its artefacts are the streaks from the sparse or the inconsistent data.
+
+ITERATIVE RECONSTRUCTION
+
+The iterative methods model the acquisition and solve for the object that best explains the measurements.
+
+The algebraic methods update an estimate of the object to reduce the difference between the measured and the computed projections, and they handle the irregular geometries and the incomplete data better than the filtered back projection.
+
+The statistical methods, such as the maximum likelihood's expectation maximisation, model the measurement's statistics, which for the photon counting is the Poisson distribution, and they are the standard for the emission's tomography.
+
+The compressed sensing's approach adds a sparsity constraint, which allows fewer projections at the cost of a non-linear reconstruction and a dependence on the prior's validity.
+
+The iterative reconstruction's parameters are a modelling choice, and the reconstruction's result depends on them, which is why the parameters must be documented and the reconstruction's fidelity validated against a phantom.
+
+ARTEFACTS
+
+The tomography's artefacts are diagnostic of their causes, and learning them is the fastest route to diagnosing a bad image.
+
+The streak artefact appears as lines radiating from a dense object or a high-contrast edge, and it arises from the sparse angular sampling and the reconstruction's filter.
+
+The ring artefact appears as a circular ring centred on the rotation's axis, and it arises from a defective or a miscalibrated detector element, which produces a constant error in every projection.
+
+The beam hardening appears as a cupping or a streaking near a dense object, and it arises because the polychromatic beam's lower energies are absorbed preferentially, so the effective attenuation coefficient changes with the path's length, violating the monochromatic assumption.
+
+The metal artefact appears as streaks around a metallic implant, and it is a severe form of the beam hardening and the photon starvation.
+
+The motion artefact appears as a blur or a double edge, and it arises from the object's movement during the acquisition.
+
+The truncation artefact appears at the image's edges when the object extends beyond the field of view.
+
+Each has a remedy: the calibration and the correction for the detector's defects, the beam hardening's correction with the empirical or the dual-energy methods, the metal artefact's reduction by the iterative methods, and the motion's control by the faster acquisition or the gating.
+
+DIMENSIONAL METROLOGY BY COMPUTED TOMOGRAPHY
+
+The industrial computed tomography measures the internal and the external dimensions of a component, and it has become a metrological instrument with its own standards.
+
+The measurement's issues are the voxel's size and the edge's definition: the reconstructed voxel is a blurred representation, and the surface's position must be estimated from the grey levels' profile, which is the same sub-pixel problem as the optical edge, in three dimensions.
+
+The threshold's choice for the surface's detection is the dominant uncertainty for a simple approach, and the better methods use the grey level's gradient or a calibrated edge's model.
+
+The magnification's error, the rotation's axis's position, the detector's tilt and the beam's hardening all affect the dimensional result, and the calibration uses a reference sphere or a calibrated artefact with known dimensions.
+
+The standard for the acceptance testing of the dimensional computed tomography's systems specifies the tests: the length's measurement's error, the probing's error, the sphere's spacing's error and the flatness's error. The results are quoted with an uncertainty that comes from the calibration and the repeatability.
+
+THE SAMPLING AND THE LIMITED ANGLE
+
+Two sampling issues govern the tomography's fidelity, and both are worth stating explicitly.
+
+The angular sampling: if the object has a diameter D and the detector has N pixels across the projection, then the finest resolved detail is roughly D/N, and the number of projections required to resolve that detail is about pi times N over two. A reconstruction from far fewer projections shows the streaks that radiate from the object's edges, and the appearance is of a star-shaped blur rather than a sharp edge. The remedy is more projections, and the limit is the acquisition's time.
+
+The spatial sampling: the detector's pixel must be small enough to resolve the projection's finest detail, and the magnification must be adjusted so that the object's projection fills the detector without being cut off. If the object is wider than the field of view, the projections are truncated, and the reconstruction shows a bright rim at the boundary where the missing data was assumed to be zero. That truncation's artefact is recognised by its position exactly at the object's edge and its direction, always inward.
+
+The limited angle: if the object cannot be rotated through a full turn, because it is attached to something or because the geometry excludes some angles, the reconstruction problem is underdetermined, and the missing angles produce the elongation of the features along the missing direction. The iterative methods with a prior, such as the assumption of a piecewise-constant object, can fill the gap, but the filling is an assumption and must be reported.
+
+A related case is the interior tomography, where only a region of interest inside a larger object is measured, and the reconstruction of that region requires either the full object's projections with the truncation's handling or a prior knowledge of the surrounding attenuation.
+
+The lesson is the general one: the reconstruction can only recover the information that the projections contain, and the sampling's adequacy must be established before the reconstruction rather than judged from its appearance afterwards.
+
+REAL-LIFE PRACTICAL: THE RING THAT WAS ONE BAD PIXEL
+
+A component's scan showed a circular ring in every slice, at a fixed radius.
+
+The ring was traced to a detector channel whose gain had drifted, so its reading was biased and the back projection produced a circle at the corresponding radius.
+
+The remedy was the detector's calibration and a correction for the defective channels, and the ring disappeared.
+
+The lesson: the tomography's artefacts have geometric signatures that identify their sources, and the ring's radius identifies the detector's position.
+
+HANDS-ON ACTIVITY: THE RECONSTRUCTION
+
+Using a public tomography dataset or a simulation, reconstruct an object by the filtered back projection and by an iterative method. Then introduce a deliberate error, such as a defective detector channel or a few missing projections, and observe the artefact's signature. Then apply the correction, and compare the reconstructions' fidelity against the known object.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a defective detector channel produce a ring artefact? Answer: because the channel's error is constant across all the projections, and the back projection of a constant error at a fixed detector position traces a circle whose radius corresponds to that position, so the error appears as a ring rather than as a random pattern.
+====================================================================
+MODULE FIVE: ACOUSTIC, ULTRASONIC AND PHOTOACOUSTIC IMAGING
+====================================================================
+
+Acoustic imaging uses the same reconstruction logic as optics, with the waves' longer wavelengths and the medium's inhomogeneity as the distinguishing features.
+
+THE BEAMFORMING
+
+An array of elements transmits and receives, and the image is formed by delaying and summing the received signals.
+
+The delay-and-sum's beamforming applies, to each element's signal, a delay that compensates for the path's difference to the point being imaged, and sums the results. The signals from the point add coherently, and those from elsewhere add incoherently.
+
+The resolution's two dimensions differ. The axial resolution is set by the pulse's length, which is the number of cycles times the wavelength, and it improves with a higher frequency and a shorter pulse. The lateral resolution is set by the aperture's size and the wavelength, and it improves with a larger aperture and a shorter wavelength.
+
+The consequence is that the axial resolution is often much better than the lateral, and the image's appearance reflects it.
+
+The synthetic aperture's focusing sums the signals from many transmit and receive positions, as we met in EMI 919's total focusing method, and it achieves the best resolution at the cost of the computation.
+
+The plane wave's compounding transmits a plane wave and receives with all the elements, forming a full image from a single transmit. It is very fast, and the image's contrast is lower than the focused methods, which the compounding of several angles improves.
+
+THE RESOLUTION'S TRADE-OFF
+
+The frequency determines both the resolution and the penetration, because the attenuation in tissue and in the materials rises with the frequency, as we met in EMI 915 and EMI 919. A higher frequency gives a finer resolution and a shallower penetration, and the choice is the design's central trade-off.
+
+The harmonic imaging transmits at one frequency and receives at twice the frequency, which exploits the non-linear propagation in the tissue. The result is a better resolution and a better contrast, at the cost of the penetration and the complexity.
+
+ELASTOGRAPHY
+
+The elastography images the tissue's or the material's stiffness, which is often more diagnostic than the echogenicity.
+
+The strain elastography applies a compression and measures the displacement's gradient, which is inversely related to the stiffness. The shear wave's elastography applies a remote vibration, measures the shear wave's speed, and computes the stiffness from it, which is a quantitative measurement.
+
+The measurement's uncertainty is large, and it depends on the excitation, the geometry and the reconstruction's assumptions. The values are useful in a clinical context and must not be over-interpreted as absolute.
+
+PHOTOACOUSTIC IMAGING
+
+The photoacoustic effect: a short laser pulse heats an absorbing structure, which expands and emits an acoustic wave. The wave is detected by the ultrasound's array, and the image shows the optical absorption's distribution.
+
+The technique combines the optical contrast with the acoustic resolution, which is valuable because the light scatters strongly in tissue and the sound does not.
+
+The resolution is acoustic, and it depends on the detector's bandwidth and the array's geometry. The penetration is limited by the light's scattering, and the depth's limit is a few centimetres.
+
+The quantification is difficult, because the signal depends on the absorption, the fluence's distribution and the detector's response, and the fluence's unknown distribution is the dominant uncertainty.
+
+ACOUSTIC MICROSCOPY
+
+The scanning acoustic microscope uses a high-frequency transducer, tens to hundreds of megahertz, focused through a coupling medium, and it images the acoustic impedance's variations.
+
+Its applications are the inspection of the semiconductor packages, the bonded interfaces and the biological specimens. Its resolution is set by the frequency and the aperture, and its contrast by the impedance's mismatch, which makes it sensitive to the delamination and the voids, as we met in EMI 919.
+
+THE APODIZATION AND THE CONTRAST
+
+The delay-and-sum beamformer's response has side lobes, and the side lobes are the origin of most of the confusion in an ultrasound image.
+
+When the delays are applied uniformly across the aperture, the resulting sensitivity pattern is the Fourier transform of the aperture's weighting, which for a uniform weighting is the sinc function, with the first side lobe about thirteen decibels below the main lobe. The side lobes accept echoes from the directions away from the beam's axis, so a strong reflector to the side appears in the image at the beam's position, with a reduced amplitude.
+
+The apodization applies a smooth weighting across the aperture, tapering from the centre to the edges, which lowers the side lobes at the price of widening the main lobe. The choice is the same trade-off as the window's choice in the spectral analysis that we met in the earlier courses, and for the same reason: the discontinuity at the aperture's edge has the wide spectrum.
+
+The dynamic range of the display matters as much as the beam's quality. A typical ultrasound's echo spans a range of sixty decibels and more, and the display compresses it logarithmically. A strong reflector produces a set of echoes from its reverberation, which appear as the equally spaced bands behind it, and a weak structure near a strong one is invisible because the side lobes and the reverberation fill the space between them.
+
+The practical consequence: an ultrasound image's contrast is limited by the beam's side lobes and the tissue's reverberation far more often than by the electronics' noise, and a bright structure's neighbourhood is where the small structures are missed.
+
+THE COMPOUNDING AND THE MULTI-ANGLE ACQUISITION
+
+The speckle is reduced by the spatial compounding, where the same region is imaged from several angles and the resulting images are averaged. The speckle from different angles is decorrelated, so the average has a reduced speckle's contrast and a smoother appearance, while the true structures reinforce.
+
+The price is the resolution and the frame rate, because each angle's image has a poorer lateral resolution away from its own steering direction and the frames must be combined.
+
+The same idea underlies the plane wave compounding that we met above, and the general principle is the one from the noise's theory: an average of N independent estimates reduces the random part by the square root of N while preserving the systematic part, which is why the compounding improves the speckle but does not remove a bias.
+
+REAL-LIFE PRACTICAL: THE IMAGE THAT WAS TOO GOOD
+
+An ultrasound image of a composite showed a fine detail that the operator interpreted as a delamination's edge.
+
+A second inspection with a lower frequency showed the same region as a smooth interface. The detail had been the speckle pattern, which the high frequency's resolution had made appear as structure.
+
+The lesson: the speckle is not noise in the usual sense; it is a deterministic interference pattern that depends on the medium's microstructure, and its appearance changes with the frequency and the aperture. A feature that is comparable to the speckle's size cannot be distinguished from it without a change of the imaging's parameters.
+
+HANDS-ON ACTIVITY: THE RESOLUTION'S MEASUREMENT
+
+Using an ultrasound phantom or a simulation, measure the axial and the lateral resolution at two frequencies, and compute the beam's profile from the point spread function of a wire target. Then compute the attenuation's effect over the depth, and determine the frequency that optimises the resolution at the depth of interest.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is an ultrasound image's axial resolution usually better than its lateral resolution? Answer: because the axial resolution is set by the pulse's length, which can be a few cycles of a short wavelength, while the lateral resolution is set by the aperture's size and the wavelength, and the practical apertures are limited, so the lateral spot is wider than the axial pulse.
+
+====================================================================
+MODULE SIX: INTERFEROMETRIC AND COHERENCE IMAGING
+====================================================================
+
+These techniques measure the phase or the coherence of light, and they achieve axial resolutions that the optics' diffraction limit does not set.
+
+OPTICAL COHERENCE TOMOGRAPHY
+
+The principle. A broadband source illuminates a Michelson interferometer, and the interference occurs only when the two arms' path lengths match within the source's coherence length. The depth is encoded in the interference's position, and a lateral scan gives a cross-section.
+
+The axial resolution is set by the source's bandwidth: it is about the coherence length, which is proportional to the square of the centre wavelength divided by the bandwidth. A source centred at eight hundred nanometres with a hundred-nanometre bandwidth gives an axial resolution of a few micrometres, which is far better than the optics' lateral resolution.
+
+The lateral resolution is set by the focusing optics, as in a microscope, and is typically ten to thirty micrometres.
+
+The spectral-domain's implementation measures the interference's spectrum with a spectrometer, and the depth's profile is the spectrum's Fourier transform. The sweep-source's implementation sweeps the source's wavelength and measures the interference with a single detector, which is faster and reaches deeper.
+
+The depth's range is set by the spectrometer's resolution or the sweep's coherence, and the sensitivity falls with the depth, which is why the technique's penetration in tissue is limited to a few millimetres.
+
+The applications are the ophthalmology, the intravascular imaging, the dentistry and the industrial inspection of the coatings and the composites. In the industrial case, the technique measures the layer's thicknesses and the internal structure with an axial resolution of micrometres.
+
+WHITE-LIGHT INTERFEROMETRY AND PROFILOMETRY
+
+The white-light interferometer measures the surface's height by finding, for each pixel, the position of the maximum fringe contrast, which occurs when the path difference is zero for that pixel's surface.
+
+The technique's axial resolution is a fraction of a nanometre for a smooth surface, because the fringe's phase can be interpolated, and its lateral resolution is the optics'. The result is a three-dimensional surface map with a nanometre's height's sensitivity over a field of millimetres.
+
+The measurement's limits are the surface's slope, which must be small enough for the fringes to be resolved, and the surface's roughness, which must be within the technique's range.
+
+The confocal profilometry is the alternative, which measures the height by finding the focus's position, at the cost of a slower acquisition and a lower axial sensitivity.
+
+DIGITAL HOLOGRAPHY
+
+The digital hologram records the interference between the object's wave and a reference, and the reconstruction is the numerical propagation of the recorded field.
+
+The advantage is the numerical refocusing: a single hologram can be reconstructed at many depths, which is valuable for a volume with particles or cells at different depths.
+
+The twin image's problem is the artefact of the in-line geometry, in which the virtual image overlaps the real one. The remedies are the off-axis geometry, the phase shifting and the iterative methods.
+
+The phase's reconstruction gives the optical path difference, as we met in Module Three, and the quantitative phase imaging is the technique's most quantitative application.
+
+PHASE UNWRAPPING
+
+The phase is measured modulo two pi, and recovering the continuous phase requires an unwrapping's algorithm.
+
+The simplest is the path-following, which integrates the phase's differences along a path and adds the multiples of two pi to keep the result continuous. It fails at the phase's discontinuities, which are the steep gradients and the noise's spikes.
+
+The better methods use the quality-guided paths, the least squares' formulation or the network's flow, and the choice depends on the noise's level and the object's shape.
+
+The unwrapping's failure produces a systematic error of two pi times an integer, which in a height's measurement is a step of the wavelength divided by two, so the artefact is a step that is easily recognised but not easily corrected.
+
+VIBROMETRY AND THE MEASUREMENT OF MOTION
+
+The laser Doppler vibrometer measures the surface's velocity from the Doppler shift of the reflected light, and the interferometric vibrometer measures the displacement from the interference's phase.
+
+The sensitivity is a fraction of a nanometre, and the bandwidth can be tens of megahertz, which makes the technique the standard for the measurement of the vibration and the modal analysis.
+
+The scanning vibrometer builds a map of the vibration's amplitude and phase over the surface, which is used for the modal analysis, the non-destructive testing (as we met in EMI 919's shearography) and the characterisation of the micro-devices.
+
+THE PHASE'S NOISE AND THE VIBROMETRY
+
+The interferometric measurement of a displacement relies on the phase, which is the quantity that carries the sub-wavelength sensitivity, and the phase's noise is the limiting factor.
+
+The phase is estimated from the intensity by an arctangent, and the intensity's noise maps into the phase's noise with a factor that is inversely proportional to the fringe's contrast and to the square root of the number of the detected photons. A low-contrast interference therefore gives a noisy phase even when the intensity's signal is large.
+
+The consequence: the displacement's resolution is not a fixed property of the instrument but depends on the returned light, which for a rough or an absorbing surface may be small. A specification of the resolution in nanometres without the returned power and the integration's time is incomplete.
+
+The vibrometry applies the same principle in the frequency domain. A laser Doppler vibrometer measures the Doppler shift of the light scattered from a moving surface, and the shift is proportional to the velocity, so the displacement is recovered by integrating the velocity. The integration is a high-pass operation on the noise in the sense that a constant velocity's error becomes a ramp in the displacement, so the low frequencies of the displacement are the least reliable.
+
+The speckle's noise enters as well, because a moving or a rough surface changes the speckle's pattern as it moves, so the amplitude of the returned light fluctuates, and the resulting dropouts appear as spikes in the velocity.
+
+The practical rules: check the returned signal's level and the contrast before trusting the displacement; average over enough time for the required resolution; and inspect the displacement's spectrum for the low-frequency drift that reveals the integration's error.
+
+THE WHITE-LIGHT INTERFEROMETRY'S AMBIGUITY
+
+The white-light interferometry avoids the two-pi ambiguity by using the coherence's envelope to find the fringe's order, but it introduces its own ambiguity where the surface's slope is steep.
+
+If the surface's height changes by more than the coherence length between two adjacent pixels, the envelopes in the two pixels do not overlap, and the height's difference between them cannot be determined. The result is a step in the reconstructed surface, and the step's size is a multiple of the fringe's spacing.
+
+The standard's practice is to check the gradient's magnitude against the Nyquist-like criterion, and to increase the coherence length or to reduce the slope's magnification where the criterion is violated. The ambiguity's signature is the step at a multiple of the fringe's period, and it is one of the most common errors in a white-light measurement's map.
+
+The remedy that the industry uses is the vertical scanning's combination with the phase's measurement at the coherence's peak, where the phase is unambiguous because the envelope localises the interference's order, and the two together give the height over a much larger range.
+
+REAL-LIFE PRACTICAL: THE THICKNESS THAT STEPPED
+
+A coating's thickness map, measured by the spectral-domain's coherence tomography, showed a step of half a wavelength in one region.
+
+The step was the phase unwrapping's failure at a steep change in the coating's thickness, where the phase's gradient exceeded the algorithm's capability.
+
+The remedy was the measurement at two centre wavelengths, which gives an unambiguous range beyond either alone, and a quality-guided unwrapping.
+
+The lesson: a phase measurement's range is a design parameter, and the ambiguity's resolution is the same problem as the fringe's order in classical interferometry.
+
+HANDS-ON ACTIVITY: THE COHERENCE'S RESOLUTION
+
+With a white-light interferometer or a simulation, measure the fringe's envelope against the path difference for two sources of different bandwidths, and compute the coherence length from the envelope's width. Compare with the prediction from the bandwidth, and determine the axial resolution you would quote for each.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is the axial resolution of optical coherence tomography set by the source's bandwidth rather than by the optics? Answer: because the depth is encoded in the interference between the sample and the reference, which occurs only within the coherence length, and the coherence length is inversely proportional to the source's bandwidth, so a broader source gives a shorter coherence length and a finer axial resolution.
+====================================================================
+MODULE SEVEN: SPECTRAL, HYPERSPECTRAL AND FLUORESCENCE IMAGING
+====================================================================
+
+An image with a spectrum at every pixel is a measurement of a three-dimensional data cube, and its calibration has three dimensions.
+
+THE DATA CUBE AND ITS ACQUISITION
+
+The hyperspectral image is a cube with two spatial and one spectral dimension, and the acquisition trades the dimensions.
+
+The pushbroom's instrument images a line and disperses its spectrum, and the scene is scanned by the platform's motion. Its advantage is the high spectral resolution and the high spatial resolution along the line; its disadvantage is the motion's sensitivity.
+
+The whiskbroom's instrument images a point and scans it in two dimensions, which is slow and precise.
+
+The snapshot's instruments capture the whole cube in a single frame, by a filter array, a coded aperture or an integral field's technique. Their advantage is the motion's immunity; their disadvantage is the lower spatial or spectral resolution.
+
+The tunable filter's instrument images the scene at successive wavelengths, which is simple and slow.
+
+The choice depends on the application's priorities, and the acquisition's artefacts differ: the pushbroom's smearing, the snapshot's reconstruction's artefacts, the filter's spectral leakage.
+
+SPECTRAL CALIBRATION
+
+The spectral calibration establishes the mapping from the detector's pixels to the wavelength, and it is performed with a source of known spectral lines, such as a mercury or an argon lamp, or a tunable laser.
+
+The mapping's accuracy is the wavelength's uncertainty, and it is not uniform: the dispersion's non-linearity and the smile, which is the curvature of the spectral line across the slit, both matter.
+
+The smile's correction requires a measurement at several wavelengths across the field, and its residual is a part of the measurement's uncertainty.
+
+RADIOMETRIC CALIBRATION
+
+The radiometric calibration converts the detector's counts to radiance, and it requires a source of known radiance, such as an integrating sphere or a calibrated lamp.
+
+The calibration's uncertainty includes the reference's, the geometry's, the detector's non-linearity's and the stray light's. The last is the dominant error in many spectrometers, and it is the light that reaches the detector from wavelengths other than the one being measured.
+
+The flat-field's correction removes the detector's spatial non-uniformity and the illumination's non-uniformity, and its reference must be acquired in the same conditions.
+
+SPECTRAL UNMIXING
+
+A pixel's spectrum is often a mixture of several materials' spectra, because the spatial resolution is coarser than the materials' distribution.
+
+The unmixing model is a linear combination of the endmembers' spectra, with the abundances as the coefficients, subject to the constraints that the abundances are non-negative and sum to one.
+
+The endmembers are the pure materials' spectra, and they may be known from a library or estimated from the image itself. The library's mismatch with the scene's conditions, such as the illumination's angle and the particle's size, is a source of error.
+
+The unmixing's solution is not unique when the number of materials exceeds the number of independent spectral channels, which is often the case, and the result's uncertainty must reflect the ambiguity.
+
+The non-linear mixing, which occurs when the materials are intimate rather than areal, violates the linear model, and its neglect produces a systematic error.
+
+FLUORESCENCE IMAGING
+
+The fluorescence is the emission of light at a longer wavelength after the absorption at a shorter one, and its measurement requires the separation of the excitation from the emission.
+
+The separation's methods are the filter cubes, the dichroic mirrors and the spectral detection. The bleed-through, which is the excitation's light leaking into the emission's channel, is a common artefact, and it produces a false signal that is proportional to the excitation's intensity.
+
+The photobleaching is the irreversible loss of the fluorophore's emission under illumination, and it reduces the signal during the acquisition and biases the comparison between the regions that are imaged at different times.
+
+The quantification's requirement is the calibration with standards of known concentration, and the relationship between the intensity and the concentration is linear only within a range, beyond which the saturation and the quenching depart from it.
+
+The FRET, the resonance energy transfer, measures the proximity of two fluorophores at the nanometre's scale, and it is used for the molecular interactions. Its quantification requires the correction for the spectral cross-talk and the sensitised emission, and the measurement is a ratio, which is more robust than an absolute intensity.
+
+THE SPATIAL AND SPECTRAL TRADE-OFF
+
+A spectral image is a three-dimensional set of samples, and the instrument's design must trade the resolution in space against the resolution in wavelength against the time.
+
+The dispersive spectrograph couples the spatial and the spectral dimensions, because the entrance slit's image is dispersed across the detector, so the spatial resolution along the slit is set by the slit's width and the spectral resolution is set by the dispersion and the imaging's width of the slit's image. A narrower slit improves the spectral resolution and reduces the collected light, and it must be wide enough to pass a resolvable image.
+
+The pushbroom takes one line at a time, so the frame rate's limit is the number of lines times the exposure, and the platform's motion must be matched to the line's rate to within a fraction of a pixel, or the image's geometry is distorted along the scan's direction.
+
+The tunable filter takes a full frame at each wavelength, so the spatial resolution is the camera's and the spectral resolution is the filter's, and the total time is the number of wavelengths times the frame's time, which for a scanning instrument's application may be too slow.
+
+The snapshot devices capture the cube in one exposure by dividing the focal plane among the wavelengths, and they buy the speed at the cost of the spatial resolution, because each spectral band occupies fewer pixels.
+
+The general lesson is the conservation of the samples: the detector has a fixed number of pixels, and every dimension of the measurement must be bought with pixels somewhere. The design's question is which dimension the measurement can least afford to lose.
+
+THE SPECTRAL AND THE SPATIAL MIXING
+
+A further ambiguity is specific to the spectral imaging of a heterogeneous scene, and it deserves a warning.
+
+The unmixing assumes that the spectrum at a pixel is a linear combination of the pure spectra. That is true when the scene is a mixture of separate materials within the pixel's area, but it is not true when the light interacts with the materials sequentially, as when the light passes through one material and reflects from another. Then the measured spectrum is a product of the spectra, and the linear unmixing gives an answer that is wrong in a systematic way.
+
+The same problem appears across the neighbouring pixels, because the optics blur the scene, so a pixel's spectrum contains a contribution from its neighbours. The unmixing of the blurred spectra can produce an abundance's map with the negative values and the spurious materials at the edges between the regions, and the remedy is to unmix with the blur's model, which is a deconvolution in the spectral and the spatial dimensions together.
+
+The illumination's spectrum is the other common confounder: the measured radiance is the reflectance times the illumination, so a change in the illumination's spectrum between the calibration and the measurement appears as a change in the material. The flat field corrects the spatial variation and does not correct the temporal one, so the illumination must be monitored or the measurement must be referenced to a standard's reflector in the scene.
+
+REAL-LIFE PRACTICAL: THE SPECTRUM THAT BELONGED TO THE LAMP
+
+A hyperspectral measurement of a mineral's reflectance showed an absorption feature that did not correspond to any known mineral.
+
+The feature was traced to the calibration lamp's emission line, which had not been removed from the reference's spectrum, so it appeared as a spurious absorption.
+
+The remedy was a better reference and a stray light's correction, and the feature disappeared.
+
+The lesson: a spectral measurement's artefacts are often the instrument's own spectrum, and the reference's quality determines the result more than the sample's signal.
+
+HANDS-ON ACTIVITY: THE SPECTRAL CALIBRATION
+
+With a spectrometer and a source of known lines, calibrate the wavelength's axis and measure the dispersion's non-linearity and the smile. Then measure a sample of known reflectance, and compute the residual against the reference. Report the calibration's uncertainty and its dominant term.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does photobleaching bias a comparison between two regions of a fluorescence image? Answer: because the signal falls with the accumulated illumination, so a region imaged later has a lower intensity for the same concentration, and the comparison confounds the concentration with the illumination's history.
+
+====================================================================
+MODULE EIGHT: QUANTITATIVE IMAGE ANALYSIS
+====================================================================
+
+The image is not the measurement; the measurement is what is extracted from it. This module treats the extraction and its uncertainty.
+
+THE PREPROCESSING
+
+The preprocessing's steps are the flat-field's correction, the dark's subtraction, the denoising, the distortion's correction and the registration.
+
+The flat-field's correction divides the image by the reference of a uniform field, which removes the illumination's and the detector's non-uniformity. Its reference must be acquired at the same settings, and its noise adds to the image's.
+
+The denoising must be chosen for the noise's model: the Gaussian's noise is removed by a linear filter, the Poisson's by a variance-stabilising transform followed by a filter, and the salt-and-pepper's by a median filter. A denoiser that is chosen for its appearance damages the quantitative content, and the damage must be assessed by a comparison with the unprocessed data on a known structure.
+
+SEGMENTATION
+
+The segmentation partitions the image into regions, and its accuracy determines the measurement's.
+
+The threshold's methods are the simplest, and the choice of the threshold is the dominant uncertainty for a feature's size. The Otsu's method selects the threshold that maximises the between-class variance, and the triangle's and the entropy's methods are the alternatives. None is universally correct, and the result must be validated against a known object.
+
+The edge-based methods detect the gradient's maxima, and their accuracy depends on the edge's sharpness and the noise.
+
+The region-based methods grow the regions from the seeds, and the watershed separates the touching features by the distance transform's ridges.
+
+The model-based methods fit a known shape, such as a circle or an ellipse, to the feature, and their accuracy is better than the pixel's when the model is valid.
+
+The learned methods, which we met in EMI 917, segment by a trained network and achieve the best results on the complex images, at the cost of the training data, the validation and the explainability.
+
+THE SUB-PIXEL'S MEASUREMENT
+
+A feature's size can be measured to a fraction of a pixel if the image's formation is modelled.
+
+The edge's position is estimated from the grey level's profile by fitting the edge's model, which is the convolution of a step with the point spread function. The fit's precision improves with the signal-to-noise and the edge's length, and it is the basis of the sub-pixel's metrology.
+
+The centroid's method locates a symmetric feature's centre to a fraction of a pixel, and its precision improves with the feature's size and the signal-to-noise.
+
+The correlation's method locates a pattern by cross-correlating it with a template, and its precision improves with the pattern's content.
+
+THE UNCERTAINTY OF AN IMAGE-DERIVED MEASUREMENT
+
+The measurement's uncertainty has the components we know from EMI 918, applied to the image.
+
+The calibration's uncertainty is the reference artefact's and the mapping's between the pixels and the physical dimensions.
+
+The resolution's contribution is the blur's effect on the feature's measured size, which is the convolution's effect and which grows as the feature shrinks.
+
+The segmentation's contribution is the threshold's and the model's, and it is estimated by repeating the analysis with a range of parameters and reporting the spread.
+
+The noise's contribution is the statistical uncertainty of the fit, which is estimated by the repeated measurements or the bootstrap.
+
+The sampling's contribution is the pixel's size and the sampling's phase, which produces a variation with the feature's position relative to the grid, and which is estimated by measuring the same feature at several positions.
+
+The practical result is a budget, and the dominant term is often the segmentation's or the sampling's rather than the optics'.
+
+STEREOLOGY
+
+When the image is a section of a three-dimensional structure, the measurement of the three-dimensional quantities from the two-dimensional section requires the stereology.
+
+The volume fraction is estimated from the area's fraction, which is unbiased for a random section.
+
+The surface's area per unit volume and the feature's number per unit volume require the design-based methods, with the counting rules of the disector and the unbiased's sampling, and they are more robust than the model-based assumptions.
+
+The stereology's value is that it gives unbiased estimates with a stated variance, and its neglect is the commonest source of a systematic bias in the biological and the materials' image analysis.
+
+THE VALIDATION OF A LEARNED SEGMENTATION
+
+The learned segmentation, and more generally any algorithm trained on examples, requires a validation that is stronger than the conventional one, and the reason is the distribution.
+
+A segmentation that was trained on one microscope's images of one tissue's type learns the acquisition's characteristics as well as the biology. When it is applied to another instrument or another laboratory's staining, its performance falls, and the fall is not visible from the training's accuracy.
+
+The validation must therefore be on data that is independent in every dimension that will vary in use: another instrument, another operator, another day, another batch of the reagent. The independence is the analogue of the calibration's traceability for an instrument, and it is what makes the model's performance a claim about the future rather than about the past.
+
+The metrics must match the decision. The pixel's accuracy is dominated by the background, so a segmentation that misses every small object can have a high pixel's accuracy. The object-level metrics, such as the detection's rate, the false-positive's rate per field and the boundary's distance, are the ones that correspond to the use.
+
+The uncertainty must be reported with the model's output. A segmentation's boundary has an uncertainty, and a model's confidence is not the same as its accuracy; the calibrated probability requires a calibration's set and a reliability's curve. Where the model's output feeds a measurement, the measurement's uncertainty must include the model's error as a term, and that term is estimated from the validation's residuals.
+
+The version must be recorded. A model is a part of the measurement's chain, and a change in the model's version changes the measurement, so the version belongs in the record as much as the instrument's serial number does.
+
+The final rule is the one from EMI 917: a learned model is a calibration valid over the distribution it was fitted to. For an image's segmentation, the distribution includes the instrument, the sample's preparation, the illumination and the patient's or the material's population, and the model's validity must be stated in those terms.
+
+REAL-LIFE PRACTICAL: THE GRAIN SIZE THAT DEPENDED ON THE THRESHOLD
+
+A metallographic analysis measured the grain size from the images of etched surfaces, and the reported size changed by ten per cent when a different operator analysed the same images.
+
+The cause was the threshold's choice, which the operators made by eye and which differed between them.
+
+The remedy was a calibrated threshold procedure, with the threshold set from the image's histogram by a stated rule, and a validation against a reference material with a certified grain size.
+
+The lesson: in image analysis, the segmentation's rule is part of the measurement's definition, and it must be written down and validated.
+
+HANDS-ON ACTIVITY: THE UNCERTAINTY'S BUDGET
+
+Take an image-derived measurement, such as the diameter of a circular feature. Measure it with three threshold's rules, at five positions in the field, and with two operators. Compute the contributions to the uncertainty from the threshold, the position and the operator, and combine them. Compare with the calibration's uncertainty, and state which term dominates.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why does a feature's measured size depend on the threshold when the feature is comparable to the resolution? Answer: because the blur spreads the feature's edge over several pixels, so the level at which the edge is deemed to occur determines the measured extent, and the true edge lies within the transition, so different thresholds give different sizes.
+====================================================================
+MODULE NINE: IMAGE QUALITY, CALIBRATION AND STANDARDS
+====================================================================
+
+An image's numbers are only as good as the system's calibration, and this module treats the calibration as a metrological procedure.
+
+THE IMAGE QUALITY'S METRICS
+
+The spatial resolution is measured by the modulation transfer function, as in Module One, with the slanted edge's method for a camera and the point spread function's method for a microscope.
+
+The noise is measured by the standard deviation in a uniform region, separated into the temporal noise, which changes between frames, and the fixed-pattern's noise, which does not.
+
+The uniformity is measured by the flat-field's variation, and it is corrected by the flat-field's division.
+
+The distortion is measured by the grid's method, and it is corrected by the polynomial or the physical model.
+
+The dynamic range and the linearity are measured by a stepped exposure or a stepped target, and the linearity's deviation is a part of the radiometric uncertainty.
+
+The veiling glare and the stray light are measured by imaging a dark object in a bright field and observing the light that appears within the dark region, and they are the dominant limitation for a high-dynamic-range measurement.
+
+THE GEOMETRIC CALIBRATION
+
+The geometric calibration maps the pixel's coordinates to the physical coordinates, and it has three parts.
+
+The scale is the physical size per pixel, measured with a target of known dimensions, and it must be measured at the working distance and the field's position.
+
+The distortion is the deviation from the ideal's mapping, fitted with a model, and the residual is the calibration's uncertainty.
+
+The pose is the camera's position and orientation relative to the object, which for a dimensional measurement must be either fixed by the mechanics or estimated by the calibration's targets.
+
+The calibration's traceability is to a calibrated artefact, whose dimensions are known with an uncertainty, and the artefact's thermal expansion must be considered if it is calibrated at a different temperature.
+
+THE RADIOMETRIC CALIBRATION
+
+The radiometric calibration converts the pixel's value to a physical quantity, such as the radiance, the reflectance or the optical density, and it requires a reference of known value.
+
+The reference's illumination must be uniform and known, and the camera's response must be linear or its non-linearity modelled.
+
+The dark's subtraction removes the offset, and the flat-field's division removes the non-uniformity, and the two together give a corrected image whose value is proportional to the incident's radiance.
+
+The calibration's stability must be checked at intervals, because the detector's gain can change with the temperature and the ageing.
+
+THE STANDARDS AND THE PHANTOMS
+
+The imaging's standards specify the test methods and the phantoms.
+
+The modulation transfer function's measurement is standardised for the cameras and for the medical imaging's systems.
+
+The medical imaging's standards specify the phantoms for the computed tomography, the magnetic resonance and the ultrasound, with the tests for the resolution, the contrast, the uniformity, the noise and the geometric accuracy.
+
+The machine vision's standards specify the calibration targets and the acceptance tests for the dimensional measurement.
+
+The industrial computed tomography's standards specify the acceptance tests for the dimensional measurement, as we met in Module Four.
+
+The use of the standards is the evidence that the system's performance is what it claims, and the phantom's traceability is as important as the instrument's.
+
+THE UNCERTAINTY OF AN IMAGE-BASED MEASUREMENT
+
+The budget's terms are the calibration's, the resolution's, the segmentation's, the sampling's, the noise's and the environment's.
+
+The environment's contribution includes the temperature's effect on the object's dimensions and on the instrument's optics, the vibration, and the illumination's variation.
+
+The reporting must state the method, the calibration's reference, the resolution, the segmentation's rule and the uncertainty, in the form we met in EMI 913 and EMI 918: the value, the expanded uncertainty, the coverage factor and the conditions.
+
+An image-based measurement's report that gives a number without its resolution and its segmentation's rule is not reproducible, and the number cannot be defended.
+
+REAL-LIFE PRACTICAL: THE CALIBRATION THAT WAS AT THE WRONG DISTANCE
+
+A vision system's calibration used a target at the focal plane, and the production's parts were measured at a distance that was two millimetres greater.
+
+The system's magnification changed with the distance, and the measurements were biased by about a part in five hundred, which was within the company's tolerance for most parts and outside it for the critical ones.
+
+The remedy was a telecentric lens, as we met in Module Two, and a calibration at the production's distance.
+
+The lesson: the geometric calibration is valid at the geometry at which it was performed, and the geometry of the production must be the geometry of the calibration.
+
+HANDS-ON ACTIVITY: THE COMPLETE CALIBRATION
+
+Calibrate a camera and lens for geometry and radiometry: the scale with a target, the distortion with a grid, the flat field with a uniform source and the linearity with a stepped target. Then measure a known object and compute the measurement's uncertainty from the calibration's residuals and the repeatability. Report the budget and the dominant term.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must a geometric calibration's distortion correction be validated at the field's edges? Answer: because the distortion is largest at the field's edges, and a model fitted at the centre may not represent the edges, so the residual there is the largest and the measurement's error is greatest where the model is least constrained.
+
+====================================================================
+MODULE TEN: CASE STUDY — DIMENSIONAL MEASUREMENT BY COMPUTED TOMOGRAPHY, AND LABORATORY EXERCISES
+====================================================================
+
+We now assemble the course into one complete measurement, and then set the exercises.
+
+THE REQUIREMENT
+
+A manufacturer must verify the internal dimensions of a metal component with a tolerance of fifty micrometres, including a set of internal channels that cannot be measured by any external method. The inspection must be non-destructive, and the results must be reportable with an uncertainty.
+
+Step one: the modality's choice. The internal channels exclude the optical methods, and the ultrasonic methods are limited by the geometry. The X-ray's computed tomography is the choice, and the decision must state its limitation: the resolution is set by the voxel's size, which is set by the source's spot, the geometric magnification and the detector's pixel, and the penetration requires an energy that reduces the contrast.
+
+Step two: the geometry. The source's spot's size sets the geometric unsharpness, as we met in EMI 919. A smaller spot gives a sharper image and a lower flux, so the exposure must be longer. The magnification is the ratio of the source-to-detector and source-to-object distances, and a larger magnification projects the object onto more pixels, which improves the effective voxel's size.
+
+The trade-off is the object's size: a larger object requires a larger field of view, which requires a larger detector or a smaller magnification, which coarsens the voxel.
+
+Step three: the reconstruction. The projections are acquired over a full rotation with a fine angular step, and the reconstruction is by the filtered back projection or an iterative method. The iterative method is chosen if the object is large relative to the detector or if the beam hardening is severe, because it handles the incomplete data and the polychromaticity better.
+
+Step four: the artefacts. The beam hardening is corrected with a calibration on a set of known thicknesses of the same material. The scatter is reduced by the collimation and the anti-scatter grid, or corrected by the software. The metal artefact is reduced by the higher energy and the iterative reconstruction.
+
+Step five: the surface's determination. The surface's position is determined from the grey level's profile by a calibrated edge's model, and the threshold is not chosen by eye but by the model's fit. The model is calibrated on a reference sphere of known diameter, whose measured diameter is compared with its true diameter.
+
+Step six: the dimensional calibration. The system is calibrated with an artefact with known sphere's spacing and known lengths, and the errors are characterised: the length's measurement's error, the probing's error, the sphere's spacing's error and the flatness's error, in the terms of the standard.
+
+Step seven: the measurement's strategy. The channels' dimensions are measured by fitting a cylinder to the surface's points, and the fit's uncertainty depends on the number of points, the coverage and the form's deviation. The minimum zone's or the least squares' fit must be stated.
+
+Step eight: the uncertainty. The budget includes the calibration's, the resolution's contribution, the surface's determination's, the fit's, the material's and the environment's. The dominant term is often the surface's determination, because the edge is blurred over several voxels, and the calibration's residual is the second.
+
+Step nine: the verification. The measurement is verified by measuring a calibrated artefact with known internal features, and by comparing with a destructive section of a sample. The comparison's result is the evidence that the technique works for this component.
+
+Step ten: the report. The report states the modality, the geometry, the reconstruction's parameters, the calibration, the surface's determination's method, the fit's method, the uncertainty and the conditions. It is a metrological report as much as an inspection's report.
+
+WHAT THE CASE TEACHES
+
+The resolution's requirement drove the geometry. The artefacts drove the reconstruction's and the correction's choices. The surface's determination was the dominant uncertainty, and it is a calibration problem rather than an imaging problem. And the verification required an independent method, which for an internal feature meant a destructive section.
+
+Every one of these is a lesson from the course, and together they show that an imaging system's metrology is the metrology of the whole chain, from the source's spot to the fit's algorithm.
+
+Now the laboratory exercises.
+
+Exercise one: the resolution. Measure the modulation transfer function of a camera by the slanted edge, as in Module One.
+
+Exercise two: the optics. Measure the lens's distortion and calibrate it, as in Module Two.
+
+Exercise three: the microscopy. Measure a point spread function and deconvolve, as in Module Three.
+
+Exercise four: the tomography. Reconstruct and identify an artefact, as in Module Four.
+
+Exercise five: the acoustics. Measure the resolution at two frequencies, as in Module Five.
+
+Exercise six: the coherence. Measure a coherence length, as in Module Six.
+
+Exercise seven: the spectrum. Calibrate a spectrometer's axis, as in Module Seven.
+
+Exercise eight: the analysis. Build an uncertainty budget for an image-derived measurement, as in Module Eight.
+
+Exercise nine: the calibration. Perform the complete calibration of a system, as in Module Nine.
+
+Write exercises one to nine up as a portfolio, with an introduction that states the measurement's requirement, and a conclusion that identifies the three terms that dominate the uncertainty and how you would reduce them.
+
+REAL-LIFE PRACTICAL: THE CHANNEL THAT WAS ROUNDED
+
+A tomography's measurement of an internal cooling channel gave a diameter that was five per cent larger than the design's, and the component was rejected.
+
+A destructive section showed the channel to be within the tolerance. The tomography's surface's determination had used a global threshold that was calibrated for the external surfaces, where the edge's profile was sharper, and the internal channel's edge was blurred by the beam hardening's correction.
+
+The remedy was a surface's determination calibrated separately for the internal features, and a comparison with a sectioned sample for each geometry.
+
+The lesson: the surface's determination's model is specific to the edge's conditions, and a calibration on one geometry does not transfer to another without verification.
+
+HANDS-ON ACTIVITY: THE IMAGING MEASUREMENT'S REPORT
+
+Produce a complete report for an imaging-based measurement of your choice: the requirement; the modality and its justification; the geometry and the acquisition's parameters; the reconstruction; the calibration; the surface's or the feature's determination's method; the uncertainty's budget; the verification; and the conditions of validity. This is the practical examination for the course.
+
+SELF-CHECK FOR MODULE TEN
+
+Why is the surface's determination often the dominant uncertainty in a dimensional tomography's measurement? Answer: because the reconstruction blurs the edge over several voxels and the beam hardening distorts the profile, so the position of the true surface within the transition must be estimated by a model whose calibration's residual is larger than the other terms.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the image as a field of measurements, and we have found the metrology inside the picture.
+
+We began with the chain and its metrics, and we made the point spread function and the modulation transfer function the system's fingerprint, with the sampling's Nyquist condition as the constraint that the detector imposes on the optics. We treated the optical formation, with the diffraction's limit, the aberrations that the optics cannot remove, the illumination that sets the contrast and the detectors that set the noise. We treated the microscopy, with the confocal's sectioning, the non-linear's excitation and the super-resolution's techniques, and we insisted that a resolution's claim needs a measured criterion. We treated the tomography, with the Radon transform, the filtered back projection, the iterative methods and the artefacts whose signatures identify their causes. We treated the acoustic imaging, with the beamforming's resolution and the frequency's trade-off. We treated the coherence imaging, where the axial resolution comes from the source's bandwidth rather than the optics. We treated the spectral and the fluorescence imaging, with the three-dimensional calibration and the unmixing's ambiguity. We treated the quantitative analysis, with the segmentation's rule as part of the measurement's definition and the stereology as the bridge from the section to the volume. And we treated the calibration and the standards, and the case study that assembled them.
+
+The single sentence I would like you to remember: an image is a convolution with a known blur, sampled on a grid, corrupted by a known noise, and every number extracted from it carries the uncertainty of the blur, the sampling, the segmentation and the calibration.
+
+For the examination, expect three kinds of question. First, quantitative: compute a diffraction-limited resolution; compute the modulation transfer function's cutoff; compute a tomography's angular sampling requirement; compute a coherence length; compute a feature's measured size from its blurred profile. Second, diagnostic: given an image's artefact, identify its cause and its remedy; given a resolution's claim, state how to test it. Third, design and metrology: design an imaging system for a stated measurement, calibrate it, and write the uncertainty statement.
+
+A final word. Images persuade in a way that tables do not, and that persuasiveness is a hazard. When you present an image, present with it the resolution, the calibration and the uncertainty, and when you read an image in a paper, look for those three. The habit will protect you from the most convincing kind of error, which is the one that looks like a picture of the truth.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Airy disk: the diffraction pattern's central maximum formed by a circular aperture, whose size sets the resolution limit.
+
+Beam hardening: the change in a polychromatic beam's effective attenuation with the path's length, producing the cupping and the streaking artefacts in tomography.
+
+Confocal microscope: a microscope with a pinhole conjugate to the focal point, providing the optical sectioning.
+
+Coherence length: the path difference over which the interference between two waves remains significant, inversely proportional to the source's bandwidth.
+
+Deconvolution: the recovery of an object from its blurred image, requiring regularisation because the inverse amplifies the noise.
+
+Field curvature: the aberration in which the focal plane is curved rather than flat.
+
+Filtered back projection: a tomographic reconstruction that filters the projections and back-projects them.
+
+Fourier ring correlation: a measure of an image's resolution from the correlation between two independent halves of the data.
+
+Hyperspectral image: an image with a spectrum at every pixel.
+
+Modulation transfer function: the magnitude of the optical transfer function, expressing the contrast's transfer at each spatial frequency.
+
+Numerical aperture: the sine of the acceptance angle times the refractive index, which sets a microscope objective's resolution.
+
+Nyquist frequency (spatial): the highest spatial frequency representable by a sampling grid, equal to one cycle per two pixels.
+
+Optical transfer function: the Fourier transform of the point spread function.
+
+Photobleaching: the irreversible loss of a fluorophore's emission under illumination.
+
+Point spread function: the image of a point object, which is the system's blur.
+
+Radon transform: the set of line integrals of an object at all angles, whose inverse is the tomographic reconstruction.
+
+Regularisation: the constraint added to an inverse problem to suppress the amplification of noise.
+
+Rolling shutter: a detector's readout that exposes the rows sequentially, distorting a moving object.
+
+Shear wave elastography: the measurement of a material's stiffness from the speed of a shear wave.
+
+Speckle: the interference pattern produced by the coherent scattering from a rough medium.
+
+Stereology: the estimation of three-dimensional quantities from two-dimensional sections by design-based sampling.
+
+Structured illumination: the use of a patterned illumination to obtain the surface's shape or to extend the resolution.
+
+Telecentric lens: a lens whose magnification is independent of the object's distance.
+
+Voxel: the three-dimensional equivalent of a pixel, the element of a reconstructed volume.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why does the modulation transfer function describe a system better than a single resolution number?
+
+Model answer. Because it gives the contrast's transfer at every spatial frequency, so two systems with the same cutoff but different mid-frequency responses are distinguished, and the appearance and the quantitative performance of the images differ accordingly.
+
+Question two. What is the consequence of sampling an image below the Nyquist rate?
+
+Model answer. The frequencies above the Nyquist limit alias into lower frequencies and appear as spurious patterns that cannot be distinguished from real structure, which corrupts both the appearance and the quantitative measurements.
+
+Question three. Why does a telecentric lens improve a dimensional measurement?
+
+Model answer. Because its magnification is independent of the object's distance, so a variation in the object's height does not change its apparent size, which a conventional lens's perspective would cause.
+
+Question four. Why is the confocal microscope's benefit mainly the sectioning rather than the lateral resolution?
+
+Model answer. Because the pinhole's rejection of the out-of-focus light confines the detection to a thin slab, giving the optical sectioning, while the lateral resolution improves only modestly, by a factor of at most about one point four.
+
+Question five. Why does a defective detector channel produce a ring rather than a random artefact in a tomographic reconstruction?
+
+Model answer. Because its error is constant across all the projections and occupies a fixed position on the detector, so the back projection traces a circle at the corresponding radius, producing a ring.
+
+Question six. Why is the axial resolution of optical coherence tomography set by the source's bandwidth?
+
+Model answer. Because the depth is encoded in the interference, which occurs only within the coherence length, and the coherence length is inversely proportional to the bandwidth, so a broader source gives a finer axial resolution.
+
+Question seven. Why does photobleaching bias a comparison between regions of a fluorescence image?
+
+Model answer. Because the signal falls with the accumulated illumination, so a region imaged later has a lower intensity for the same concentration, and the comparison confounds the concentration with the illumination's history.
+
+Question eight. Why is the segmentation's rule a part of the measurement's definition?
+
+Model answer. Because the measured extent of a feature depends on the level at which its edge is deemed to occur, and different rules give different sizes, so the rule must be stated and validated for the measurement to be reproducible.
+
+Question nine. Why does the stereology matter for a measurement from a two-dimensional section?
+
+Model answer. Because the quantities of interest, such as the volume fraction, the surface's area per unit volume and the feature's number, are three-dimensional, and the naive counting from a section is biased, whereas the design-based stereology gives unbiased estimates with a stated variance.
+
+Question ten. Why is a resolution claim without a measured criterion unreliable?
+
+Model answer. Because the resolution depends on the acquisition's parameters, the signal-to-noise and the reconstruction, so a claim that is not supported by a measured criterion such as the Fourier ring correlation or the point spread function's width may overstate the image's actual content.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+Measurement's requirement and the quantity to be extracted from the image.
+Modality and its justification, with the limitations stated.
+Geometry: the source, the optics, the distances, the magnification and the field of view.
+Acquisition: the exposure, the gain, the illumination, the number of frames and the conditions.
+Calibration: the geometric reference, the radiometric reference, the resolution's measurement and the distortion's model.
+Reconstruction: the method, the parameters and the artefacts identified.
+Analysis: the preprocessing, the segmentation's rule and the feature's determination's method.
+Uncertainty's budget: the calibration, the resolution, the segmentation, the sampling, the noise and the environment.
+Verification: the reference used and the comparison's result.
+Reported result: the value, the expanded uncertainty, the coverage factor and the conditions of validity.
+Deviations and the corrective actions.
+Signature and reviewer.
+
+End of EMI 922.
