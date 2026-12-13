@@ -1,0 +1,911 @@
+====================================================================
+EMI 924: REAL-TIME SYSTEMS IN MEASUREMENT
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Real-Time Systems in Measurement. This elective is about the part of instrumentation that no diagram shows: the time.
+
+You have spent the programme learning how to make a measurement accurate. You have calibrated, budgeted, shielded, filtered and analysed. And there is a class of measurement in which the accuracy is not the difficulty at all, because the difficulty is that the answer arrives too late to be useful.
+
+A torque transducer on an engine's test bench reports the torque with an uncertainty of nought point one per cent. If the report arrives four milliseconds after the sample was taken, and the controller acts on it, the controller is acting on the past. If the four milliseconds sometimes become forty, the control loop that was designed for four becomes unstable, and the bench destroys an engine. The uncertainty was never the problem. The timing was.
+
+That is what this course is about: the design, the analysis and the verification of systems that must produce their measurements by a deadline, every time, with a known and bounded variation.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that in a real-time system, lateness is an error, and it is an error with the same status as a wrong number. A torque value that is correct and arrives after the deadline is, for the purpose of the control loop, indistinguishable from a torque value that is wrong. So the timing must be budgeted, measured and verified with the same rigour as the uncertainty.
+
+The second is that determinism is not speed. A system that is fast on average and occasionally slow is worse, for a real-time purpose, than a system that is slower and always on time. The quantity that matters is the worst case, and the worst case is not observed by running the system and watching it; it is established by analysis, by measurement at the extremes, and by argument about the mechanisms that could produce a delay.
+
+HOW TO USE THESE LECTURES
+
+The course follows the measurement chain from the physical event to the actuation, and each module adds one layer of the timing's argument. Modules One to Three establish the vocabulary and the mechanisms: what real-time means, where the time goes, and how the operating system schedules. Modules Four to Seven are the engineering: the fieldbus, the acquisition, the closed loop and the platform. Modules Eight and Nine are the verification and the safety. Module Ten is a case study and the exercises.
+
+At the end of each module there is a practical case and a self-check. Do the arithmetic in the cases with your own numbers, because the arithmetic is the whole of the skill.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course treats the timing of measurement systems as a metrological property. It covers the definitions of real-time behaviour, the sources of latency and jitter in the measurement chain, the scheduling of real-time tasks, the timing behaviour of industrial networks, the real-time acquisition of data, the co-design of measurement and control loops, the choice of implementation platform, the verification of timing by analysis and measurement, and the safety and certification of timing-critical systems. The course's standpoint is that of the measurement engineer: the deadline is a specification, the jitter is an uncertainty, and the worst case is a claim that requires evidence.
+
+AIMS
+
+The aims are, first, to give you a precise vocabulary for the timing of measurement systems, so that the requirement, the design and the evidence can be stated in the same terms. Second, to enable you to build a timing budget for a measurement chain and to identify the dominant term. Third, to enable you to analyse the schedulability of a real-time system and to recognise the mechanisms that defeat the analysis. Fourth, to enable you to select and verify a platform for a timing-critical measurement. Fifth, to prepare you to certify and to defend the timing behaviour of a system that matters.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Classify a requirement as hard, firm or soft real-time, and justify the classification by the consequence of a missed deadline.
+
+Two. Decompose the latency of a measurement from the physical event to the delivered value, and quantify each contribution.
+
+Three. Perform a rate-monotonic schedulability analysis and identify the priority inversion, the unbounded blocking and the interrupt's interference.
+
+Four. Specify the cycle time and the jitter of an industrial network, and explain how the protocol achieves them.
+
+Five. Design the acquisition's buffering so that the overrun is impossible or detected, and quantify the throughput.
+
+Six. Co-design a measurement and control loop, choosing the sample rate and the delay to meet the loop's stability requirement.
+
+Seven. Select an implementation platform against a stated timing requirement, and justify the choice.
+
+Eight. Measure the latency and the jitter of a system, and state the measurement's own uncertainty.
+
+Nine. Apply the principles of the functional safety to a timing-critical measurement, and produce the evidence that a certification would require.
+
+Ten. Diagnose a timing failure in an operating system from its symptoms, and correct it.
+
+====================================================================
+MODULE ONE: WHAT REAL-TIME MEANS
+====================================================================
+
+The phrase real-time is used loosely in the marketplace, where it means fast. In engineering it means something precise, and the precision is what makes the subject tractable.
+
+THE DEFINITION
+
+A system is real-time if its correctness depends not only on the values it produces but on the times at which it produces them.
+
+That definition is the whole subject. It says that there are two ways for a real-time system to be wrong: to produce the wrong value, and to produce the right value at the wrong time. The second is the one that this course is about, and it is the one that conventional instrumentation training neglects.
+
+TWO KINDS OF DEADLINE
+
+A deadline is the latest time by which a result is useful, and it is stated relative to the event that triggers the computation. From the event at time zero, the result is required at time D, and the interval between the event and the result is the response time.
+
+If the response time exceeds D, the deadline is missed, and the consequence of the miss defines the class of the system.
+
+In a hard real-time system, a missed deadline is a failure. The consequence is catastrophic or unacceptable: the airbag does not fire, the brake's controller misses the wheel's lock, the protection's relay does not trip before the insulation fails. The design must guarantee that the deadline is never missed, and the guarantee must hold for the worst case, including the faults that the system is designed to survive.
+
+In a firm real-time system, a missed deadline makes the result worthless but not dangerous. The result is discarded, and the system continues. The measurement of a fast transient that is used for a diagnostic's log is often firm: a missed sample is a lost sample, and the log has a gap, and no one is harmed.
+
+In a soft real-time system, a missed deadline degrades the quality of the service. The result is still useful, with a reduced value. The video's frame that arrives late is displayed, and the animation stutters. The user's interface that responds in two hundred milliseconds instead of one hundred is slower, and acceptable.
+
+The classification is a decision about consequences, and it must be made by the people who own the consequence, not by the engineer alone. A system that the engineer calls soft and the safety's case calls hard is a system with a disagreement that will be discovered at the worst time.
+
+LATENCY, JITTER AND THE DISTRIBUTIONS
+
+Latency is the time from the event to the result. It has a minimum, an average, a maximum and a distribution.
+
+Jitter is the variation of the latency, and it is the quantity that destroys control loops even when the average is small. A latency of one millisecond that varies by plus or minus nought point nine is a system whose effective sample times scatter, and the controller's model, which assumes the samples arrive at exactly one millisecond, is wrong.
+
+The distribution matters more than the average, and its shape is diagnostic. A latency that is tightly clustered with a rare tail indicates a queue or a scheduler's interference. A latency that is bimodal indicates two paths, one of which is sometimes taken. A latency whose maximum keeps rising as the observation continues indicates an unbounded mechanism, such as a priority inversion, and it will eventually produce the miss that the average concealed.
+
+The engineering rule: report the worst case and the distribution, never the average alone. The average is the number that makes a system look good and tells you nothing about whether it will work.
+
+THE MEASUREMENT'S TIME VERSUS THE SYSTEM'S TIME
+
+A further distinction that the course will use repeatedly: the time at which the physical event occurred, the time at which the sample was taken, the time at which the value was computed, and the time at which the value was delivered.
+
+These are four different times, and a system that conflates them cannot be diagnosed. The sample's timestamp must be taken as close to the conversion as possible, and the delivery's timestamp at the far end, and the difference is the latency that the consumer experiences.
+
+Most of the difficulty of real-time measurement is the difficulty of keeping these four times distinct, in the software, in the record and in the analysis.
+
+REAL-LIFE PRACTICAL: THE FAST SYSTEM THAT WAS TOO LATE
+
+A machine's builder installed a new vision's system on a sorting line, and the specification said the system was real-time, with a processing time of two milliseconds. The previous system had taken twelve milliseconds.
+
+The new system was commissioned and the line's reject's rate rose. The vision's classification was correct on every frame, as the offline tests showed.
+
+The problem was the trigger. The camera was triggered by a sensor at the point where the part entered the field of view, and the new system's image's transfer used a different interface, with a different latency between the trigger and the exposure. The exposure began two point five milliseconds later than before, and the conveyor moved eleven millimetres in that time, so the part was no longer centred in the region that the classifier had been trained on.
+
+The processing was indeed faster. The total latency from the trigger to the decision was longer, because the transfer's latency had grown, and the decision's position on the belt had shifted.
+
+The remedy was a trigger's delay's compensation and a retraining of the classifier on the correct alignment, and the reject's rate returned to the previous level.
+
+The lesson: the latency that matters is the total, from the event to the action, and a component's improvement can be a system's regression. The specification should have been written as the total latency from the sensor's edge to the actuator's command, and then the new system would have been measured against the right number.
+
+HANDS-ON ACTIVITY: THE DEADLINE'S CLASSIFICATION
+
+Take three measurements that you have made or will make, and for each, do the following. State the event, the deadline, and the consequence of a miss. Classify the system as hard, firm or soft, and write the sentence that justifies the class. Then write the timing requirement in the form: from event E, a result accurate to U must be delivered within D, for at least N per cent of the events, and never later than D worst.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is a system that is fast on average not necessarily real-time? Answer: because real-time behaviour is the guarantee that the deadline is met in the worst case, and an average says nothing about the worst case, which is the case that determines whether the deadline is missed.
+
+====================================================================
+MODULE TWO: WHERE THE TIME GOES
+====================================================================
+
+A timing budget is the analogue of an uncertainty budget, and it is built the same way: by decomposing the total into its contributions, estimating each, and identifying the dominant term.
+
+THE CHAIN FROM THE EVENT TO THE RESULT
+
+The chain from a physical event to a delivered measurement has, typically, eight stages, and each contributes a delay.
+
+The transduction: the sensor's physical response time, set by its mass, its thermal capacity or its electrical time constant. A thermocouple in a sheath has a response time of seconds; a piezoelectric transducer has one of microseconds. This is the stage that the electronics cannot improve, and it is often the dominant one.
+
+The conditioning: the amplifier's bandwidth, the filter's group delay, the settling time of the multiplexer. A low-pass filter at one kilohertz has a group delay of hundreds of microseconds, and the antialiasing filter that the sampling requires is therefore a real contribution to the latency.
+
+The conversion: the analogue-to-digital converter's sample-and-hold aperture, its conversion time, and its pipeline's delay. A successive-approximation converter takes a few microseconds; a delta-sigma converter takes tens of milliseconds, because its digital filter averages over many samples. The delta-sigma's latency is the price of its resolution, and it is invisible in the data sheet's headline specification.
+
+The transfer: the bus's transaction, the direct memory access's arbitration, the interrupt's latency, the driver's handling.
+
+The computation: the algorithm's execution time, which for a filter or a transform is a known number, and for a complex decision may be a distribution.
+
+The communication: the network's cycle, the protocol's stack, the retransmission.
+
+The actuation: the digital-to-analogue conversion, the amplifier's slew, the valve's or the motor's mechanical response.
+
+The observation: the display's or the log's update, which is rarely critical and is often the only stage that the customer sees.
+
+THE BUDGET
+
+The budget sums the contributions, and the sum's structure matters.
+
+The fixed contributions add arithmetically: the conversion's time, the transfer's time and the computation's time are known and constant, and their sum is the minimum latency.
+
+The variable contributions add statistically in the sense that their worst cases must be summed for a hard deadline. The worst case is the sum of the maxima, not the maximum of the sum, unless the mechanisms that produce the maxima are mutually exclusive, and the argument for the exclusivity must be made explicitly.
+
+The distinction between the two is the source of most of the optimism in timing analysis. An engineer who measures the average at each stage and sums the averages has computed a number that no execution will produce.
+
+THE DOMINANT TERM
+
+As in the uncertainty budget, the value of the budget is the identification of the dominant term.
+
+If the dominant term is the sensor's response, no amount of software optimisation will help, and the design must change the sensor. If it is the filter's group delay, the filter's order must be reconsidered against the noise requirement. If it is the network's cycle, the network must change. If it is the scheduler's interference, the software's architecture must change.
+
+A budget without a dominant term is usually a budget with an error in it, because real systems have a term that dominates, and finding it is what the budget is for.
+
+THE TIMESTAMP'S PLACEMENT
+
+The budget's arithmetic is only meaningful if the timestamps are taken at the right places.
+
+The sample's timestamp should be taken at the conversion's completion, by the hardware if possible, because any software's timestamp includes the interrupt's latency and the driver's overhead, which are exactly the quantities that the budget is trying to measure.
+
+The hardware's timestamping is available in many modern converters and in the network's physical layer, and its use is the difference between a budget that can be verified and a budget that cannot.
+
+The clock's quality is the next issue. A timestamp is only as good as the clock that produces it, and the clock has a resolution, a drift and an offset. A timestamp with a resolution of one microsecond and a drift of ten parts per million over an hour is a timestamp that is off by thirty-six milliseconds at the end of the hour, which is larger than most of the latencies in the budget.
+
+CLOCK DOMAINS AND SYNCHRONISATION
+
+A real-time measurement system almost always has more than one clock, and the clocks are not the same.
+
+The converter's clock, the processor's clock, the network's clock and the wall's clock all run at different rates, with different offsets and different drifts. The samples' times are known in the converter's domain, and the events' times in the network's, and the correlation of the two requires a synchronisation.
+
+The synchronisation's methods are the classical ones. The pulse per second from a satellite's receiver, distributed to every node, gives an absolute reference with a nanosecond's level of accuracy when the delays are compensated. The network's time protocol, of which the precision version is the standard for the industrial use, distributes the time over the same network that carries the data, with a hardware's timestamping at each port that removes the stack's jitter. And the simple approach, the master's periodic message with the nodes adjusting their clocks, is adequate for the soft requirements and not for the hard ones.
+
+The synchronisation's accuracy must be in the budget. A system whose latency is one millisecond and whose clocks are synchronised to one hundred microseconds has a timing uncertainty of ten per cent of the latency, and the measurement of the latency cannot be better than that.
+
+REAL-LIFE PRACTICAL: THE FILTER THAT COST THE LOOP
+
+A team designed a force's measurement for a hydraulic's press, and the loop's period was one millisecond. The force's transducer's bandwidth was ample, the converter was fast, and the loop was unstable.
+
+The instability was traced to the antialiasing filter, which had been designed for the noise's rejection: a fourth-order Bessel filter at two kilohertz, whose group delay was about three hundred microseconds.
+
+The delay consumed thirty per cent of the loop's period, and the controller's phase margin, which had been computed without the filter, was reduced by about twenty degrees at the loop's crossover, which was enough to make the loop oscillate.
+
+The remedy was a second-order filter at four kilohertz, with a reduced noise's rejection, and an increase in the loop's period to one point five milliseconds. The loop became stable and the noise's level remained acceptable.
+
+The lesson: every filter is a delay, and the delay is a part of the loop. The filter's design must be a joint decision with the controller's design, and the group delay belongs in the timing budget and in the stability's analysis.
+
+HANDS-ON ACTIVITY: THE BUDGET'S TABLE
+
+Build the timing budget for one of your measurements, with a row for each stage from the event to the result. For each row, state the contribution, mark it as fixed or variable, give its worst case, the source of the number (the data sheet, the measurement, or the analysis), and the uncertainty of the number.
+
+Sum the worst cases and compare with the deadline. If the sum exceeds the deadline, identify the dominant term and write the two options for reducing it.
+
+SELF-CHECK FOR MODULE TWO
+
+Why must the timestamps be taken by the hardware rather than the software? Answer: because the software's timestamp includes the interrupt's latency and the driver's overhead, which are the very quantities that the budget is trying to measure, so the measurement would include the error it is measuring.
+====================================================================
+MODULE THREE: SCHEDULING AND THE REAL-TIME OPERATING SYSTEM
+====================================================================
+
+When a processor runs several tasks and they must all meet their deadlines, the question of which task runs when is a scheduling problem, and it has a body of theory.
+
+THE TASK MODEL
+
+A task is a piece of code that runs periodically, and it is described by four numbers.
+
+The period, which is the interval between the releases of its successive instances. The execution time, which is the processor time it needs. The deadline, which is the interval after its release by which it must complete. And the priority, which determines who runs when both are ready.
+
+The task's period is usually the sampling period of the measurement, and the deadline is usually the same as the period, because the next sample must be taken before the previous one is processed.
+
+The execution time is not a single number. It has a minimum, a typical and a maximum, and the maximum is the worst-case execution time, which is the number that the analysis requires and the number that is hardest to obtain.
+
+THE SCHEDULERS
+
+Three schedulers dominate, and the choice among them sets the analysis.
+
+The cyclic executive runs the tasks in a fixed sequence, with a timer that marks the slots. It is deterministic and simple, and it is inflexible: a task that overruns its slot destroys the schedule, and a task that is added requires the whole schedule to be recomputed.
+
+The preemptive priority scheduler runs the highest-priority ready task and interrupts it when a higher-priority task becomes ready. The rate-monotonic policy assigns the priorities by the period, with the shortest period getting the highest priority, and the earliest-deadline-first policy assigns the priorities by the deadline's proximity. The rate-monotonic policy is optimal among the fixed priority's policies, and the earliest-deadline-first is optimal among the dynamic ones, in the sense that if any policy can schedule the set, the earliest-deadline-first can.
+
+The time-triggered scheduler runs the tasks at the predetermined times from a global schedule, which is computed offline. It is the most deterministic and the least flexible, and it is the choice for the safety-critical systems where the certification requires the schedule to be verified in advance.
+
+RATE-MONOTONIC ANALYSIS
+
+The classical result of the real-time theory is the utilisation's bound.
+
+For a set of periodic tasks scheduled by the rate-monotonic policy, if the total utilisation, which is the sum of each task's execution time divided by its period, is below a bound that depends on the number of the tasks, then every deadline is met for every release pattern.
+
+The bound is nought point six nine three for a large number of tasks, and it rises towards one as the number of the tasks falls: one for one task, nought point eight two eight for two, nought point seven eight for three.
+
+The bound is sufficient and not necessary. A set whose utilisation exceeds the bound may still be schedulable, and the exact test, which is the response time's analysis, computes each task's worst-case response time as the sum of its execution time and the interference from the higher-priority tasks, solved iteratively.
+
+The practical point is the margin. A design that relies on a utilisation of ninety-five per cent is a design with no margin for the task that is added in the second year, and the second year's task always arrives.
+
+PRIORITY INVERSION
+
+The most notorious failure of the real-time software is the priority inversion, and it is worth understanding because it is invisible in the code.
+
+A low-priority task holds a lock on a resource that a high-priority task needs. The high-priority task blocks, waiting for the lock. A medium-priority task, which needs neither the lock nor the high-priority task, preempts the low-priority task, because its priority is higher. The low-priority task cannot run, so it cannot release the lock, so the high-priority task waits for the entire duration of the medium-priority task.
+
+The high-priority task has been delayed by a task of lower priority than itself, and the delay is unbounded, because the medium-priority task's duration is unbounded.
+
+The remedies are the priority inheritance, in which the low-priority task inherits the priority of the blocked task for the duration of the lock, and the priority ceiling, in which the lock's priority is raised to the highest of the tasks that could take it. Both bound the blocking to a computable time, and both must be used if the analysis is to be valid.
+
+The famous case of the priority inversion is the Mars Pathfinder's lander, whose repeated resets were caused by exactly this mechanism, and whose remedy was the priority inheritance implemented by patching the software in flight.
+
+INTERRUPTS AND THE UNBOUNDED SOURCES OF DELAY
+
+The interrupt's handler is the highest-priority code in the system, and its behaviour is the least analysed.
+
+The interrupt's latency is the time from the event to the first instruction of the handler, and it includes the processor's own latency, the time to finish the current instruction, the pipeline's flush and the vector's fetch. It is small and it is bounded, and it is documented.
+
+The handler's execution time is the problem. A handler that disables the interrupts for a long time delays every other interrupt, and a handler that is written to be "quick" without measurement is often not. The discipline is the short handler that defers the work to a task, and the rule that the time during which the interrupts are disabled is a part of every task's worst case.
+
+The cache, the memory's arbitration and the direct memory access are the other unbounded sources. A task's execution time measured in isolation is shorter than the same task's execution when the cache is being evicted by other tasks or the memory's bus is being used by the direct memory access. The worst-case execution time must be measured under the interference, or bounded by the analysis that accounts for it.
+
+THE WORST-CASE EXECUTION TIME
+
+The worst-case execution time is the longest time a task can take, over all inputs and all the states of the processor.
+
+It is analysable for simple processors with predictable pipelines, and it is not analysable for the modern processors with the speculative execution, the multi-level caches and the out-of-order completion, where the analysis gives a bound so pessimistic that it is useless.
+
+The practical approaches are three. The static analysis tool, which models the processor's timing and computes the bound, and which is the evidence that the certification requires. The measurement with the instrumentation, which gives the observed maximum, and which is not a bound because an unobserved path may be longer. And the hybrid, in which the analysis bounds the structure and the measurement confirms it, with the difference explained.
+
+For a hard deadline, the first or the third is required, because the observed maximum is not a bound. The distinction is the same as the one between the standard deviation and the tolerance, and the same mistake is made in both.
+
+REAL-LIFE PRACTICAL: THE HANDLER THAT ATE THE DEADLINE
+
+A data acquisition's system missed its deadlines about once an hour, and the engineers could not reproduce the miss on the bench.
+
+The trace showed that the miss followed a burst of the network's traffic, which triggered a long interrupt's handler in the driver. The handler copied the received frames into a buffer with the interrupts disabled, and the burst contained twenty frames, so the handler ran for one point eight milliseconds with the interrupts disabled.
+
+The sampling task's deadline was one millisecond. When the burst arrived at the wrong moment, the sampling task's interrupt was delayed by one point eight milliseconds, and the sample was late.
+
+The handler had been written to be fast, and it was fast for the typical frame. It was not fast for the burst, and the burst was rare enough that the bench's tests had not seen it.
+
+The remedy was the handler that copied only the first frame and deferred the rest to a task, with the interrupts re-enabled between the frames. The worst case's handler time fell to two hundred microseconds, and the miss disappeared.
+
+The lesson: the worst case is produced by the rare event, and the rare event is what the bench's tests do not produce. The analysis of the handler's worst case, and the trace's examination of the burst, are how the miss is found.
+
+HANDS-ON ACTIVITY: THE SCHEDULABILITY'S CHECK
+
+List the tasks of a system you know, with the period, the execution time and the deadline of each. Compute the utilisation, compare it with the rate-monotonic bound, and compute each task's response time by the iterative formula. Then identify the resource that is shared between the tasks, and write the protocol that bounds the blocking.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the rate-monotonic bound sufficient but not necessary? Answer: because it guarantees the schedulability for any task set whose utilisation is below the bound, while a set above the bound may still be schedulable, so the bound's violation requires the exact test rather than a conclusion of failure.
+
+What is the priority inversion, and why is it unbounded without a protocol? Answer: it is the delay of a high-priority task by a lower-priority one that holds a shared resource, and without inheritance or a ceiling the medium-priority task can preempt the holder indefinitely, so the blocking has no bound.
+
+====================================================================
+MODULE FOUR: THE INDUSTRIAL NETWORK AND ITS TIMING
+====================================================================
+
+In a distributed measurement system, the network is in the timing path, and its behaviour sets the achievable cycle and jitter.
+
+THE FIELD BUS AND THE CYCLE
+
+A field bus carries the measurements from the sensors to the controller and the commands back to the actuators, in a cycle, and the cycle's period is the loop's sample time.
+
+The classical field buses are the master and slave's protocols. The master polls the slaves in a defined sequence, and the cycle's duration is the sum of the polls plus the protocol's overhead. Modbus, PROFIBUS and the CAN's request-response are of this kind. Their determinism is good, because the master controls the sequence, and their bandwidth is limited by the polling's overhead.
+
+The CAN bus deserves a note, because it is the automotive and the industrial workhorse. It is a multi-master bus with the arbitration by the identifier's priority, and its determinism is a consequence of the arbitration's rule: the frame with the lowest identifier wins, and a frame that loses the arbitration retries at the next opportunity. The worst-case response time of a CAN frame can be computed, and the computation is a standard part of the automotive design.
+
+THE REAL-TIME ETHERNET
+
+The modern systems use the Ethernet's physical layer with a modified protocol, and there are three approaches.
+
+The EtherCAT and the PROFINET's real-time class use the principle of the frame's processing on the fly: a single frame traverses the network, and each node reads and writes its data in the frame as it passes, with the hardware's delay of a few hundred nanoseconds per node. The cycle's time is the frame's transmission time plus the nodes' delays, and it is deterministic because the frame's route and the nodes' behaviour are fixed.
+
+The time-sensitive networking uses the standard Ethernet with the scheduled traffic: the switches are synchronised by the precision time protocol, and the time slots are reserved for the critical traffic, so the critical frames never queue behind the bulk traffic. It is the standard of the future and it is being adopted in the industrial systems, and its promise is the convergence of the real-time and the general traffic on one network.
+
+The third approach is the software's real-time over the standard Ethernet, which is adequate for the soft requirements and not for the hard ones, because the switches' queues introduce the delays that the protocol does not control.
+
+THE JITTER'S SOURCES
+
+The network's jitter has four sources, and the designer must know which dominates.
+
+The protocol's own timer's resolution, which is usually small.
+
+The queueing in the switches, which is the largest for the standard Ethernet and is reduced by the scheduling.
+
+The node's processing, which includes the stack's traversal and the driver's handling.
+
+And the clock's synchronisation's error, which appears as a jitter in the timestamps even when the physical delivery is punctual.
+
+The last is the one that is most often confused with the first three, because the timestamps are what the engineer measures, and a jitter in the timestamps is attributed to the network when it is the clock.
+
+BANDWIDTH AND THE MESSAGE'S SIZE
+
+The bandwidth's calculation is the analogue of the throughput's calculation in the acquisition, and it has a specific trap: the protocol's overhead.
+
+A message of eight bytes on a standard Ethernet's frame carries forty-two bytes of the header and the trailer, plus the inter-frame gap, so the efficiency is about sixteen per cent. A designer who computes the bandwidth from the payload alone will find that the network is saturated at a fifth of the intended rate.
+
+The remedy's options are the aggregation, which packs several signals into one message, and the protocol's design, which the real-time Ethernet's protocols have already optimised.
+
+REAL-LIFE PRACTICAL: THE CYCLE THAT DRIFTED
+
+A test bench's data acquisition used a real-time Ethernet's network with a cycle of two hundred and fifty microseconds. The measurements were timestamped by the master, and the timestamps showed a jitter of about twenty microseconds, which was within the specification.
+
+A new analysis of the data showed a periodic component in the measured force, at a frequency that corresponded to the cycle's rate rather than to any physical phenomenon. The component was an artefact.
+
+The investigation found that the slave's local clock, which timestamped the samples, was not the master's clock. The slave's clock ran at a slightly different rate, and the timestamps were converted to the master's domain by a linear model that was updated every second. Between the updates, the error accumulated to twenty microseconds, and the correction's step produced the artefact.
+
+The remedy was the hardware's timestamping with the precision time protocol, which synchronised the slave's clock to the master to within a hundred nanoseconds, and the artefact disappeared.
+
+The lesson: the timestamp's jitter is not the network's jitter, and the difference matters when the artefact's frequency is the same as the timestamp's correction. The clock's synchronisation must be specified and verified as a part of the timing budget.
+
+HANDS-ON ACTIVITY: THE NETWORK'S SPECIFICATION
+
+Write the timing specification for the network of a distributed measurement with eight nodes and a loop's period of one millisecond. State the protocol, the cycle's time, the payload per node, the frame's efficiency, the expected jitter and its dominant source, and the clock's synchronisation's method and accuracy.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does a single frame that traverses the nodes give better determinism than a polling protocol? Answer: because the frame's route and the nodes' delays are fixed and the traversal is a single event whose duration can be computed, whereas the polling's duration depends on the number of the transactions and their queueing.
+
+====================================================================
+MODULE FIVE: ACQUISITION IN REAL TIME
+====================================================================
+
+The acquisition is where the data meets the processor, and the meeting is where the overruns happen.
+
+THE RATE AND THE THROUGHPUT
+
+The first calculation is the throughput: the number of samples per second times the number of the channels times the bytes per sample.
+
+A system with eight channels at one hundred kilo-samples per second and sixteen bits per sample produces one point six megabytes per second, which is small for a modern interface and large for a small microcontroller. The calculation must be done in the units of the bottleneck, which is often the memory's bandwidth or the storage's rate rather than the bus.
+
+The storage's rate is the trap. A solid-state disk that writes five hundred megabytes per second in a benchmark may write fifty in the sustained mode with the random access and the garbage collection. The sustained rate must be measured with the actual pattern, over the actual duration.
+
+THE BUFFER AND THE OVERRUN
+
+The acquisition's data must be buffered between the converter and the consumer, and the buffer's design determines the failure mode.
+
+The single buffer is overwritten when the consumer is slower than the producer, and the overrun is silent unless it is detected. The double buffer, in which the producer fills one while the consumer reads the other, gives the consumer a full period to process, and the overrun occurs when the processing exceeds the period.
+
+The ring buffer, with the producer and the consumer at independent positions, is the general solution, and its overrun is detectable by comparing the positions. The detection is the important part: an overrun that is detected can be logged and the sample marked as lost, and an overrun that is not detected produces a record that appears continuous and is not.
+
+The engineering rule: every buffer must have a flag that records the overrun, the flag must be logged with the data, and the analysis must treat the flagged region as missing rather than as data.
+
+DIRECT MEMORY ACCESS AND THE CPU'S INVOLVEMENT
+
+The direct memory access moves the data from the converter to the memory without the processor's involvement, and it is what makes the high rates possible.
+
+Its timing's behaviour is the arbitration with the processor's memory access: the direct memory access takes the bus, and the processor's access is delayed, which lengthens the task's execution time. The timing's analysis must account for it, and the accounting is often missing from the worst-case execution time's measurement.
+
+The descriptor's chain and the scatter-gather's modes allow the transfer to be continuous, and their configuration is where the subtle bugs live: a chain that is not refilled in time stops the transfer, and the stop is an overrun with a cause that is invisible in the data.
+
+THE TIME'S DISCIPLINE IN THE SOFTWARE
+
+The software that handles the acquisition must be written with the time's discipline, and the discipline has three rules.
+
+The first is that no operation in the critical path may have an unbounded duration. The dynamic allocation, the file's open, the print to the console and the network's request are all potentially unbounded, and they must be outside the path or replaced by a bounded alternative.
+
+The second is that the timestamps must be taken at the earliest possible point and carried with the data, not reconstructed later.
+
+The third is that the time's base must be monotonic. The wall's clock can jump, backwards or forwards, when it is adjusted, and a system that times its intervals with the wall's clock will produce a negative duration at the moment of the adjustment. The monotonic clock is the one to use, and the wall's clock is for the record only.
+
+REAL-LIFE PRACTICAL: THE GAP THAT WAS NOT IN THE SIGNAL
+
+A vibration's measurement showed a burst of high-frequency energy every forty seconds, and the phenomenon was investigated as a mechanical fault for two months.
+
+The cause was the logging software, which wrote the data to the disk in blocks. When the disk's cache was flushed, the write took longer than the buffer's margin, and the acquisition's buffer overflowed for about three milliseconds. The burst was the discontinuity at the restart of the recording, which the analysis had filtered into a transient.
+
+The overrun had not been flagged, because the buffer's implementation did not check. The record appeared continuous.
+
+The remedy was the ring buffer with the overrun's flag, a larger buffer and a separate thread for the disk's write, and the burst disappeared.
+
+The lesson: the acquisition's timing failure appears as a signal's feature, and the analysis will explain the feature physically if the record does not say otherwise. The overrun's flag is the difference between a mysterious phenomenon and a logged event.
+
+HANDS-ON ACTIVITY: THE THROUGHPUT'S AND THE BUFFER'S CALCULATION
+
+For a system of your own, compute the throughput in samples per second, bytes per second and megabytes per minute; the sustained storage's rate; the buffer's size for a margin of one second; the overrun's detection's method; and the flag's path to the analysis.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why must an overrun be flagged rather than silently overwritten? Answer: because an unflagged overrun produces a record that appears continuous while a segment is missing, so any analysis of the record treats a gap as data and may explain it as a physical phenomenon.
+
+====================================================================
+MODULE SIX: THE MEASUREMENT AND THE CONTROL LOOP
+====================================================================
+
+When the measurement feeds a control loop, the timing becomes a stability's issue, and the loop's design and the measurement's design must be done together.
+
+THE SAMPLE RATE
+
+The sample rate's choice is governed by three considerations, which sometimes conflict.
+
+The information's consideration: the sampling theorem requires at least twice the highest frequency of interest, and the practice requires five to ten times for a faithful reconstruction and for the controller's phase's margin.
+
+The control's consideration: the loop's crossover frequency, which is the frequency at which the open-loop gain is unity, must be well below the sample's frequency, typically by a factor of ten, for the discrete controller to behave like the continuous design.
+
+The noise's consideration: the sampling of a noisy signal without the averaging passes the noise to the controller, which amplifies it into the actuator.
+
+The resolution of the conflict is the multirate's design: a fast inner loop for the current or the force, and a slower outer loop for the position or the temperature. The multirate's design is standard and its timing's analysis is a task set with several periods, which is the analysis of Module Three.
+
+THE DELAY AND THE PHASE'S MARGIN
+
+Every delay in the loop adds a phase's lag that grows with the frequency, and the lag reduces the stability's margin.
+
+A delay of T at a frequency f contributes a phase's lag of three hundred and sixty times f times T, in degrees. A delay of one millisecond at a hundred hertz contributes thirty-six degrees, which is a large fraction of the typical sixty degrees of margin.
+
+This is why the loop's delay must be budgeted and why the measurement's and the network's latencies are control's parameters rather than implementation's details. A loop that is stable on the bench, where the delay is small, may be unstable in the plant, where the network adds a cycle.
+
+THE DEAD TIME'S COMPENSATION
+
+If the delay is known and constant, it can be compensated by the predictor, of which the Smith predictor is the classical form: the controller acts on the model's prediction of the output without the delay, and the difference between the model and the measurement corrects the model's error.
+
+The predictor's weakness is its dependence on the model's accuracy, and its failure mode is the instability that appears when the model's error is large. It is used where the delay is dominant and the model is good, and it is not a remedy for a delay that is unknown or variable.
+
+THE JITTER'S EFFECT
+
+The jitter degrades the loop in a way that the average latency does not.
+
+The controller's model assumes that the sample's interval is constant. A variable interval changes the effective gain and phase of the discrete controller, and its effect is the noise in the actuator's command, which the mechanical system filters into a vibration.
+
+The remedies are the timestamping, which allows the controller to compute with the actual interval rather than the nominal one, and the buffering, which converts the jitter into a constant delay at the price of an increased latency.
+
+This is one of the fundamental trades of the real-time control: the latency can be minimised or the jitter can be minimised, and the choice depends on which the loop tolerates.
+
+HARDWARE IN THE LOOP AND THE CO-SIMULATION
+
+The design's verification often uses the hardware in the loop, where the plant is simulated in the real time and the controller is the real hardware.
+
+The simulation's step must be shorter than the controller's period, and the simulation's timing must be guaranteed, because a simulation that overruns produces the same effect as a plant that behaves differently, and the test's conclusion is invalid.
+
+The hardware in the loop's rig is itself a real-time system, and its timing's budget must be established before its results are trusted.
+
+REAL-LIFE PRACTICAL: THE LOOP THAT WAS STABLE UNTIL THE NETWORK
+
+A servo's axis was tuned on the bench with the controller and the drive connected by a short cable, and the loop's response was excellent.
+
+In the machine, the controller and the drive were connected by the network, with a cycle of one millisecond and a jitter of fifty microseconds. The axis oscillated at about forty hertz.
+
+The analysis showed that the network's cycle added one millisecond of delay, and the jitter added an effective variation of the sample's time that the controller's gains, tuned for the bench, did not tolerate. The phase's margin at forty hertz had fallen to about five degrees.
+
+The remedy was the retuning with the network's delay in the model, the reduction of the proportional gain by thirty per cent and the addition of the velocity's feedforward, which recovered the performance without the oscillation.
+
+The lesson: the loop is a property of the whole system, and the network's delay and jitter are parts of it. The tuning must be done in the configuration that will be used, or with that configuration's delay in the model.
+
+HANDS-ON ACTIVITY: THE LOOP'S DELAY'S CALCULATION
+
+For a loop with a crossover of fifty hertz, compute the phase's lag for delays of nought point five, one and two milliseconds. Compare with a margin of forty-five degrees. Then state the delay's budget that the margin permits, and check it against the measurement's and the network's budgets.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does a delay of one millisecond at a hundred hertz matter so much to a control loop? Answer: because it contributes thirty-six degrees of phase's lag, which is more than half of the typical stability's margin, so a loop designed without it may oscillate.
+====================================================================
+MODULE SEVEN: THE IMPLEMENTATION PLATFORM
+====================================================================
+
+The platform's choice determines what timing behaviour is achievable, and the choice is often made before the requirement is known.
+
+THE PLATFORMS AND THEIR PROPERTIES
+
+The microcontroller with the bare metal's software is the simplest and the most deterministic. There is no operating system to interfere, the interrupt's latency is the hardware's, and the worst-case execution time is analysable. Its limits are the complexity of the software that can be written without an operating system and the difficulty of the network's stacks.
+
+The microcontroller with a real-time operating system adds the tasks, the synchronisation and the drivers, and it costs the determinism of the scheduler's overhead and the priority's interactions. It is the choice for the systems with several functions and a moderate timing requirement.
+
+The digital signal processor is optimised for the arithmetic of the filters and the transforms, with the single-cycle multiply and accumulate and the multiple access to the memory. Its timing is deterministic and its weakness is the general-purpose software, which is awkward on the specialised architecture.
+
+The field-programmable gate array implements the logic in the hardware, and its timing is the sum of the gate's delays, which is deterministic to the nanosecond and is verified by the static timing's analysis. Its strength is the massive parallelism: a hundred channels sampled simultaneously, each with its own filter. Its cost is the development's effort, which is large, and the difficulty of the complex sequential algorithms.
+
+The system on a chip combines the processor and the programmable logic in one device, and it is the dominant choice for the high-performance instrumentation: the logic does the acquisition and the filtering with the hard timing, and the processor does the decision and the communication.
+
+The industrial computer with the real-time operating system gives the high-level software's productivity at the price of the timing's determinism, which is reduced by the caches, the graphics, the interrupts of the peripherals and the operating system's own behaviour. It is used for the soft requirements and for the prototyping, and it must be verified with the same rigour as the other platforms if it is used for the hard ones.
+
+THE CHOICE'S CRITERIA
+
+The choice's criteria are five, and the requirement's numbers decide among them.
+
+The required determinism: the worst-case jitter that the requirement permits. The platforms order themselves clearly on this criterion, from the logic's nanoseconds to the industrial computer's milliseconds.
+
+The required computation: the operations per second and the arithmetic's type. The fixed-point versus the floating-point is a real constraint for the small devices.
+
+The channel's count and the simultaneity: whether the samples must be taken at the same instant on all the channels, which requires the parallel converters or the sample-and-hold's array.
+
+The development's cost and the team's skills, which are not technical criteria and are decisive.
+
+And the certification's requirements, which may exclude the platforms whose timing cannot be analysed.
+
+THE PROTOTYPE AND THE PRODUCT
+
+A common failure is to prototype on one platform and to deliver on another, without re-verifying the timing.
+
+The prototype on the industrial computer with the high-level language is fast to build, and its algorithms are then ported to the embedded target, where the execution times, the arithmetic's precision and the memory's behaviour are all different. The port's timing must be measured again, and the deadlines verified again, because the prototype's evidence does not transfer.
+
+The good practice is to build the prototype on the target's class, or to treat the port as a new design with its own verification.
+
+THE CODE'S GENERATION
+
+The automatic code's generation from the models is standard in the automotive and the aerospace, and it has a timing's dimension.
+
+The generated code's execution time depends on the model's structure and the generator's options, and it must be measured. The certification's credit for the generated code depends on the tool's qualification, and the qualification is the evidence that the generator's output is what the model specifies.
+
+For the research's use, the generated code's advantage is the traceability from the model to the implementation, which makes the paper's reproduction possible; its risk is the opacity, which makes the timing's analysis difficult.
+
+REAL-LIFE PRACTICAL: THE FPGA THAT WAS TOO FAST TO ANALYSE
+
+A team implemented a multi-channel's measurement in the programmable logic, and the timing was excellent: all the channels sampled simultaneously, the filters were parallel, and the latency from the sample to the result was two microseconds.
+
+The problem was the interface to the processor. The logic wrote the results into a buffer that the processor read, and the processor's reading was not synchronised with the logic's writing. Sometimes the processor read a result that was half updated, and the value was a mixture of two samples.
+
+The bug appeared rarely, because it required the read to coincide with the write within a few nanoseconds, and it produced a plausible value, so it was not noticed for months.
+
+The remedy was the double buffer with the handshake, and the verification was the injection of the timing's collision in the simulation, which the team then made a standard part of their test.
+
+The lesson: the platform's determinism does not extend across the boundary between the domains unless the boundary is designed. The crossing between the logic and the processor is a real-time interface with its own hazards, and the metastability and the partial update are its classic failures.
+
+HANDS-ON ACTIVITY: THE PLATFORM'S CHOICE
+
+Write the requirement for one of your systems as five numbers: the jitter's limit, the computation's rate, the channels' count, the simultaneity's requirement, and the certification's requirement. Then score three platforms against the five, and write the sentence that justifies the choice.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does the prototype's timing evidence not transfer to the target? Answer: because the platform's execution times, arithmetic, memory's behaviour and scheduling differ, so the measured latencies and the verified deadlines of the prototype are properties of the prototype and not of the product.
+
+====================================================================
+MODULE EIGHT: MEASURING AND VERIFYING THE TIMING
+====================================================================
+
+The timing is a measurement like any other, and it needs an instrument, a method and an uncertainty.
+
+HOW TO MEASURE THE LATENCY
+
+The latency is measured by marking the event and the result, and measuring the interval between the marks.
+
+The marks must be produced by the hardware or by the closest element to it. A general-purpose output pin that the software toggles at the start and the end of the computation gives a measurement of the software's timing with the pin's own delay, which is small and known. A logic analyser or an oscilloscope with a deep memory records the pin's transitions with the nanosecond's resolution.
+
+The alternative is the trace, in which the processor records its own events in a buffer with the timestamps from a cycle's counter. The trace is less accurate than the pin, because the recording costs time, and it is more informative, because it shows the sequence of the tasks and the interrupts.
+
+The third method is the timestamping in the data itself, with the hardware's time base, and its advantage is that it measures the latency that the data experiences rather than the latency of a test's signal.
+
+THE MEASUREMENT'S OWN UNCERTAINTY
+
+The latency's measurement has its own uncertainty, and it must be stated.
+
+The oscilloscope's time base has an accuracy, typically a few parts per million, and its trigger has a jitter. The probe's and the cable's delays are a systematic term that can be calibrated. The software's marking has the instruction's execution's variation, which is a few cycles.
+
+For a latency of one millisecond, the measurement's uncertainty is typically a few microseconds, which is adequate. For a latency of ten microseconds, the same instrument is inadequate, and the measurement's uncertainty is a significant fraction of the quantity.
+
+The rule is the familiar one: the measurement's uncertainty must be a small fraction of the quantity, and the fraction must be stated. A jitter's specification of one microsecond verified with an instrument whose own jitter is one microsecond is not verified.
+
+THE STRESS AND THE WORST CASE
+
+The measurement of the worst case requires the system to be stressed, because the worst case is produced by the coincidence of the rare events.
+
+The stress's methods are the load's injection: the extra tasks that consume the processor, the traffic that saturates the network, the interrupts that arrive at the worst moment, the temperature's extremes, the memory's fragmentation.
+
+The stress must be justified by the analysis: the analysis identifies the mechanisms that produce the delay, and the stress reproduces them at their maximum. A stress that is arbitrary proves nothing, and a stress that is exhaustive is impossible.
+
+The report should state the conditions of the test, the load's applied, the duration, the number of the events, and the worst case's observed value. The observed worst case is not a bound, and the report must say so: it is the largest value that occurred in the test, and the analysis is what bounds the rest.
+
+FAULT'S INJECTION
+
+The verification of the timing's behaviour under the faults is the fault's injection, and it is the technique that the safety's certification requires.
+
+The fault is injected at the interface: a corrupted frame, a missing interrupt, a clock's glitch, a memory's error, a task that overruns. The system's response is observed, and the response must match the specification's: the detection, the safe state and the recovery.
+
+The injection's value is the discovery of the failure modes that the normal testing never reaches, and the discipline is the same as the positive control in the experimental work: the test must be capable of detecting the fault, and the capability must be demonstrated.
+
+THE TIMING'S TEST AS A MEASUREMENT'S RECORD
+
+The timing's verification produces a record, and the record must be as rigorous as a calibration's certificate.
+
+The record contains the instrument, its calibration, the configuration under test, the load's applied, the duration, the number of the events, the statistics including the worst case, the analysis's prediction, and the comparison.
+
+A record that states "the system met the deadlines" without those details is an assertion, and the certification's body, or the reviewer of the paper, will treat it as one.
+
+REAL-LIFE PRACTICAL: THE JITTER THAT THE SCOPE COULD NOT SEE
+
+A team verified a system's jitter with an oscilloscope and found it to be below two microseconds, which met the specification.
+
+The system's behaviour in the field showed an occasional sample that was late by a hundred microseconds. The team could not reproduce it on the bench.
+
+The investigation used the hardware's timestamping in the data rather than the scope, and the timestamps showed the hundred-microsecond delay once every few hours, correlated with the network's discovery's traffic, which the scope's trigger had never captured because the traffic's event was not visible at the pin.
+
+The scope had measured the jitter of the sampling's clock and not the jitter of the delivered sample. The two were different, and the specification had been written for the second.
+
+The lesson: the quantity that must be measured is the one that the specification names. The measurement of a proxy, such as the sampling's clock, is a measurement of the proxy, and the discrepancy is discovered in the field.
+
+HANDS-ON ACTIVITY: THE TIMING'S TEST PLAN
+
+Write the test plan for the timing of one system: the quantity and its definition, the instrument and its calibration, the marking's method, the stress's conditions, the duration and the number of the events, the statistics to be reported, and the analysis's prediction to be compared.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is an observed worst case not a bound? Answer: because the test exercises a finite set of the conditions and the durations, so an unobserved path or coincidence may produce a longer time, and only the analysis, or the analysis with the measurement's confirmation, establishes the bound.
+
+====================================================================
+MODULE NINE: FAULTS, SAFETY AND THE CERTIFICATION'S EVIDENCE
+====================================================================
+
+A timing-critical system that matters must be designed for its faults, and the design must be evidenced.
+
+THE FAILURE MODES OF A REAL-TIME SYSTEM
+
+The failure modes are specific and they are worth naming.
+
+The deadline's miss, which is the failure of the timing. The data's corruption, which is the failure of the value. The silent's stop, in which the system continues to produce values that are stale or frozen. The restart, in which the system recovers but loses the state. And the cascade, in which one failure produces another.
+
+The silent's stop is the most dangerous, because the value is plausible. The sensor's value that is frozen at the last reading is indistinguishable from a stable process, and the controller acts on a measurement that has ceased to exist. The defence is the watchdog on the data's freshness: a timestamp's check that declares the value invalid if it is older than the permitted age.
+
+THE WATCHDOG
+
+The watchdog is the simplest and the most valuable of the timing's protections. It is a timer that the software must reset within a window, and its expiry indicates that the software is no longer executing the expected path.
+
+The window's watchdog is the improvement on the simple watchdog, because it detects not only the absence of the reset but the reset that is too early or too late, which indicates the timing's failure rather than the crash.
+
+The watchdog's own failure must be considered: the watchdog that is disabled by the software's fault, or whose clock has stopped. The independent watchdog with its own oscillator is the standard's answer, and it is the one that the certification requires.
+
+REDUNDANCY AND THE TIMING
+
+The redundancy is the replication of the function, and its timing's aspect is the comparison's window.
+
+Two channels that produce the same value must be compared within a window, because the two channels' latencies differ, and a comparison without a window will flag a disagreement that is merely a timing's difference. The window's width must be derived from the timing's budget, and its failure is a diagnostic in itself: a divergence that grows indicates a drift, and a sudden divergence indicates a fault.
+
+The safety's architectures, the dual channel with the comparison and the triple channel with the voting, are the standard forms, and the timing's design must ensure that the channels are independent in time as well as in hardware: two channels that share a clock or a task are not independent.
+
+FUNCTIONAL SAFETY AND THE INTEGRITY'S LEVELS
+
+The functional safety's standards define the integrity's levels in terms of the risk, and the levels impose the design's requirements.
+
+For the timing, the levels impose the analysis, the verification and the evidence: the worst-case execution time's analysis, the schedulability's proof, the watchdog's independence, the timing's monitoring and the fault's injection's results.
+
+The evidence's structure is the safety's case: the claim, the argument and the evidence, with the traceability from the requirement to the test. The timing's requirement is one claim among many, and its evidence is the analysis and the test's record.
+
+The engineering's discipline that the standards impose is not bureaucracy; it is the same discipline that this course has taught: the requirement, the budget, the analysis, the verification and the record.
+
+THE SECURITY'S INTERSECTION
+
+A final point that has become unavoidable: the security of a real-time system is a timing's property as well as a data's property.
+
+A system whose timing is observable leaks the information: the execution time of an algorithm that depends on the secret, the traffic's pattern that reveals the process's state. The timing's attacks exploit exactly the jitter that the designer has tried to minimise, and the defence is the constant-time implementation and the padding of the timing, which are the same techniques under a different name.
+
+For a measurement's system, the practical implication is that the timing's monitoring must be protected: an attacker who can delay a measurement can cause a process's failure without touching a value.
+
+REAL-LIFE PRACTICAL: THE FROZEN VALUE THAT LOOKED STABLE
+
+A furnace's controller reported a temperature that was stable to within a tenth of a degree for four hours, and the batch was declared good. The batch was ruined, because the thermocouple's amplifier had failed and its output had frozen at the last value.
+
+The system had no check on the data's freshness, and the frozen value passed the plausibility's test, because it was the value the furnace had been holding.
+
+The remedy was the watchdog on the data: the controller compared the timestamp of the last update with the monotonic clock, and declared the sensor invalid if the age exceeded twice the sampling's period. The redundant thermocouple was added as well, and the comparison's window was derived from the timing's budget.
+
+The lesson: the stale value is the failure mode that the plausibility's checks cannot detect, and the age's check is the only defence. The timestamp is not only for the log; it is for the validity.
+
+HANDS-ON ACTIVITY: THE FAILURE MODES' TABLE
+
+For a timing-critical measurement, list the failure modes: the deadline's miss, the stale data, the corruption, the restart, the cascade. For each, state the detection's mechanism, the response, and the evidence that the detection works. Then design the watchdog's window and justify it from the timing's budget.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is a frozen value more dangerous than an obviously wrong one? Answer: because a frozen value is plausible and passes the range and the rate checks, so it is accepted as a measurement while the process it describes may be changing, and only an age's check detects it.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one system, and then set the exercises.
+
+THE SYSTEM
+
+A test bench measures the torque and the speed of an electric motor and controls the load, with a loop's period of five hundred microseconds and a requirement that the torque's measurement be delivered to the controller within two hundred microseconds of the sample, with a jitter below twenty microseconds, for every sample, without exception.
+
+THE MEASUREMENT CHAIN
+
+The torque's transducer is a strain gauge's bridge on the shaft's coupling, with a bandwidth of five kilohertz. The conditioning is an instrumentation amplifier with a gain of two hundred, followed by an antialiasing filter of the fourth order at ten kilohertz, whose group delay is forty microseconds.
+
+The converter is a sixteen-bit simultaneous-sampling type, with a conversion of one microsecond and a pipeline's delay of three samples, so three microseconds.
+
+The converter is connected to the field-programmable gate array, which reads the samples, applies the calibration's polynomial and the filter, and writes the results to the shared memory. The logic's latency is two microseconds.
+
+The controller reads the results from the memory and computes the command, in four microseconds. The command goes to the drive's interface, with a latency of ten microseconds.
+
+The total is about sixty microseconds, of which forty are the antialiasing filter, and the requirement of two hundred is met with a large margin.
+
+THE TIMING'S BUDGET AND THE JITTER
+
+The fixed contributions sum to sixty microseconds. The variable contributions are the filter's group delay's variation with the frequency, which is small, and the interface's arbitration, which is bounded at five microseconds by the protocol's analysis.
+
+The jitter's budget is five microseconds from the interface and two from the logic's clock's domain's crossing, which is well within the twenty.
+
+The margin is the point: the design has three times the required margin, which is what allows the second year's additions without a redesign.
+
+THE SCHEDULABILITY
+
+The controller's tasks are the torque's control at two kilohertz, the speed's control at five hundred hertz, the logging at fifty hertz, and the communication at two hundred hertz.
+
+The utilisation is computed, and it is below the bound, with the margin. The shared resources are the memory's buffer and the drive's interface, and the priority's ceiling's protocol bounds the blocking to the longest critical section, which is eight microseconds.
+
+THE VERIFICATION
+
+The latency is measured by the pin's toggling at the sample's trigger and at the command's output, with the oscilloscope's time base calibrated. The measured latency is sixty-two microseconds, with an uncertainty of one point five, which agrees with the budget.
+
+The jitter is measured by the hardware's timestamping in the data, over twenty-four hours of the operation, and the worst case is nine microseconds in the twenty-four hours, with the analysis's bound of twelve.
+
+The stress's test adds the network's traffic, the additional logging and the temperature's extremes, and the worst case rises to fourteen microseconds, which the analysis had predicted at fifteen.
+
+THE FAILURE'S MODES
+
+The stale data is detected by the age's check in the controller, with the threshold of one millisecond. The watchdog's window is two milliseconds, with the independent oscillator. The redundant speed's channel is compared with the window of ten microseconds, derived from the timing's budget.
+
+THE INCIDENT AND ITS LESSON
+
+In the commissioning, the bench missed a deadline once per shift. The trace showed that the miss followed the logging's file's rotation, which took eighty milliseconds once per hour and blocked the control's task through the shared memory's lock.
+
+The logging had been assigned a priority above the control's task by mistake, and the priority's inversion had not been considered because the log's task was thought to be harmless.
+
+The remedy was the priority's correction, the logging's buffer's separation and the file's write in a low-priority thread. The miss disappeared.
+
+The lesson: every task is in the timing's analysis, including the ones that are thought to be harmless, and the priority's assignment is a design's decision with a consequence.
+
+THE EXERCISES
+
+Exercise one: classify three measurements as hard, firm or soft, and write the justification. (Module One.)
+
+Exercise two: build a timing budget with the dominant term. (Module Two.)
+
+Exercise three: perform a rate-monotonic analysis and identify the shared resources. (Module Three.)
+
+Exercise four: specify a network's cycle and jitter. (Module Four.)
+
+Exercise five: compute the throughput and design the buffer with the overrun's flag. (Module Five.)
+
+Exercise six: compute the loop's phase's lag for the delay's budget. (Module Six.)
+
+Exercise seven: choose a platform against five numbers. (Module Seven.)
+
+Exercise eight: write the timing's test plan. (Module Eight.)
+
+Exercise nine: write the failure modes' table and the watchdog's window. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why was the large margin the design's most important feature? Answer: because the requirement was met three times over, so the additions and the variations of the later stages did not consume the margin, and the system remained within the deadline without a redesign.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated time as a measurement's property, and the deadline as a specification.
+
+We defined the real-time's classes by the consequence of the miss, and the jitter as the variation that destroys the control. We decomposed the latency into its eight stages, and made the budget's dominant term the design's guide. We treated the scheduling, with the rate-monotonic's bound, the priority's inversion and the worst-case execution time's problem. We treated the network's timing, with the cycle, the jitter's sources and the clock's synchronisation. We treated the acquisition, with the throughput, the buffer and the overrun's flag. We treated the loop's co-design, with the delay's phase's lag and the jitter's effect. We treated the platform's choice and the boundary between the domains. We treated the verification of the timing as a measurement with its own uncertainty, and the fault's injection as its stress. And we treated the safety, with the watchdog, the freshness's check and the certification's evidence.
+
+The two sentences I would like you to remember: lateness is an error, and determinism is not speed.
+
+For the examination, expect three kinds of question. The computational: compute a utilisation, a response time, a phase's lag, a throughput, a buffer's size. The diagnostic: given the symptoms of a timing's failure, identify the mechanism. The design: given a requirement, produce the budget, the platform's choice, the schedule, the network's specification and the verification's plan.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Blocking: the delay of a task caused by a lower-priority task holding a shared resource.
+
+Cycle time: the period of a field bus's or a network's communication.
+
+Deadline: the latest time by which a result is useful, measured from the event that triggers it.
+
+Determinism: the property that the timing's behaviour is bounded and predictable, independent of the load's average.
+
+Group delay: the delay of a filter's response, equal to the negative derivative of the phase with respect to the frequency.
+
+Hard real-time: a system in which a missed deadline is a failure.
+
+Jitter: the variation of the latency about its nominal value.
+
+Latency: the time from the event to the result.
+
+Monotonic clock: a clock that never goes backwards, used for the measurement of the intervals.
+
+Overrun: the loss of the samples caused by the producer's outpacing the buffer.
+
+Preemption: the interruption of a running task by a higher-priority one.
+
+Priority inversion: the delay of a high-priority task by a medium-priority one because a low-priority task holds a shared resource.
+
+Rate-monotonic scheduling: the fixed-priority policy that assigns the highest priority to the task with the shortest period.
+
+Response time: the interval from the release of a task to its completion.
+
+Schedulability: the property that a task set meets all its deadlines for every release pattern.
+
+Soft real-time: a system in which a missed deadline degrades the quality but does not render the result useless.
+
+Time-sensitive networking: the standard Ethernet's extensions that reserve the time slots for the critical traffic.
+
+Watchdog: a timer that must be reset by the software within a window, whose expiry indicates a failure.
+
+Worst-case execution time: the longest time a task can take, over all inputs and processor states.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. What is the difference between a hard and a soft real-time system?
+
+Model answer. In a hard system a missed deadline is a failure with unacceptable consequences, so the deadline must be guaranteed by analysis for the worst case; in a soft system a missed deadline degrades the quality while the result remains useful.
+
+Question two. Why is the average latency uninformative for a real-time design?
+
+Model answer. Because the deadline's satisfaction depends on the worst case, and an average can be small while the maximum exceeds the deadline, so the average says nothing about whether the system works.
+
+Question three. What produces the priority inversion, and how is it bounded?
+
+Model answer. A low-priority task holding a resource that a high-priority task needs, delayed by a medium-priority task that preempts it; it is bounded by the priority inheritance or the priority ceiling, which raise the holder's priority for the duration of the lock.
+
+Question four. Why is the observed maximum execution time not a bound?
+
+Model answer. Because the measurement covers a finite set of inputs and states, so a longer path may exist unobserved, and only the static analysis, or the analysis confirmed by the measurement, establishes a bound.
+
+Question five. Why is the delta-sigma converter's latency larger than its sample rate suggests?
+
+Model answer. Because its digital filter averages over many samples, so the output represents the input over an interval and is delayed by the filter's settling and group delay, which are tens of milliseconds in some configurations.
+
+Question six. Why does the antialiasing filter's group delay matter to the control loop?
+
+Model answer. Because the delay adds a phase's lag that grows with the frequency, reducing the stability's margin, so a loop designed without it may oscillate when the filter is included.
+
+Question seven. Why must an overrun be flagged?
+
+Model answer. Because otherwise the record appears continuous while a segment is missing, and the analysis may interpret the discontinuity as a physical phenomenon.
+
+Question eight. What is the difference between the network's jitter and the timestamp's jitter?
+
+Model answer. The network's jitter is the variation of the delivery's time, while the timestamp's jitter includes the clock's synchronisation's error, so a timestamp's jitter may be present with a perfectly punctual delivery.
+
+Question nine. Why is a frozen value more dangerous than a wrong one?
+
+Model answer. Because it is plausible and passes the range and rate checks, so it is accepted as valid while the process may be changing, and only an age's check detects it.
+
+Question ten. Why is the timing's measurement subject to an uncertainty's budget?
+
+Model answer. Because the instrument's time base, trigger, probes and marking all have errors, and if these are comparable with the jitter being verified, the verification does not establish what it claims.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The timing's requirement under test: the event, the deadline, the jitter's limit and the class.
+The configuration: the platform, the software's version, the network's settings and the task's set.
+The instrument: the oscilloscope, the logic analyser, the trace's tool, with its calibration.
+The marking's method and its own delay.
+The load's applied and its justification from the analysis.
+The duration and the number of the events.
+The statistics: minimum, maximum, mean, standard deviation and the distribution's shape.
+The analysis's prediction and the comparison.
+The overruns, the deadline's misses and their mechanisms.
+The corrective actions and the re-test's result.
+Signature and the reviewer's check.
+
+End of EMI 924.
