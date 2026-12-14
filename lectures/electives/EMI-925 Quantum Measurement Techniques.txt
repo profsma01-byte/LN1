@@ -1,0 +1,857 @@
+====================================================================
+EMI 925: QUANTUM MEASUREMENT TECHNIQUES
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Quantum Measurement Techniques. This elective sits at the far end of the programme, and it asks a question that the earlier courses only gestured towards: what changes when the measurement's limits are set by quantum mechanics rather than by the engineer?
+
+There are two reasons why a measurement engineer should care, and they are different in kind.
+
+The first is practical. Some of the standards of the electrical units are now quantum devices. The volt is realised by the Josephson effect, the ohm by the quantum Hall effect, the second by the atomic transition of caesium, and the ampere by counting the electrons. If your calibration's chain is traceable to a national laboratory, then somewhere in the chain there is a quantum device, and the uncertainty that your certificate carries was set, in part, by the physics of that device.
+
+The second is fundamental. Every measurement has a limit at which the disturbance it inflicts on the system becomes comparable with the quantity it measures. In engineering we usually meet that limit as the noise floor of a transducer. In the quantum domain we meet it as a law, and the law takes the form of the standard quantum limit and the uncertainty relations. Understanding that law tells you when your instrument has reached the floor of what is physically possible, and when it has merely reached the floor of what your design achieved.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that a quantum measurement is a measurement like any other, with a transducer, a calibration, a noise budget and an uncertainty, and it obeys the discipline of the whole programme. The mystique is mostly a matter of unfamiliar units, and the same rules apply: what is the measurand, what is the reference, what dominates the budget.
+
+The second is that the quantum limits are real and are often not the limiting factor. In most practical instruments the limiting factor is loss, drift, vibration, the amplifier's noise or the quality of the shielding. The squeezed light that is prepared perfectly and then lost in a mirror is worse than the classical light that is not. So this course teaches the quantum effects and the engineering that surrounds them with equal weight.
+
+HOW TO USE THESE LECTURES
+
+Modules One and Two establish the vocabulary and the limits. Modules Three to Six are the technologies: the standards, the superconducting sensors, the atomic sensors, and the enhancement techniques. Modules Seven to Nine connect the quantum to the instrument engineer's world: the readout, the laboratory's infrastructure, the calibration and uncertainty, and the decision of whether to adopt the technology. Module Ten is a case study and the exercises.
+
+You will not become a quantum physicist in one course. You will become an engineer who can read a quantum sensor's specification, question its noise budget, and decide whether it belongs in a measurement system.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course introduces the principles and the practice of measurement at the quantum limit. It covers the quantum description of measurement, the uncertainty relations and the standard quantum limit, the quantum standards of the electrical and the time units, superconducting sensors including the SQUID, atomic and optical sensors including the clocks and the magnetometers, the techniques of quantum-enhanced metrology such as squeezing and entanglement, the readout of quantum systems, and the laboratory infrastructure that these devices require. Throughout, the devices are treated as instruments: their sensitivity, their bandwidth, their calibration and their uncertainty, and the engineering that turns a laboratory demonstration into a measurement.
+
+AIMS
+
+The aims are to give you a correct and operational understanding of what a quantum limit is; to enable you to read and to criticise the specification of a quantum sensor; to enable you to explain how the quantum standards realise the units and how their uncertainty enters the calibration's chain; to enable you to judge the practical value of a quantum-enhanced technique against its fragility; and to prepare you to integrate a quantum device into a measurement system when the requirement justifies it.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Explain the measurement postulate and the difference between the projective, the generalised and the weak measurement.
+
+Two. Distinguish the uncertainty relation from the measurement's disturbance, and state the standard quantum limit for a resonator and for an interferometer.
+
+Three. Describe how the Josephson effect, the quantum Hall effect and the single-electron pump realise the volt, the ohm and the ampere, and how their uncertainties enter a calibration.
+
+Four. Specify a SQUID's sensitivity, bandwidth and shielding requirement, and identify its dominant noise term.
+
+Five. Explain the operation of an atomic clock and of an optically pumped or an NV-centre magnetometer, and specify their practical limits.
+
+Six. Assess the gain and the fragility of a squeezed or an entangled measurement, and compute the point at which the loss removes the advantage.
+
+Seven. Describe the readout of a superconducting qubit and the trade-off between the fidelity and the back-action.
+
+Eight. Design the infrastructure for a quantum measurement: the cryogenics, the shielding, the microwave's chain and the vibration's isolation.
+
+Nine. Build the uncertainty budget for a measurement traceable to a quantum standard.
+
+Ten. Decide, with reasons, whether a quantum technology is justified for a given measurement requirement.
+
+====================================================================
+MODULE ONE: WHY THE QUANTUM ENTERS THE INSTRUMENT
+====================================================================
+
+Let me begin with the concrete reason, because the abstract one frightens students unnecessarily.
+
+THE SI AND THE QUANTUM
+
+Until the last decades, the units were defined by artefacts. The kilogram was a cylinder of platinum and iridium in a vault near Paris, and the ampere was defined by the force between two infinite wires, which no one can build.
+
+The system has been rebuilt so that every unit is defined by a fixed numerical value of a constant of nature. The second is defined by the caesium's transition's frequency. The metre is defined by the speed of light. The ampere is defined by the elementary charge. The kelvin by the Boltzmann's constant. The mole by the Avogadro's constant. And the kilogram, since the redefinition, by the Planck's constant.
+
+The consequence for the calibration's laboratory is profound. The volt is no longer realised by a bank of electrochemical cells whose values are compared with each other and with the international average; it is realised by the Josephson effect, in which a junction irradiated at a known frequency produces a voltage that is exactly determined by the frequency and the electron's charge. The ohm is realised by the quantum Hall effect, in a two-dimensional electron gas in a strong magnetic field, whose resistance is exactly a ratio of the Planck's constant to the electron's charge squared, divided by an integer.
+
+These are quantum devices, and they are now the top of the traceability's chain. When a certificate states an uncertainty of a few parts in ten to the ninth for a voltage, that number comes from a measurement against a Josephson array.
+
+WHAT MAKES A DEVICE QUANTUM
+
+A device is quantum, in the sense of this course, when its behaviour is governed by the discreteness of the energy or the charge, and when the quantity it produces is set by a constant of nature rather than by its geometry or its material.
+
+That is the useful definition for an engineer, because it explains the two properties that matter: the reproducibility and the fragility.
+
+The reproducibility is why the standards use quantum devices. A Josephson junction made in one laboratory produces the same voltage as a junction made in another, at the same frequency, because the voltage depends only on the constants. The artefact's kilogram depends on the cylinder; the quantum's volt depends on the physics.
+
+The fragility is why the devices are difficult. The discreteness is only observable when the device is cold enough, isolated enough and quiet enough that the thermal and the electromagnetic noise do not destroy the quantum state. A Josephson junction at room temperature is a noisy non-linear resistor. At four kelvin, in a shielded enclosure, it is a voltage standard.
+
+THE THREE LEVELS OF QUANTUM BENEFIT
+
+When a quantum technology is proposed for a measurement, the benefit is one of three kinds, and the kind determines the engineering's difficulty.
+
+The first is the standard's benefit: the quantity is exact in principle, so the calibration's uncertainty falls and the device becomes a reference. The Josephson's volt and the quantum Hall's ohm are of this kind. The difficulty is the cryogenics and the microwave's engineering, and the payoff is a reference that does not drift.
+
+The second is the sensitivity's benefit: the transducer responds to the smallest possible disturbance, as the SQUID responds to a fraction of a flux quantum. The difficulty is the noise and the shielding, and the payoff is the detection of signals that no classical sensor can see.
+
+The third is the enhancement's benefit: the measurement is performed with a quantum resource, such as the squeezing or the entanglement, so that the noise is below the classical limit. The difficulty is the loss and the fragility, and the payoff is a modest factor in the sensitivity, which for some experiments is decisive.
+
+A proposal that does not state which benefit it is claiming is a proposal that has not decided what it is for.
+
+REAL-LIFE PRACTICAL: THE VOLT THAT CAME FROM A CRYOCOOLER
+
+A calibration's laboratory decided to replace its electrochemical's standard cells with a Josephson's array, and the business case was written around the drift: the cells drifted by a few parts in ten to the seventh per year, and the array did not drift at all.
+
+The array was installed with a closed-cycle cryocooler rather than a liquid helium's dewar, because the dewar's refills were expensive.
+
+The array worked and produced the voltage, and the uncertainty was not what the business case had promised, because the cryocooler's mechanical vibration modulated the junction's characteristics and the array's output showed a noise that the dewar's installation did not.
+
+The remedy was the vibration's isolation and the relocation of the compressor, and the uncertainty recovered.
+
+The lesson: the quantum device's exactness is a property of the physics, and the measurement's uncertainty is a property of the installation. The business case that compares the drift of the artefact with the exactness of the quantum device and forgets the installation is a business case with a missing term.
+
+HANDS-ON ACTIVITY: THE BENEFIT'S CLASSIFICATION
+
+Take three quantum technologies that you have heard of, and for each, state which of the three benefits it offers, what the difficulty is, and what the requirement would have to be for the benefit to justify the difficulty. Write the sentence that you would put in a proposal.
+
+SELF-CHECK FOR MODULE ONE
+
+Why do the standards use quantum devices rather than better artefacts? Answer: because the quantum device's output is determined by the constants of nature, so it is reproducible between laboratories without comparison, whereas an artefact's value is defined by the artefact and requires the comparison chain.
+
+====================================================================
+MODULE TWO: THE QUANTUM DESCRIPTION OF MEASUREMENT
+====================================================================
+
+We now need the minimum of the quantum formalism that a measurement engineer requires. It is less than a physics course and more than a metaphor.
+
+THE STATE AND THE OBSERVABLE
+
+A quantum system is described by a state, which is a vector in a complex space, or more generally by a density matrix that describes a statistical mixture.
+
+A physical quantity, an observable, is represented by an operator on that space. Its eigenvalues are the possible results of a measurement of that quantity, and its eigenstates are the states in which the result is certain.
+
+The expectation value of the observable is the average of the results over many identical preparations, and it is the quantity that a careful experiment measures.
+
+THE MEASUREMENT POSTULATE
+
+The postulate, in its simplest form, says two things.
+
+The possible results of a measurement of an observable are its eigenvalues, and the probability of a given result for a system in a given state is the squared overlap of the state with the corresponding eigenstate, in the discrete case.
+
+After the measurement, if the result is known, the state is the eigenstate corresponding to the result. This is the collapse, and it is the part of the postulate that causes the philosophical trouble and the engineering's consequences.
+
+The engineering's consequence is the back-action: the measurement changes the state, and the change is not a small perturbation that the engineer can neglect, because it is a projection.
+
+PROJECTIVE, GENERALISED AND WEAK MEASUREMENTS
+
+The projective measurement is the idealised case, with a perfect correlation between the apparatus and the system's eigenstates and an instantaneous collapse.
+
+The generalised measurement describes the real case, where the apparatus couples to the system for a finite time, and the information gained is less than the full eigenvalue. The formalism is the positive operator-valued measure, and its use in the course is to say that a measurement can be partial, and that the partial measurement disturbs the state less.
+
+The weak measurement pushes this to the limit. The apparatus is coupled very weakly, so the information gained per measurement is tiny and the disturbance is tiny. The average over many such measurements, with a suitable post-selection, can reveal the system's weak value, which can be far outside the eigenvalue's range and which is a useful amplification technique in some experiments.
+
+The practical relevance: a measurement that destroys the state is a bad choice when the state must be used again, and the weak or the partial measurement is the alternative. This is the situation of the qubit's readout, which the later module treats.
+
+DECOHERENCE
+
+A quantum state in contact with its environment loses its coherence, because the environment's degrees of freedom become entangled with the system's, and the information leaks away. The process is decoherence, and its rate is the central parameter of every quantum device.
+
+For an engineer, decoherence is a noise mechanism, and it is analogous to the drift and the damping that the earlier courses treated. Its time scale, the coherence time, is the interval over which the state remains usable, and every operation of the device must be completed within it, or the state must be corrected, or the device must be cooled and shielded until the time is long enough.
+
+THE TWO LIMITS: THE UNCERTAINTY RELATION AND THE DISTURBANCE
+
+The uncertainty relation states that two observables that do not commute cannot both have definite values, and that the product of their uncertainties is bounded below.
+
+The commonly taught form, that the position and the momentum cannot both be known, is often misread as a statement about the clumsiness of the measurement: that the measurement of the position kicks the momentum. That reading is the Heisenberg microscope's story, and it is not the content of the relation. The relation is a property of the state: a state cannot have a small spread in both.
+
+The disturbance's version is a separate and also true statement: a measurement of one observable disturbs the conjugate one, and the disturbance is bounded. The two statements are related and not identical, and the distinction matters when you read a specification that claims to beat the uncertainty relation by measuring more cleverly. The clever measurement can reduce the disturbance; it cannot produce a state with a smaller spread than the relation allows.
+
+THE STANDARD QUANTUM LIMIT
+
+The standard quantum limit is the sensitivity that a measurement achieves when the noise is the quantum noise of the probe and the back-action is balanced against it at the optimum.
+
+For a mechanical or an electromagnetic resonator measured continuously, the limit appears as a minimum added noise of half a quantum of the oscillator's energy, expressed as the noise's spectral density relative to the zero-point's.
+
+For an interferometer measuring a phase, the limit is the shot noise of the photon's counting, and it is beaten by the squeezing, which we shall treat in Module Six.
+
+The limit is not the ultimate limit of the physics; it is the limit for a measurement that uses a coherent probe and no quantum resource. The squeezed or the entangled probe can go below it, and that is the whole of the quantum-enhanced metrology.
+
+REAL-LIFE PRACTICAL: THE SPECIFICATION THAT CLAIMED THE IMPOSSIBLE
+
+A vendor's data sheet for a nanomechanical's sensor stated a displacement's sensitivity of one femtometre per root hertz, and the figure was presented as evidence of a breakthrough.
+
+A student checked the number against the standard quantum limit for the device's mass and frequency, and found that the claimed sensitivity was about a factor of three below the limit for a coherent probe of the stated power.
+
+The vendor's figure was not fraudulent. It was a calculated sensitivity that assumed a noise floor from the thermal and the amplifier's sources only, and it had been measured at a detuning at which the back-action was negligible because the probe's power was low. The claim was a claim about a regime, presented as a claim about the device.
+
+The lesson: the standard quantum limit is a checking tool. A specification that claims a sensitivity below it must state the quantum resource that allows it, and a specification that does not is a specification whose conditions have not been stated.
+
+HANDS-ON ACTIVITY: THE LIMIT'S CHECK
+
+Take a sensor's specification, from a paper or a data sheet, that quotes a displacement or a field's sensitivity. Compute the standard quantum limit for its mass and frequency, or its photon's shot noise for the stated power, and compare. Write a paragraph on whether the specification is consistent, and what conditions it would require.
+
+SELF-CHECK FOR MODULE TWO
+
+What is the difference between the uncertainty relation and the measurement's disturbance? Answer: the relation is a property of the state, bounding the spreads of two non-commuting observables, while the disturbance is the change that a measurement inflicts, and a clever measurement can reduce the disturbance without violating the relation.
+====================================================================
+MODULE THREE: THE QUANTUM STANDARDS OF THE ELECTRICAL UNITS
+====================================================================
+
+The quantum devices that a measurement engineer is most likely to meet are the standards, because they sit at the top of the calibration's chain.
+
+THE JOSEPHSON EFFECT AND THE VOLT
+
+A Josephson junction is two superconductors separated by a thin barrier, and a current can flow through it without a voltage when the current is below a critical value.
+
+When the junction is irradiated with a microwave of frequency f, its current-voltage characteristic develops steps at the voltages that satisfy the relation that the voltage equals an integer times the Planck's constant times the frequency divided by twice the electron's charge.
+
+The relation is exact, and the constants are fixed by the SI, so the voltage is determined by the frequency alone. A frequency can be measured with an uncertainty of parts in ten to the twelfth, and the voltage's uncertainty is therefore dominated by the measurement's own limits, not by the junction.
+
+The practical realisation uses an array of thousands of junctions in series, because a single junction's step is about a millivolt at the usual frequencies, and the array produces one to ten volts.
+
+THE QUANTUM HALL EFFECT AND THE OHM
+
+A two-dimensional electron gas in a strong magnetic field has a Hall resistance that is quantised: it takes the values of the Planck's constant divided by the electron's charge squared, divided by an integer.
+
+The quantisation is exact to the accuracy of the experiment, and the standard's value is assigned from the constants. The realisation uses a semiconductor's heterostructure at a fraction of a kelvin and a magnetic field of about ten tesla, and the measurement is made at a plateau, where the resistance is independent of the field to a high degree.
+
+The practical difficulty is the current's level and the plateau's quality: the effect is observed at currents of microamperes, so the standard's use requires a scaling to the practical resistances, which is done with the cryogenic current comparator, a transformer-based ratio device whose accuracy is parts in ten to the ninth.
+
+THE SINGLE-ELECTRON PUMP AND THE AMPERE
+
+The ampere is the hardest of the units to realise directly, because a current is a flow of charge, and the quantum realisation is the counting of the electrons one at a time.
+
+The single-electron pump uses a set of gates to form a potential well that is filled with one electron and then emptied, at a clock's frequency, so that the current equals the electron's charge times the frequency. The device is a nanoscale circuit at millikelvin temperatures.
+
+The accuracy is limited by the errors: an electron that fails to load, or that is not ejected, and the thermal excitations that blur the counting. The best devices reach parts in ten to the seventh for a few tens of picoamperes, which is enough to close the chain and not enough to replace the artefact's calibration for the everyday current.
+
+The metrology's strategy is the combination: the volt and the ohm are realised quantum-mechanically and combined with the Ohm's law to give the ampere, and the single-electron pump provides the independent check.
+
+THE UNCERTAINTY'S CHAIN
+
+When your instrument is calibrated against a standard that is traceable to a quantum device, the certificate's uncertainty is built from three parts.
+
+The quantum device's own uncertainty: the frequency's, the plateau's quality, the array's uniformity.
+
+The transfer's uncertainty: the comparison between the quantum device and the working standard, which may be a solid-state voltage reference or a standard resistor.
+
+And the working standard's drift and its transport, which are the terms that the calibration's laboratory measures and reports.
+
+The engineer's use of the certificate is to ask which of the three dominates, and whether the dominant term is the one that the measurement's requirement can tolerate. A certificate whose uncertainty is one part in ten to the eighth and whose dominant term is the working standard's drift is a certificate that tells you to recalibrate more often, not to buy a better quantum device.
+
+THE PRACTICAL'S ISSUES
+
+Three practical issues recur in the use of the quantum standards.
+
+The first is the thermal EMF. A voltage of one volt measured at the microvolt's level of the quantum standard's uncertainty is exposed to the thermoelectric voltages of the connections, which are of the order of microvolts per kelvin of the gradient. The standard's practice is the reversal of the polarity and the averaging, and the copper's junctions at the measurement's terminals.
+
+The second is the leakage. A standard's resistor of ten kilo-ohms with an insulation's resistance of ten tera-ohms has a leakage that changes the value by one part in ten to the ninth, which is at the level of the quantum standard's uncertainty. The insulation's testing is part of the calibration.
+
+The third is the grounding. The quantum devices are sensitive to the ground's loops and to the noise on the mains; the shielding and the single-point's ground are not optional.
+
+REAL-LIFE PRACTICAL: THE REFERENCE THAT DISAGREED WITH ITSELF
+
+A laboratory's voltage reference was sent to two national laboratories for calibration in the same year, and the two certificates differed by three parts in ten to the eighth, which was outside the combined uncertainty.
+
+The investigation found nothing wrong with either laboratory and nothing wrong with the reference. The difference was the transport: the reference had travelled by air, and its temperature had cycled, and its value had not fully recovered when one of the calibrations was made.
+
+The practice that followed was the transport's protocol: the reference travelled in a temperature-controlled case, it was allowed to settle for a week after arrival, and its value was monitored for the stability before the calibration began.
+
+The lesson: the traceability's chain includes the transport, and the transport is often the weakest link. A reference that is calibrated perfectly and shipped carelessly has a calibration that is not about the state it was in when it was used.
+
+HANDS-ON ACTIVITY: THE CHAIN'S ANALYSIS
+
+Take a calibration's certificate for an instrument that you use. Identify the standard that it was calibrated against, the laboratory, and the uncertainty's terms. Then write the chain from the certificate to the quantum realisation, and mark the link that you judge to be the weakest. State what you would ask the laboratory to confirm.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the Josephson voltage exact? Answer: because the voltage is determined by the frequency of the irradiation and the ratio of the fundamental constants, both fixed by the SI, so the junction's geometry and material do not enter the value.
+
+====================================================================
+MODULE FOUR: SUPERCONDUCTING SENSORS
+====================================================================
+
+The superconducting devices are the most sensitive detectors of the magnetic flux and of the photon that exist, and their engineering is a lesson in the management of noise.
+
+THE SQUID
+
+A superconducting quantum interference device is a loop of superconductor interrupted by two Josephson junctions. The critical current of the loop depends on the magnetic flux through it, periodically, with a period of one flux quantum.
+
+The period is tiny: a flux quantum is about two times ten to the minus fifteen webers, so a loop of a square millimetre responds to a field of about two picoteslas per period. The device converts a minute flux into a measurable voltage, and the sensitivity is set by the noise of the electronics that read it.
+
+The dc SQUID is biased with a current and its voltage is measured, and it is the more sensitive of the two forms. The rf SQUID is a single junction in a loop driven by a radio frequency, and it is simpler and less sensitive.
+
+THE NOISE'S BUDGET
+
+The SQUID's noise has four contributions, and the engineer must know them.
+
+The intrinsic noise of the junctions, which is the shot noise of the tunnelling and the thermal noise of the shunt's resistance. It falls with the temperature and it sets the device's floor.
+
+The noise of the readout's amplifier, which is referred to the input and which often dominates, because the SQUID's output is small and the room-temperature electronics is noisy.
+
+The flux noise of the material, the one-over-f noise that comes from the two-level systems in the junctions and the superconducting film. It dominates at low frequencies, which is why the SQUID's dc measurements are harder than the ac.
+
+And the environmental noise: the magnetic field of the laboratory, the earth's field, the traffic, the lifts, and the rf interference. This is the term that dominates most real installations, and it is the one that the shielding addresses.
+
+THE SHIELDING
+
+A SQUID's installation in an unshielded laboratory measures the building. The lifts, the trains, the passing vehicles and the welding in the workshop are all visible.
+
+The shielding's hierarchy has three levels. The magnetically shielded room, made of several layers of high-permeability alloy and aluminium, reduces the low-frequency field by a factor of a thousand and the rf by more. The local superconducting shield, a cylinder of lead or niobium around the sensor, excludes the field by the Meissner effect, and it is used inside the room for the most demanding measurements. And the gradiometer's configuration, in which two loops are wound in opposition, rejects the uniform field and responds only to the gradient, which is the technique that allows a measurement without a room.
+
+THE APPLICATIONS
+
+The SQUID's applications follow its sensitivity.
+
+The biomagnetism: the magnetic fields of the brain and the heart are of the order of picoteslas and femtoteslas, and the SQUID's magnetoencephalography and magnetocardiography are the clinical techniques. The magnetoencephalography's advantage over the electroencephalography is that the magnetic field passes through the skull without distortion.
+
+The geophysics: the transient electromagnetic's surveying, the magnetic's anomaly's detection and the mineral's exploration.
+
+The materials' characterisation: the magnetic susceptibility of the small samples, the noise of the magnetic nanoparticles.
+
+And the readout of the qubits, where the SQUID or its variants amplify the tiny signals of the superconducting circuits, which is the subject of a later module.
+
+THE PHOTON'S COUNTING
+
+A related superconducting device is the nanowire's single-photon detector, a thin superconducting wire biased just below its critical current, in which the absorption of a photon creates a hotspot that drives the wire normal and produces a voltage pulse.
+
+Its properties are the near-unity efficiency, the low dark count and the nanosecond's timing's resolution, and it is the detector of choice for the quantum key distribution and for the low-light-level imaging.
+
+The engineering's issues are the cryogenics, which is a few kelvin rather than millikelvin, and the fibre's coupling, which is the efficiency's dominant term.
+
+REAL-LIFE PRACTICAL: THE SQUID THAT MEASURED THE LIFT
+
+A laboratory installed a SQUID's magnetometer for the measurement of the magnetic nanoparticles, and the measurements were dominated by a signal that appeared every few minutes and lasted for seconds.
+
+The signal was the lift in the building's corridor, three floors away, and its motor's current produced a field that reached the sensor through the imperfect shielding of the room's door frame.
+
+The investigation showed that the room's shielding was adequate and the penetration was at the door, where the rf gasket had been damaged.
+
+The remedy was the gasket's replacement and the relocation of the lift's motor's drive, and the measurements' floor improved by two orders of magnitude.
+
+The lesson: the shielding's specification is a system's property, and the weakest point is often a joint, a door or a cable's penetration. The measurement of the field inside the room, with the room's door closed and the building's equipment operating, is the only way to know.
+
+HANDS-ON ACTIVITY: THE NOISE'S BUDGET FOR A SQUID
+
+Write the noise's budget for a SQUID's measurement of a small magnetic field, with the four contributions of this module. State each in the units of the field's spectral density, identify the dominant term for a laboratory without a shielded room, and write the two measures that would reduce it most.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does the one-over-f flux noise matter more for a dc measurement than for an ac one? Answer: because the noise's power rises as the frequency falls, so a slow or a static measurement integrates the region where the noise is largest, whereas an ac measurement at a higher frequency avoids it.
+
+====================================================================
+MODULE FIVE: ATOMIC AND OPTICAL SENSORS
+====================================================================
+
+The atomic sensors use the internal states of atoms or of defects as the reference, and they are the most accurate instruments that exist.
+
+THE ATOMIC CLOCK
+
+A clock is an oscillator and a reference, and the reference's stability is the clock's quality.
+
+The caesium's clock uses the transition between two hyperfine's levels of the caesium atom, at nine billion one hundred and ninety-two million six hundred and thirty-one thousand seven hundred and seventy hertz, which is the definition of the second.
+
+The measurement's sequence is the Ramsey's method. The atoms are prepared in one state, they are exposed to the microwave for a first interval, then they evolve freely for a time, then they are exposed again, and the probability of the transition is measured. The probability's dependence on the microwave's frequency is the Ramsey's fringe, and the clock locks its oscillator to the fringe's centre.
+
+The stability improves with the interrogation's time, because the fringe's width is inversely proportional to it, and with the number of the atoms, because the signal-to-noise improves as the square root. This is why the fountain's clocks throw the atoms upwards and measure them on the way down, giving an interrogation of about a second, and why the optical clocks use a transition at hundreds of terahertz, whose higher frequency gives a much narrower fringe.
+
+THE OPTICAL CLOCK AND THE FRACTIONAL INSTABILITY
+
+The optical lattice's clock traps thousands of atoms in a lattice of laser light and interrogates an optical transition. Its fractional instability reaches parts in ten to the eighteenth, which corresponds to a second in thirty billion years.
+
+At that level, the clock measures the gravitational's redshift over a height difference of a centimetre, and the relativistic geodesy becomes possible.
+
+The practical engineering is formidable: the laser's linewidth, the lattice's intensity, the blackbody's radiation's shift and the systematic effects of the atom's collisions. The clock is a laboratory's instrument and not yet a field's one, though the transportable optical clocks are being built.
+
+THE CHIP-SCALE CLOCK AND THE HOLDOVER
+
+For the field's use, the relevant technology is the chip-scale atomic clock, which uses a caesium or a rubidium's vapour cell and a vertical-cavity laser, and reaches a fractional instability of parts in ten to the eleventh in a package of a few cubic centimetres.
+
+Its role is the holdover: it keeps the time when the satellite's signal is lost, and its stability over a day determines the navigation's accuracy.
+
+THE ATOMIC MAGNETOMETER
+
+The optically pumped magnetometer uses the precession of the atomic spins in the magnetic field. The spins are polarised by the laser's light, they precess at the Larmor's frequency, which is proportional to the field, and the precession is detected by the modulation of the transmitted light.
+
+The sensitivity reaches femtoteslas per root hertz in the best instruments, which is comparable with the SQUID and is achieved at room temperature, which is the decisive advantage.
+
+The spin-exchange relaxation-free's regime, in which the collisions that would broaden the resonance are suppressed by a high density and a low field, is the technique that achieves the best sensitivity. The sensor's head is a glass cell with the alkali's metal, the laser's optics and the heaters, and the engineering's challenge is the magnetic cleanliness of the head itself: every wire, every connector and every heater must be non-magnetic or compensated.
+
+THE NV CENTRE
+
+A nitrogen-vacancy centre in diamond is a defect with an electronic spin that has a long coherence time at room temperature and whose energy levels depend on the magnetic field, the temperature, the strain and the electric field.
+
+The centre is addressed and read by the laser and the microwave, and the measurement's sequence is the Ramsey or the spin-echo's one, as in the atomic clock, with the optical readout of the spin's state.
+
+Its advantages are the room temperature's operation, the nanometre's spatial resolution when the centre is in a scanning probe, and the ability to measure inside a living cell or a microelectronic's device.
+
+Its limits are the collection's efficiency, the surface's noise and the difficulty of the fabrication's uniformity.
+
+REAL-LIFE PRACTICAL: THE CLOCK THAT DISAGREED WITH ITSELF
+
+A laboratory's atomic clock was compared with a second clock, and the difference showed a periodic variation with a period of one day and an amplitude that was larger than the specified stability.
+
+The investigation found the cause in the laboratory's air conditioning, which cycled over the day and changed the temperature of the clock's cavity by a few tenths of a kelvin. The cavity's thermal expansion changed the microwave's frequency, and the clock's servo followed it.
+
+The remedy was the cavity's thermal's isolation and the servo's bandwidth's reduction, and the daily variation fell below the specification.
+
+The lesson: an atomic clock is an instrument, and its environment matters as much as its atoms. The systematic effects of the temperature, the pressure and the magnetic field are the engineer's work, and they are the reason that a clock's specification is not the same as its performance in a room.
+
+HANDS-ON ACTIVITY: THE SENSOR'S CHOICE
+
+For a measurement of the magnetic field of the human heart, compare the SQUID and the optically pumped magnetometer on five criteria: the sensitivity, the bandwidth, the spatial resolution, the infrastructure and the cost. Then state which you would choose for a clinical's setting and why.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does the fountain's clock improve on the beam's clock? Answer: because the atoms are interrogated for about a second instead of milliseconds, and the longer interrogation narrows the Ramsey's fringe, so the fractional instability improves in proportion.
+====================================================================
+MODULE SIX: QUANTUM-ENHANCED METROLOGY
+====================================================================
+
+The enhancement's techniques use the quantum correlations to beat the noise that a classical probe would produce. They are the most-publicised and the least-adopted part of the field, and the reason is instructive.
+
+THE SHOT NOISE AND THE SQUEEZING
+
+An interferometer measures a phase by counting the photons at its output, and the counting has the shot noise, which is the Poisson's fluctuation of the photon's number. The phase's uncertainty from the shot noise falls as the inverse of the square root of the photon's number.
+
+The squeezing reduces the noise in one quadrature at the expense of the other, which is allowed by the uncertainty relation, and the squeezed light injected into the interferometer's dark port reduces the shot noise's contribution to the phase's measurement.
+
+The gravitational wave's detectors use the technique: the squeezed vacuum is injected, and the sensitivity in the relevant band improves by a few decibels, which corresponds to a substantial increase in the volume of the observable universe.
+
+The number to remember is the three decibels, which is a factor of two in the noise's power and a factor of one point four in the amplitude. The gain is modest and it is real and it is engineered.
+
+THE ENTANGLED AND THE NOON STATE
+
+The entanglement can do better in principle: a state of N particles that are correlated so that the phase's uncertainty falls as the inverse of N rather than as the inverse of the square root of N, which is the Heisenberg's scaling.
+
+The NOON state is the extreme example, a superposition of all the N particles in one arm and all in the other, which achieves the Heisenberg's scaling and which is destroyed by the slightest loss.
+
+The practical result is that the Heisenberg's scaling is not achieved in any real measurement of a lossy system, because the loss converts the entangled state into a classical mixture faster than the gain accumulates. This is the central lesson of the field: the quantum advantage is real and it is fragile, and the loss is the enemy.
+
+THE LOSS'S ARITHMETIC
+
+The arithmetic of the loss is worth doing, because it tells the engineer when the technique is worth the trouble.
+
+A squeezed source with ten decibels of squeezing that passes through a channel with fifty per cent loss arrives with less than three decibels, because the loss mixes the squeezed quadrature with the vacuum. The channel's loss is the dominant term, and it is the reason that the gravitational wave's detectors use the squeezing only in the configurations where the optics are already as good as they can be.
+
+For the engineer, the rule is: compute the squeezing at the detector, not at the source. A specification that quotes the source's squeezing without the channel's loss is a specification that describes a laboratory and not an instrument.
+
+THE QUANTUM ILLUMINATION AND THE LITHOGRAPHY
+
+Two further techniques are worth a mention, because they are often proposed.
+
+The quantum illumination uses the entanglement between the signal and the idler to detect a weak target in a bright background, and it has been demonstrated in the laboratory with a gain in the signal-to-noise. Its practical value is debated, because the gain requires the idler's storage and the loss is severe.
+
+The quantum lithography and the sub-shot-noise's imaging use the correlated photons to beat the diffraction's limit or the shot noise in the imaging, and they are laboratory techniques with a narrow range of the applications.
+
+The pattern in both is the same: the quantum resource provides an advantage in principle, the loss and the complexity consume most of it, and the technology is adopted only where the classical alternative has already been optimised to its limit.
+
+WHEN TO USE THE ENHANCEMENT
+
+The decision's rule is a comparison of three numbers.
+
+The improvement that the quantum resource offers, in the signal-to-noise, at the detector, after the loss.
+
+The improvement that the same effort would buy by the classical means: more power, a better detector, a longer integration, a lower loss.
+
+And the cost, in the infrastructure and the fragility.
+
+If the classical route gives the same improvement for less, it should be taken, and the quantum route should wait for the classical route's exhaustion. This is not a counsel of conservatism; it is the observation that the quantum enhancement's advantage is a fraction of a decibel in many cases, and that a fraction of a decibel is often available from a better connector.
+
+REAL-LIFE PRACTICAL: THE SQUEEZING THAT THE MIRROR ATE
+
+A group demonstrated a squeezed probe for a magnetometer based on the Faraday's rotation in an atomic vapour, with a claimed improvement of four decibels in the sensitivity.
+
+A second group attempted to reproduce the result and measured no improvement.
+
+The difference was the optical's path. The first group's apparatus had the squeezed light entering the cell through a window with an anti-reflection's coating and a short path; the second group used a longer path with two extra mirrors, each with a loss of one per cent.
+
+The loss converted most of the squeezing into the vacuum's noise, and the improvement disappeared.
+
+The lesson: the squeezing is a property of the light at the detector, and every optical element's loss counts. The specification of a quantum-enhanced instrument must state the loss's budget of the whole path, and the reproducibility of the result depends on the path's design and not only on the source.
+
+HANDS-ON ACTIVITY: THE LOSS'S ARITHMETIC
+
+Take a source with six decibels of squeezing and a path with the losses that you would expect in a real instrument: two windows at two per cent, three mirrors at nought point five per cent, a detector at ninety per cent efficiency. Compute the squeezing at the detector, and compare the improvement with what a factor of two in the laser's power would give you.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is the Heisenberg's scaling not achieved in a lossy measurement? Answer: because the loss converts the entangled state into a classical mixture, and the conversion is faster than the accumulation of the phase's information, so the advantage is destroyed before it is realised.
+
+====================================================================
+MODULE SEVEN: READOUT, QUBITS AND THE MEASUREMENT'S BACK-ACTION
+====================================================================
+
+The quantum computing's readout is a measurement problem, and it is the best illustration of the back-action's engineering.
+
+THE QUBIT AND ITS READOUT
+
+A superconducting qubit is a circuit whose two lowest energy levels are used as the zero and the one, and its state is manipulated by the microwave's pulses.
+
+The readout must determine the state without destroying the information that the later operations need, and the two requirements conflict.
+
+The dispersive's readout couples the qubit to a resonator whose frequency shifts by an amount that depends on the qubit's state, and the shift is detected by the microwave's transmission through the resonator.
+
+The measurement's strength is set by the number of the photons in the resonator and the duration of the pulse. A stronger measurement gives a higher fidelity and a larger back-action, which dephases the qubit and, in the extreme, excites it out of its computational subspace.
+
+THE FIDELITY AND THE BACK-ACTION'S TRADE
+
+The trade is quantified by the measurement's fidelity against the disturbance, and the optimum is a pulse whose photon's number is just enough to resolve the two states.
+
+The modern readouts reach fidelities above ninety-nine per cent in tens to hundreds of nanoseconds, and the residual error is dominated by the qubit's relaxation during the measurement and by the amplifier's noise.
+
+The amplifier is the quantum-limited one: a Josephson parametric amplifier whose added noise is at the standard quantum limit, which is the half-quantum that we met in Module Two. The classical amplifier's noise would swamp the signal, and the quantum-limited amplifier is the enabling device of the whole field.
+
+THE MEASUREMENT'S RECORD AND THE POST-SELECTION
+
+The measurement's record is the averaged signal of many repetitions, and the analysis of its distribution gives the two states' histograms and the threshold that separates them.
+
+The threshold's choice sets the trade between the false assignment of zero as one and one as zero, and the choice depends on the application's cost, as the decision's theory of EMI 918 taught.
+
+The post-selection discards the repetitions in which the measurement failed, and it improves the reported fidelity at the price of the statistics, and the report must state the fraction discarded.
+
+THE RELATION TO THE CLASSICAL INSTRUMENTATION
+
+The reader may ask what this has to do with measuring a pressure.
+
+The answer is that the same structure appears whenever a measurement disturbs the system: the choice of the probe's strength, the trade between the information and the disturbance, the quantum-limited amplifier and the threshold's decision. The quantum computing's readout is the extreme case, and the engineering's thinking transfers: the back-action is a term in the budget, the amplifier's noise is a term, and the decision's threshold is a design's choice.
+
+REAL-LIFE PRACTICAL: THE READOUT THAT CHANGED THE ANSWER
+
+A group's experiment measured a qubit's state repeatedly and reported a fidelity of ninety-nine point five per cent.
+
+A visiting researcher asked how many repetitions had been discarded, and the answer was eleven per cent.
+
+The eleven per cent were the runs in which the readout's signal did not fall into either histogram, which the group had treated as a measurement's failure and excluded. The exclusion was defensible and it was not stated in the paper, so the reported fidelity described the readout conditioned on its success, and the reader's inference about the readout's reliability was wrong.
+
+The paper's correction added the fraction and the criterion, and the fidelity's meaning became honest.
+
+The lesson: the post-selection is a part of the measurement's definition, and the discarded fraction belongs in the report. This is the same principle as the images that were representative, and it has the same remedy.
+
+HANDS-ON ACTIVITY: THE TRADE'S CALCULATION
+
+For a dispersive's readout, sketch the fidelity and the disturbance as functions of the photon's number. Mark the optimum, and write the sentence that states the trade in the language of the requirement. Then state how the threshold would be chosen if a false one were ten times as costly as a false zero.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the quantum-limited amplifier necessary for the qubit's readout? Answer: because the signal's power is at the level of a few photons, so a classical amplifier's added noise would exceed the signal, whereas the quantum-limited amplifier adds only the minimum permitted by quantum mechanics.
+
+====================================================================
+MODULE EIGHT: THE LABORATORY AND THE INFRASTRUCTURE
+====================================================================
+
+A quantum measurement is made by an apparatus, and the apparatus is mostly cryogenics, shielding, microwave's engineering and vibration's isolation.
+
+THE CRYOGENICS
+
+The temperature's requirement follows the energy's scale. A superconducting device needs to be below its transition, which is a few kelvin for niobium and about one kelvin for aluminium. A device that must avoid the thermal excitation of a qubit needs tens of millikelvin.
+
+The dilution refrigerator reaches the millikelvin's range by the mixing of two isotopes of helium, and it is a complex instrument with its own measurement and control. Its cooling power at the base temperature is microwatts, so every cable that enters the fridge is a heat leak that must be filtered and attenuated.
+
+The wiring is the engineering's heart. Each microwave's line has attenuators at each stage, to reduce the thermal noise that would travel down the cable, and each dc line has a low-pass filter at the mixing chamber's stage. The number of the lines is the fridge's capacity's limit, and the design of the wiring is the design of the experiment.
+
+THE MAGNETIC AND THE ELECTROMAGNETIC SHIELDING
+
+The shielding has been described for the SQUID and it applies to every sensitive device: the high-permeability's layer for the low frequency, the superconducting's layer for the low frequency's exclusion, and the conductive's layer for the radio frequency.
+
+The cables' screens must be bonded at one end or at both according to the frequency's range, and the penetration of the shield by a cable, a fibre or a pipe is the usual failure.
+
+THE MICROWAVE'S MEASUREMENT
+
+The quantum devices are measured with the microwave's instruments: the network analyser for the transmission and the reflection, the spectrum analyser for the noise, the arbitrary waveform's generator for the pulses, and the digitizer for the readout.
+
+The calibration's issues are familiar from the earlier courses: the cables' and the connectors' delays, the power's calibration at the device's plane, the reference's plane, and the drift of the instruments. The vector network analyser's calibration with the standards' kit is the same procedure that EMI 920 described, at a higher frequency.
+
+THE VIBRATION AND THE ACOUSTIC NOISE
+
+The millikelvin's devices are sensitive to the vibration, because the cables that carry the signals are also the paths for the mechanical noise, which converts into the electrical noise through the microphonic's effect and the piezoelectric's properties of the insulators.
+
+The isolation is the pneumatic or the spring's table, the rigid mounting of the fridge, and the acoustic's treatment of the room.
+
+THE CALIBRATION AND THE UNCERTAINTY
+
+The measurement's calibration in the quantum domain follows the rules of the whole programme, with three specific features.
+
+The reference is often a quantum standard, and the chain is short and its uncertainty is small.
+
+The measurement is often of a ratio, such as a transmission or a reflection, and the ratio's uncertainty is dominated by the connectors' repeatability, which is the practical limit of most microwave's measurements.
+
+And the noise's measurement is the measurement of a spectral density, which requires the analyser's own noise to be subtracted and the resolution's bandwidth to be stated.
+
+REAL-LIFE PRACTICAL: THE CABLE THAT CARRIED THE ROOM
+
+A group's qubit's coherence time was shorter than the same design's reported elsewhere, by a factor of three.
+
+The investigation measured the noise on the dc's lines and found a broad spectrum that corresponded to the room's acoustic's noise, which entered through a cable's connector that had been tightened by hand rather than with the torque's specification.
+
+The remedy was the connector's torque and the additional filtering at the room's temperature's stage, and the coherence time improved to the expected value.
+
+The lesson: the infrastructure is part of the experiment, and a connector's torque is a metrological specification. The quantum device's coherence time is a measurement of the whole apparatus, and the report must describe the apparatus and not only the device.
+
+HANDS-ON ACTIVITY: THE INFRASTRUCTURE'S SPECIFICATION
+
+Write the infrastructure's specification for a millikelvin's measurement: the temperature's requirement, the cooling power's budget, the number of the microwave's and the dc's lines, the attenuation and the filtering per stage, the shielding's layers, the vibration's isolation, and the calibration's references.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must every microwave's line in a dilution refrigerator be attenuated at each stage? Answer: because the thermal noise from the higher-temperature stages would otherwise travel down the line to the device, and the attenuation reduces that noise to below the device's own level.
+
+====================================================================
+MODULE NINE: THE DECISION TO ADOPT
+====================================================================
+
+This module is the engineer's synthesis: how to decide whether a quantum technology belongs in a measurement system.
+
+THE REQUIREMENT'S TEST
+
+The first test is the requirement's. State the measurand, the resolution, the uncertainty, the bandwidth and the conditions, and compare with what the classical technology achieves.
+
+If the classical technology meets the requirement, the quantum technology is not justified, whatever its elegance. This sounds obvious and it is the most common error in the proposals that I have read.
+
+If the classical technology does not meet the requirement, the question is whether the gap is the one that the quantum technology closes. A requirement for a hundred femtoteslas per root hertz is met by the SQUID and by the optically pumped magnetometer and not by a fluxgate. A requirement for a part per ten to the ninth in a voltage is met by a Josephson's array. A requirement for a part per ten to the eighteenth in a frequency is met only by an optical clock.
+
+THE WHOLE-SYSTEM'S COMPARISON
+
+The second test is the whole system's, and it is where the proposals usually fail.
+
+The quantum device's specification is one line of the comparison. The system includes the cryogenics, the shielding, the calibration, the maintenance, the operator's training, the consumables, the floor space, the power and the downtime.
+
+A SQUID's magnetometer at five femtoteslas per root hertz, installed in a shielded room with a helium's supply and a specialist's operator, is not comparable with an optically pumped magnetometer at fifteen femtoteslas that runs on a battery in a clinic, and the comparison must be made at the level of the measurement's service and not the sensor's number.
+
+THE MATURITY AND THE RISK
+
+The third test is the maturity, expressed as the risk.
+
+The technology's readiness is a judgement about what has been demonstrated, by whom, and in what conditions. A technique demonstrated in one laboratory with a stated configuration is a technique with a risk; a technique with a commercial instrument, a specification and a service is a technique with less.
+
+The risk must be managed as the project's risk, in the manner of the dissertation's module: the fallback, the trigger and the schedule's consequence.
+
+THE COST OF THE INFRASTRUCTURE'S LEARNING
+
+The fourth test is the learning's cost, which is the term that the proposals forget.
+
+A quantum measurement's infrastructure requires skills that a laboratory may not have: the cryogenics, the microwave's engineering, the vacuum's practice, the low-noise's electronics and the shielding. A group that acquires a dilution refrigerator without those skills acquires a machine that it cannot use, and the first year is spent learning what the vendor's manual does not say.
+
+The honest comparison includes the training and the support, and the decision should be made with the group's existing capability in view.
+
+THE REPORT AND THE CLAIM
+
+When a quantum measurement is reported, the claim must be stated with the conditions, as every measurement in the programme must.
+
+The device, its temperature, its shielding, the calibration's reference, the measurement's uncertainty, the bandwidth, the integration's time and the loss's budget where the enhancement is claimed.
+
+A paper that states a sensitivity without the integration's time and the bandwidth is a paper that cannot be compared with another, and the field's literature is full of such papers.
+
+REAL-LIFE PRACTICAL: THE MAGNETOMETER THAT WON ON THE SYSTEM
+
+A hospital considered the magnetoencephalography with the SQUID and with the optically pumped magnetometer, and the sensor's comparison favoured the SQUID by a factor of three in the sensitivity.
+
+The decision went to the optically pumped magnetometer, and the reasoning is worth stating.
+
+The SQUID's system required the shielded room, which cost more than the instrument, and the helium's supply, which was a recurring's cost and a supply's risk, and the patient's immobility inside the room, which excluded the children and the patients who could not lie still.
+
+The optically pumped magnetometer's system used a smaller shield, no cryogenics, and the sensors could be mounted on the patient's head, which allowed the movement and improved the coverage of the cortex.
+
+The sensitivity's factor of three was real and it was not the decisive term, because the clinical's question was answered by the coverage and the accessibility rather than by the last factor of three.
+
+The lesson: the comparison is at the level of the measurement's service, and the sensor's number is one line of the comparison. The hospital's decision was an engineering's decision, and it was right.
+
+HANDS-ON ACTIVITY: THE ADOPTION'S CASE
+
+Write a one-page case for or against a quantum technology in a measurement system that you know. Include the requirement's test, the whole-system's comparison with the six items, the maturity's risk, the learning's cost, and the sentence of the recommendation. If the recommendation is against, state what would change it.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must the whole-system's comparison include the maintenance and the operator's skills? Answer: because a device's specification is realised only within a system that can operate and maintain it, so the sensitivity that cannot be sustained in service is not the sensitivity that the measurement receives.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one measurement, and then set the exercises.
+
+THE REQUIREMENT
+
+A national laboratory must provide the traceability for the dc voltage at the level of one part in ten to the seventh for the industrial customers, and it wishes to extend the service to one part in ten to the eighth for the research customers.
+
+The existing chain uses four solid-state references, compared with each other and with the national standard, which is a Josephson's array. The intercomparison's uncertainty is two parts in ten to the eighth, and the drift between the calibrations dominates.
+
+THE ANALYSIS
+
+The requirement's test: the existing chain meets the industrial requirement and not the research one, because its uncertainty is twice the target.
+
+The gap's location: the budget shows that the array's own uncertainty is a part in ten to the ninth, the comparison's is five parts in ten to the ninth, and the references' drift is two parts in ten to the eighth. The drift dominates.
+
+The options: more references and a shorter interval, which reduces the drift's contribution by the statistics; a second array, which removes the comparison's term and does not address the drift; and the transport of the reference to the customer's site, which changes the service's model.
+
+THE DECISION
+
+The chosen option is the increase of the references' bank from four to twelve, with the automatic intercomparison every hour and the shorter calibration's interval, and the second array is deferred.
+
+The arithmetic: twelve references with the hourly comparison reduce the drift's contribution to the level of the comparison's term, and the total uncertainty becomes six parts in ten to the ninth, which meets the research's requirement with a margin.
+
+The cost is the bank's hardware and the automation's software, which is a fraction of the second array's.
+
+THE IMPLEMENTATION
+
+The bank is installed in a temperature-controlled enclosure, with the twelve cells on a copper's block, the scanner's relay's matrix and the nanovoltmeter. The comparison's sequence is the round-robin, in the manner of the classical metrology, and the data are recorded automatically with the timestamps and the temperature.
+
+The automation's design follows the course's principles: the timing of the scanner's relays is budgeted, the nanovoltmeter's integration is chosen for the mains's rejection at the line's frequency, and the overrun's flags are checked at each scan.
+
+THE VERIFICATION
+
+The bank's uncertainty is verified by the comparison with the array over a month, and the residuals are analysed for the drift and the noise.
+
+The result: the standard deviation of the mean of the twelve references is four parts in ten to the ninth, and the drift's term is five, which agrees with the prediction.
+
+THE DIFFICULTY
+
+Six months after the installation, the bank's mean drifted by one part in ten to the seventh over a week, and the alarm was raised.
+
+The investigation found that the enclosure's temperature controller had failed and the block had run three degrees warm. The Josephson's array was unaffected, and the references had all drifted together, which the intercomparison could not detect because it compares the references with each other and they shared the cause.
+
+The lesson is the one that EMI 918 taught about the correlated errors: a comparison among the items that share a common influence does not establish the absolute value, and the check against the independent standard is what detects the common drift. The array's weekly comparison, which was part of the procedure and which the automation had not alarmed, was the check that would have caught it.
+
+The remedy was the temperature's alarm and the automation's rule that the array's comparison is performed weekly with the alarm.
+
+WHAT THE CASE TEACHES
+
+The quantum standard was necessary and it was not sufficient. The uncertainty's budget identified the dominant term, which was the drift and not the array. The system's design addressed the dominant term. The verification found the correlation's error that the intercomparison could not, and the standard's weekly comparison was the independent check. And the whole was a measurement's system, in which the quantum device was one component among the references, the relays, the voltmeter, the enclosure and the software.
+
+That is the ordinary use of the quantum in the measurement's world: not the demonstration of the exotic, but the reference at the top of a chain that is engineered with the discipline of the whole programme.
+
+THE EXERCISES
+
+Exercise one: classify three quantum technologies by their benefit. (Module One.)
+
+Exercise two: check a specification against the standard quantum limit. (Module Two.)
+
+Exercise three: trace a calibration's certificate to its quantum realisation. (Module Three.)
+
+Exercise four: write a SQUID's noise's budget. (Module Four.)
+
+Exercise five: compare the SQUID and the optically pumped magnetometer. (Module Five.)
+
+Exercise six: compute the squeezing at the detector after the loss. (Module Six.)
+
+Exercise seven: compute the readout's trade and choose the threshold. (Module Seven.)
+
+Exercise eight: write the infrastructure's specification. (Module Eight.)
+
+Exercise nine: write the adoption's case. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the intercomparison of the twelve references fail to detect the temperature's incident? Answer: because all twelve shared the enclosure's temperature, so their common drift cancelled in the comparison, and only the comparison with the independent standard could reveal it.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the quantum as an instrument's property: a source of exactness at the top of the chain, a source of sensitivity at the floor of the noise, and a source of fragility wherever the loss and the environment intervene.
+
+We defined the three benefits, and the measurement's postulate with its back-action. We treated the uncertainty relation and the standard quantum limit, and the distinction between the state's spread and the measurement's disturbance. We treated the quantum standards of the volt, the ohm and the ampere, with their uncertainties and their practical's pitfalls. We treated the SQUID and the superconducting detectors, with the four noise's terms and the shielding's hierarchy. We treated the atomic and the optical sensors, with the clocks and the magnetometers. We treated the enhancement's techniques, with the squeezing, the entanglement and the loss's arithmetic. We treated the readout of the qubits, with the fidelity and the back-action's trade. We treated the infrastructure, and the decision to adopt.
+
+The sentence I would like you to remember: the quantum sets the limit, and the engineering decides whether you approach it.
+
+For the examination, expect three kinds of question. The conceptual: explain the measurement's postulate, the standard quantum limit and the difference between the squeezing and the entanglement. The quantitative: compute a shot noise's limit, a SQUID's flux's resolution, a squeezing after the loss, a clock's instability. The engineering: given a requirement, decide whether a quantum technology is justified, specify it, and state its uncertainty.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Back-action: the disturbance that a measurement inflicts on the system.
+
+Coherence time: the interval over which a quantum state retains its phase relationship.
+
+Decoherence: the loss of coherence through the entanglement with the environment.
+
+Dilution refrigerator: a cryogenic device that reaches the millikelvin's range by mixing two helium isotopes.
+
+Josephson effect: the appearance of exact voltage steps in an irradiated superconducting junction, used to realise the volt.
+
+NOON state: a superposition of all N particles in one arm of an interferometer and all in the other, achieving the Heisenberg's scaling.
+
+Optically pumped magnetometer: a magnetic sensor using the precession of polarised atomic spins.
+
+Quantum Hall effect: the quantisation of the Hall resistance of a two-dimensional electron gas in a strong magnetic field, used to realise the ohm.
+
+Qubit: a two-level quantum system used as the unit of quantum information.
+
+Ramsey method: the interrogation sequence of two pulses separated by a free evolution, used in the clocks and the spin sensors.
+
+Shot noise: the fluctuation of the counted particles, with a variance equal to the mean.
+
+Single-electron pump: a device that transfers electrons one at a time at a clock's frequency, realising the ampere.
+
+Squeezing: the reduction of the noise in one quadrature at the expense of the other, permitted by the uncertainty relation.
+
+SQUID: a superconducting quantum interference device, the most sensitive detector of the magnetic flux.
+
+Standard quantum limit: the sensitivity of a measurement with a coherent probe, balancing the quantum noise against the back-action.
+
+Uncertainty relation: the bound on the product of the spreads of two non-commuting observables.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the Josephson voltage independent of the junction's material?
+
+Model answer. Because the voltage is set by the frequency of the irradiation and the ratio of the Planck's constant to twice the electron's charge, so the material affects the junction's critical current and not the step's voltage.
+
+Question two. What is the difference between the standard quantum limit and the Heisenberg's limit?
+
+Model answer. The standard quantum limit is achieved with a coherent probe and no quantum resource, while the Heisenberg's limit is the scaling with the particle's number that an entangled probe can approach, and the two differ in their dependence on the number of the particles.
+
+Question three. Why does the one-over-f noise dominate a dc SQUID's measurement?
+
+Model answer. Because the noise's spectral density rises as the frequency falls, so a static or a slow measurement integrates the region of the largest noise, whereas an ac measurement is made at a frequency where the noise is smaller.
+
+Question four. Why is the fountain's clock more stable than the beam's clock?
+
+Model answer. Because the atoms are interrogated for about a second rather than milliseconds, which narrows the Ramsey's fringe and reduces the fractional instability in proportion to the interrogation's time.
+
+Question five. Why is the loss the enemy of the squeezing?
+
+Model answer. Because the loss mixes the squeezed quadrature with the vacuum's noise, so the squeezing measured at the detector is reduced by the channel's transmission, and a large squeezing at the source can vanish at the detector.
+
+Question six. Why is the quantum-limited amplifier used in the qubit's readout?
+
+Model answer. Because the signal is at the few-photon level, so a classical amplifier's added noise would exceed it, while the quantum-limited amplifier adds only the half-quantum that the mechanics permits.
+
+Question seven. Why must the post-selection's fraction be reported?
+
+Model answer. Because the reported fidelity is conditioned on the successful measurements, so a reader who is not told the discarded fraction overestimates the readout's reliability.
+
+Question eight. Why does the cable's attenuation matter in a dilution refrigerator?
+
+Model answer. Because without the attenuation at each stage the thermal noise from the warmer stages travels down the line to the device, where it raises the noise floor above the signal of interest.
+
+Question nine. Why does the intercomparison of similar references fail to detect a common drift?
+
+Model answer. Because the references share the influence that causes the drift, so their differences remain small while their common value moves, and only the comparison with an independent standard reveals the movement.
+
+Question ten. When is a quantum technology justified in a measurement system?
+
+Model answer. When the classical technology cannot meet the requirement, the quantum technology closes the specific gap, and the whole system including the infrastructure and the skills is credible for the application.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The measurand and the quantum device used, with its model and its serial number.
+The device's environment: the temperature, the magnetic field, the shielding and the vibration's isolation.
+The calibration's reference and the chain to the quantum standard.
+The measurement's parameters: the power, the integration's time, the bandwidth and the averaging.
+The noise's characterisation: the spectrum, the dominant term and the measurement's own floor.
+The loss's budget where an enhancement is claimed.
+The uncertainty's budget with the dominant term.
+The post-selection or the exclusion's criteria and the fractions.
+The observations and the anomalies.
+The comparison with the specification and the conclusion.
+Signature and the reviewer's check.
+
+End of EMI 925.
