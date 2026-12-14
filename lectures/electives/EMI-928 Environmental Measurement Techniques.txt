@@ -1,0 +1,904 @@
+====================================================================
+EMI 928: ENVIRONMENTAL MEASUREMENT TECHNIQUES
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Environmental Measurement Techniques. This elective takes everything the programme has taught about measuring under control, and it measures where nothing is controlled.
+
+An environmental measurement is made in the open: in the air, the water, the soil, the sound field, the radiation's background. There is no chamber, no reference plane, no thermostatic block, and no possibility of holding the conditions constant while the instrument settles. The quantity changes continuously, the sample is a moving mixture, the disturbance that you are trying to measure is often smaller than the variation of the disturbance that you are not, and the act of measuring it changes what is there.
+
+And yet the legal limits for the quality of the air, the water and the workplace are defined in terms of these measurements, and exceedances carry consequences for health, for industry and for governments. So the environmental measurement is not a soft subject. It is a measurement with a hard reference, a defined method, a stated uncertainty and a legal's consequence.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that the measurand is defined by the method. The concentration of the fine particles in the air is not a physically well-defined quantity: it depends on the size range that the inlet admits, the humidity that the sample has, the filter on which it is collected and the temperature at which it is weighed. The method defines the measurand, and two methods that define it differently give two different numbers. The regulations therefore specify the method, and the measurement's comparability is the comparability of the method.
+
+The second is that the field's measurement is a sampling problem before it is an instrument problem. Where you put the inlet, what the tube is made of, how long the line is, how the water is drawn, how the sound is screened from the wind: these decisions determine whether the number means anything. An excellent instrument with a bad sampling system measures the sampling system.
+
+HOW TO USE THESE LECTURES
+
+Modules One to Six treat the families of the environmental measurand: the air's gases, the particles, the water, the sound and the vibration, the radiation and the indoor's environment. Module Seven is the heart of the practice: the sampling, the calibration in the field, the drift and the quality's assurance. Module Eight treats the networks and the data. Module Nine treats the regulation and the uncertainty's role in the compliance. Module Ten is the case study and the exercises.
+
+Keep the programme's discipline in view throughout: the operational definition, the uncertainty's budget, the traceability, the reference and the decision's rule. They apply to a river's monitoring's buoy exactly as they apply to a calibration's bench.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the measurement of the environment: the quality of the ambient and the indoor air, the water, the exposure to the noise and the vibration, the radiation and the relevant physical agents. It treats the measurement chain from the sampling's design through the sensing and the calibration to the data's validation and the compliance's decision. It emphasises the metrological features that the environmental measurement shares with every other: the operational definition of the measurand, the traceability, the uncertainty's budget, the field's calibration and the drift's correction. And it treats the specific difficulties of the open measurement: the representativeness of the sample, the interference, the fouling, the environmental's variability and the legal's consequence of the result.
+
+AIMS
+
+The aims are to enable you to specify an environmental measurement for a stated purpose; to enable you to choose and to calibrate the sensor for each of the principal families of the measurand; to enable you to design the sampling and the siting that make the measurement representative; to enable you to validate and to interpret the data of a monitoring's network; and to enable you to state the uncertainty and to apply the decision's rule in a compliance's context.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Explain why the environmental's measurand is defined by the method, and give three examples.
+
+Two. Specify and calibrate a gas analyser for an ambient's concentration, including the zero, the span, the interference and the drift.
+
+Three. Explain the difference between the gravimetric and the optical particle's measurement, and state the conditions of their comparability.
+
+Four. Specify a water's measurement, with the sampling, the preservation and the calibration.
+
+Five. Measure the sound's level and the vibration's exposure to a standard, with the corrections and the uncertainties.
+
+Six. Explain the measurement of the ionising radiation and the relevant limitations of the detectors.
+
+Seven. Design the sampling's system and the field's calibration's schedule for a monitoring's station.
+
+Eight. Validate a network's time series, and distinguish the instrument's fault from the environmental's event.
+
+Nine. State the uncertainty of an environmental's measurement and apply the decision's rule for a limit's value.
+
+Ten. Design a monitoring's network's quality's assurance programme.
+
+====================================================================
+MODULE ONE: WHAT MAKES THE ENVIRONMENTAL MEASUREMENT HARD
+====================================================================
+
+Let me begin with the six difficulties, because each of them explains a technique that the rest of the course will teach.
+
+THE OPEN SYSTEM
+
+The first difficulty is that the measurement is made in an open system, in which the boundary conditions are not controlled and are not even known.
+
+The temperature, the humidity, the wind, the pressure and the radiation vary continuously and often faster than the instrument's response. The instrument's environment is not a nuisance to be controlled but a part of the measurement's conditions that must be recorded, because the interpretation depends on it.
+
+THE UNSTEADY STATE
+
+The second is that the quantity is unsteady, and the time over which it is averaged is a part of the definition.
+
+The concentration of a gas in the air varies by a factor of three within minutes near a source, and the hourly's mean and the five-minute's mean are different quantities. The regulation specifies the averaging's period, and the instrument's response's time must be short compared with it.
+
+THE TRACE'S LEVEL
+
+The third is that the quantities are often at the trace's level, close to the detection's limit, so the uncertainty is large relative to the value and the detection's limit is a part of the result. A concentration of two micrograms per cubic metre reported with an uncertainty of one is a statement that the value is between one and three, and it may be indistinguishable from zero.
+
+THE MIXTURE
+
+The fourth is that the sample is a mixture, and every sensor responds to more than its target. A nitrogen dioxide's analyser may respond to ozone, a particulate's monitor to humidity, a water's probe to the ionic strength. The interference is not an exception; it is the rule, and it must be characterised and corrected.
+
+THE SAMPLING'S EFFECT
+
+The fifth is that the sampling changes the sample. A gas drawn through a tube may adsorb on its walls, react with the ozone present, or condense at the tube's cold spot. A particle drawn through an inlet may be lost by the impaction and the diffusion, or the water may evaporate or condense. The sampling's efficiency is a part of the measurement's uncertainty, and it is the part that the laboratory's calibration cannot capture.
+
+THE REPRESENTATIVENESS
+
+The sixth is that the measurement represents a place and a time, and the place and the time must be chosen for the question.
+
+A monitor on a rooftop represents the urban's background; a monitor beside a road represents the traffic's exposure; a monitor in a park represents neither, and a monitor in a courtyard may represent the courtyard. The siting's criteria are in the standards, and they are the most important design's decision of the whole measurement, because no instrument can repair a siting that answers the wrong question.
+
+THE OPERATIONAL DEFINITION IN THE ENVIRONMENT
+
+The programme's idea of the operational definition is not a philosophical's nicety here; it is the law.
+
+The standard's method for the measurement of a pollutant specifies the inlet, the flow, the filter, the conditioning, the analysis and the calculation. Two laboratories that follow the standard obtain comparable results; two that follow different methods obtain results that differ by more than the uncertainty, and the difference is not an error in either.
+
+This is why the environmental's literature is full of the comparisons of the methods rather than of the instruments, and why the phrase "equivalent method" is a technical term with a test behind it.
+
+REAL-LIFE PRACTICAL: THE MONITOR THAT MEASURED THE CAR PARK
+
+A city installed an air quality's station to represent the exposure of a residential's area, and the station reported values that were consistently twice the neighbouring's stations.
+
+The investigation found that the station's inlet had been placed on the wall of a building that faced a car park's entrance, at a height of two metres, and the inlet was within the wake of the building's corner, where the traffic's emissions accumulated.
+
+The station was measuring a microenvironment, and its results were valid for the car park's entrance and not for the residential's area.
+
+The remedy was the relocation, per the standard's siting's criteria: the inlet in the open, at a height of three to four metres, at least twenty-five metres from the major road's edge and with the unrestricted airflow.
+
+The lesson: the siting is the measurement's definition. A station that is well instrumented and badly sited produces precise numbers about the wrong place, and the precision makes them more convincing and more misleading.
+
+HANDS-ON ACTIVITY: THE SIX DIFFICULTIES
+
+Take an environmental measurement that you know, and write one paragraph for each of the six difficulties, naming the specific mechanism in that measurement. Then, for the two that would dominate, write the design's measure that addresses it.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is the measurand defined by the method in environmental measurement? Answer: because the quantity of interest, such as the fine particles' concentration, depends on the size range admitted, the humidity's conditioning and the collection's and the weighing's procedure, so the specification of the method is the specification of what is being measured.
+
+====================================================================
+MODULE TWO: THE MEASUREMENT OF THE GASES
+====================================================================
+
+The gases are the most extensively standardised of the environmental measurements, and their techniques illustrate the general problems.
+
+THE PRINCIPAL TECHNIQUES
+
+Five techniques cover most of the ambient and the stack's gas measurement, and each has a characteristic strength.
+
+The chemiluminescence measures the nitrogen oxides: the nitric oxide reacts with the ozone and the reaction emits light, and the intensity is proportional to the concentration. The nitrogen dioxide is measured by converting it to the nitric oxide first, and the converter's efficiency is the technique's critical parameter.
+
+The ultraviolet's photometry measures the ozone by the absorption at two hundred and fifty-four nanometres, with the mercury's lamp and the detector, and the absorption's cross-section is the calibration's basis.
+
+The non-dispersive infrared's absorption measures the carbon monoxide and the carbon dioxide, with the filter's selection of the band and the gas's cell.
+
+The electrochemical's cell measures the toxic gases in the ambient and the workplace's monitoring, with the target gas's oxidation or reduction at an electrode and the current proportional to the concentration. Its advantages are the size and the cost; its limits are the cross-sensitivity and the finite life.
+
+The photoionisation's detector measures the volatile organic compounds, with the ultraviolet's lamp ionising the molecules and the current measured; its response depends on the compound's ionisation's potential and on the lamp's energy, so it is a total measure and not a species's.
+
+THE CALIBRATION AND ITS HIERARCHY
+
+The calibration of a gas analyser has four levels, and the field's practice requires all of them.
+
+The zero's calibration, with the zero air, which is the purified air with the target's concentration below the detection's limit. The zero establishes the baseline, and its quality is the measure of the zero's air's purity.
+
+The span's calibration, with the standard's gas of known concentration, from the cylinder or the permeation's tube or the dilution's system. The span establishes the sensitivity.
+
+The multipoint's calibration, with several concentrations, which establishes the linearity and the response's function.
+
+And the interference's test, with the individual gases that the analyser might encounter, which establishes the correction's coefficients.
+
+THE CYLINDER AND THE DILUTION
+
+The standard's gas in a cylinder is the field's reference, and it has three properties that must be managed.
+
+The concentration's uncertainty, which the certificate states, and which is typically one to two per cent for the reactive gases and better for the stable ones.
+
+The stability, which for the reactive species is limited: the nitrogen dioxide in a cylinder decays over months, and the certificate's shelf's life must be observed.
+
+And the matrix, which is the balance gas and the trace's impurities, and which must match the application's.
+
+The dilution's system generates the low concentrations from a higher standard, with the mass flow's controllers and the mixing, and its accuracy is the accuracy of the flows, which is typically one per cent of the reading and is the dominant term at the low concentrations.
+
+THE PERMEATION'S TUBE
+
+For the reactive and the low-concentration's species, the permeation's tube is the reference: a small tube of the liquid or the solid in a constant-temperature's enclosure, from which the vapour permeates at a rate that is determined by the weighing over the time.
+
+Its advantages are the stability and the low concentration; its limitation is the temperature's control, because the permeation's rate changes by several per cent per kelvin.
+
+THE INTERFERENCE AND THE CORRECTION
+
+The interference's characterisation is the technique's most demanding part, and it is where the field's measurements diverge.
+
+The chemiluminescence's analyser responds to the ammonia and to some organic nitrates, and the converter's efficiency for the nitrogen dioxide depends on the species and the converter's condition.
+
+The electrochemical's cell responds to the ozone, the nitrogen dioxide and the sulphur dioxide, with the relative responses that the manufacturer supplies and that the field's test must verify.
+
+The correction is applied by the empirical's model with the interferent's measured concentration, or by the scrubber's and the differential's measurement, in which the sample is measured with and without a filter that removes the target.
+
+The general's lesson: a specification that does not state the interferences and their magnitudes is a specification of the instrument in a clean's laboratory and not in the environment.
+
+REAL-LIFE PRACTICAL: THE NOX THAT WAS THE CONVERTER
+
+A station's nitrogen oxides' analyser reported a nitrogen dioxide's fraction that was unusually high for the site, and the annual's report showed the site as the highest in the network.
+
+The comparison with a reference's analyser at the same site showed the total nitrogen oxides agreeing within five per cent and the nitrogen dioxide differing by a factor of two.
+
+The cause was the converter's efficiency, which had fallen to about sixty per cent and which the station's calibration had not tested, because the calibration used the nitric oxide's span and the total's span and did not test the conversion separately.
+
+The remedy was the converter's replacement and the calibration's addition of the converter's efficiency's test, with the gas's standard's procedure, at each service.
+
+The lesson: the species that is measured by the conversion is only as good as the conversion, and the conversion degrades silently. The calibration's plan must test every step of the measurement's chain and not only the end-to-end's response.
+
+HANDS-ON ACTIVITY: THE CALIBRATION'S PLAN FOR A GAS ANALYSER
+
+Write the calibration's plan for a nitrogen dioxide's analyser: the zero's air's source, the span's gas and its uncertainty, the multipoint's levels, the converter's efficiency's test, the interference's test and the frequency of each. Then state the uncertainty's budget's dominant term for a measurement at the limit's value.
+
+SELF-CHECK FOR MODULE TWO
+
+Why must the interference's test be part of the calibration and not a laboratory's characterisation? Answer: because the interference's coefficients depend on the sensor's condition and the sample's composition at the site, so the field's test establishes the correction that actually applies, whereas the laboratory's figure describes a different state.
+
+====================================================================
+MODULE THREE: THE MEASUREMENT OF THE PARTICLES
+====================================================================
+
+The particles are the most consequential of the air's pollutants for health, and their measurement is the best example of the method's defining the measurand.
+
+WHAT THE PARTICLE'S MEASURAND IS
+
+The particles are not a chemical species; they are a population of the solid and the liquid's droplets in the air, with a size distribution, a composition and a shape.
+
+The mass's concentration of the particles below a specified aerodynamic's diameter is the usual measurand: the PM10 for the particles below ten micrometres and the PM2.5 for those below two point five.
+
+The aerodynamic's diameter is the diameter of the sphere of unit density that has the same settling's velocity, and the cut is produced by the inlet's impactor's design. The cut is not a sharp edge: the inlet's efficiency falls from about ninety per cent at the nominal's size to fifty at the cut's point, and the standard defines the curve.
+
+So the measurand is the mass's concentration of the particles that the inlet admits, at the standard's conditions of the temperature and the pressure, with the specified cut's curve. That is the definition, and every word of it matters.
+
+THE GRAVIMETRIC'S REFERENCE
+
+The reference's method is the gravimetric: the air is drawn through a filter, the filter is weighed before and after, and the mass's difference is divided by the volume of the air that passed.
+
+The method's difficulties are the filter's conditioning, the humidity's effect, the static charge and the weighing's resolution.
+
+The filter must be conditioned at a fixed temperature and humidity for a day before each weighing, because the filter's mass equilibrates with the water's vapour, and the water's mass can exceed the particle's mass.
+
+The weighing must be in a balance of a microgram's resolution, with the ionising's source to remove the static, and with the reference's and the sample's filters weighed in the same session.
+
+The volume must be corrected to the standard's conditions, and the flow's measurement is the method's other critical parameter.
+
+THE CONTINUOUS'S METHODS
+
+The reference's method is a batch's method, and the networks need the continuous's measurement, so three techniques are used.
+
+The beta's attenuation: the particles are collected on a filter tape, and the attenuation of the beta's particles from a source through the tape is measured before and after, with the attenuation proportional to the mass. Its uncertainty is the source's decay, the tape's uniformity and the composition's dependence of the attenuation's coefficient.
+
+The tapered element's oscillating microbalance: the filter is on the tip of an oscillating's element whose frequency changes with the mass. Its uncertainty is the humidity's effect on the collected particles and the volatile's species' evaporation.
+
+The optical's scattering: the particles scatter the light, and the scattered intensity is proportional to the mass for a given size and composition. It is the cheapest and the most portable, and its calibration factor depends on the aerosol's type: the urban's, the rural's, the smoke's and the dust's have different factors, and a factor calibrated for one may be wrong by a factor of two for another.
+
+THE EQUIVALENCE AND THE COMPARABILITY
+
+The continuous's methods are declared equivalent by the standard's procedure, which requires a field's comparison against the reference's method at the site and over the period, with the uncertainty's and the regression's analysis.
+
+The equivalence's certificate is specific to the site's type and the season, and this is the point that the users most often miss: an equivalent's monitor is equivalent at the site where the equivalence was demonstrated.
+
+THE HUMIDITY AND THE VOLATILE'S SPECIES
+
+Two effects dominate the continuous's measurement's uncertainty.
+
+The hygroscopic's growth: the particles absorb the water as the humidity rises, and their size and their scattering's cross-section grow, so an optical's monitor that does not condition the sample reports a high mass's concentration during the humid periods.
+
+The volatile's species: the semi-volatile's organic compounds and the ammonium nitrate evaporate from the filter as the sample's temperature rises, so a heated's inlet loses mass that the reference's method would have collected.
+
+The two effects act in opposite directions and their balance is the reason that the equivalence is site-specific.
+
+REAL-LIFE PRACTICAL: THE DUST THAT WAS THE FOG
+
+A network's optical's monitors reported a PM2.5's exceedance on a winter's morning at a site where the reference's monitor reported a modest value.
+
+The investigation found the fog. The relative's humidity had been above ninety-five per cent, and the particles had grown by the water's uptake to several times their dry's diameter, and the scattering had risen accordingly.
+
+The station's inlet had a heater, which the standard's configuration included, but the heater's controller had failed and the sample was not conditioned.
+
+The remedy was the heater's repair and the diagnostic's rule: the monitor's value was flagged when the humidity exceeded the threshold and the heated's inlet's temperature was outside its band, and the flag excluded the value from the compliance's calculation.
+
+The lesson: the humidity's effect is the dominant's uncertainty of the optical's particle's measurement, and the diagnostic that catches it is the combination of the humidity's and the inlet's temperature's records. The instrument's data alone cannot distinguish the dust from the fog.
+
+HANDS-ON ACTIVITY: THE PARTICLE'S MEASUREMENT'S SPECIFICATION
+
+Specify a measurement of the PM2.5 at an urban's site: the reference's method, the continuous's method and its equivalence, the inlet's cut, the humidity's conditioning, the flow's measurement, the calibration's schedule and the flags. Then write the uncertainty's budget and state which term dominates during the humid periods.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is the equivalence of a continuous's particle's monitor site-specific? Answer: because the monitor's response depends on the aerosol's size distribution, composition and volatility, which differ between the sites and the seasons, so the comparison that establishes the equivalence is valid where and when it was made.
+====================================================================
+MODULE FOUR: THE MEASUREMENT OF THE WATER
+====================================================================
+
+The water is a different environment from the air, and its measurement has its own sampling and its own fouling problems.
+
+THE PRINCIPAL MEASURANDS
+
+Five measurands cover most of the water's monitoring, and each has a standard's method.
+
+The acidity, the pH, measured by the glass's electrode and the reference's electrode, with the temperature's compensation and the calibration against the buffer's solutions at two or three points.
+
+The conductivity, measured by the cell's resistance, with the cell's constant and the temperature's compensation, and used as the surrogate for the dissolved's solids.
+
+The dissolved's oxygen, measured by the membrane's electrode, the galvanic or the polarographic, or by the luminescent's sensor. Its calibration is against the saturated's water at the known temperature and pressure, and its measurement is the one most affected by the flow and the fouling.
+
+The turbidity, measured by the scattering at ninety degrees or by the attenuation, calibrated against the formazin's standard, and used as the surrogate for the suspended's solids.
+
+And the ions, measured by the ion-selective's electrode, the colorimetry, the ion's chromatography or the spectrometry, in the laboratory or in the field.
+
+THE SAMPLING AND THE PRESERVATION
+
+The water's sample changes as soon as it is taken, and the change is the measurement's main difficulty.
+
+The dissolved's oxygen equilibrates with the atmosphere's oxygen, so the sample for the oxygen must be taken without the air's contact, and measured in situ where possible.
+
+The pH changes with the carbon dioxide's exchange, so the sample's measurement should be in situ or the sample sealed.
+
+The temperature changes, and with it the equilibria, the reaction's rates and the biological's activity, so the sample's cooling is a preservation's measure and also a change of the state.
+
+The biological's activity consumes the oxygen and the nutrients, so the sample must be filtered or preserved for the nutrients, and the filtration is the step that the field's staff most often gets wrong.
+
+The metals adsorb on the container's walls, so the sample must be acidified, and the acidification is a change that the laboratory's result must account for.
+
+THE STANDARD'S METHOD AND THE FIELD'S VERSUS THE LABORATORY'S
+
+Every water's measurement has a standard's method, and the method specifies the container, the preservation, the holding's time, the analysis and the calculation.
+
+The laboratory's measurement has the advantage of the controlled conditions and the disadvantage of the sample's change. The field's measurement has the advantage of the in-situ state and the disadvantage of the fouling, the drift and the calibration's difficulty.
+
+The practice is the combination: the continuous's field's measurement for the trend and the alarm, and the laboratory's measurement for the compliance and the audit, with the comparison at intervals.
+
+THE FOULING
+
+The fouling is the environmental's measurement's analogue of the drift, and it is worse because it is a physical change of the sensor's interface.
+
+The biofilm grows on the membranes and the optical windows in days to weeks; the sediment settles; the algae grow; the scale forms.
+
+The fouling changes the sensitivity and the response's time, and its effect is in one direction, so it biases the measurement rather than adding the noise.
+
+The defences are the mechanical cleaning, the ultrasonic's cleaning, the biocidal's and the antifouling's measures, and the maintenance's interval that the site's conditions require. The interval is a risk's decision, in the manner of EMI 913's calibration's interval, and it must be derived from the measured fouling's rate and not from the calendar.
+
+THE IN-SITU VERSUS THE EX-SITU
+
+A water's monitor may be submerged in the river, in a flow-through's cell fed by a pump, or in a sampling's line to the laboratory.
+
+The submersible's monitor measures the state at the point, and its calibration is difficult because the sensor must be recovered to the surface.
+
+The flow-through's cell allows the maintenance and the calibration, at the price of the sample's change in the line: the oxygen's gain from the air, the temperature's change, the sediment's settling.
+
+The choice is the trade between the state's fidelity and the service's practicality, and the trade's cost must be in the uncertainty's budget.
+
+REAL-LIFE PRACTICAL: THE OXYGEN THAT FELL AT NIGHT
+
+A river's monitoring's buoy recorded a dissolved oxygen's concentration that fell every night and rose every day, and the regulator's report flagged a pollution's event.
+
+The pattern was biological: the algae's photosynthesis produces oxygen in the daylight and the respiration consumes it in the dark, so the diurnal cycle is real and is a sign of the eutrophication.
+
+But the amplitude of the recorded cycle was three times the amplitude that the reference's measurement at the same site showed, and the buoy's fouling had grown on the membrane, which reduced the diffusion and slowed the response.
+
+The remedy was the membrane's cleaning and replacement, the cleaning's interval derived from the measured fouling's rate, and the correction of the historical data with the comparison against the reference.
+
+The lesson: the real environmental's cycle and the instrument's fouling can produce the same signature, and only the comparison with an independent measurement separates them. The reference's measurement at intervals is what makes a continuous's record interpretable.
+
+HANDS-ON ACTIVITY: THE WATER'S MEASUREMENT'S PLAN
+
+Write the plan for a dissolved oxygen's measurement in a river: the in-situ or the flow-through's configuration, the sensor and its membrane, the calibration's method and frequency, the fouling's management, the temperature's compensation, the comparison with the laboratory and the uncertainty's budget.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the fouling a bias rather than a noise? Answer: because it changes the sensor's sensitivity and its response's time in one direction, so it shifts the measurement systematically rather than adding a symmetric scatter, and the repeated readings do not average the error away.
+
+====================================================================
+MODULE FIVE: SOUND AND VIBRATION
+====================================================================
+
+The sound and the vibration are the physical agents whose measurement is the most standardised and the most often done carelessly.
+
+THE DECIBEL AND THE WEIGHTING
+
+The sound's pressure's level is twenty times the logarithm of the pressure divided by twenty micropascals, in decibels.
+
+The ear's sensitivity depends on the frequency, so the measurement is weighted: the A weighting approximates the ear's response at the moderate levels and is the basis of most of the environmental's limits; the C weighting is flatter and is used for the peak's levels and the low-frequency's assessment; the Z weighting is flat.
+
+The weighting is a filter, and its use must be stated, because the same sound has different levels with the different weightings and the limits are specified in one of them.
+
+THE EQUIVALENT'S LEVEL
+
+The environmental's sound varies, so the measurement is the equivalent's continuous level, the LAeq, which is the level of the steady sound that would have the same energy over the period.
+
+The LAeq over a period is computed from the energy's average, which is not the average of the decibels: a sound of eighty decibels for one second and seventy for nine seconds has an LAeq of about seventy point five and not seventy-one.
+
+The statistical's levels, the L90, the L50 and the L10, describe the distribution: the level exceeded for ninety, fifty and ten per cent of the time. The L90 is often used as the background's level and the L10 as the intrusive's.
+
+And the maximum's level, the LAFmax and the LCpeak, are used for the assessment of the intermittency and the impulse.
+
+THE INSTRUMENT AND THE CALIBRATION
+
+The sound level's meter has a microphone, the weighting's filters and the detector, and its calibration is performed with the acoustic's calibrator, which is a small cavity with a known sound's pressure at a known frequency.
+
+The calibrator is checked against the reference at the laboratory, and it is used in the field before and after each measurement, which is the environmental's analogue of the reference's artefact.
+
+The microphone's free-field's correction, the wind's screen, the tripod's mounting and the operator's presence are the measurement's systematic terms, and the standards specify them because each is worth one to six decibels.
+
+THE WIND AND THE WEATHER
+
+The wind is the sound's measurement's largest environmental's interference.
+
+The wind on the microphone's diaphragm produces a low-frequency's pressure that the meter reads as the sound, and it can exceed the measurement by ten decibels or more.
+
+The wind's screen, the foam's sphere, reduces the effect but does not eliminate it, and the standard's practice is to reject the measurements when the wind exceeds five metres per second, and to record the wind's speed with the measurement.
+
+The rain and the temperature's effect on the microphone's sensitivity are the other weather's terms, and the record's conditions are what allow the data's validation.
+
+THE VIBRATION AND THE HUMAN'S EXPOSURE
+
+The vibration's measurement is analogous and its assessment is different.
+
+The hand-arm's vibration is measured with the accelerometer on the tool's handle, with the frequency's weighting that the standard specifies for the hand, and the exposure is the eight-hour's energy's equivalent.
+
+The whole-body's vibration is measured with the accelerometer on the seat, with the weighting and the axes' combination that the standard specifies.
+
+The exposure's limits are expressed as the daily's exposure's action's and limit's values, and the measurement's uncertainty is a part of the compliance's decision.
+
+THE VIBRATION'S MEASUREMENT'S PITFALLS
+
+The accelerometer's mounting is the dominant term. A stud's mounting has the full bandwidth; a magnet's mounting loses the high frequencies; a wax or a tape's mounting loses more. The mounting's resonance, the cable's triboelectric's noise and the mass's loading of the structure are the systematic terms.
+
+The measurement's practice is the calibration with the reference's shaker, the check of the mounting's resonance, and the record of the mounting's method with the result.
+
+REAL-LIFE PRACTICAL: THE WIND THAT WAS A FACTORY
+
+A noise's assessment of a proposed industrial's site found the existing's background's level to be about sixty-five decibels at the nearest dwelling, which made the proposed plant's contribution negligible.
+
+The assessment had been performed on a windy day, and the wind's screen had been fitted but the wind's speed had not been recorded.
+
+The re-assessment on a calm day found the background at about forty-eight decibels, and the proposed plant's contribution became significant and required the mitigation.
+
+The lesson: the wind's effect is not a small correction; it can be the whole measurement. The conditions must be recorded with every result, and a measurement without its conditions is a number without a meaning.
+
+HANDS-ON ACTIVITY: THE SOUND'S MEASUREMENT'S PLAN
+
+Write the plan for an environmental's noise's measurement at a boundary: the meter and the calibrator, the weightings and the time's weightings, the LAeq's period, the statistical's levels, the weather's conditions and the rejection's criteria, the background's method and the uncertainty. Then compute the LAeq from a short sequence of levels that you make up, and verify that the arithmetic is the energy's and not the decibel's.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why is the LAeq not the arithmetic mean of the decibels? Answer: because the decibel is a logarithmic measure of the sound's intensity, so the equivalent's level is computed from the average of the intensities and then converted to decibels, which gives a value different from the mean of the levels.
+
+====================================================================
+MODULE SIX: RADIATION AND THE INDOOR ENVIRONMENT
+====================================================================
+
+Two further families of the environmental the measurement complete the course's coverage, and each illustrates a specific metrological problem.
+
+THE IONISING RADIATION
+
+The radiation's measurement has three quantities that are often confused.
+
+The activity, in becquerels, is the number of the decays per second, and it describes the source.
+
+The absorbed's dose, in grays, is the energy deposited per unit mass, and it describes the interaction with the material.
+
+The equivalent's dose, in sieverts, is the absorbed's dose weighted by the radiation's type and, for the whole body, by the tissue's sensitivity, and it describes the risk.
+
+A detector measures a count's rate or a charge, and the conversion to the dose requires the calibration for the radiation's energy and type, which is the source of the measurement's largest uncertainty in the field.
+
+THE DETECTORS
+
+The Geiger and Muller's counter counts the ionising's events with a high sensitivity and no energy's discrimination, so it is used for the survey and the contamination's detection.
+
+The scintillation's detector converts the energy to the light and the light to the charge, and it has the energy's discrimination, which allows the identification of the isotope.
+
+The ionisation's chamber measures the charge produced in a gas with the energy's response that is nearly flat, and it is the reference's instrument for the dose's rate.
+
+The semiconductor's detector, of germanium or of silicon, has the best energy's resolution and is used for the spectrometry.
+
+THE RADON AND THE BUILDING
+
+The radon is the natural's radioactive gas that accumulates in the buildings, and its measurement is a specific case.
+
+The measurement's methods are the passive's detector, which is exposed for weeks to months and counted in the laboratory, and the active's monitor, which samples the air continuously.
+
+The result depends on the ventilation, the season, the weather and the building's state, so the measurement's protocol specifies the duration and the conditions: a short's measurement on a windy day is not the annual's average that the regulation's limit refers to.
+
+The radon's daughter products, the short-lived's isotopes, are the actual hazard, and their equilibrium with the gas depends on the ventilation.
+
+THE INDOOR AIR
+
+The indoor's environment has its own set of the measurands: the carbon dioxide as the indicator of the ventilation, the volatile's organic compounds, the formaldehyde, the carbon monoxide and the particles.
+
+The carbon dioxide's measurement with the non-dispersive infrared is the standard's indicator of the ventilation's adequacy, and its calibration's drift is the issue for the low-cost's sensors, which are the ones that the buildings use in large numbers.
+
+The volatile's organic compounds' measurement with the photoionisation's detector gives the total, and the specification's component requires the laboratory's sampling on the sorbent's tubes and the analysis by the chromatography.
+
+THE ELECTROMAGNETIC FIELD
+
+The exposure to the electromagnetic's field is a further environmental's measurement, and it is the one that connects to the EMC's course.
+
+The field's strength is measured with the broadband's probe or with the selective's receiver, and the quantity is the field's strength or the power's density, weighted by the exposure's limits' frequency dependence.
+
+The measurement's difficulties are the probe's isotropy, the near-field's perturbation by the probe, the ambient's variability and the contribution of the multiple sources, which add in power and not in amplitude.
+
+THE CALIBRATION AND THE TRACEABILITY
+
+The radiation's and the field's measurements are traceable to the primary's standards through the calibration's facilities, and the calibration is specific to the instrument's energy's response and to its geometry.
+
+The field's instrument's calibration at one energy or one frequency is not the calibration for another, and the specification's uncertainty must be quoted for the radiation's or the frequency's range of the application.
+
+REAL-LIFE PRACTICAL: THE RADON THAT WAS THE RAIN
+
+A school's radon's measurement returned a value above the action's level, and the building was scheduled for the remediation.
+
+The measurement had been made with the passive's detectors over a week, and the week had been the wettest of the month, with the low pressure and the closed windows.
+
+The repeat's measurement over the full season, with the protocol's conditions, returned a value at about half the action's level, and the remediation was reduced to the ventilation's improvement.
+
+The lesson: the radon's concentration depends on the driving force, which is the pressure's difference between the building and the soil, and the rain and the closed windows increase it. The measurement's protocol specifies the season and the duration because the annual's average is the quantity of the regulation's interest, and a week is not the year.
+
+HANDS-ON ACTIVITY: THE RADIATION'S MEASUREMENT'S SPECIFICATION
+
+Specify a radiation's or a radon's measurement for a building: the quantity and its unit, the instrument and its calibration's basis, the duration and the conditions, the traceability and the uncertainty's budget. Then state the condition that would invalidate the result and the check that would detect it.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a Geiger's counter unsuitable for the dose's assessment? Answer: because it counts the events without the energy's discrimination, so its response depends on the radiation's energy, and the conversion to the dose cannot be made accurately without the energy's information.
+====================================================================
+MODULE SEVEN: SAMPLING AND FIELD CALIBRATION
+====================================================================
+
+This module is the practice of the field measurement: how the sample is taken, how the instrument is calibrated where it stands, and how the drift is managed.
+
+THE SAMPLING'S SYSTEM
+
+The sampling's system has five parts, and each is a source of the loss or the change.
+
+The inlet, whose design sets what enters: the particle's cut, the rain's exclusion, the insects' exclusion, the vertical's orientation relative to the wind.
+
+The line, whose material, length and temperature determine the adsorption, the reaction and the condensation. The reactive gases are lost on the surfaces: the ozone on the tubing, the nitrogen dioxide on the dirt, the sulphur dioxide on the water's films. The line's residence's time must be short, and the material must be chosen for the species: the perfluoroalkoxy for the reactive gases, the stainless steel for the high temperature, the glass for the semi-volatile's particles.
+
+The conditioning, which is the heating, the cooling or the dilution that brings the sample to the analyser's required state. The heating removes the water but volatilises the semi-volatile's particles; the dilution reduces the concentration but changes the particle's state.
+
+The flow's control, which must be measured and stable, because the concentration is the mass divided by the volume and the volume is the integrated flow.
+
+And the vent, which must not allow the ambient's air to enter.
+
+THE FIELD CALIBRATION
+
+The field calibration has three parts, and they have different purposes.
+
+The zero and the span's check, with the zero's air and the span's gas, which establishes the analyser's response on the day and detects the drift.
+
+The multipoint's and the audit's calibration, with the independent's standards and the traceable's certificates, which establishes the analyser's accuracy.
+
+And the surrogate's or the equivalent's check, with the comparison to the reference's method or to the reference's instrument, which establishes the field's validity of the measurement in the site's conditions.
+
+The frequency is a risk's decision. The reactive and the high-sensitivity's analysers need the daily or the weekly's check; the stable's and the low-sensitivity's need the monthly. The interval's basis is the measured drift's rate and the tolerance's margin, in the manner of the calibration's interval of EMI 913.
+
+THE PERMEATION AND THE DYNAMIC DILUTION IN THE FIELD
+
+The field's calibration with the cylinders has the transport's and the stability's limits, so the field's practice increasingly uses the dynamic's dilution from a permeation's source.
+
+The permeation's oven holds the tube at a constant temperature, and the dilution's flow sets the concentration. The system is compact, stable, and traceable when the tube's permeation's rate is certified by the weighing.
+
+The verification's cycle is the comparison of the field's system with the laboratory's standard at the service's interval.
+
+THE DRIFT AND ITS CORRECTION
+
+The drift is the change of the analyser's response between the calibrations, and it is corrected in three ways.
+
+By the frequent zero and span's checks, which detect the drift and allow the correction by the interpolation between them.
+
+By the reference's gas's continuous's addition, the internal's standard, which tracks the analyser's response continuously. This is the environmental's analogue of the pilot's signal or the ratiometric's measurement, and it is the strongest method where it is possible.
+
+And by the network's comparison, in which the station's analyser is compared with the neighbouring's and with the mobile's reference, which detects the drift that the local's calibration cannot.
+
+THE FIELD'S BLANKS AND THE ARTEFACTS
+
+The environmental's measurement needs its blanks, and they are the analogue of the positive control.
+
+The field's blank is the sample that is carried through the whole procedure with no air or no water: the filter that is loaded and unloaded without the sample, the sorbent's tube that is exposed to the site's air for the duration without the pump, the water's sample of the pure water carried in the same container.
+
+The blank's value is the procedure's contamination and the handling's artefact, and its subtraction is the correction that the laboratory's analysis needs.
+
+The trip's blank and the site's blank are the terms, and their difference localises the contamination to the transport or the site.
+
+REAL-LIFE PRACTICAL: THE TUBE THAT ATE THE OZONE
+
+A station's ozone's analyser read lower than the neighbouring's stations by about twenty per cent, consistently, and the analyser's calibration was correct.
+
+The investigation measured the sampling's line and found that it was three metres of a black's tubing, installed for the convenience of the layout, and that the ozone's loss in the tube was about twenty-five per cent at the station's flow.
+
+The remedy was the replacement with the perfluoroalkoxy's tubing, the shortest possible length, and the relocation of the analyser near the inlet, and the station's values agreed with the network.
+
+The lesson: the sampling's line is a part of the analyser. The calibration at the analyser's inlet does not include the line, so the line's loss is invisible to the calibration and visible only in the comparison with the network.
+
+HANDS-ON ACTIVITY: THE SAMPLING'S AUDIT
+
+Audit a sampling's system of your choice: the inlet, the line's material and length, the residence's time, the conditioning, the flow's measurement and the vent. Compute the residence's time from the volume and the flow, and compare with the species' reaction's time. Then state the loss that you would expect and the measurement that would confirm it.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does the field's calibration not detect the sampling's line's loss? Answer: because the calibration's gas is introduced at the analyser's inlet, downstream of the line, so the line is not in the calibrated path, and its loss affects only the ambient's sample.
+
+====================================================================
+MODULE EIGHT: NETWORKS, DATA AND VALIDATION
+====================================================================
+
+A single instrument is a measurement; a network is a measuring system, and its data's quality is a system's property.
+
+THE NETWORK'S ARCHITECTURE
+
+The network has the stations, the calibration's laboratory, the data's centre and the quality's system.
+
+The stations measure and transmit; the laboratory provides the traceable standards, the audits and the reference's comparisons; the centre collects, validates and reports; and the quality's system defines the procedures, the intervals and the acceptance's criteria.
+
+The independence of the calibration's laboratory from the station's operation is the same principle as the independence of the safety's controller: the party that measures must not be the party that certifies the measurement without a check.
+
+THE DATA'S VALIDATION
+
+The raw data are validated in four stages, and each stage has its signature.
+
+The instrument's diagnostics: the flow, the temperature, the pressure, the lamp's intensity, the detector's signal, the calibration's status. A failure of any of these flags the data, and the flag is the most reliable of the validation's tools, because it is a direct measurement of the instrument's state.
+
+The range and the rate's checks: a value outside the instrument's range or a rate of change beyond the physical possibility. The rate's check catches the spikes and the dropouts, and its threshold must be derived from the measurement's dynamics rather than from a rule of thumb.
+
+The temporal's consistency: the comparison with the previous hours, the days and the season, and the correlation with the other stations.
+
+And the spatial's consistency: the comparison with the neighbouring's stations, which is the network's positive control. A station that departs from its neighbours in a way that the meteorology does not explain is suspect, and the departure may be the station's fault or a real local's event, and the diagnostic's task is to distinguish them.
+
+THE DATA'S CAPTURE AND THE REPORTING
+
+The regulations require a minimum's data capture, typically seventy-five or ninety per cent of the period, for a result to be valid for the compliance.
+
+The capture's requirement is a recognition that a measurement with many gaps does not represent the period, and its accounting must be honest: a failed instrument's hours are not "missing at random", because the failures often correlate with the weather or the pollution's episodes.
+
+THE UNCERTAINTY AND THE MODELLING
+
+The network's data are also the input to the models: the dispersion's models, the source's apportionment and the exposure's assessment.
+
+The uncertainty's propagation into the model is the subject of EMI 917's and EMI 923's discipline: the model's output is no better than the input's uncertainty, and the model's own structure's error is often larger.
+
+The reporting must therefore distinguish the measurement's uncertainty, the model's uncertainty and the representativeness's uncertainty, and it must not present the model's number as though it were a measurement.
+
+REAL-LIFE PRACTICAL: THE NETWORK THAT DRIFTED TOGETHER
+
+A network of twelve stations reported a gradual increase in the nitrogen dioxide over two years, and the increase was interpreted as a real trend of the city's traffic.
+
+An audit found that all twelve stations had been calibrated with the same cylinder, which had been in service for three years, and whose certificate's value had been assigned at the manufacture and never re-verified.
+
+The comparison with the national laboratory's standard showed the cylinder's value had drifted by about six per cent over the three years, and the network's trend was the cylinder's drift.
+
+The remedy was the cylinder's replacement, the periodic's re-verification against the national standard, and the correction of the historical data with the documented drift.
+
+The lesson: the common's reference produces the common's error, and the comparison among the stations cannot detect it because all of them share it. The independent's verification of the reference is the only defence, and it is the same lesson as the twelve voltage references of the quantum's course.
+
+HANDS-ON ACTIVITY: THE VALIDATION'S RULES
+
+Write the validation's rules for a station's data: the diagnostics to be checked, the range's and the rate's limits, the temporal's and the spatial's comparisons, the flag's definitions and the criteria for the exclusion. Then state the data capture's calculation and the rule for the period's validity.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a failed instrument's missing data not missing at random? Answer: because the failures correlate with the conditions, such as the extreme weather or the high pollution that stresses the instrument, so the absent period differs systematically from the present one and the naive substitution biases the period's mean.
+
+====================================================================
+MODULE NINE: REGULATION, STANDARDS AND THE COMPLIANCE'S DECISION
+====================================================================
+
+The environmental's measurement exists to support a decision, and the decision's rule is a part of the measurement's specification.
+
+THE STRUCTURE OF THE REGULATION
+
+The regulation defines four things, and the measurement must serve all four.
+
+The limit's value, which is the concentration or the level that must not be exceeded, with the averaging's period and the statistical's form: the hourly's maximum, the daily's mean, the annual's mean, the number of the permitted exceedances.
+
+The reference's method, which defines the measurement, and the equivalence's procedure for the alternative's methods.
+
+The uncertainty's requirement, which is the maximum expanded uncertainty that a method may have and still be used for the compliance. For the ambient's pollutants it is typically fifteen to twenty-five per cent, and it is a requirement on the method and not on the individual's result.
+
+And the siting's and the data capture's requirements.
+
+THE DECISION'S RULE AND THE GUARD BAND
+
+The compliance's decision compares a measured value with a limit, and the comparison requires the uncertainty, as EMI 918 taught.
+
+The simple acceptance declares the exceedance when the measured value exceeds the limit. It gives the false exceedances at the rate that the uncertainty determines.
+
+The guard band's acceptance declares the exceedance only when the measured value exceeds the limit by the guard band, which is usually the expanded uncertainty. It protects against the false exceedance at the price of the missed exceedance.
+
+The shared risk's acceptance places the decision's level between them, with the risks stated.
+
+The regulation's choice among them is a policy's decision, and the measurement's engineer must know which is in force, because the same measurement gives different answers under the different rules.
+
+THE STANDARDS AND THE ACCREDITATION
+
+The measurement's standards specify the methods, and the accreditation to the laboratory's standard establishes the competence to perform them.
+
+The accreditation's requirements are the ones the programme has taught: the traceability of the calibration, the validation of the methods, the uncertainty's budget, the quality's control, the competence of the staff and the record's integrity.
+
+For the environmental's laboratory, the additional requirements are the sampling's procedures and the field's operations, which are the parts where the laboratory's culture meets the field's reality.
+
+THE EQUIVALENCE'S DEMONSTRATION
+
+The equivalence of an alternative's method is demonstrated by a field's comparison against the reference's method, at the sites and over the period that the application covers, with the regression's analysis and the uncertainty's evaluation.
+
+The demonstration's statistics are the ones from EMI 923: the number of the paired's measurements, the range, the slope and the intercept with their intervals, and the residual's uncertainty against the regulation's requirement.
+
+A demonstration with twenty pairs at one site in one season is a demonstration of that site and that season, and the equivalence's certificate must state its scope.
+
+THE UNCERTAINTY'S ROLE
+
+The uncertainty's role in the environmental's measurement is larger than in most of the engineering because the limits are close to the measurement's capability.
+
+A pollutant's annual's limit of forty micrograms per cubic metre measured with an uncertainty of twenty per cent, which is eight micrograms, means that a measured value of thirty-six is consistent with the compliance and with a true value of forty-four. The decision's rule and the guard band determine what the regulator does with that ambiguity, and the measurement's engineer's job is to reduce the uncertainty so that the ambiguity is small enough for the decision to be meaningful.
+
+REAL-LIFE PRACTICAL: THE EXCEEDANCE THAT WAS THE UNCERTAINTY
+
+A station's daily's mean for the particles exceeded the limit on one day in the year, and the regulation permitted three exceedances, so the year was compliant.
+
+The next year, the analyser's equivalence's certificate was renewed with a larger uncertainty, because the field's comparison had shown a larger scatter, and the decision's rule with the guard band converted the same measured value into a not-exceedance.
+
+The station's data had not changed and the regulatory's outcome had, and the public's report showed a different picture of the same air.
+
+The lesson: the uncertainty is a part of the decision, and a change in the uncertainty is a change in the answer. The measurement's engineer must report the uncertainty and the rule together, or the report is not comparable with another.
+
+HANDS-ON ACTIVITY: THE DECISION'S TABLE
+
+For a limit's value and a stated expanded uncertainty, build the decision's table for the three rules: the measured value at which each rule declares the exceedance. Then compute the false exceedance's and the missed exceedance's probabilities for a true value at the limit, and state which rule you would recommend for the regulator and why.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is the uncertainty's requirement a requirement on the method rather than on the individual result? Answer: because the regulation must ensure that the methods used across the network are comparable, so it sets the maximum uncertainty that a method may have, and the individual result's actual uncertainty is reported separately.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one measurement's system, and then set the exercises.
+
+THE REQUIREMENT
+
+A city must report the annual's mean of the PM2.5 and the nitrogen dioxide for the compliance with the regulation, at four sites: an urban's background, a traffic's, an industrial's and a suburban's.
+
+THE DESIGN
+
+The reference's method is the gravimetric for the particles and the chemiluminescence for the nitrogen dioxide.
+
+The continuous's monitors are used for the reporting, with the equivalence demonstrated against the reference at two of the sites for a year.
+
+The siting follows the standard: the inlet at three to four metres, at least twenty-five metres from the major road for the background's site and at the kerbside for the traffic's site, with the unrestricted airflow and the record of the obstruction's angle.
+
+THE SAMPLING
+
+The particle's inlet has the standard's cut and the heater's control, with the humidity and the inlet's temperature recorded. The gas's line is the shortest possible, in the perfluoroalkoxy, with the residence's time below ten seconds and the analyser at the inlet's level.
+
+THE CALIBRATION
+
+The monthly's zero and span's check, the quarterly's multipoint, the annual's audit against the national laboratory.
+
+The particle's monitor's flow is verified quarterly with the traceable's flow's meter, and the filter's tape's audit is annual.
+
+THE QUALITY'S ASSURANCE
+
+The daily's validation by the diagnostics, the weekly's comparison with the neighbouring's stations, the monthly's report of the capture and the drift, and the annual's equivalence's review.
+
+THE INCIDENT
+
+In the second year, the traffic's site's nitrogen dioxide's annual's mean rose by fifteen per cent, and the other sites were unchanged.
+
+The investigation found that the traffic's site's analyser's converter's efficiency had fallen, which affected the nitrogen dioxide's fraction and not the total, and the station's total was unchanged.
+
+The species that had changed was the one that the converter's test in the annual's audit had caught, and the audit's frequency was increased to the quarterly for that site.
+
+THE OUTCOME
+
+The annual's report was published with the corrected values, the uncertainty for each site, the capture's percentage and the decision's rule stated. The exceedance's assessment was made with the guard band, and the industrial's site was found to be compliant and the traffic's site not, on the annual's mean of the nitrogen dioxide.
+
+WHAT THE CASE TEACHES
+
+The design began with the regulation's four elements. The sampling was specified as a part of the measurement. The calibration had the traceable's standards and the independent's audits. The quality's assurance had the diagnostics, the spatial's comparison and the capture's accounting. The incident was caught by a test that existed because the module on the gases taught that the conversion is a weak link. And the reporting stated the uncertainty and the decision's rule, which is what makes the numbers comparable and the decision's defensible.
+
+THE EXERCISES
+
+Exercise one: write the six difficulties for one environmental's measurement. (Module One.)
+
+Exercise two: write the calibration's plan for a gas analyser with the interference's test. (Module Two.)
+
+Exercise three: specify a particle's measurement with the humidity's and the volatility's effects. (Module Three.)
+
+Exercise four: plan a water's measurement with the sampling and the fouling. (Module Four.)
+
+Exercise five: compute an LAeq and plan the noise's measurement. (Module Five.)
+
+Exercise six: specify a radon's measurement with the conditions. (Module Six.)
+
+Exercise seven: audit a sampling's system and compute the residence's time. (Module Seven.)
+
+Exercise eight: write a station's validation's rules. (Module Eight.)
+
+Exercise nine: build the decision's table for three rules. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why was the incident caught by the annual's audit rather than the monthly's calibration? Answer: because the monthly's check used the total's span and did not exercise the converter, so the failure of the conversion was invisible to it, and only the audit's species-specific test revealed it.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have measured an environment that does not hold still.
+
+We named the six difficulties: the open system, the unsteady state, the trace's level, the mixture, the sampling's effect and the representativeness. We measured the gases with the four calibration's levels and the interference's test. We measured the particles, where the method defines the measurand and the humidity and the volatility set the uncertainty. We measured the water, with the sampling's change and the fouling's bias. We measured the sound and the vibration, with the weighting, the energy's average and the weather's interference. We measured the radiation and the indoor's environment. We designed the sampling and the field's calibration, with the blanks and the reference's systems. We validated the network's data and found the common's reference's error. And we applied the regulation's uncertainty and the decision's rule.
+
+The sentence I would like you to remember: the environment defines the measurand, and the sampling defines whether the number means anything.
+
+For the examination, expect three kinds of question. The methodological: why a method defines the measurand, and what the alternatives' trade is. The diagnostic: given a data's signature, name the mechanism and the check. The design and compliance: given a limit and a purpose, specify the measurement, the uncertainty and the decision's rule.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Aerodynamic diameter: the diameter of the unit-density sphere with the same settling velocity as the particle.
+
+Blank: the sample carried through the procedure without the analyte, used to measure the procedure's contamination.
+
+Data capture: the fraction of the period for which valid data exist, required by the regulation for the period's result to be valid.
+
+Equivalence: the demonstrated comparability of an alternative's method with the reference's method at the specified sites and conditions.
+
+Field blank: the blank exposed to the site's conditions, which measures the contamination of the sampling and the handling.
+
+Fouling: the physical accumulation on the sensor's interface that changes its sensitivity and response.
+
+Guard band: the margin added to a limit in the decision's rule to reduce the false exceedance.
+
+LAeq: the equivalent continuous sound level, the steady level with the same energy over the period.
+
+Nephelometry: the measurement of the light scattered by the particles, used as the surrogate for their mass.
+
+Permeation tube: the source of a known low concentration by the diffusion through a membrane at a controlled temperature.
+
+PM2.5 and PM10: the mass concentrations of the particles below two point five and ten micrometres of aerodynamic diameter.
+
+Reference method: the method designated by the regulation as the basis of the measurement, against which the alternatives are compared.
+
+Representativeness: the correspondence between the measured sample and the place and time that the measurement is intended to describe.
+
+Trace level: the concentration close to the detection's limit, where the uncertainty is a large fraction of the value.
+
+Zero air: the purified air used to establish the analyser's baseline.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why does the method define the environmental's measurand?
+
+Model answer. Because the quantity depends on the size range admitted, the conditioning of the sample, the collection and the analysis, so two methods that differ in these respects measure different quantities and their results are not comparable.
+
+Question two. Why is the siting more important than the instrument's specification?
+
+Model answer. Because the instrument's accuracy is useless if the sample does not represent the place of interest, so a well-specified instrument at the wrong place produces precise numbers about the wrong environment.
+
+Question three. Why must the interference's test be repeated in the field?
+
+Model answer. Because the interference's coefficients depend on the sensor's condition and the site's mixture, so the laboratory's figure may not apply to the field's state.
+
+Question four. Why is the gravimetric's method the reference for the particles?
+
+Model answer. Because it measures the mass directly, whereas the continuous's methods infer the mass from a surrogate such as the attenuation, the frequency or the scattering, whose relation to the mass depends on the aerosol's properties.
+
+Question five. Why does the humidity affect the optical's particle's measurement?
+
+Model answer. Because the hygroscopic particles absorb water and grow, which increases their scattering cross-section, so the monitor reports a higher mass than the dry's value.
+
+Question six. Why is the LAeq computed from the energies rather than the levels?
+
+Model answer. Because the decibel is logarithmic, so the equivalent's level is the level of the mean intensity, and the mean of the levels is not the level of the mean intensity.
+
+Question seven. Why is a Geiger's counter not a dosimeter?
+
+Model answer. Because it counts events without the energy's discrimination, so its response depends on the radiation's energy and the dose cannot be derived accurately without that information.
+
+Question eight. Why does the field's calibration not capture the sampling's line's loss?
+
+Model answer. Because the calibration's gas enters at the analyser's inlet, downstream of the line, so the line is outside the calibrated path.
+
+Question nine. Why does the network's comparison fail to detect a common reference's drift?
+
+Model answer. Because all the stations share the reference, so their relative agreement is preserved while their absolute values move, and only an independent's verification reveals it.
+
+Question ten. Why does the decision's rule change the compliance's outcome?
+
+Model answer. Because the rule determines how much of the measurement's uncertainty is allowed to count against the limit, so the same measured value can be an exceedance under one rule and a compliance under another.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number, date and site.
+The measurand and the method, with the standard's reference.
+The siting: the position, the height, the obstruction's angle and the photograph.
+The sampling: the inlet, the line's material and length, the residence's time, the flow and the conditioning.
+The instrument: the model, the serial number, the last calibration, the zero and span's check.
+The conditions: the temperature, the humidity, the wind, the pressure and the weather.
+The results, with the raw and the corrected values.
+The interferences measured and the corrections applied.
+The blanks and the reference's comparison.
+The flags and the validation's actions.
+The uncertainty's budget and the dominant term.
+The anomalies and the incidents, with the investigation.
+Signature and the reviewer's check.
+
+End of EMI 928.
