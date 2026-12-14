@@ -1,0 +1,910 @@
+====================================================================
+EMI 931: ADVANCED PEDAGOGY
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Advanced Pedagogy, the last course of the programme. It is about teaching what you have spent three years learning, and it is placed here deliberately, because you cannot teach a discipline you do not know, and you cannot teach it well until you understand how it is learned.
+
+Every one of you will teach. Some will become academics and will lecture for thirty years. Some will go into industry and will train the technicians who operate the instruments, the engineers who specify them and the customers who buy them. Some will supervise a doctoral student within five years, whether or not the word supervisor appears in the job's title. All of you will explain a measurement to somebody who does not understand it, and the quality of that explanation will determine whether the measurement is trusted.
+
+And there is a second reason for this course. The knowledge you have acquired is largely tacit: you know that a drifting reading should be checked against a reference, you know that a suspiciously good agreement usually means the fitting was done on the validation's data, you know when to stop optimising and start writing. That knowledge lives in your hands and your habits. Teaching is the process by which it becomes the next generation's, and a discipline that cannot transmit its tacit knowledge dies with each cohort.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that teaching is a design activity, and it has the same structure as the engineering you have been doing: a requirement, a design, a verification and a validation. The requirement is what the student must be able to do; the design is the sequence of the activities that get them there; the verification is the assessment; and the validation is the evidence that the graduate can do it in the world.
+
+The second is that the student's difficulty is the teacher's data. When a class fails a question, or a group cannot get a bridge to balance, that is a measurement of the teaching, not a verdict on the students. The best teachers I have known treat a misunderstanding as a diagnostic finding and go looking for the model of the world that produced it, and they usually find that it was a reasonable model, constructed from a partial explanation, that they themselves supplied.
+
+HOW TO USE THESE LECTURES
+
+Modules One and Two establish the purpose and the learning's science. Module Three treats the design of a course and the alignment of the outcomes. Modules Four and Five treat the two great instruments of the technical teacher: the lecture and the laboratory. Module Six treats the assessment, Module Seven the feedback and the diagnosis of the misconceptions. Module Eight treats the supervision of projects and research students. Module Nine treats the online, the large-scale and the industrial teaching. Module Ten is the case study and the exercises.
+
+The activities are designed for you to do with a real course, a real lab or a real trainee in mind. If you are not yet teaching, design the course you wish you had been given in your first year, which is the most useful preparation there is.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the competence to teach electronic measurement and instrumentation at the university, the industrial and the professional levels. It covers the evidence on how technical knowledge is learned, the design of a course with the constructive alignment of the outcomes, the activities and the assessment, the design and the delivery of a lecture and a laboratory, the assessment of the practical competence and its feedback, the diagnosis of the discipline's characteristic misconceptions, the supervision of the projects and the research students, and the teaching at a distance, at scale and within the professional certification schemes. Throughout, the course treats teaching as an engineering design problem, with a requirement, a design, a verification and a validation.
+
+AIMS
+
+The aims are to enable you to design a course or a training programme whose outcomes are measurable and whose activities achieve them; to enable you to deliver an explanation, a demonstration and a laboratory that produce understanding rather than the appearance of it; to enable you to assess practical competence validly and to give feedback that changes the student's model; to enable you to supervise the projects and the research students with a defined and ethical relationship; and to enable you to teach at a distance and at scale without losing the learning.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Write the learning outcomes of a course in the terms of what the graduate can do, and align the activities and the assessment to them.
+
+Two. Apply the principles of the cognitive load, the worked example, the retrieval and the spaced practice to the design of the teaching.
+
+Three. Design and deliver a lecture that explains a difficult concept, with the demonstration and the question.
+
+Four. Design a laboratory that produces understanding, including the experiment that fails instructively, and supervise it safely.
+
+Five. Write an assessment that measures the intended competence and analyse its validity and its reliability.
+
+Six. Diagnose a student's misconception from their work and design the intervention.
+
+Seven. Supervise a project or a research student with a defined contract, milestones and a duty of care.
+
+Eight. Adapt the teaching to the online, the large-scale and the industrial settings.
+
+Nine. Evaluate a course's effectiveness with the evidence, and improve it.
+
+Ten. Teach the discipline's tacit knowledge explicitly, including the judgements that the textbooks do not state.
+
+====================================================================
+MODULE ONE: WHY PEDAGOGY BELONGS HERE
+====================================================================
+
+Let me begin with the problem that this course exists to solve.
+
+THE TRANSMISSION PROBLEM
+
+A discipline's knowledge has two parts. The explicit part is written down: the equations, the standards, the specifications. The tacit part is not: when to suspect the cable, how much margin to leave, what a drift looks like before it becomes a failure, when to stop.
+
+The explicit part transmits itself through the books. The tacit part transmits only through the people, and only if they can make it explicit, which most experts cannot do without help. The expert performs the judgement so fluently that they no longer see it as a judgement, and the student sees the conclusion and not the reasoning.
+
+This is why a brilliant researcher can be a poor teacher without being careless, and why a competent engineer with an ordinary mind can be an excellent one: the teaching depends on the ability to decompose the fluency into the steps that a learner can take, and to name the cues that the expert reads unconsciously.
+
+THE EXAMPLES OF THE TACIT
+
+In our discipline, the tacit judgements are specific and teachable, and they are the ones the textbooks leave out.
+
+The expert looks at a set of readings and sees that the last three are drifting, because the instrument has been on for two hours and the enclosure is warming. The student sees three numbers.
+
+The expert looks at a claimed result and asks what the calibration's reference was, because the pattern of the digits is too clean. The student sees a good agreement.
+
+The expert hears a machine's noise and knows that the bearing is failing. The student hears noise.
+
+The expert knows that the experiment is finished because the uncertainty's budget is dominated by a term that no more data will reduce. The student wants to run it again.
+
+Each of these is a judgement, and each can be taught, by the case, the story, the demonstration and the deliberate practice. That is the craft of this course.
+
+THE THREE SETTINGS
+
+The pedagogy of this discipline is practised in three settings, and they have different constraints.
+
+The university's course is long, structured and assessed, with the students who are learning the discipline as a whole.
+
+The industrial training is short, targeted and immediately applied, with the adults who need one competence by Friday.
+
+The professional certification is formal, competence-based and audited, with the candidates who must demonstrate the performance to a standard and to an assessor.
+
+The principles are the same in all three; the design differs in the time, the assessment and the motivation. A course that is designed for one and delivered in another usually fails, and it fails for the reason that the requirement was not re-stated.
+
+THE TEACHER'S OWN MEASUREMENT
+
+The last idea of this module is the teacher's own measurement, which is the discipline of this programme applied to teaching.
+
+What evidence do you have that the students learned? Not that they attended, not that they were satisfied, not that they passed the examination that you set. The evidence is the performance on a task that the course claims to prepare them for, ideally after some time, ideally by an independent assessment.
+
+The institutions measure satisfaction, because it is easy; the teachers who improve measure the learning, which requires the design of the task and the willingness to be disappointed. This course's assessments are designed to make you do the second.
+
+REAL-LIFE PRACTICAL: THE BRILLIANT LECTURER WHO TAUGHT NOTHING
+
+A professor of remarkable reputation lectured on the theory of the measurement's uncertainty for fifteen years, to the acclaim of the students and the admiration of the colleagues.
+
+The examination's results were good, and the students' satisfaction was excellent.
+
+Then the department introduced a practical's assessment in which the students had to write an uncertainty's budget for a measurement they had performed themselves, and half of them, including some of the best examination's performers, produced a budget that combined the contributions arithmetically, ignored the systematic terms and reported the result to six significant figures.
+
+The lecture had transmitted the formalism and not the judgement. The students could reproduce the derivation and could not use it, which is a common and a comfortable outcome: it produces good evaluations and no competence.
+
+The remedy was not more lecturing. It was the replacement of two of the fifteen lectures with the workshops in which the students built the budgets for their own measurements, defended them in front of the class and revised them after the critique. The examination's scores fell slightly and the practical's competence rose sharply.
+
+The lesson: the satisfaction and the examination's scores measured the recognition of the material, and the competence was invisible to both. The assessment had to be changed to see the problem, and that is the usual order: the assessment reveals the teaching.
+
+HANDS-ON ACTIVITY: THE TACIT'S LIST
+
+List five judgements that you make in your own measurement work without thinking about them. For each, write what you notice, what you conclude and what you would do. Then write the case or the demonstration that would teach it to a student in ten minutes.
+
+SELF-CHECK FOR MODULE ONE
+
+Why is the tacit knowledge hard to transmit? Answer: because the expert performs the judgement fluently and no longer perceives it as a sequence of observations and inferences, so the student sees the conclusion without the reasoning and cannot reproduce it.
+
+====================================================================
+MODULE TWO: HOW THE TECHNICAL KNOWLEDGE IS LEARNED
+====================================================================
+
+The science of learning is large and this module gives the part that the technical teaching uses, with the evidence that supports it.
+
+THE PRIOR KNOWLEDGE
+
+The single strongest predictor of the new learning is the prior knowledge, and it acts in two ways: as the foundation on which the new material is built, and as the source of the misconceptions that the new material contradicts.
+
+The engineering's students arrive with the intuitions of the everyday world, and many of them are wrong for the discipline. The current flows and is used up. The heavier object falls faster. The average removes the error. The measurement's uncertainty is the same as the mistake.
+
+The misconception is not a blank; it is a competing model, and it must be surfaced, confronted and replaced. The teaching that ignores it adds the correct model beside the wrong one, and the student keeps both, uses the correct one in the examination and the wrong one in the laboratory.
+
+THE COGNITIVE LOAD
+
+The working memory holds a few elements at once, and the learning is the transfer to the long-term memory, which has no such limit.
+
+The cognitive load is therefore the constraint of the instruction, and it has three parts: the intrinsic, which is the material's own complexity, the extraneous, which is the presentation's, and the germane, which is the effort of the schema's construction.
+
+The design's rule is to reduce the extraneous and to manage the intrinsic. The extraneous's sources are the split attention, the redundant explanation, the decoration, the searching for the information across the page and the screen. The intrinsic's management is the sequencing of the parts, the worked example before the problem, and the completion of the partially worked problem as the bridge.
+
+THE WORKED EXAMPLE
+
+The novice learns more from the worked example than from the equivalent time spent on the unsolved problem, and the reason is the load: the problem solving consumes the working memory with the search, leaving none for the pattern.
+
+The worked example's design matters. It must show the decisions as well as the steps, it must be followed by the practice, and it must be faded: the fully worked example, then the example with the last step missing, then with the middle missing, then the problem.
+
+The expertise's reversal is the caveat: the expert learns more from the problem than from the example, so the worked examples belong at the beginning and must be withdrawn as the competence grows.
+
+THE RETRIEVAL AND THE SPACING
+
+The retrieval is the act of recalling the material, and it strengthens the memory more than the rereading does.
+
+The testing's effect is the finding that the students who are tested on the material remember it better than those who study it for the same time. This is the evidence behind the practice of the frequent low-stakes's quizzes, the retrieval's questions within the lecture and the cumulative's examinations.
+
+The spacing is the distribution of the practice over the time, and the distributed practice produces the more durable learning than the massed, even when the massed produces the better performance on the day.
+
+The interleaving is the mixing of the related problem types, and it improves the discrimination between the methods at the cost of the immediate performance, which is the trade that the students dislike and the research supports.
+
+THE DELIBERATE PRACTICE
+
+The expertise is built by the deliberate practice: the activity that is designed to improve a specific weakness, with the immediate feedback and the repetition at the edge of the competence.
+
+For the technical's discipline, the deliberate practice is the repeated measurement with the feedback on the method, the repeated budget with the feedback on the omission, the repeated diagnosis of the fault with the feedback on the reasoning.
+
+The practice's design is the teacher's most valuable contribution, and it is the part that the lecture cannot supply.
+
+THE TRANSFER
+
+The transfer is the application of the learning to the new context, and it is the purpose of the education and the weakest of its results.
+
+The transfer is promoted by the variety of the contexts, the abstraction of the principle, the comparison of the cases and the explicit discussion of when the method applies and when it does not.
+
+A student who has computed the uncertainty for one instrument in one laboratory has learned one instrument. The teaching that produces the transfer gives the same principle in three settings, contrasts the cases and asks the student to state the boundary.
+
+REAL-LIFE PRACTICAL: THE STUDENT WHO COULD CALCULATE AND DID NOT BELIEVE
+
+A student scored full marks on the uncertainty's examination and, in the laboratory, reported a resistance to five decimal places from a bridge whose resistors were one per cent's tolerance.
+
+The interview found the misconception, and it was a coherent one: the student believed that the uncertainty was a formalism required by the examination, and that the real accuracy was determined by the instrument's display, which showed five digits.
+
+The belief had not been challenged, because the examination asked for the calculation and the laboratory's report had been marked for the calculation's correctness and not for its consistency with the measurement.
+
+The remedy was the assessment's change: the report had to justify the number of the digits, and the inconsistency cost the marks. The first cohort's reports were poor and the second cohort's were good, because the requirement had made the belief visible.
+
+The lesson: the assessment is the curriculum. Whatever the assessment rewards is what the students learn, whatever the outcomes say, and a misconception that the assessment does not penalise survives the teaching that contradicts it.
+
+HANDS-ON ACTIVITY: THE MISCONCEPTION'S PROBE
+
+Write three questions that would reveal a misconception in your subject, with the wrong answer that the misconception produces. Then write the confrontation: the demonstration, the case or the comparison that makes the student's model fail in front of them.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the worked example help the novice more than the problem? Answer: because the novice's working memory is consumed by the search for the solution's method, leaving little for the pattern's construction, whereas the worked example supplies the method so that the memory can be used for the learning.
+====================================================================
+MODULE THREE: DESIGNING THE COURSE
+====================================================================
+
+The course is a design, and the design begins with the outcomes.
+
+THE CONSTRUCTIVE ALIGNMENT
+
+The alignment is the correspondence among the outcomes, the activities and the assessment, and it is the first principle of the course's design.
+
+The outcomes state what the student can do at the end. The activities are what the student does to become able. The assessment is how the teacher knows.
+
+The misalignment's forms are familiar and common. The outcome says "design an experiment" and the assessment is a multiple-choice's examination on the theory. The outcome says "evaluate the uncertainty" and the activities are the lectures on the statistics. The outcome says "work in a team" and the assessment is individual and written.
+
+The alignment's test is a table: the outcomes down the side, the activities and the assessment across the top, with a mark in each cell where the activity or the assessment serves the outcome. A row without the marks is an outcome that is not taught; a column without the marks is an activity that serves nothing.
+
+THE OUTCOME'S WRITING
+
+An outcome is a statement of the performance, and it has a verb that names it.
+
+The verbs of the performance: calculate, select, calibrate, design, diagnose, justify, evaluate, construct, present.
+
+The verbs that are not: know, understand, appreciate, be aware of. They are not wrong as intentions; they are unusable as specifications, because no one can observe them.
+
+The outcome should also state the condition and the standard: "design an uncertainty's budget for a specified measurement, including the identification of the dominant term and its justification, to the coverage required by the standard". That statement can be assessed and can be taught.
+
+THE SEQUENCE AND THE PREREQUISITES
+
+The sequence of the course follows the structure of the knowledge, and the structure is not the textbook's order.
+
+The prerequisite's mapping is the exercise: for each topic, what must the student already be able to do? The mapping's output is the graph, and the graph reveals the topics that depend on something the course does not teach, which is the source of the invisible's failure in the middle of the term.
+
+For this discipline, the sequence that works is usually: the physical principle, the instrument, the measurement, the uncertainty, the comparison with the requirement, and the decision. The mathematical formalism is introduced where it is needed and not before, because the formalism without the physical referent is the material that the students can manipulate and cannot use.
+
+THE THRESHOLD CONCEPTS
+
+A threshold concept is the idea that, once understood, transforms the student's view of the whole subject, and which is difficult and often troublesome to acquire.
+
+Our discipline has three, and the teaching that does not address them explicitly produces the graduates who can pass and cannot practise.
+
+The first is that every measurement is an interval, and the number without the interval is not the result. This is the concept that the first-year's course should plant and the whole programme should reinforce, and the students who do not acquire it remain convinced that the uncertainty is a formality.
+
+The second is that the instrument is part of the measurement's chain, and its errors are not separable from the phenomenon's. This is the concept behind the calibration, the reference and the traceability, and the students who do not acquire it will trust the instrument and doubt the physics.
+
+The third is that the model is a claim about the world that can be wrong, and the measurement is the test. This is the concept that the research's and the dissertation's courses depend on, and the students who do not acquire it will collect the data to confirm the model.
+
+The threshold's teaching has a pattern: the student must encounter the concept in a situation where the naive's view fails, and must be given the time and the support to reconstruct. The lecture that states it in a sentence does not transmit it, which is why so many graduates can recite the words and not perform the practice.
+
+THE COURSE'S DOCUMENT
+
+The course's document contains the outcomes, the sequence, the activities, the assessment, the resources and the schedule, and its quality is the alignment's clarity.
+
+The document's most useful part is the schedule with the activities and the assessment's points marked, because it shows the student where the effort is required and the teacher where the load is concentrated.
+
+THE WORKLOAD
+
+The workload is the design's constraint and it is almost always underestimated.
+
+The student's time is finite, and the course's demand must be computed: the contact hours, the reading, the problem sets, the laboratory's reports, the revision. The conventional figure is that one credit corresponds to twenty-five to thirty hours of the total work, and the course whose activities exceed the budget is the course that produces the surface's learning and the student's resentment.
+
+REAL-LIFE PRACTICAL: THE COURSE THAT WAS ALIGNED ON PAPER
+
+A department's course on the instrumentation had outcomes that included "design a measurement system for a specified requirement", and the assessment was an examination of six problems, five of which were the calculations and one of which was a short's essay on the design.
+
+The students passed and could not design, and the industry's feedback said so.
+
+The alignment's table showed the row: the outcome of the design was served by one essay question worth fifteen per cent, and the activities were the lectures with one tutorial.
+
+The redesign replaced the essay with the design's project: the groups of three, the requirement from an industrial's partner, the design's review at the middle of the term and the report at the end. The examination kept the calculations, worth fifty per cent.
+
+The first year's projects were poor and the second year's were good, and the industry's feedback changed. The students' satisfaction fell by a little and their competence rose by a lot, which is the trade that the course's designer must accept and must explain.
+
+The lesson: the alignment is a table and the table shows the truth. An outcome that is assessed by fifteen per cent of an essay is an outcome that the course does not have.
+
+HANDS-ON ACTIVITY: THE ALIGNMENT'S TABLE
+
+Write the four to six outcomes of a course you teach or would teach. Then write the activities and the assessment's items, and build the table with the marks. Then compute the percentage of the assessment that each outcome carries, and compare with the importance that the outcome should carry.
+
+SELF-CHECK FOR MODULE THREE
+
+Why is "understand the uncertainty" an unusable outcome? Answer: because it states an internal state that cannot be observed, so neither the activity nor the assessment can be aligned to it, whereas a statement of what the student can do with the uncertainty can be taught and assessed.
+
+====================================================================
+MODULE FOUR: THE LECTURE
+====================================================================
+
+The lecture is the oldest and the most criticised of the teaching's forms, and it remains the most efficient way to explain a difficult idea to many people at once, when it is done well.
+
+WHAT THE LECTURE CAN AND CANNOT DO
+
+The lecture can transmit the explanation, the narrative, the demonstration and the enthusiasm. It cannot transmit the skill, because the skill requires the practice, and the lecture that attempts it produces the recognition and not the ability.
+
+The design's consequence: the lecture is used for the material that is best explained, and the time that the students need for the practice is protected. The lecture that consumes the whole of the contact's time is the course that has no practice, whatever its outcomes say.
+
+THE STRUCTURE
+
+A fifty-minute lecture has a structure that works, and it is the same as a paper's.
+
+The opening, of two minutes: the question that the lecture answers, stated as a question and connected to what the students already know. Not the outline of the topics, which the students do not need and which consumes the attention that the question would earn.
+
+The context, of five minutes: the problem that the concept solves, with the case that shows why the naive's approach fails.
+
+The development, of twenty-five minutes: the explanation in the steps, with the worked example and the demonstration, and with the questions that check the understanding at each stage.
+
+The consolidation, of ten minutes: the summary of the argument, the return to the opening's question, and the retrieval's questions that the students answer.
+
+And the next step, of three minutes: the problem that the lecture leaves, and what the students will do with it.
+
+THE EXPLANATION
+
+The explanation is the lecture's craft, and it has the rules that the good explainers follow without naming.
+
+Begin with the concrete and move to the abstract, because the abstraction without the referent is unmemorable.
+
+Use the example that the students have experienced: the bathroom's scale, the phone's battery, the car's fuel's gauge.
+
+Name the misconception and confront it, because the students who hold it will interpret the explanation through it.
+
+Use the analogy with care, and state its limits: the analogy that is not bounded becomes a misconception of its own.
+
+And repeat the key idea in three forms: the sentence, the diagram and the worked example. The repetition is not redundancy for the students who understood; it is the access for the ones who did not, and they are the majority in every room.
+
+THE BOARD AND THE SCREEN
+
+The board and the screen are different instruments and they do different jobs.
+
+The board is the instrument of the pace and the development: the derivation that is built step by step, the diagram that is drawn while it is explained, the calculation that the students follow. Its virtue is the speed that matches the thought, and its cost is the time.
+
+The screen is the instrument of the image, the data, the simulation and the reference: the photograph of the instrument, the plot of the real data, the animation of the field, the code that runs. Its risk is the density, the pace that outruns the thought, and the slides that the students photograph instead of thinking.
+
+The best practice is the combination: the screen for the image and the board for the reasoning, and the slide that carries only the figure and the sentence that the explanation needs.
+
+THE DEMONSTRATION
+
+The demonstration is the lecture's most powerful element and the most neglected.
+
+A measurement that is performed in front of the class, with the instrument's output on the screen, the deliberate perturbation, the failure and the recovery, teaches more than the slide that shows the result. The students see the noise, the drift, the effect of the hand on the cable and the difference between the specification and the reality.
+
+The demonstration's design: the visible signal, the quick result, the deliberate fault, the question to the class before the answer. The risk: the demonstration that always works because it is arranged to, which teaches the students that the measurement is easy.
+
+REAL-LIFE PRACTICAL: THE DEMO THAT WAS RIGGED
+
+A lecturer demonstrated a strain gauge's bridge with a beam and a weight, and the reading was stable to the last digit at every demonstration for a decade.
+
+The stability was because the display was the simulated's output from a fixed file, used after an early failure of the real instrument, and the lecturer had never restored it.
+
+A student who joined the laboratory and tried the same experiment found the drift, the noise and the temperature's sensitivity, and concluded that the lecturer had been dishonest, which was not the case and was a reasonable conclusion from the evidence.
+
+The remedy was the real instrument with the honest's variability, the explanation of the sources of the drift, and the demonstration of the reference's check that fixed it. The lecture became shorter and the learning became larger.
+
+The lesson: the demonstration's value is the reality, and a demonstration that conceals the difficulty teaches the students that the difficulty does not exist. The good demonstration shows the problem and then the method, and the method is only impressive against the problem.
+
+HANDS-ON ACTIVITY: THE LECTURE'S PLAN
+
+Plan a fifty-minute lecture on a concept of your choice, with the five parts, the key's question, the two explanations, the demonstration and the three retrieval's questions. Then deliver the first ten minutes to a colleague and ask them to state the question that the lecture answers.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the demonstration more effective than the slide of the same result? Answer: because the demonstration shows the measurement as it happens, with its noise, its drift and its sensitivity to the handling, so the students see the difficulty that the slide conceals and the method that addresses it.
+
+====================================================================
+MODULE FIVE: THE LABORATORY
+====================================================================
+
+The laboratory is where the discipline is actually learned, and it is where the teaching is most often reduced to the following of the instructions.
+
+THE PURPOSE
+
+The laboratory's purpose is the competence that the lecture cannot give: the handling of the instrument, the design of the measurement, the recognition of the fault, the judgement of the uncertainty and the writing of the report.
+
+Its design must therefore give the students the decisions, and the instructions that make every decision are the instructions that remove the learning. The classical's laboratory, with the sheet that says turn the knob to three and record the value, teaches the compliance and not the measurement.
+
+THE DESIGN'S SPECTRUM
+
+The laboratory's designs range from the verification to the open inquiry, and the choice depends on the stage.
+
+The verification's laboratory confirms the known result, and its value is the familiarity with the instrument; its risk is the students' knowing the expected answer and fitting the data to it, which is the habit that the programme's later courses must unteach.
+
+The guided's inquiry gives the question and the method with the choices, and the students make the decisions within the structure: the range's selection, the averaging's number, the reference's use.
+
+The open's inquiry gives the question and the students design the method, with the review at the middle. It is the closest to the practice's reality and it requires the most supervision.
+
+The sequence across a programme is the progression from the verification to the open, and the course that stays at the verification for four years produces the graduates who can follow the procedure and cannot design it.
+
+THE EXPERIMENT THAT FAILS INSTRUCTIVELY
+
+The most valuable laboratory is the one that is designed to fail in a way that teaches.
+
+The bridge that is unbalanced by the lead's resistance, the thermocouple that reads the ambient because the junction is not isolated, the oscilloscope's probe that loads the circuit, the sensor that is calibrated at the wrong range: each is a lesson that the student remembers because they experienced the failure and found the cause.
+
+The design is the deliberate introduction of the fault with the diagnostic path, and the assessment is the student's explanation of the mechanism, not the recovery of the correct value.
+
+THE BRIEFING AND THE SHEET
+
+The laboratory's briefing, of ten to fifteen minutes, states the question, the safety, the equipment and the report's requirement, and it does not state the method.
+
+The sheet is the document that the students take away, and it contains the question, the equipment's list, the safety's notes, the data's requirement and the report's assessment's criteria.
+
+The sheet's most important part is the assessment's criteria, because they tell the students what the report is for. If the report is marked for the number of the pages and the neatness of the graph, the students learn that; if it is marked for the uncertainty's treatment and the mechanism's explanation, they learn that.
+
+THE SUPERVISION
+
+The laboratory's supervision is the teaching that happens at the bench, and it is the most valuable and the least recognised.
+
+The supervisor's role is the question rather than the answer: what do you expect, what did you get, what could explain the difference, what would you measure next.
+
+The three failures of the supervision are the doing of the experiment for the student, the answering of the question that the student should answer, and the absence during the difficult moment. The good supervisor's craft is the patience to let the student struggle for the productive interval and the judgement to intervene before the struggle becomes the despair.
+
+THE SAFETY
+
+The safety's teaching is a part of the laboratory's design and not a slide at the beginning.
+
+The students must learn the hazards of the equipment, the procedure of the isolation, the response to the fault and the reporting. The teaching is the demonstration of the hazard at the safe scale, the practice of the isolation with the check, and the insistence on the reporting of the near miss without the blame.
+
+A laboratory that teaches the safety as a form is a laboratory that will have the accident, and the accident will be the one that the form did not cover.
+
+REAL-LIFE PRACTICAL: THE LAB WHERE EVERY GROUP GOT THE RIGHT ANSWER
+
+A laboratory on the measurement of the thermal's conductivity produced the reports that agreed with the textbook to within two per cent, for every group, for five years.
+
+The agreement was suspicious, and an inspection found the reason: the students had learned that the accepted value was in the appendix of the laboratory's manual, and the ones whose measurement disagreed had adjusted the data, some consciously and some by the unconscious selection of the readings.
+
+The laboratory had taught the data's fabrication as a survival's strategy, and it had done so without anyone intending it, because the assessment's criterion was the agreement with the accepted value.
+
+The remedy was the assessment's change: the report was marked for the method, the uncertainty's budget and the explanation of the discrepancy, and the agreement with the accepted value carried no marks. The results' scatter rose, the discussion's quality rose, and the students' honesty became the norm.
+
+The lesson: the assessment's criterion is the laboratory's real curriculum. The criterion of the agreement with the known value teaches the students to produce the agreement, and the criterion of the reasoning teaches them to reason.
+
+HANDS-ON ACTIVITY: THE LABORATORY'S REDESIGN
+
+Take a laboratory that you have taught or attended, and redesign it: the purpose, the design's level, the deliberate fault, the briefing, the sheet and the assessment's criteria. Then write the sentence that the report's marks are awarded for, and check whether it is the sentence that the learning requires.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does the assessment's criterion determine what the laboratory teaches? Answer: because the students direct their effort toward the marks, so the criterion defines the behaviour that the laboratory rewards, whatever the stated purpose of the exercise.
+====================================================================
+MODULE SIX: ASSESSMENT
+====================================================================
+
+The assessment is the instrument by which the teacher knows whether the teaching worked, and like every instrument it has a validity and a reliability.
+
+THE VALIDITY AND THE RELIABILITY
+
+The validity is the extent to which the assessment measures the intended competence, and it has the forms that the research's course gave: the content's validity, the construct's validity and the consequences.
+
+The reliability is the consistency of the assessment across the occasions, the markers and the items.
+
+The two trade against each other in the familiar way: the multiple-choice's examination is highly reliable and often poorly valid for the design's competence, and the open project is highly valid and poorly reliable because two markers may disagree and two occasions may produce different results.
+
+The design's task is the balance, and the balance depends on the outcome. The calculation's competence is assessed reliably by the closed problems; the design's and the diagnosis's competences require the open tasks, with the rubric and the moderation to supply the reliability.
+
+THE LEVEL
+
+The question's level must match the outcome's level, and the mismatch is the commonest defect of the technical's assessment.
+
+The levels are the remembering, the understanding, the applying, the analysing, the evaluating and the creating, and the technical's course often states the outcomes at the analysing and the evaluating and assesses at the applying.
+
+A question that asks for the definition of the uncertainty's type A and type B is the remembering. A question that gives the measurement and asks for the budget is the applying. A question that gives the two budgets and asks which dominates and what to do about it is the analysing. A question that gives the requirement and asks for the design of the measurement is the creating.
+
+The examination that consists of the applying's questions in a course whose outcomes promise the analysing produces the graduates who can calculate in the familiar form and cannot decide in the new one.
+
+THE RUBRIC
+
+The rubric is the statement of the criteria and the levels, and it is the instrument of the reliability and the feedback.
+
+The analytic's rubric lists the criteria (the method's choice, the uncertainty's treatment, the reasoning's clarity, the conclusion's support) and the levels (the excellent, the adequate, the inadequate) with the descriptions.
+
+The rubric's design must be the criteria of the competence and not the surface's features. A criterion of "the neatness of the presentation" rewards the neat and not the competent, and the students learn the neatness.
+
+The rubric's use: the students must have it before they do the work, because the rubric is the specification of the task, and a rubric that is revealed with the marks is a poorly kept secret.
+
+THE MARKING'S UNCERTAINTY
+
+The marking is a measurement, and it has the uncertainty that every measurement has.
+
+The marker's inconsistency is the main term: the same script marked twice differs by a few per cent, and two markers differ by more. The remedies are the rubric, the anonymous marking, the double marking of a sample and the moderation.
+
+The grading's boundaries are the decision's thresholds, and the uncertainty of the mark is comparable with the margin of the boundary, so the student who is one mark below the boundary is within the measurement's uncertainty of the pass. The policy for that case is the institution's, and the teacher must know it and must be consistent.
+
+THE FEEDBACK AND THE MARKS
+
+The marks are the incentive and the feedback is the learning, and the two are different.
+
+The research on the feedback is unambiguous and uncomfortable: the marks alone do not improve the learning and can reduce it, because the students read the mark and not the comment; the feedback that improves the learning is specific, timely, actionable and about the task rather than the person.
+
+The design's consequence: separate the feedback from the mark where it is possible, or ensure that the feedback arrives before the mark; make the feedback a task to be acted upon, with the revision or the reflection; and train the students to read it, which sounds absurd and is necessary.
+
+THE ASSESSMENT OF THE PRACTICAL'S COMPETENCE
+
+The practical's competence is assessed by the observation, the artefact or the interview.
+
+The observation, with the checklist of the performance's criteria, is the assessor's method in the professional certification: the candidate performs the task and the assessor records whether each criterion is met, with the evidence.
+
+The artefact is the report, the design or the instrument, assessed against the rubric.
+
+The interview, of the kind that the viva represents, is the assessment of the understanding and the authorship.
+
+The combination is the strongest: the performance observed, the artefact examined and the reasoning questioned. The single method's assessment is the assessment of the part and the inference to the whole, which is often wrong.
+
+REAL-LIFE PRACTICAL: THE EXAM THAT MEASURED ARITHMETIC
+
+A course on the instrumentation's design examined with the six problems, each of which required the selection of the instrument, the calculation of the range and the calculation of the uncertainty for the given specifications.
+
+The students' results were strongly bimodal: a group with the near-full marks and a group with the near-zero, and the group's members were the students who were fast at the arithmetic and the students who were not.
+
+The interview with the students showed that the strong group had learned to recognise the problem's type from the numbers and to apply the template, and that many of them could not explain the choice of the instrument. The examination measured the pattern's recognition and the arithmetic's speed, and it did not measure the design's competence that the course promised.
+
+The remedy was the reduction of the calculation's weight and the addition of the design's task with the open requirement and the rubric, and the bimodality fell.
+
+The lesson: the examination's score is a measurement of whatever the examination contains, and the bimodality was the clue that it contained something other than the competence, because the competence is rarely so sharply distributed.
+
+HANDS-ON ACTIVITY: THE QUESTION'S REWRITE
+
+Take three questions from an examination that you have set or taken, identify their level, and rewrite each one at the level that the course's outcome states. Then write the rubric's criteria for the rewritten question.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does the rubric improve the reliability? Answer: because it defines the criteria and the levels in advance, so the markers apply the same standard to the same features, which reduces the variation between the markers and between the occasions.
+
+====================================================================
+MODULE SEVEN: FEEDBACK AND THE MISCONCEPTIONS
+====================================================================
+
+The feedback is the teacher's most efficient instrument, and the misconception is the most valuable thing to find with it.
+
+THE FEEDBACK'S FORM
+
+The feedback that changes the learning has four properties, and they are worth memorising.
+
+It is specific: it names the feature of the work and the criterion, and it says what to do differently. "The uncertainty's budget combines the terms arithmetically; the standard requires the quadrature for the independent terms; see the section and redo the calculation" is specific.
+
+It is timely: it arrives while the work is still the student's concern, which is within the week and preferably within the day for the formative's feedback.
+
+It is actionable: it identifies the next step that the student can take, and it is within the student's capability.
+
+And it is about the task: it addresses the work and not the person's ability, because the feedback about the person's ability is read as the verdict and not as the instruction.
+
+THE FEEDBACK'S ECONOMY
+
+The teacher's time is finite, and the feedback's design must respect it.
+
+The whole-class's feedback on the common errors is efficient and it is often enough for the majority. The individual's feedback is reserved for the errors that are individual. The peer's feedback, with the rubric, is the third economy, and it teaches the reviewer as much as the reviewed.
+
+The feed-forward is the fourth: the feedback on the draft before the final submission, which is the highest-value use of the teacher's time in the project's work.
+
+THE MISCONCEPTIONS OF OUR DISCIPLINE
+
+The discipline has a set of characteristic misconceptions, and the teacher who knows them can diagnose in a sentence what would otherwise take a tutorial.
+
+The uncertainty is the mistake. The student treats the uncertainty as the error that someone made, and not as the doubt that is inherent. The consequence is the report that says "the measurement is accurate to nought point one per cent" without the budget.
+
+The resolution is the accuracy. The student reads the display's digits as the accuracy. The consequence is the five decimal places from the one per cent's resistors.
+
+The average removes the error. The student believes that more readings make the measurement right, regardless of the systematic's terms. The consequence is the average of the thousand readings from the uncalibrated instrument.
+
+The calibration makes the instrument correct. The student believes that a calibrated instrument cannot be wrong. The consequence is the confidence that ignores the drift, the loading and the environment.
+
+The model is the truth. The student believes the simulation. The consequence is the prediction that is defended against the measurement.
+
+The negative result is the failure. The student believes that the experiment that does not confirm the hypothesis has failed. The consequence is the fabrication's pressure, which the laboratory's module described.
+
+And the measurement is the number. The student believes that the result is the value, and not the value with the uncertainty, the conditions and the method.
+
+THE DIAGNOSIS
+
+The diagnosis of a misconception is the interview's and the marking's craft, and it has the three steps.
+
+The observation: the work's feature that the misconception would produce. The error's pattern is the clue: the arithmetic's combination, the digits' excess, the absence of the reference.
+
+The probe: the question that distinguishes the misconception from the carelessness. "Why did you report six digits?" distinguishes the belief from the slip.
+
+And the confrontation: the case or the demonstration that makes the student's model fail in front of them, followed by the reconstruction. The confrontation without the reconstruction produces the confusion; the reconstruction without the confrontation produces the addition of the correct model beside the wrong one.
+
+REAL-LIFE PRACTICAL: THE CLASS THAT BELIEVED THE UNCERTAINTY WAS THE MISTAKE
+
+A lecturer found the same sentence in fourteen of the twenty reports: "the measurement's error was due to the operator's carelessness."
+
+The interview with five of the students showed the same model: the uncertainty was the human's fault, the instrument was exact, and the way to reduce the uncertainty was to be more careful.
+
+The model was coherent and it was the opposite of the discipline's, and the lectures had not touched it, because the lectures had presented the budget as the procedure and not as the consequence of the physics.
+
+The intervention was the demonstration: two measurements of the same quantity with the same instrument by the same careful operator, differing by the instrument's noise, and the same measurement by the two operators differing by less. The students' model failed in front of them, and the reconstruction followed: the noise is the physics, the calibration is the reference, the operator's care is the third term.
+
+The reports in the following cohort were different.
+
+The lesson: the misconception is a model, and the model is not removed by the statement of the correct one. It is removed by the experience that the model cannot explain, and the demonstration is the cheapest way to supply that experience.
+
+HANDS-ON ACTIVITY: THE MISCONCEPTION'S CATALOGUE
+
+For your subject, write the five misconceptions that you have seen most often, with the work's feature that reveals each and the demonstration that confronts it. Then write the feedback's sentence that would address each without the judgement of the person.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the feedback about the person's ability ineffective? Answer: because the student reads the judgement of the ability as the verdict on the self and not as the instruction about the work, so the effort to protect the self competes with the effort to improve the work.
+
+====================================================================
+MODULE EIGHT: SUPERVISING THE PROJECTS AND THE RESEARCH STUDENTS
+====================================================================
+
+The supervision is the teaching that this programme's dissertation's course described from the student's side, and here it is seen from the supervisor's.
+
+THE CONTRACT
+
+The supervision's contract is the explicit agreement about the expectations, the meetings, the deliverables, the feedback's turnaround and the responsibilities, and it is the document that prevents the two failure modes that the dissertation's course named.
+
+The contract's content: the frequency and the form of the meetings, the record of the decisions, the milestones, the authorship's principles, the data's ownership, the ethics, the safety, the availability and the escalation.
+
+The contract's value is not the document; it is the conversation that produces it, which surfaces the assumptions before they become the disagreement.
+
+THE MILESTONES AND THE INDEPENDENCE
+
+The supervision's purpose is the student's independence, and the supervision that produces the dependence has failed whatever the thesis's quality.
+
+The milestones are the structure: the proposal, the literature's review, the first result, the paper's draft, the thesis's chapters, the submission. Each has a deliverable and a review, and each is an opportunity to withdraw the support that the student no longer needs.
+
+The withdrawal's schedule is the craft. The supervisor who solves the problem in the first year produces the student who cannot solve it in the third. The supervisor who never solves it produces the student who does not learn the standard. The good supervision moves from the direction to the consultation to the availability, and the student's experience of the support is nearly constant while the substance of the support falls.
+
+THE FAILING STUDENT
+
+The student who is failing is the supervisor's hardest case, and the honest early recognition is the kindest response.
+
+The signals are the missed milestones, the avoidance of the meetings, the work that does not progress, the personal circumstances that the student does not disclose.
+
+The response is the conversation, which is documented, which states the concern with the evidence, which asks what is happening, and which agrees on the plan and the review's date. The response that waits for the evidence to be undeniable is the response that has consumed the student's remaining time.
+
+The failure's causes are the project's, the supervision's and the person's, and the honest's supervisor considers all three before concluding the third.
+
+THE WELLBEING
+
+The doctoral's student's mental health is a part of the supervisor's responsibility, and the responsibility is the recognition and the referral, not the treatment.
+
+The supervisor's role is to notice, to ask, to reduce the avoidable pressure, to refer to the service, and to keep the academic's decisions separate from the health's. The supervisor who becomes the therapist has abandoned the supervision; the supervisor who ignores the signs has abandoned the student.
+
+THE WRITING'S COACHING
+
+The supervision's most valuable and most neglected function is the writing's coaching.
+
+The student's writing improves by the feedback on the actual text, and the feedback must be the model of the standard and not the correction of the errors. The supervisor's comment that shows how the paragraph could be restructured teaches more than the twenty corrections of the commas.
+
+The practice: the student writes, the supervisor reads the argument rather than the grammar, and the session is the discussion of the argument's structure. The grammar is the student's to fix, with the help that the institution provides.
+
+THE AUTHORSHIP
+
+The authorship's conversation must happen early, before the results exist, because the conversation after the results is the negotiation with the stakes.
+
+The principles are the ones the research's course gave: the substantial contribution, the drafting or the revision, the approval and the accountability. The supervisor's role may meet them or may not, and the discussion must be honest about which.
+
+REAL-LIFE PRACTICAL: THE STUDENT WHO WAS SAVED BY THE EARLY CONVERSATION
+
+A second-year's student had missed three milestones and had stopped attending the meetings. The supervisor's first instinct was the disciplinary's process.
+
+The conversation, which the supervisor held instead, found the student working thirty hours a week in a job because the funding had ended and the family's circumstances had changed, and hiding the situation because of the shame.
+
+The plan was the reduction of the scope to the achievable contribution, the extension of the timeline with the committee's approval, the part-time's registration and the referral to the financial's service. The student submitted a year later with a good thesis.
+
+The lesson: the missed milestones are the data, and the cause is the diagnosis. The disciplinary's response would have been correct for the cause of the laziness and wrong for the cause of the circumstances, and the conversation is the only way to distinguish them.
+
+HANDS-ON ACTIVITY: THE CONTRACT'S CONVERSATION
+
+Write the supervision's contract for a student you supervise or will supervise: the meetings, the deliverables, the feedback, the authorship, the data, the ethics, the escalation. Then write the three questions you would ask to surface the assumptions that the contract does not cover.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must the authorship's conversation happen before the results? Answer: because after the results exist the conversation is a negotiation with the stakes, in which the contributions are contested by the parties who have an interest, whereas before the results it is a principle agreed in the calm.
+
+====================================================================
+MODULE NINE: TEACHING AT A DISTANCE, AT SCALE AND IN INDUSTRY
+====================================================================
+
+The settings change and the principles do not, but the design does.
+
+THE RECORDED LECTURE AND THE VIDEO
+
+The video's advantage is the pause and the rewind, and its disadvantage is the absence of the room's feedback.
+
+The design's rules: the short segments of six to ten minutes, each answering one question; the visual that is the diagram or the demonstration rather than the talking head; the embedded question that checks the understanding; and the caption, which is the accessibility and the comprehension.
+
+The recorded lecture that is a recording of the live's lecture is the worst of both, because the live's lecture depends on the room's pace and the recording preserves the pace without the room.
+
+THE REMOTE LABORATORY
+
+The remote laboratory is the instrument that the students operate over the network, with the camera and the control, and it is the answer to the distance for the practical's competence that the simulation cannot give.
+
+Its design's requirements: the booking and the queue, the safety's interlock, the visible state of the equipment, the data's return with the metadata, and the failure's handling, because the equipment does fail and the student must see the diagnosis.
+
+The simulation is the complement and not the substitute, because the simulation teaches the method and the real instrument teaches the reality: the noise, the drift, the cable and the fault.
+
+THE SCALE
+
+The large cohort's teaching changes the economics and not the principles.
+
+The automatic's feedback, the peer's assessment with the rubric, the tutor's groups and the learning's analytics are the instruments of the scale.
+
+The analytics deserves a warning: the clicks and the video's views are the measures of the behaviour and not of the learning, and the course that optimises them optimises the behaviour. The measure of the learning remains the performance on the task.
+
+THE INDUSTRIAL TRAINING
+
+The industrial's training has the different requirement: the adults, the short time, the immediate application and the assessment against the competence.
+
+The design's principles: the relevance stated in the first minute, the problem from the learners' work as the case, the practice on the real equipment, the assessment against the task and not the recall, and the transfer's support in the workplace.
+
+The adults' learning differs in the motivation and the experience and not in the mechanism: the prior knowledge is larger and often more wrong, because the experience has produced the habits that the training must change, and the habit's change is harder than the blank's filling.
+
+THE COMPETENCE'S SCHEME
+
+The professional certification is the formal's version of the industrial's training, and it has the structure that the NDT's course described: the syllabus of the competences, the training's hours, the experience's requirement, the examination's parts and the periodic's re-certification.
+
+The teaching's role in the scheme is the preparation for the assessment against the standard, and the honest's preparation is the practice of the competence and not the drilling of the examination.
+
+REAL-LIFE PRACTICAL: THE ONLINE COURSE THAT TAUGHT THE CLICKS
+
+A university's online course on the instrumentation had the high completion and the high satisfaction, and the students' performance in the following laboratory's course fell.
+
+The analysis of the course found that the videos were watched, the quizzes were passed and the simulations were run, and that the students had never made a measurement with the real instrument, because the course's practical's component was the simulation.
+
+The remedy was the remote laboratory's addition with the real instrument, the booking's schedule and the report's requirement, and the following cohort's performance recovered.
+
+The lesson: the simulation teaches the method and the instrument teaches the reality, and a course that claims the practical's competence must include the practical. The analytics measured the engagement, and the engagement was not the competence.
+
+HANDS-ON ACTIVITY: THE SETTING'S ADAPTATION
+
+Take a course you know and adapt it to one of the three settings: the online, the large cohort or the industrial. State what changes, what stays, and the assessment's adaptation. Then state the competence that the setting cannot deliver and the measure that would supply it.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is the recorded lecture of a live's lecture the worst of both? Answer: because it preserves the pace that the room required without the room's feedback, so the students receive a lecture that is too fast to pause and too slow to be efficient, and the recording's advantage of the pause is unused.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one design, and then set the exercises.
+
+THE REQUIREMENT
+
+A calibration's laboratory must train its new technicians to perform the calibration of the digital multimeters to the laboratory's procedure, to the competence that the accreditation requires, within three months.
+
+THE LEARNERS
+
+The new technicians have the technical's background from the college: they can use the instruments and they cannot write the uncertainty's budget, and half of them believe that the calibration makes the instrument exact.
+
+THE OUTCOMES
+
+Four, in the performance's terms. Perform the calibration's procedure to the standard, with the reference's checks and the record. Write the uncertainty's budget for the calibration, with the dominant term identified. Diagnose the three common failures of the procedure. And explain the result to a customer in the terms that the customer needs.
+
+THE DESIGN
+
+The sequence follows the work: the procedure observed and then performed with the supervision; the uncertainty's budget built for the measurements that the technician has made; the failures injected and diagnosed; the customer's explanation practised with the role's play.
+
+The activities: the demonstration's sessions, the supervised's practice with the checklist, the workshop on the budget with the technician's own data, the fault's drill, and the role's play.
+
+The assessment: the observed's performance against the checklist with the evidence, the budget's report against the rubric, the fault's diagnosis in the interview, and the explanation assessed by the role's play.
+
+THE MISCONCEPTIONS
+
+The two that the design confronts: the calibration makes the instrument exact, and the uncertainty is the mistake. Both are confronted by the demonstration: the two calibrated instruments that disagree, and the repeated measurement by the same careful operator that spreads.
+
+THE FEEDBACK
+
+The checklist's immediate feedback at the bench, the rubric's feedback within the two days, and the weekly's review of the common errors with the whole group.
+
+THE EVALUATION
+
+The competence's evidence: the technician's first ten calibrations audited by the senior, the trend of the audit's findings, and the comparison with the experienced technicians' results.
+
+THE OUTCOME
+
+The programme ran for the second cohort with the design, and the audit's findings fell from the average of six per calibration to one, and the budgets' quality rose from the unacceptable to the acceptable in the assessment's rubric.
+
+The technicians' satisfaction was lower than the previous cohort's, because the programme was harder, and the laboratory's manager accepted the trade with the evidence in front of them.
+
+WHAT THE CASE TEACHES
+
+The outcomes were in the performance's terms. The sequence followed the work. The activities gave the practice with the feedback. The misconceptions were confronted with the demonstrations. The assessment combined the observation, the artefact and the interview. And the evaluation used the audit's evidence and not the satisfaction.
+
+THE EXERCISES
+
+Exercise one: the tacit's list and the teaching's case. (Module One.)
+
+Exercise two: the misconception's probe and the confrontation. (Module Two.)
+
+Exercise three: the alignment's table. (Module Three.)
+
+Exercise four: the lecture's plan with the demonstration. (Module Four.)
+
+Exercise five: the laboratory's redesign with the assessment's criterion. (Module Five.)
+
+Exercise six: the question's rewrite at the outcome's level. (Module Six.)
+
+Exercise seven: the misconception's catalogue and the feedback's sentences. (Module Seven.)
+
+Exercise eight: the supervision's contract. (Module Eight.)
+
+Exercise nine: the adaptation to one of the three settings. (Module Nine.)
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the teaching as a design, with a requirement, a design, a verification and a validation.
+
+We named the transmission's problem and the tacit knowledge that the discipline must make explicit. We treated the learning's science, with the prior knowledge, the cognitive load, the worked example, the retrieval and the transfer. We designed the course with the constructive alignment, the outcomes in the performance's terms and the threshold concepts. We treated the lecture's structure, the explanation, the board and the screen, and the honest demonstration. We treated the laboratory's design, the instructive failure, the supervision and the safety. We treated the assessment's validity and reliability, the level and the rubric. We treated the feedback, the misconceptions of the discipline and their diagnosis. We treated the supervision of the projects and the students, with the contract, the independence, the failing's recognition and the wellbeing. And we treated the settings of the distance, the scale and the industry.
+
+The sentence I would like you to remember: the assessment is the curriculum, and the demonstration is the lesson.
+
+For the examination, expect three kinds of question. The design's: given the learners and the requirement, produce the outcomes, the sequence, the activities and the assessment, with the alignment's table. The diagnostic's: given a student's work or a class's results, identify the misconception or the design's fault, and prescribe the intervention. And the critical's: given a course's description, evaluate its alignment, its assessment and its likely learning.
+
+A final word, and it is the one with which I would like to close the whole programme. You have spent three years learning to produce a number that can be defended. The discipline will outlive you only if the next person can produce that number too, and can know when it is wrong. Teaching is how the discipline survives, and it is the last and the highest of the engineering's skills, because it is the one by which all the others are transmitted.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Assessment: the process of gathering and interpreting the evidence of the learning.
+
+Cognitive load: the demand that the material and its presentation place on the working memory.
+
+Constructive alignment: the correspondence among the outcomes, the activities and the assessment.
+
+Deliberate practice: the activity designed to improve a specific weakness, with the immediate feedback, at the edge of the competence.
+
+Formative assessment: the assessment whose purpose is the learning and the feedback, rather than the judgement.
+
+Misconception: a coherent but incorrect model that the learner holds and that the teaching must confront.
+
+Outcome: the statement of what the learner can do at the end, in terms that can be observed.
+
+Retrieval practice: the act of recalling the material, which strengthens the memory more than the rereading.
+
+Rubric: the statement of the assessment's criteria and the levels of the performance.
+
+Scaffolding: the temporary support that is withdrawn as the competence grows.
+
+Spacing: the distribution of the practice over the time, which improves the durability of the learning.
+
+Summative assessment: the assessment whose purpose is the judgement of the achievement.
+
+Threshold concept: the idea that transforms the learner's view of the subject once acquired, and which is difficult to acquire.
+
+Transfer: the application of the learning to the new context.
+
+Worked example: the fully or partially solved problem that demonstrates the method to the novice.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the tacit knowledge the hardest to teach?
+
+Model answer. Because the expert performs the judgement fluently and no longer perceives it as a sequence of observations and inferences, so the student sees the conclusion without the reasoning and cannot reproduce it unless the teacher decomposes it explicitly.
+
+Question two. Why does the worked example help the novice more than the problem?
+
+Model answer. Because the novice's working memory is consumed by the search for the method, so little remains for the pattern's construction, whereas the worked example supplies the method and frees the memory for the learning.
+
+Question three. What is the test of the constructive alignment?
+
+Model answer. The table of the outcomes against the activities and the assessment, in which every outcome is served by an activity and an assessment and every activity and assessment serves an outcome.
+
+Question four. Why does the assessment determine what the students learn?
+
+Model answer. Because the students direct their effort toward the marks, so the assessment's criteria define the behaviour that is rewarded, whatever the stated outcomes say.
+
+Question five. Why is the bias of the assessment toward the calculation a defect?
+
+Model answer. Because the calculation measures the applying of the familiar's method, while the outcomes of the technical's courses usually include the analysis, the evaluation and the design, which the calculation's questions do not assess.
+
+Question six. Why does the rubric improve both the reliability and the learning?
+
+Model answer. Because it defines the criteria and the levels in advance, which makes the markers consistent, and because it tells the students what the work is for, which directs their effort to the criteria.
+
+Question seven. Why must a misconception be confronted rather than corrected?
+
+Model answer. Because the misconception is a coherent model that the student uses, and the statement of the correct model does not remove it, so the student must encounter the situation that the model cannot explain and then reconstruct.
+
+Question eight. Why is the demonstration more effective than the description of the same experiment?
+
+Model answer. Because it shows the measurement as it happens, with the noise, the drift and the fault, so the students experience the difficulty and the method's necessity rather than receiving the conclusion.
+
+Question nine. Why must the supervision's support be withdrawn as the competence grows?
+
+Model answer. Because the purpose of the supervision is the student's independence, so the support that continues beyond the need produces the dependence, which fails the student in the viva and in the career.
+
+Question ten. Why is a simulation not a substitute for the real instrument?
+
+Model answer. Because the simulation teaches the method and the real instrument teaches the reality: the noise, the drift, the loading and the fault, which are the judgements that the practical's competence requires.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The course or the programme and the setting.
+The outcomes and the alignment's table.
+The learners: the prior knowledge, the misconceptions identified and the evidence.
+The session: the activities, the demonstration, the practice and the feedback given.
+The assessment's items, the rubric and the marks' distribution.
+The evidence of the learning: the performance, the errors and the changes.
+The misconceptions encountered and the interventions used.
+The safety's matters and the incidents.
+The evaluation's measures and the improvement's plan.
+Signature and the reviewer's check.
+
+End of EMI 931.

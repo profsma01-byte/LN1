@@ -16,8 +16,8 @@ lectures/
 ```
 
 Each file is one complete lecture course of **at least 8,000 spoken words**
-(core courses run to 14,000–16,000 words each, roughly 10 hours of narration;
-electives are written leaner).
+(core courses run to 14,000–22,000 words each, roughly 10–15 hours of narration;
+electives run to 10,000–12,500 words).
 
 ## Format of every course file
 
@@ -34,8 +34,9 @@ electives are written leaner).
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
 **Year 2 complete:** EMI 909–916, all eight courses delivered (132,810 words).
-**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,420 words). Electives: EMI 924–930 delivered (77,787 words); one remains (EMI 931).
-Programme total so far: 469,597 words across 31 courses.
+**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,420 words).
+**Electives complete:** EMI 924–931, all eight delivered (89,190 words).
+**Programme complete: 32 of 32 courses delivered — 481,000 words.**
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
@@ -70,7 +71,7 @@ Programme total so far: 469,597 words across 31 courses.
 | EMI 928 | Environmental Measurement Techniques | Elective | 10,619 | complete |
 | EMI 929 | Virtual Instrumentation | Elective | 10,688 | complete |
 | EMI 930 | Data Analysis and Visualization | Elective | 10,162 | complete |
-| EMI 931 | Advanced Pedagogy | Elective | — | pending |
+| EMI 931 | Advanced Pedagogy | Elective | 11,403 | complete |
 
 ## Study rhythm
 
