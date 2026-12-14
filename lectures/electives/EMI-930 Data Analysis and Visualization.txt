@@ -1,0 +1,865 @@
+====================================================================
+EMI 930: DATA ANALYSIS AND VISUALIZATION
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Data Analysis and Visualization. This elective is about turning a file of numbers into a defensible conclusion, and about showing that conclusion in a form that does not mislead.
+
+It sounds like the easiest course in the programme, and it is the one in which the most damage is done. A measurement can be careful, calibrated, traceable and correct, and the analysis can destroy it in an afternoon: the mean taken across a bimodal distribution, the trend fitted to a sensor's drift, the outlier removed because it was inconvenient, the figure whose axis begins at ninety-eight per cent so that a nought point one per cent difference looks like a cliff.
+
+The tools are now so easy that the thinking has become optional. A spreadsheet will draw a chart from a click, a scripting library will fit a model in a line, and a dashboard will aggregate a thousand signals into a dial. The ease is the danger. The question that this course asks, in every module, is: what would this number look like if it were wrong, and would I notice?
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that the analysis must follow the question, and the question must be stated before the data are opened. The same dataset supports a dozen analyses, and the one that is chosen after looking at the data is chosen partly by the data, which is the mechanism by which a field accumulates findings that do not replicate. The analysis's plan, which EMI 923 required for a study, applies to every analysis that will be relied upon.
+
+The second is that a figure is an argument, and an argument can be honest or dishonest without a single false number. The axis, the colour, the aggregation, the baseline and the aspect ratio all carry meaning, and the person who chooses them is making claims. This course treats the figure as a measurement's report: it must show the value, the uncertainty and the conditions, and it must not exaggerate the effect by the choice of the display.
+
+HOW TO USE THESE LECTURES
+
+Modules One and Two treat the framing and the cleaning, which decide most of the outcome. Module Three treats the exploratory analysis, where the distributions are seen. Module Four treats the multivariate methods, Module Five the time series. Module Six treats the uncertainty in the analysis and the reporting. Module Seven is the perception and the design of the figure, which is the part that most engineers never study and every engineer needs. Module Eight is the catalogue of the charts by the question they answer. Module Nine is the reproducibility. Module Ten is the case study and the exercises.
+
+Use your own data. Every module's activity can be done with a dataset you already have, and the exercise is worth more than the reading.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the analysis and the communication of measurement data, from the framing of the question to the published figure. It covers the planning of the analysis, the cleaning and the preparation of the data, the exploratory methods that reveal the distributions and the relationships, the multivariate and the time series' methods, the propagation and the display of the uncertainty, the principles of the visual perception as they apply to the technical's charts, the selection of the chart for the question, the design of the dashboard and the report, and the reproducibility of the analysis through the versioned code and the recorded parameters. Throughout, the course treats the analysis as a part of the measurement's chain and the figure as a claim that must be defensible.
+
+AIMS
+
+The aims are to enable you to plan an analysis that answers a stated question and to resist the analysis that is chosen by the data; to enable you to clean and to prepare a dataset without destroying the information that matters; to enable you to explore the data and to recognise the distribution's shape and the relationship's form; to enable you to apply the multivariate and the time series' methods with their assumptions checked; to enable you to display the uncertainty honestly; and to enable you to design the figures and the reports that communicate without misleading.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Write an analysis's plan with the question, the variables, the methods, the diagnostics and the criteria.
+
+Two. Clean a dataset with a documented and reversible procedure, and quantify the excluded data.
+
+Three. Choose the summary statistics and the plots appropriate to the distribution's shape.
+
+Four. Apply the multivariate methods and check their assumptions and their stability.
+
+Five. Analyse a time series for the trend, the seasonality and the change points, without confounding the instrument's drift.
+
+Six. Propagate and display the uncertainty, and report the values with the significant figures and the conditions.
+
+Seven. Design a figure according to the perceptual principles, and identify the misleading features of a figure.
+
+Eight. Select the chart that answers the question, and design a dashboard for a stated user.
+
+Nine. Make an analysis reproducible with the versioned code and the recorded parameters.
+
+Ten. Present a conclusion to a technical and a non-technical audience without distorting it.
+
+====================================================================
+MODULE ONE: FROM DATA TO ANSWER
+====================================================================
+
+The analysis begins before the data, and the beginning determines the end.
+
+THE QUESTION'S SPECIFICATION
+
+An analysis exists to answer a question, and the question has the same structure that the dissertation's module gave: the quantity, the population, the conditions, the comparison and the decision.
+
+Consider the question "is the new coating better?". It is unanswerable, for the reasons the research's course gave. Now consider: "does the new coating reduce the corrosion's current by more than a factor of two, compared with the standard coating, on the coupons exposed to the salt's spray for five hundred hours, measured by the polarisation's resistance with the uncertainty's budget of the appendix?" That is a question with an answer, and the answer's form is decided in advance: a ratio with an interval, a comparison with the threshold, and a decision.
+
+The question's specification also decides what data are needed. A question about the mean needs the sample's size; a question about the worst case needs the tails; a question about the trend needs the duration and the resolution. The data that exist are often not the data that the question needs, and the discovery is cheaper before the collection than after.
+
+THE TWO MODES
+
+The exploratory analysis and the confirmatory analysis are different activities with different rules, and confusing them is the source of a great deal of invalid inference.
+
+The exploratory analysis is the looking: the distributions, the relationships, the anomalies, the structure. It is open, it generates the hypotheses, and it has no p-values, because the hypotheses it produces have not been tested.
+
+The confirmatory analysis is the testing: the pre-specified hypothesis, the chosen method, the stated criterion. It has the p-values, and their validity depends on the hypothesis having been stated before the data were seen.
+
+The discipline is the separation and the labelling. A study may do both, and the report must say which part is which. The analysis that is described as confirmatory and was in fact exploratory is the mechanism of the false positive, and no correction can repair it.
+
+THE ANALYSIS'S PLAN
+
+The plan is a page, and it contains seven items.
+
+The question and the decision's rule. The variables and their definitions. The data's source and the inclusion's criteria. The primary analysis and the primary comparison. The diagnostics that will check the assumptions. The handling of the missing data and the outliers, stated in advance. And the software and the version.
+
+The plan's value is the discipline: writing the outlier's rule before seeing the outlier is the difference between an analysis and a negotiation with the data.
+
+REAL-LIFE PRACTICAL: THE AVERAGE THAT HID THE TWO POPULATIONS
+
+A plant's quality's report showed the mean's thickness of a coating as forty-two micrometres, comfortably inside the specification, for six months.
+
+The complaint's rate was high, and an investigation plotted the individual measurements rather than the mean, and the distribution was bimodal: two populations at thirty-two and fifty-two micrometres, from two coating's heads, one of which was misadjusted.
+
+The mean of the two populations was in the specification, and neither population was. The report had been correct in its arithmetic and wrong in its meaning, because the mean of a bimodal distribution describes nothing that exists.
+
+The remedy was the per-head's monitoring and the control chart on the individual values, and the complaint's rate fell.
+
+The lesson: the summary statistic is a choice, and the mean is only the right choice for a symmetric unimodal distribution. The plot of the individual data is the first duty of the analysis, and it takes a minute.
+
+HANDS-ON ACTIVITY: THE QUESTION AND THE PLAN
+
+Take a dataset you have, and write the question in the specified form. Then write the seven items of the plan. Then, and only then, open the data and check whether the columns that the question needs actually exist. The gaps you find are the most valuable output of this activity.
+
+SELF-CHECK FOR MODULE ONE
+
+Why must the outlier's rule be stated before the data are seen? Answer: because the exclusion of a point changes the result, so a rule that is chosen after seeing the points is a choice made partly by the result, which biases the analysis in the direction of the expectation.
+
+====================================================================
+MODULE TWO: CLEANING AND PREPARATION
+====================================================================
+
+The cleaning is the least glamorous part of the analysis and it decides the most, because the errors it introduces are invisible in the output.
+
+THE INVENTORY
+
+The first step is the inventory: the rows, the columns, the types, the units, the ranges, the missing, the duplicates and the time's span.
+
+The inventory's output is a short document, and its value is the discovery of the problems that the analysis would otherwise inherit: the timestamp in the local time with the daylight's saving jump, the duplicate rows from the re-imported file, the column of the text in the numeric's field because of the comma's decimal separator, the value of minus nine hundred and ninety-nine that means "no reading".
+
+THE MISSING DATA
+
+The missing data are of three kinds, and the kind determines the treatment.
+
+The missing completely at random: the absence is unrelated to any variable, as when a random packet is lost.
+
+The missing at random: the absence depends on an observed variable, as when the sensor's reading is missing more often at the high temperatures that are recorded elsewhere.
+
+The missing not at random: the absence depends on the value itself, as when the instrument fails only at the concentrations above its range.
+
+The first kind can be dropped without bias, at the cost of the sample's size. The second needs the model that accounts for the observed variable. The third cannot be dropped without bias, and the analysis must state it, because the missing values are systematically the extremes.
+
+The naive's treatments are the deletion and the zero-fill, and both are dangerous. The deletion of the rows with any missing value can remove a large fraction of the data and can bias it; the zero-fill creates the values that do not exist and depresses every mean that includes them.
+
+THE OUTLIERS
+
+An outlier is a point that departs from the pattern, and it is one of three things: an error, a genuine extreme, or a member of a population that the analysis has not recognised.
+
+The diagnostic's order is the physical before the statistical. The point's timestamp, the instrument's log, the conditions at that time: an outlier that coincides with a maintenance's action or a power's dip is an error, and it is removed with the record.
+
+The statistical's rules, the standard deviations, the interquartile's range and the robust's z score, identify the candidates and do not decide. A rule that removes every point beyond three standard deviations removes about nought point three per cent of a normal distribution, which may be the most interesting part of the data.
+
+The rule that is used must be stated, and the excluded points must be reported with their count and their identification, in the manner of the positive control's and the post-selection's reporting that the earlier courses required.
+
+THE UNITS AND THE ALIGNMENT
+
+The units are checked at the boundary, as the virtual instrument's module required, and the check is a table of the columns with the units and the expected ranges.
+
+The time's alignment is the joining of the datasets by their timestamps, and it is where the subtle errors live: the two clocks with the different offsets, the different sampling's rates with the interpolation's choice, the daylight's saving's hour that exists twice or not at all, and the rounding of the timestamps to the nearest second that shifts the alignment by half a second.
+
+The practice is the explicit's join with the stated tolerance and the reported count of the unmatched, and the check of the joined result against a known's event.
+
+THE TRANSFORMATION AND ITS REVERSIBILITY
+
+The transformations, the scaling, the logarithm, the differencing, are applied for the analysis, and each must be reversible and recorded.
+
+A log transformation of the concentration is a different measurement's scale, and the mean of the logs is not the log of the mean. If the analysis reports a geometric's mean, it must say so, and if it reports the mean after the back-transformation, it must apply the correction that the back-transformation requires.
+
+REAL-LIFE PRACTICAL: THE MISSING THAT WAS THE FAILURE
+
+A vibration's monitoring dataset had a large number of missing values at the high speeds, and the analyst dropped the rows with the missing values and concluded that the vibration fell at the high speeds.
+
+The instrument's log showed that the accelerometer's range was exceeded at the high speeds, and the instrument's software recorded a missing value rather than a saturated one. The missing values were exactly the high-vibration's cases, so the deletion removed the evidence of the problem.
+
+The remedy was the range's increase, and the re-analysis of the retained data with the missing values treated as the censored observations that they were.
+
+The lesson: the missing data have a mechanism, and the mechanism is often the instrument's limitation at the extremes. The pattern of the missingness is a diagnostic, and the count of the missing by the condition is the first thing to plot.
+
+HANDS-ON ACTIVITY: THE INVENTORY
+
+Produce the inventory of a dataset you have: the rows, the columns, the types, the units, the ranges, the missing, the duplicates and the time's span. Then plot the count of the missing values against one of the conditions, and state whether the missingness is random, and what the deletion would do to the conclusion.
+
+SELF-CHECK FOR MODULE TWO
+
+Why is the deletion of the rows with the missing values dangerous when the missingness depends on the value? Answer: because the deleted rows are systematically the ones with the extreme values, so the remaining data are a biased sample and the conclusion describes a population that excludes precisely the cases of interest.
+
+====================================================================
+MODULE THREE: SEEING THE DATA
+====================================================================
+
+The exploratory analysis is the looking, and the looking is a skill with techniques.
+
+THE DISTRIBUTION'S SHAPE
+
+The first question about any variable is its shape, and the plot of the values is the answer.
+
+The histogram shows the distribution, and its bin's width is a choice that changes the appearance: a width that is too narrow shows the noise as the structure, a width that is too wide hides the modes. The practice is to plot at two or three widths, and to use the kernel's density estimate as the complement.
+
+The box plot shows the median, the quartiles and the whiskers, and it is the standard's summary; its weakness is that it hides the bimodality, because two modes within the interquartile's range appear as one box.
+
+The quantile and quantile plot, against the normal or against another distribution, shows the departure from the assumed form, and it is the most informative of the three for the parametric's analysis.
+
+THE SUMMARY STATISTICS
+
+The summary statistics follow from the shape, and the choice must be stated.
+
+For a symmetric unimodal distribution: the mean and the standard deviation.
+
+For a skewed distribution: the median and the interquartile's range, with the geometric's mean for the log-normal.
+
+For a bimodal distribution: the modes and the counts, or the mixture's decomposition, and not a single centre.
+
+For a distribution with the outliers: the median and the interquartile's range, with the outliers reported.
+
+The standard's error of the mean is a fourth quantity, and it is the precision of the mean and not the spread of the data. Its display in place of the standard deviation is the commonest of the misleading figures, because it flatters the data by the square root of the number of the points.
+
+THE RELATIONSHIP
+
+The scatter plot is the first tool for two variables, and its form is the question.
+
+A linear relationship, a curved one, a threshold, a cluster and an outlier's group are all visible in the scatter and invisible in the correlation's coefficient. The coefficient measures the linear association only, and a coefficient of nought can accompany a perfect non-linear relationship.
+
+The correlation's coefficient is also sensitive to the range: a correlation computed over a narrow range of the predictor is small even when the relationship is strong, and the report must state the range.
+
+SIMPSON'S PARADOX
+
+The paradox is the reversal of the association when the data are grouped, and it is the most important of the exploratory's traps.
+
+The aggregate shows a positive association, and within each group it is negative, or the reverse, because the groups differ in their baseline and in their proportion.
+
+A plant's two production's lines: the line A has the higher yield at every temperature, and the aggregate shows the line B with the higher yield, because the line B ran at the temperatures where the yield is high.
+
+The defence is to plot the data by the group, and to ask whether the grouping variable is a confounder, in the sense of the research's course. The discovery of the paradox is a discovery about the mechanism, and it is a contribution and not an inconvenience.
+
+THE TRANSFORMATION
+
+The transformations are the tools for the shape and the variance.
+
+The logarithm for the right-skewed positive quantities, the square root for the counts, the reciprocal for the rates, the logit for the proportions.
+
+The Box and Cox's procedure chooses the transformation by the likelihood, and its use should be reported.
+
+The transformation's purpose is the analysis's assumption, not the presentation: the reader should see the data in the natural units with the axis transformed if the log is appropriate, and not be given the transformed values as though they were the measurement.
+
+REAL-LIFE PRACTICAL: THE CORRELATION THAT WAS THE RANGE
+
+A study of a sensor's sensitivity against the humidity found a correlation of nought point two and concluded that the humidity did not matter.
+
+The laboratory's humidity had been controlled in the range from forty to sixty per cent, and the sensor's sensitivity changed by a factor of three over the range from ten to ninety.
+
+Within the studied range the relationship was real, and the coefficient was small because the range was narrow and the noise was constant. The conclusion that the humidity did not matter was an extrapolation from a narrow range to a wide one, and it was wrong.
+
+The remedy was the wider range's measurement, and the coefficient rose to nought point eight.
+
+The lesson: the correlation's coefficient is a function of the range, and a small coefficient over a narrow range can be a strong relationship. The report must state the range, and the conclusion must not extend beyond it.
+
+HANDS-ON ACTIVITY: THE THREE PLOTS
+
+For a variable and a pair of variables in your data, produce the histogram at three widths, the box plot and the quantile plot, and the scatter with the groups coloured. Then state the shape, the appropriate summary, the relationship's form and any paradox that the grouping reveals.
+
+SELF-CHECK FOR MODULE THREE
+
+Why can the correlation's coefficient be zero for a strong relationship? Answer: because the coefficient measures only the linear association, so a symmetric non-linear relationship, such as a parabola, has a zero coefficient while the relationship is exact.
+====================================================================
+MODULE FOUR: THE MULTIVARIATE ANALYSIS
+====================================================================
+
+Real data have many variables, and the multivariate methods are the ways of seeing in more than two dimensions.
+
+THE CORRELATION'S MATRIX AND THE COLLINEARITY
+
+The correlation's matrix among the variables is the first look, and its purpose is to find the pairs that carry the same information.
+
+The collinearity, which is the strong correlation among the predictors, damages the regression in a specific way: the coefficients become unstable and their signs can be counter-intuitive, because the model cannot separate the contributions of the correlated variables.
+
+The diagnostic is the variance's inflation factor, which measures how much the coefficient's variance is inflated by the collinearity, and the rule of thumb is that a factor above ten indicates a problem.
+
+The remedies are the removal of one of the correlated variables on the physical grounds, the combination into an index, and the regularisation, which the machine learning's course treated.
+
+PRINCIPAL COMPONENTS
+
+The principal components are the orthogonal directions of the greatest variance, and their use is the reduction of the dimensions with the least loss.
+
+The method's output is the components' loadings and the scores, and its interpretation is the physical meaning of a component, which is a judgement and not a result.
+
+The standardisation matters: the components are computed from the covariance's matrix, and a variable with a large numerical range dominates unless the variables are scaled to the unit variance. The choice must be stated, because the two give different components.
+
+The number of the components to retain is chosen by the variance's explained, by the eigenvalue's rule or by the cross-validation, and the choice's consequence is what remains unrepresented.
+
+THE CLUSTERING
+
+The clustering groups the observations by their similarity, and its result is a hypothesis about the populations.
+
+The k-means is the fast method, and it assumes the spherical clusters of similar size; the hierarchical's method builds the tree and allows the inspection of the grouping's scale; the density's method finds the clusters of arbitrary shape and labels the noise.
+
+The methods' agreement is the evidence: two methods that find the same groups are stronger than one method alone, and the groups that only one method finds are the ones to examine.
+
+THE REGRESSION AND ITS DIAGNOSTICS
+
+The regression's coefficients are the estimates of the effects, and their validity depends on the model's adequacy.
+
+The four plots are the residual against the fitted, the quantile and quantile plot of the residuals, the scale and location, and the residual against the leverage. The first shows the non-linearity and the unequal variance; the second the distribution's assumption; the third the variance's change; the fourth the influential points.
+
+The influential's points, identified by the Cook's distance, are the points whose removal changes the coefficients substantially, and their investigation is a physical question: is the point an error, or is it showing that the model's form is wrong for that region?
+
+THE OVERFITTING AND THE VALIDATION
+
+The model with many parameters fits the sample and predicts nothing, and the remedy is the validation on the independent's data.
+
+The split into the training and the test's sets, the cross-validation, the information's criteria and the regularisation are the tools, and the earlier course on the machine learning treated them. The point to carry here is the reporting: the performance on the training's data is not the model's performance, and the report must state which set produced the number.
+
+REAL-LIFE PRACTICAL: THE COEFFICIENT WITH THE WRONG SIGN
+
+A regression of a product's strength on three process's variables produced a coefficient for the temperature that was negative, which contradicted the physics: the higher temperature should increase the strength.
+
+The investigation found that the temperature and the pressure were correlated at nought point nine five, because the process's controller raised both together, and the model could not separate the two effects. The coefficient's sign was the artefact of the collinearity.
+
+The remedy was the designed experiment that varied the two independently, which the research's course would have prescribed, and the coefficients became stable and physically sensible.
+
+The lesson: a regression on the observational data cannot separate the effects that the process never varies independently. The coefficient's sign is the warning, and the designed experiment is the answer.
+
+HANDS-ON ACTIVITY: THE MULTIVARIATE'S SCAN
+
+For a dataset with five or more variables, compute the correlation's matrix, the variance's inflation factors, the principal components with the standardisation stated, and the clustering by two methods. Then write the three structure's statements that you would defend, and the one that you would not.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why does the collinearity make the coefficients unstable? Answer: because the model cannot distinguish the contributions of the variables that move together, so a small change in the data produces a large change in the individual coefficients even when the overall fit is unchanged.
+
+====================================================================
+MODULE FIVE: THE TIME SERIES
+====================================================================
+
+Much of the measurement's data is a time series, and the time series has its own traps.
+
+THE COMPONENTS
+
+A time series is modelled as the trend, the seasonal or the periodic component, the irregular's component and, where relevant, the cycle.
+
+The decomposition's method is the additive or the multiplicative, and the choice depends on whether the amplitude of the seasonal's component grows with the level.
+
+The decomposition's use is the separation of the components for the analysis, and its risk is the attribution: a trend that is the instrument's drift, a seasonality that is the sampler's schedule and an irregular that is the maintenance's calendar are all common.
+
+THE SAMPLING AND THE ALIASING
+
+The time series has a sampling's rate, and the rate determines what can be seen.
+
+A monthly's sample of a daily's cycle cannot see the cycle; it sees a value that depends on the day of the month, which is the aliasing. The report must state the sampling's rate and the highest frequency that it can resolve, and the analysis must not interpret the content above it.
+
+THE SMOOTHING
+
+The smoothing reduces the noise and distorts the signal, and the choice is the trade.
+
+The moving average with the window w has the frequency's response of a sinc with the first null at the inverse of w, and it introduces the delay of half the window. The exponential's smoothing is the recursive form with the same trade. The spline and the local regression preserve the shape better and can overshoot at the steps.
+
+The rule: the smoothing's window must be short compared with the fastest feature that the analysis must preserve, and the smoothed series must not be used for the peak's or the rate's measurement unless the distortion is quantified.
+
+THE SPECTRUM
+
+The spectral's analysis decomposes the series into the frequencies, and its traps are the window's leakage, the resolution's limit and the noise's floor.
+
+The window, the Hann or the flat-top, trades the resolution for the leakage's suppression. The length of the record sets the resolution, and the number of the averages sets the variance. The spectrum's peak must be distinguished from the noise, and the significance's test is the ratio of the peak to the local noise's floor.
+
+THE CHANGE POINT
+
+The change point is the time at which the series' behaviour changes, and its detection is the question that the monitoring's systems ask.
+
+The methods are the cumulative sum, the likelihood's ratio and the Bayesian's change point. Their purpose is the detection of the sustained shift rather than the single's spike, and the distinction matters for the alarm's design.
+
+The false alarm's rate is the design's parameter: a detector that is sensitive to a small shift will alarm on the noise, and the balance is a decision about the costs, in the manner of EMI 918.
+
+THE DRIFT VERSUS THE TREND
+
+The most important of the time series' traps for this programme is the confusion between the instrument's drift and the phenomenon's trend.
+
+A station's ozone's monitor that reads a little lower each year, a thermocouple that loses its calibration, a reference's electrode that ages: these produce a trend that the analysis will attribute to the world.
+
+The defence is the reference's measurement and the cross-calibration, as the environmental's course taught, and the diagnostic is the comparison with an independent's series that should share the phenomenon and not the instrument.
+
+REAL-LIFE PRACTICAL: THE TREND THAT WAS THE DRIFT
+
+A three-year record of a plant's effluent's conductivity showed a rising trend of about two per cent per year, and the environmental's report was written on the increase in the dissolved's solids.
+
+The investigation compared the plant's monitor with the laboratory's monthly samples, which showed no trend.
+
+The monitor's electrode had aged, and its cell's constant had drifted, which produced the apparent rise. The comparing laboratory's measurement, which was independent and less frequent, was the evidence that the phenomenon was not there.
+
+The remedy was the electrode's replacement and the monthly comparison as the routine, and the re-analysis of the historical record with the drift's correction.
+
+The lesson: the time series carries the instrument's history as well as the world's. The independent's measurement at the interval is the only way to separate them, and a trend without a reference is a hypothesis about the instrument.
+
+HANDS-ON ACTIVITY: THE SERIES' EXAMINATION
+
+For a time series you have, plot the series, the decomposition, the smoothed version and the spectrum. Then state the sampling's rate, the highest resolvable frequency, the trend's magnitude and its comparison with the instrument's specification's drift. Then state whether the trend could be the instrument.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why can a monthly sample not reveal a daily cycle? Answer: because the sample's rate is lower than twice the cycle's frequency, so the cycle aliases into a slow variation whose value depends on the phase of the sampling relative to the cycle.
+
+====================================================================
+MODULE SIX: THE UNCERTAINTY IN THE ANALYSIS AND THE REPORT
+====================================================================
+
+The analysis introduces its own uncertainty, and the report must carry it with the value.
+
+THE PROPAGATION THROUGH THE ANALYSIS
+
+The measurement's uncertainty is the input; the analysis's operations propagate it, and the propagation must be computed.
+
+The mean of n independent readings with the standard deviation s has the standard error s over the square root of n, which is the random's part; the systematic's part does not reduce with n, which is the reason that the average of many readings from one uncalibrated instrument is a precise wrong number.
+
+The ratio and the difference propagate according to the sensitivity's coefficients, and the correlation between the numerator and the denominator matters and is usually neglected.
+
+The regression's prediction has the interval that includes the residual's scatter and the coefficients' uncertainty, and the two intervals, the confidence and the prediction, are different and are often confused.
+
+THE DISPLAY OF THE UNCERTAINTY
+
+The display of the uncertainty is a part of the figure's argument, and the choice carries meaning.
+
+The error bars that are the standard deviation show the spread of the data; the bars that are the standard error show the precision of the mean; the bars that are the confidence's interval show the range of the plausible values of the parameter. The three are different by a factor of the square root of n, and a figure that labels the bars as "error" without saying which is a figure whose meaning is unknown.
+
+The practice: state in the caption which quantity the bars represent, its coverage and the number of the points.
+
+THE BOX PLOT'S MISUSE
+
+The box plot is a summary and it hides the distribution, as the earlier module said. Its misuse is the comparison of the groups with the small counts, where the quartiles are unstable and the box hides the individual values.
+
+The practice: for the small groups, the dot plot or the strip plot with the individual points, and the box only for the larger groups, with the count stated.
+
+THE SIGNIFICANT FIGURES AND THE ROUNDING
+
+The reporting's precision must match the uncertainty, and the rule is that the uncertainty is reported with one or two significant figures and the value to the same decimal place.
+
+A value of one thousand two hundred and thirty-four point five six seven with an uncertainty of twelve is reported as one thousand two hundred and thirty-five, plus or minus twelve. The extra digits are not information; they are a claim of precision that the measurement does not support.
+
+The rounding's rule and its accumulation through the calculation is a small matter with a large readership: a table whose values sum to a total that differs from the stated total by the rounded amounts is a table that the reader will notice.
+
+THE COMPARISON'S FAIRNESS
+
+The comparison of the two methods or the two conditions must be fair, in the sense of the research's course: the same conditions, the same range, the same number of the points and the same analysis.
+
+The unfair comparison is often unintentional: the new method measured at the optimum and the old at the nominal, the new method with the more points and the old with the fewer, the new method's failures excluded and the old's included.
+
+The report must state the conditions of each and the treatment of the failures.
+
+REAL-LIFE PRACTICAL: THE BARS THAT MEANT THREE THINGS
+
+A paper's figure showed the sensitivity of four sensor's designs, with the bars and the error bars, and the caption said "error bars show the standard deviation".
+
+The data behind the figure had been computed by four different students, and one had used the standard error and one had used the confidence's interval, and the caption was wrong for two of the four.
+
+The comparison showed the design C as significantly better, and the re-analysis with the consistent standard deviation showed the difference within the scatter.
+
+The lesson: the bars are a claim, and the claim must be verified against the data and not against the caption's template. The convention for the laboratory's figures belongs in the standard's operating's procedure, so that the four students produce the four consistent figures.
+
+HANDS-ON ACTIVITY: THE REPORT'S TABLE
+
+Take a table of your results and produce the corrected version: the uncertainty with the one or two significant figures, the values to the matching decimal place, the number of the points, the coverage of the bars and the conditions. Then check the sums for the rounding's discrepancy.
+
+SELF-CHECK FOR MODULE SIX
+
+Why does the standard deviation not reduce with the number of the readings while the standard error does? Answer: because the standard deviation describes the spread of the individual values, which is a property of the measurement, whereas the standard error describes the precision of the mean, which improves as the square root of the number of the independent readings.
+====================================================================
+MODULE SEVEN: THE PERCEPTION AND THE DESIGN OF THE FIGURE
+====================================================================
+
+A figure is read by the eye, and the eye has properties that the designer must know.
+
+THE ENCODING'S CHANNELS
+
+A chart encodes the data into the visual channels, and the channels differ in their accuracy.
+
+The position on a common scale is the most accurate: the eye compares the two positions along the same axis with a precision of a few per cent of the distance.
+
+The length is next, and it is the basis of the bar chart.
+
+The angle and the slope are less accurate, which is why the pie chart's slices are compared poorly.
+
+The area and the volume are poorer still, and the colour's hue is the poorest for the quantitative comparison, because the eye does not order the hues.
+
+The design's rule follows: the quantitative comparisons are encoded in the position or the length, and the colour is used for the category and not for the quantity, unless the quantity is ordered and the colour is a sequential ramp with the legend.
+
+THE SCALES AND THE AXES
+
+The axes carry the figure's meaning, and three decisions are consequential.
+
+The range: the axis's minimum and maximum determine the apparent size of the effect. A truncated axis amplifies the difference, and it is legitimate only when the difference is the point and the caption says so, and even then the convention is the break's mark or the full axis with an inset.
+
+The scale: the linear or the logarithmic, and the choice must be justified by the data's range and the question. A logarithmic axis shows the multiplicative's relationships and hides the additive ones.
+
+The zero: the bar chart's baseline is zero, because the bar's length is the encoded quantity and the truncated bar's length is a lie. The line chart's baseline need not be zero, because the position is the encoded quantity and the position's range is a choice.
+
+THE COLOUR
+
+The colour is the most abused channel, and it has three rules.
+
+The colour must be distinguishable to the colour-blind reader, which is about one in twelve of the men: the red and green pairs are the classic's failure, and the blue and orange is the safe's default.
+
+The colour must have a meaning that is consistent: the same colour for the same category in every figure, and the colour that does not change its meaning between the panels.
+
+The colour must be redundant with another channel for the critical distinction, so that the figure survives the greyscale's printing and the monochrome's photocopy.
+
+THE CHART JUNK
+
+The chart junk is the decoration that does not encode: the three-dimensional's perspective, the drop's shadows, the gradient's fills, the background's images, the gridlines that dominate the data.
+
+Its harm is not the aesthetics; it is the distortion. The three-dimensional's pie changes the apparent areas, the shadow obscures the small differences, and the decorative grid competes with the data for the eye.
+
+The remedy is the subtraction: every element that can be removed without the loss of the information should be removed, and the remaining elements should be the data.
+
+THE ASPECT RATIO AND THE SLOPE
+
+The aspect ratio of a line chart changes the apparent slope, and the slope is often the quantity of interest.
+
+A change of ten per cent over a year appears as a gentle rise in a wide figure and a cliff in a narrow one, and neither is a lie; the reader's inference is the variable.
+
+The convention is the aspect ratio that makes the average slope about forty-five degrees, which the statistics's literature calls the banking to forty-five degrees, or the explicit statement of the rate in the caption.
+
+THE SMALL MULTIPLES
+
+The small multiples are the repetition of the same chart for the groups, with the same scales.
+
+Their virtue is the comparison: the eye compares the shapes and the levels across the panels, and the shared scale prevents the visual's exaggeration.
+
+They are the right answer to the question of the interaction between the groups, and the wrong answer only when the number of the panels exceeds what the page can hold at the readable size.
+
+THE HONEST FIGURE'S CHECKLIST
+
+The checklist that I would like you to apply to every figure you produce has eight items.
+
+Does the figure answer the question? Is the encoding the most accurate available? Is the axis's range honest and stated? Is the uncertainty shown and defined? Is the colour accessible and consistent? Is the scale's type justified? Are the conditions and the number of the points in the caption? And would a reader who disagrees with the conclusion still accept the figure as fair?
+
+The last item is the test. A figure that a sceptic accepts, and disagrees with the text, is an honest figure.
+
+REAL-LIFE PRACTICAL: THE AXIS THAT STARTED AT NINETY-EIGHT
+
+A supplier's report showed the yield of two production's lines, with the vertical axis from ninety-eight to a hundred per cent, and the line A's bar extending to ninety-nine point seven and the line B's to ninety-nine point two.
+
+The visual's impression was that the line A was three times as good, and the difference in the numbers was nought point five per cent of the yield, which was inside the measurement's and the sampling's uncertainty.
+
+The report had been prepared for a management's decision about the investment in the line B, and the visual's impression dominated the discussion.
+
+The remedy was the figure with the axis from zero, the uncertainties shown, and the actual difference in the caption, and the decision's discussion changed.
+
+The lesson: the truncated axis is a claim that the difference is large, and the claim must be true. A difference that is smaller than the uncertainty is not a difference, whatever the axis shows.
+
+HANDS-ON ACTIVITY: THE FIGURE'S CRITIQUE
+
+Take three figures from a paper in your field. For each, apply the eight-item checklist, and write the corrected version's description. Then take one of your own figures and do the same, which is harder and more valuable.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the pie chart a poor choice for comparing the quantities? Answer: because it encodes the values as angles and areas, which the eye judges less accurately than the positions on a common scale or the lengths, so the small differences are invisible and the large ones are exaggerated.
+
+====================================================================
+MODULE EIGHT: CHOOSING THE CHART
+====================================================================
+
+The chart is chosen by the question, and the catalogue is short.
+
+THE SIX QUESTIONS
+
+Most of the technical's charts answer one of six questions, and each question has its chart.
+
+What is the distribution? The histogram, the density plot, the box plot, the quantile plot.
+
+How do the groups compare? The bar chart with the uncertainty, the dot plot, the box plot for the larger groups.
+
+What is the relationship? The scatter plot with the fit and the intervals, and the residual's plot.
+
+What is the composition? The stacked bar, the treemap, the pie only for the few categories with the large differences.
+
+How does it change over time? The line chart with the time on the horizontal axis, the small multiples for the comparison, the control chart for the process's monitoring.
+
+And where is it? The map, the contour, the heat map in the spatial's coordinates.
+
+THE COMBINATION
+
+The technical's figures usually combine two of the questions, and the combination must be readable.
+
+The scatter with the groups coloured and the fits per group answers the relationship and the group's comparison, and it is one of the most useful figures in the engineering's literature.
+
+The line chart with the uncertainty's band and the specification's limits answers the change over time and the compliance, and it is the standard's figure of the process's monitoring.
+
+THE DASHBOARD
+
+The dashboard is the combination for the operator's or the manager's use, and it has its own design's rules.
+
+The dashboard answers the question that the user has at the moment of looking, which is usually "is everything as it should be, and if not, what should I look at?"
+
+The design therefore has the overview first, the detail on demand, and the exception highlighted. The dials and the gauges are the least effective elements, because they encode the values as an angle and consume the space; the sparkline, the trend with the limits and the status's colour are better.
+
+The dashboard's failure is the abundance: the screen with the forty indicators is the screen that the operator stops reading, and the indicator that matters is lost among them.
+
+THE REPORT AND THE NARRATIVE
+
+The report is the figure's companion, and its structure is the argument's.
+
+The question, the method, the result with the uncertainty, the interpretation and the limitation: the same structure that the research's course gave, and the figures are placed where the argument needs them.
+
+The report's writing follows the same discipline as the thesis's: the short sentences, the active voice, the values with the units, the claims no stronger than the evidence.
+
+REAL-LIFE PRACTICAL: THE DASHBOARD THAT NO ONE USED
+
+A plant installed a monitoring's dashboard with forty-two indicators on one screen, and the operators used it for a month and then returned to the paper's log.
+
+The investigation asked the operators what they needed, and the answer was the six things that could go wrong in their shift, and the one number that told them whether the shift was going well.
+
+The redesigned screen had the six indicators, each with its trend and its limit, and one summary. The operators used it, and the response to the excursions improved.
+
+The lesson: the dashboard is designed for the user's question and not for the data's inventory. The forty-two indicators were the analyst's view of the plant and not the operator's, and the design's failure was the failure to ask.
+
+HANDS-ON ACTIVITY: THE CATALOGUE'S EXERCISE
+
+For six questions from your own work, choose the chart, sketch it, and state the encoding, the axis's range and the uncertainty's display. Then take one of the sketches and produce it, and show it to a colleague who was not involved and ask them what it says.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why are the dials and the gauges poor elements of a dashboard? Answer: because they encode the value as an angle on a small scale and consume a large area, so they are less accurate and less informative than a number with a trend and a limit.
+
+====================================================================
+MODULE NINE: THE REPRODUCIBLE ANALYSIS
+====================================================================
+
+An analysis that cannot be repeated is an opinion with arithmetic, and the reproducibility is a discipline.
+
+THE SCRIPT AND THE INTERACTIVE SESSION
+
+The analysis should be a script, which is a file that can be re-run, rather than a series of the interactive's commands whose record is the memory of the analyst.
+
+The interactive's session is the right tool for the exploration, and its output is not the result. The result is the script that reproduces the figure from the raw data, and the exploration's findings are then encoded in the script's documented steps.
+
+The notebook, which mixes the code, the output and the text, is a good tool with a specific trap: the notebook's state can be out of order, so the output that is displayed may not be the output that the code would produce on a fresh run. The rule is the restart and the run-all before the result is believed.
+
+THE VERSION AND THE ENVIRONMENT
+
+The script is under the version's control, and so is the environment.
+
+The library's versions, the language's version and the operating system's version all affect the result, and the record must include them. The container's image or the environment's specification is the strong form, and the requirements's file with the pinned versions is the minimum.
+
+THE PARAMETERS AND THE SEED
+
+The analysis's parameters, the bin's width, the window's length, the model's settings, belong in a configuration or at the top of the script, and not scattered in the code.
+
+The random's seed must be set and recorded for any analysis that has a stochastic step, or the result changes without a change of the data.
+
+THE FIGURE'S METADATA
+
+Every figure that is published should be accompanied by the knowledge of how it was made: the data's file and version, the script and its version, the parameters and the date.
+
+This is the figure's provenance, and it is the same requirement that the virtual instrument's course imposed on the measurement: the result must be attributable to everything that produced it.
+
+THE ARCHIVE
+
+The raw data must be archived, unchanged, and the processed data and the script must be able to regenerate the figure from the raw data.
+
+The archive's format should be the open and the documented one, with the metadata, as the data management's module of the research's course described.
+
+REAL-LIFE PRACTICAL: THE FIGURE THAT COULD NOT BE MADE AGAIN
+
+A paper's key figure was produced by an interactive's session on the analyst's laptop, and the analyst left the laboratory.
+
+The data were in the repository and the figure was in the paper, and no script existed. The figure's values could not be reproduced, and the paper's correction, which was needed for an unrelated reason, could not be made without the redrawing of the figure from the data, which produced a slightly different appearance.
+
+The paper's correction was delayed by three months and required the note that the figure had been regenerated.
+
+The lesson: the figure is a result, and a result must be reproducible from the data by a script that is recorded. The interactive's session is the exploration; the script is the evidence.
+
+HANDS-ON ACTIVITY: THE REGENERATION'S TEST
+
+Take a figure that you have published or reported, and try to regenerate it from the raw data with a script, in one sitting, without looking at your notes. Then record the time it took and the things that you had forgotten, and write the list of the records that would have made it immediate.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must a notebook's result be produced by the run-all and not by the displayed output? Answer: because the notebook's state may be the result of the cells' out-of-order execution, so the displayed output may not be reproducible by the code as it stands.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one analysis, and then set the exercises.
+
+THE DATA
+
+A year of the measurements from a plant's compressed air's system: the pressure at the compressor's outlet, the flow, the power, the ambient's temperature and the dew point, sampled every minute, with the maintenance's log and the production's schedule.
+
+THE QUESTION
+
+The plant's energy's manager asks whether the system's specific power, the kilowatts per cubic metre of the air, has improved over the year, and whether the improvement is the maintenance's or the weather's.
+
+THE PLAN
+
+The variables, the period, the primary comparison (the first quarter against the fourth), the method (the regression of the specific power on the flow, the ambient's temperature and the period), the diagnostics and the handling of the shutdowns and the missing data.
+
+THE CLEANING
+
+The inventory finds the three weeks of the shutdown, the missing values during the instrument's maintenance and the duplicated rows from a re-import.
+
+The missing values are the not-at-random kind: the flow's sensor was out of service during the maintenance, and the missing values cluster in the periods of the high load.
+
+The handling: the shutdown's periods are excluded and reported; the maintenance's periods are excluded with the record; the duplicates are removed with the check of the values' equality.
+
+THE EXPLORATION
+
+The specific power is right-skewed, and the median and the interquartile's range are the summaries.
+
+The scatter of the specific power against the flow shows the two regimes: the low flow, where the compressor cycles and the specific power is high, and the high flow, where it runs continuously and the specific power is low.
+
+The scatter against the ambient's temperature shows the expected increase, and the grouping by the season reveals the Simpson's paradox: the winter's specific power is higher at every flow, and the annual's aggregate is lower, because the winter's operation is at the high flow.
+
+THE TIME SERIES
+
+The series shows the seasonal's component and the step at the maintenance, and the change point's detection confirms the step's date.
+
+The comparison with the maintenance's log confirms the mechanism: the filter's replacement reduced the pressure's drop and the specific power at the same flow.
+
+THE RESULT
+
+The regression with the flow, the temperature and the period gives the period's coefficient as a reduction of four per cent, with the interval from two point five to five point five, and the interaction with the temperature is not significant.
+
+The conclusion is that the improvement is real, it is about four per cent, and it is attributable to the maintenance, with the caveat that the data are the plant's and not the designed experiment's.
+
+THE FIGURES
+
+The scatter with the flow on the horizontal axis, the specific power on the vertical, the points coloured by the season and the fits per season. The time series with the maintenance's vertical line and the uncertainty's band. The comparison of the quarters with the dot plot and the medians, and not the bars with the truncated axis.
+
+THE INCIDENT
+
+The manager's first presentation used a bar chart of the quarterly's means with the axis from eight point five to nine point five kilowatts per cubic metre, and the visual showed the fourth quarter as half the first.
+
+The correct figure, with the axis from zero and the uncertainty, showed a difference of four per cent. The board's decision had been based on the first figure and the revised figure changed the discussion rather than the decision.
+
+WHAT THE CASE TEACHES
+
+The plan preceded the data. The cleaning documented the exclusion and recognised the not-at-random's missingness. The exploration found the bimodality of the regimes and the Simpson's paradox of the seasons. The time series found the change point and the mechanism. The regression gave the effect with the interval. And the figures were designed for the argument and not for the impression.
+
+THE EXERCISES
+
+Exercise one: write the question and the analysis's plan. (Module One.)
+
+Exercise two: produce the inventory and the missingness's analysis. (Module Two.)
+
+Exercise three: the three plots and the shape's statement. (Module Three.)
+
+Exercise four: the correlation's matrix, the collinearity and the components. (Module Four.)
+
+Exercise five: the decomposition, the spectrum and the change point. (Module Five.)
+
+Exercise six: the uncertainty's propagation and the corrected table. (Module Six.)
+
+Exercise seven: the figure's critique and the corrected figure. (Module Seven.)
+
+Exercise eight: the six charts for the six questions. (Module Eight.)
+
+Exercise nine: the regeneration's test of a published figure. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the missing data require the exclusion and the report rather than the deletion? Answer: because the missingness was related to the maintenance and the load, so the deletion would have biased the sample toward the periods without the maintenance, and the exclusion with the record preserved the analysis's transparency.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the analysis as a part of the measurement and the figure as a claim.
+
+We planned the analysis before the data and separated the exploration from the confirmation. We cleaned with the inventory, the missingness's mechanism and the outlier's physical diagnosis. We looked at the distributions and chose the summaries by the shape. We treated the multivariate methods with the collinearity, the components and the clustering. We treated the time series with the sampling, the smoothing, the spectrum and the change point, and the drift's confusion with the trend. We carried the uncertainty through the analysis and into the table. We studied the perception, the encoding, the scales, the colour and the junk, which is the part of the course that changes the reader's work the most. We catalogued the charts by the question, and designed for the user. And we made the analysis reproducible.
+
+The sentence I would like you to remember: look at the individual data before you summarise, and show the uncertainty before you persuade.
+
+For the examination, expect three kinds of question. The diagnostic: given a dataset's description, name the first three plots and the three checks. The critical: given a figure or a table, identify the misleading feature and correct it. The design: given a question and a data source, produce the plan, the analysis and the figures.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Aliasing: the appearance of a high-frequency content at a lower frequency because the sampling's rate is insufficient.
+
+Bimodal: a distribution with two modes, for which a single centre does not describe the data.
+
+Change point: the time at which a series' behaviour changes.
+
+Collinearity: the strong correlation among the predictors, which destabilises the regression's coefficients.
+
+Confidence interval: the range of the plausible values of a parameter at a stated coverage.
+
+Exploratory analysis: the open examination of the data that generates the hypotheses and reports no p-values.
+
+Kernel density: a smoothed estimate of the distribution, used as the complement of the histogram.
+
+Leverage: the influence of an observation on the fitted model, determined by its position in the predictors' space.
+
+Missing at random: the missingness that depends on the observed variables but not on the missing value itself.
+
+Missing not at random: the missingness that depends on the value itself, which biases any analysis that ignores it.
+
+Principal components: the orthogonal directions of the greatest variance, used for the reduction of the dimensions.
+
+Quantile plot: the plot of the sorted data against the quantiles of a reference distribution, used to assess the shape.
+
+Simpson's paradox: the reversal of an association when the data are grouped.
+
+Sparkline: a small line chart without the axes, used for the trend within a table or a dashboard.
+
+Standard error: the standard deviation of an estimate, which falls as the square root of the number of the independent observations.
+
+Truncated axis: an axis whose minimum is not zero, which exaggerates the apparent differences.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why must the analysis's plan precede the data?
+
+Model answer. Because the analysis's choices are influenced by the data if they are made after seeing it, which biases the result toward the expectation, so the plan's prior statement is what makes the confirmatory analysis valid.
+
+Question two. Why is the mean of a bimodal distribution misleading?
+
+Model answer. Because the mean falls between the two modes at a value that may not occur in either population, so it describes a value that no member of the population has.
+
+Question three. Why is the deletion of the missing values dangerous?
+
+Model answer. Because the missingness is often related to the values or the conditions, so the deletion removes a systematic subset and biases the remaining sample.
+
+Question four. Why can the correlation's coefficient be small for a strong relationship?
+
+Model answer. Because the coefficient measures only the linear association and is sensitive to the range, so a non-linear relationship or a narrow range gives a small coefficient despite the strong dependence.
+
+Question five. Why does the collinearity make the coefficients unstable?
+
+Model answer. Because the model cannot distinguish the contributions of the variables that move together, so a small change in the data alters the individual coefficients substantially while the overall fit is unchanged.
+
+Question six. Why must a trend be compared with an independent's measurement?
+
+Model answer. Because the instrument's drift produces a trend in the record, so a trend that the independent's measurement does not share is a property of the instrument and not of the phenomenon.
+
+Question seven. Why does the standard error not represent the spread of the data?
+
+Model answer. Because it is the standard deviation of the mean, which falls as the square root of the number of the observations, whereas the spread of the individual values is the standard deviation and does not fall.
+
+Question eight. Why is position the preferred encoding for the quantitative comparisons?
+
+Model answer. Because the eye judges the positions on a common scale more accurately than the lengths, the angles, the areas or the hues, so the differences are perceived with less error.
+
+Question nine. Why is a truncated axis on a bar chart a misrepresentation?
+
+Model answer. Because the bar's length encodes the quantity, so an axis whose minimum is not zero makes the lengths proportional to the differences from the minimum rather than to the values, exaggerating the apparent effect.
+
+Question ten. Why must a notebook's result be verified by a fresh run?
+
+Model answer. Because the notebook's state may reflect the out-of-order execution of the cells, so the displayed output may not be reproducible from the code as it stands.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The question and the decision's rule.
+The data's source, the period and the version.
+The cleaning: the rows, the exclusions and the missing values, with the reasons.
+The exploration: the plots, the shapes, the relationships and the anomalies.
+The methods applied, with the assumptions and the diagnostics.
+The results with the uncertainty and the intervals.
+The figures produced, with the encoding, the scales and the uncertainty's display.
+The software, the libraries and the versions.
+The script's location and the reproduction's check.
+The limitations and the conclusion.
+Signature and the reviewer's check.
+
+End of EMI 930.
