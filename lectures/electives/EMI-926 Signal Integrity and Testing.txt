@@ -1,0 +1,868 @@
+====================================================================
+EMI 926: SIGNAL INTEGRITY AND TESTING
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Signal Integrity and Testing. This elective is about what happens to a digital signal when it travels, and about how you prove that it arrived.
+
+A digital's signal is an idea. The schematic says the line is a wire that carries a one or a zero, and the logic's symbol says the gate reads it correctly. The wire, however, is a piece of copper on a dielectric, with a length, a capacitance, an inductance, a resistance and a neighbourhood of other wires, and the one or the zero is a voltage that rises in a finite time, overshoots, rings, is attenuated, is disturbed by its neighbours, and arrives at a moment that varies.
+
+Signal integrity is the discipline of keeping the waveform recognisable along that journey. Testing is the discipline of establishing, with evidence, that it is recognisable at the far end, in production, over temperature, over the life of the product, and with a margin that the specification states.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that the digital signal has an analogue's bandwidth, and the bandwidth is set by the rise time. A one gigabit per second's signal with a hundred picosecond's rise time has meaningful content to about three and a half gigahertz, whether or not the designer thinks of it as a radio frequency's signal. Once you accept that, every technique of the radio frequency's engineering becomes available and necessary: the impedance, the matching, the return path, the crosstalk, the loss.
+
+The second is that the measurement of a signal's quality is itself a measurement, and it has a reference plane, a fixture, a probe, a calibration and an uncertainty. A large fraction of the signal integrity's disputes in industry are disputes about the measurement and not about the circuit, because the probe changed the circuit, the fixture added the loss, or the calibration's plane was not the plane of interest.
+
+HOW TO USE THESE LECTURES
+
+Modules One to Three build the physical picture: the waveform's bandwidth, the transmission line, and the return path, which is the most neglected and most often the cause. Modules Four and Five treat the impairments: the crosstalk and the loss, with the equalisation that the modern links use to survive the loss. Module Six treats the jitter and the eye, which are how the quality is summarised. Modules Seven and Eight treat the measurement and the compliance: the S-parameters, the time domain's reflectometry, the fixtures, the de-embedding and the standards. Module Nine treats the design for test and the debugging. Module Ten is the case study and the exercises.
+
+Do the arithmetic. The impedance's calculation, the propagation's delay, the stub's resonance, the loss in decibels per inch: these are the numbers that decide whether a design works, and they are not difficult.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course treats the analogue behaviour of high-speed digital interconnects and the measurement techniques that verify it. It covers the relationship between the rise time and the bandwidth, the transmission line's theory and the practical geometries, the return path and the reference plane, the crosstalk and the differential signalling, the loss and the equalisation, the jitter and the eye diagram, the S-parameters and the time domain's reflectometry with the fixture's de-embedding, the compliance's testing and its standards, and the design for test and the production's test. The course's standpoint is the measurement engineer's: the waveform is a measurand, the channel is a component with a specification, and the compliance is a claim that requires evidence.
+
+AIMS
+
+The aims are to give you a physical understanding of why a high-speed digital link fails; to enable you to design and to evaluate an interconnect against a stated data rate and rise time; to enable you to measure a channel's characteristics with the S-parameters and the reflectometry, and to correct for the fixture; to enable you to interpret the eye diagram and the jitter's decomposition; and to prepare you for the compliance's testing and the production's test.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Compute the bandwidth of a digital signal from its rise time and decide whether a trace must be treated as a transmission line.
+
+Two. Compute the characteristic impedance and the propagation delay of a microstrip or a stripline, and explain the effect of the reference plane.
+
+Three. Design the return path for a high-speed's signal, and identify the discontinuities that the vias, the connectors and the plane's splits introduce.
+
+Four. Quantify the crosstalk between two traces and the measures that reduce it.
+
+Five. Compute the loss of a channel from its length and its material, and explain the equalisation that the receiver applies.
+
+Six. Decompose the jitter into its random and deterministic parts, and interpret the bathtub curve at a stated bit error's rate.
+
+Seven. Measure a channel's S-parameters and its time domain's response, calibrate the fixture, and de-embed the result.
+
+Eight. Prepare a link for the compliance's testing, and interpret a failure against the standard's limits.
+
+Nine. Design a board for the testability and the production's test.
+
+Ten. Diagnose the cause of a signal integrity's failure from its measurement's signature.
+
+====================================================================
+MODULE ONE: THE DIGITAL SIGNAL IS ANALOGUE
+====================================================================
+
+The foundation of the whole subject is one calculation, and it is worth learning properly.
+
+THE RISE TIME AND THE BANDWIDTH
+
+A digital's signal is a sequence of edges, and an edge is not instantaneous. The rise time is the interval over which the signal moves between ten and ninety per cent of its swing, and its value is set by the driver and the load.
+
+The edge's spectrum is the Fourier transform of a step with that rise time, and it falls as the inverse of the frequency above the corner at which the rise time's duration corresponds to the period. The engineering's rule is that the knee's frequency, the frequency above which the content is negligible for the practical purposes, is about nought point three five divided by the rise time.
+
+A rise time of one hundred picoseconds gives a knee at three and a half gigahertz. A rise time of thirty-five picoseconds gives ten gigahertz. A rise time of one nanosecond gives three hundred and fifty megahertz.
+
+The knee is the number that governs everything. It sets the bandwidth that the interconnect must pass, the frequency at which the impedance must be controlled, the rate at which the loss is accumulated and the frequency at which the crosstalk couples. A link that is specified by its data rate alone is a link whose rise time has not been stated, and the rise time is what decides whether the design is easy or hard.
+
+A useful companion rule is that the bandwidth of a non-return-to-zero's link is about nought point seven times the data rate. A ten gigabit per second's link occupies about seven gigahertz, and the rise time that is consistent with it is about fifty picoseconds.
+
+THE LUMPED VERSUS THE DISTRIBUTED
+
+The second calculation is whether the interconnect must be treated as a transmission line.
+
+The criterion is the electrical length, which is the propagation's delay of the interconnect compared with the rise time. If the delay is a small fraction, conventionally less than one sixth, of the rise time, the interconnect can be treated as a lumped element: the voltage is the same along it, and the parasitics can be modelled as a capacitance and an inductance at a point.
+
+If the delay is a larger fraction, the interconnect must be treated as a distributed line, with a characteristic impedance and a propagation's delay, and the reflections and the terminations matter.
+
+The same criterion in the frequency domain is the physical length compared with the wavelength at the knee's frequency. A trace of ten centimetres at ten gigahertz is several wavelengths long and is unambiguously a distributed line; the same trace at a hundred megahertz is a lumped element.
+
+The practical consequence: the same board can contain both, and the designer's error is to treat a fast line as a lumped element because the schematic draws it as a wire.
+
+THE FOUR IMPAIRMENTS
+
+The degradation of a signal in an interconnect has four mechanisms, and every design's problem is one of them or a combination.
+
+The reflection, which comes from the impedance's discontinuities: the via, the connector, the stub, the change of the trace's width, the plane's split.
+
+The crosstalk, which comes from the coupling to the neighbouring traces, capacitively through the electric field and inductively through the magnetic field.
+
+The attenuation, which comes from the conductor's resistance and the dielectric's loss, and which grows with the frequency and closes the eye.
+
+And the jitter and the noise, which come from the source, the receiver, the power's supply, the reference's clock and the crosstalk's residue, and which move the crossing's point.
+
+A fifth mechanism, which is a combination, is the dispersion: the different frequencies travel at different speeds, so the edge is smeared even when it is not attenuated.
+
+The diagnosis's method is to identify which of the four the measurement's signature indicates, and the later modules give the signatures.
+
+THE SIGNAL'S MARGIN
+
+The specification's statement is a margin, and it is worth defining precisely.
+
+The receiver needs a certain voltage difference at its input at the sampling's instant, and a certain timing's window within which the data are stable. The eye diagram shows the voltage's opening and the timing's window, and the margin is the difference between what the eye provides and what the receiver requires.
+
+A design is not compliant because the eye is open. It is compliant because the eye is open by the required amount, over the specified conditions, with the measurement's uncertainty accounted for. The margin's calculation is the whole of the testing's logic, and the later modules build it.
+
+REAL-LIFE PRACTICAL: THE TRACE THAT WAS TOO SHORT TO MATTER
+
+A design's team reviewed a board with a two hundred megabit per second's memory's interface, and the traces were long enough to be transmission lines by the length's criterion, so the team spent a week on the impedance's control and the termination.
+
+The board worked. The next revision increased the interface to one gigabit per second, and it failed intermittently, and the team's first investigation was the impedance.
+
+The impedances were correct, as the time domain's reflectometry showed. The failure was the crosstalk: the traces had been routed side by side for the length's convenience, and at the higher rate the coupling that had been negligible became significant, because the knee's frequency had risen and the coupling's capacitance and inductance are frequency-dependent in their effect on the edge.
+
+The remedy was the spacing's increase and the ground's guard between the groups, and the link worked.
+
+The lesson: the two calculations of this module, the bandwidth and the electrical length, must both be done at the design's rate and not at the previous rate. A design that was validated at one rate is not validated at another, and the failure's mode changes with the rate.
+
+HANDS-ON ACTIVITY: THE TWO CALCULATIONS
+
+For a link of your choice, state the data rate, the rise time and the length. Compute the knee's frequency, the bandwidth, the propagation's delay for a typical dielectric, the ratio of the delay to the rise time, and decide whether the interconnect is lumped or distributed. Then write the sentence that states the design's class and the impairments that you would expect to dominate.
+
+SELF-CHECK FOR MODULE ONE
+
+Why does the rise time rather than the data rate set the interconnect's requirement? Answer: because the knee's frequency is inversely proportional to the rise time, so the rise time determines the bandwidth that the interconnect must pass, and two links of the same rate with different rise times have different requirements.
+
+====================================================================
+MODULE TWO: THE TRANSMISSION LINE
+====================================================================
+
+The transmission line is the model that makes the high-speed's behaviour comprehensible, and its two parameters are the impedance and the delay.
+
+THE TELEGRAPHER'S EQUATIONS AND THE TWO PARAMETERS
+
+A transmission line is described by its resistance, inductance, capacitance and conductance per unit length. From these follow two quantities that matter for the signal's integrity.
+
+The characteristic impedance, which for a line with negligible loss is the square root of the inductance per unit length divided by the capacitance per unit length. It is the ratio of the voltage to the current of a wave travelling along the line, and it is the impedance that the source must see to deliver the wave without a reflection.
+
+The propagation's delay per unit length, which is the square root of the product of the inductance and the capacitance. For a line in a dielectric, the delay is the inverse of the speed of light in the dielectric, divided by the square root of the relative permittivity, which gives about seven picoseconds per millimetre for a typical board material and about six point seven for the air.
+
+The impedance is a property of the geometry and the dielectric, and the delay is a property of the dielectric, which is why the two are somewhat independent and why the designer has two knobs.
+
+THE GEOMETRIES
+
+The two practical geometries are the microstrip and the stripline.
+
+The microstrip is a trace on the outer layer with a ground plane below. Its field is partly in the dielectric and partly in the air, so its effective permittivity is between the two, and it is dispersive: the effective permittivity changes with the frequency, so different frequencies travel at different speeds. Its advantage is the accessibility for the probing and the components; its disadvantage is the radiation and the sensitivity to the environment.
+
+The stripline is a trace between two ground planes. Its field is entirely in the dielectric, so it is not dispersive and it does not radiate. Its disadvantage is the cost of the extra layers and the inaccessibility.
+
+The coplanar's waveguide is a trace with the ground on either side on the same layer, and it is used for the microwave's and the probe's access.
+
+THE IMPEDANCE'S TARGET
+
+The industry's targets are fifty ohms for the single-ended and one hundred ohms for the differential, and the reasons are historical and practical.
+
+The fifty ohms is a compromise between the loss, which falls with the impedance for a given geometry, and the power's handling, which rises. It is also the impedance of the connectors and the cables, and the consistency avoids the reflections.
+
+The differential's hundred ohms is two fifty-ohm lines in series in the differential mode, which keeps the same loss and the same connector's family.
+
+A design that specifies a different impedance must control it consistently through the whole path, because the reflection occurs at every change.
+
+THE REFLECTION AND THE MATCHING
+
+A wave travelling along a line of impedance Z nought that meets a load of impedance Z L is partly reflected, with a reflection's coefficient equal to the difference over the sum.
+
+A load that is open reflects the whole wave in phase; a load that is short reflects it inverted; a load equal to the line's impedance reflects nothing.
+
+The consequence for the digital's signal is the ringing: the driver sees the line's impedance, and the load's reflection returns to the driver and reflects again, and the bouncing produces the overshoot and the ringing that the eye diagram shows.
+
+The terminations are the remedies: the series's resistor at the driver, which makes the driver's impedance match the line's and absorbs the returning wave; the parallel's resistor at the load, which absorbs the arriving wave; and the Thevenin's or the active's termination, which does the same with a smaller current.
+
+THE DISCONTINUITIES
+
+Every change of the geometry is a discontinuity, and the discontinuities reflect.
+
+The via, which is a vertical barrel through the board, has a capacitance to the planes and an inductance, and its impedance is lower than the line's. A via whose stub is left long resonates at a frequency that depends on the stub's length, and at that frequency it absorbs the signal. A stub of a few millimetres resonates in the tens of gigahertz and is harmless at one gigabit per second; at twenty-five gigabits per second it is fatal.
+
+The connector, which is a mechanical interface with a specified impedance, has a region of transition whose geometry cannot match the line's exactly.
+
+The trace's width's change, the layer's change, the plane's change and the component's pad all produce a local impedance's change.
+
+The engineering's response is to keep the discontinuities short compared with the rise time, to compensate the large ones with a deliberate capacitance or inductance, and to measure the result with the time domain's reflectometry rather than to trust the model.
+
+THE TIME DOMAIN'S REFLECTOMETRY
+
+The reflectometry is the measurement that makes the impedance visible along the line.
+
+A step or an impulse is launched into the line, and the reflection is recorded against the time. The time is converted to the distance by the propagation's velocity, and the reflection's amplitude is converted to the impedance by the reflection's coefficient. The result is a plot of the impedance against the distance.
+
+Its resolution is set by the rise time of the step, and its accuracy by the calibration and the launch. It is the primary tool for the diagnosis of the discontinuities, and its interpretation is the subject of the later module.
+
+REAL-LIFE PRACTICAL: THE VIA STUB THAT ATE THE EYE
+
+A backplane's link at twenty-five gigabits per second failed the compliance's test with an eye that was closed by about thirty per cent, and the loss's budget said the channel should have passed with a margin.
+
+The reflectometry showed a periodic's variation of the impedance along the channel, with the period matching the spacing of the vias.
+
+The cross-section showed that the vias had been drilled through the full thickness of the board and the unused portion, the stub, had been left at about three millimetres, as the fabrication's default.
+
+The stub's resonance was at about twenty gigahertz, which was inside the signal's band, and the resonance absorbed the energy at those frequencies and produced the dip in the transfer's function that the eye's closure reflected.
+
+The remedy was the back-drilling, which removes the stub, and the eye opened.
+
+The lesson: the fabrication's default is a design's decision. A stub is invisible in the schematic and in the layout's picture, and it is visible in the reflectometry and in the transfer's function. The design's rule must specify the back-drilling for the high-speed's vias, and the rule must be tested.
+
+HANDS-ON ACTIVITY: THE LINE'S CALCULATION
+
+For a microstrip of a given width and dielectric's height, compute the impedance and the delay per unit length using a published's formula or a field's solver. Then compute the delay of a ten-centimetre trace and compare it with a fifty-picosecond's rise time. State whether the trace is a transmission line, and what the termination would be.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does a via stub resonate and why does the resonance matter? Answer: because the stub is an open-circuited transmission line whose length sets a quarter-wavelength's resonance, at which it shunts the signal to the ground, and the resonance attenuates the band and closes the eye when it falls within the signal's spectrum.
+====================================================================
+MODULE THREE: THE RETURN PATH
+====================================================================
+
+This is the module that explains more real failures than any other, and its central statement is simple: the signal's current returns, and the return's path must be designed.
+
+THE CURRENT'S LOOP
+
+A signal is a current that flows from the driver to the receiver and back to the driver. There is no such thing as a signal without a return, because the charge must be conserved.
+
+The return's current is not a theoretical detail. It flows in the reference plane, and at the frequencies of the signal's edges it flows directly beneath the signal's trace, because the current distributes itself to minimise the loop's inductance, which places it as close as possible to the outbound current.
+
+So the reference plane is not a ground in the sense of a reservoir; it is the other half of the transmission line, and the line's impedance and its loss depend on it.
+
+THE PATH OF LEAST IMPEDANCE
+
+At the low frequencies, the return's current takes the path of least resistance, which is the most direct path through the plane. At the high frequencies, it takes the path of least inductance, which is the narrow strip directly beneath the trace.
+
+The transition is at the frequency at which the resistance and the inductive reactance are comparable, which for a typical plane is a few kilohertz. Above that, the return is confined beneath the trace, and its width is comparable with the trace's width plus a couple of the dielectric's heights.
+
+This is why the plane's continuity matters. The return's current cannot cross a slot in the plane, so a trace that crosses a split must find another path, which is long and inductive, and the result is the radiation, the crosstalk and the impedance's discontinuity.
+
+THE CLASSIC FAILURES
+
+Five failures recur, and they are worth listing because they are the ones that the review of a layout should search for.
+
+The trace crosses a plane's split. The return must detour, the loop's area grows, the emission grows and the impedance at the crossing rises. The remedy is the rerouting or the stitching of the planes with a capacitor near the crossing, and the stitching is a compromise because the capacitor's inductance limits its benefit above a few hundred megahertz.
+
+The via's change of the reference plane. When a signal's via passes from a layer referenced to one plane to a layer referenced to another, the return's current must transfer, and if the planes are not stitched at the via, the return's path is long. The remedy is the stitching via adjacent to the signal's via, or the design's rule that the reference plane is the same for the whole route.
+
+The connector's pinout. A connector that assigns the signal pins at one end and the ground pins at the other forces the return to travel the length of the connector, which is a large loop. The remedy is the interleaved's pinout, with a ground beside every signal, and it is a specification to the connector's vendor or a choice of a different part.
+
+The cable's shield's termination. A shielded cable whose shield is connected at one end only is an antenna. The remedy is the connection at both ends for the high frequency, with the understanding of the ground's loop that this creates, and the common-mode's choke where the loop is unacceptable.
+
+The plane's resonance. A pair of parallel planes forms a cavity that resonates at the frequencies set by its dimensions, and at those frequencies the plane's impedance rises and the noise couples. The remedy is the stitching and the decoupling's placement, and the analysis of the cavity's modes in the power's integrity's design.
+
+THE STITCHING AND THE DECOUPLING
+
+The stitching's via connects the planes at the points where the return must transfer, and its placement is a design's task and not a decoration.
+
+The decoupling's capacitor is the other element, and its role at the high frequency is misunderstood. The capacitor does not supply the charge from its store at the high frequency, because its inductance prevents the current from rising fast enough. Its role is to provide a local path for the return's current between the planes at the frequencies where the planes themselves are not adequately coupled, and its placement and its mounting's inductance are what matter.
+
+The modern's practice is the thin dielectric between the power and the ground planes, whose capacitance is large enough to decouple at the high frequency without the discrete capacitors.
+
+REAL-LIFE PRACTICAL: THE BOARD THAT WORKED UNTIL THE LID WAS FITTED
+
+A product passed the electromagnetic compatibility's test in the development's laboratory, and failed the emission's test when the metal lid was fitted in the pre-production's build.
+
+The investigation found that the lid changed the reference's plane's potential at the point where the cables left the board, because the lid was bonded to the chassis at one point only, and the board's ground was bonded at another. The return's current of the high-speed's interface, which had been flowing in the bench's ground, now flowed through the chassis with a large loop.
+
+The remedy was the lid's bonding at multiple points, with the gasket providing the low-inductance's connection, and the board's ground's connection to the chassis at the cable's entry.
+
+The lesson: the return's path is the one that the current takes in the assembled product, not the one in the bench's setup. The integration changes the return, and the test must be performed on the configuration that will be shipped.
+
+HANDS-ON ACTIVITY: THE RETURN'S REVIEW
+
+Take a layout of a board with a high-speed's interface and review it for the five failures of this module. For each, state whether the failure is present, and the remedy. Then mark the vias where the reference plane changes, and specify the stitching.
+
+SELF-CHECK FOR MODULE THREE
+
+Why does a signal's trace crossing a split in the reference plane radiate? Answer: because the return's current must detour around the split, which enlarges the loop's area, and the enlarged loop both radiates more efficiently and picks up more external field.
+
+====================================================================
+MODULE FOUR: CROSSTALK AND THE DIFFERENTIAL PAIR
+====================================================================
+
+The coupling between the traces is the second of the impairments, and it is the one that the density of the modern boards makes unavoidable.
+
+THE TWO MECHANISMS
+
+The crosstalk has two mechanisms, and they are physically different.
+
+The capacitive coupling is the electric field between the traces: the aggressor's voltage induces a current in the victim through the mutual capacitance.
+
+The inductive coupling is the magnetic field: the aggressor's current induces a voltage in the victim through the mutual inductance.
+
+The two have different dependences on the geometry and on the termination, and their sum is the crosstalk. The important practical point is that they can partially cancel in some configurations, which is why the crosstalk can be reduced by the choice of the layer's geometry and not only by the spacing.
+
+NEAR-END AND FAR-END
+
+The crosstalk is classified by the end at which it appears.
+
+The near-end crosstalk appears at the end of the victim nearest the aggressor's driver, and it is short for a short coupling's length, because the contributions arrive at different times and partially cancel. For a long coupling's length it saturates at a value that depends on the coupling's coefficient.
+
+The far-end crosstalk appears at the end nearest the aggressor's receiver, and it accumulates with the coupled length, which makes it the more dangerous for the long parallel's runs.
+
+The forward's crosstalk has a further subtlety: for a stripline, the capacitive and the inductive contributions travel at the same speed and cancel at the far end for a homogeneous's dielectric, which is why the stripline's far-end crosstalk is small. For a microstrip, the speeds differ and the cancellation is incomplete.
+
+This is one of the reasons that the high-speed's routing prefers the stripline's layers, and it is a fact that a designer who knows the mechanism can use.
+
+THE MEASURES
+
+The crosstalk's reduction has five measures, in the order of the effectiveness per unit of effort.
+
+The spacing: the coupling falls rapidly with the spacing, and the rule of three times the dielectric's height is the conventional minimum, with five for the critical nets.
+
+The ground's guard: a trace between the aggressor and the victim, connected to the ground at intervals, which interrupts both the electric and the magnetic coupling. Its effectiveness depends on the stitching's interval, which must be short compared with the wavelength at the knee.
+
+The layer's separation: the victim and the aggressor on different layers, with a plane between them.
+
+The termination: a properly terminated victim is less disturbed, because the coupled noise is absorbed rather than reflected.
+
+And the timing: the signals that are critical are not switched at the same time, which is a design's decision about the protocol and the pin's assignment.
+
+THE DIFFERENTIAL PAIR
+
+The differential's signalling is the answer to the crosstalk and to the reference's noise, and it is the standard for the high-speed's links.
+
+Two lines carry the signal and its inverse, and the receiver responds to the difference. The crosstalk that couples equally to both lines appears as a common-mode's signal and is rejected; the noise on the reference plane appears on both and is rejected; and the emission is reduced because the two currents are opposite and their fields cancel at a distance.
+
+The pair has its own parameters: the differential's impedance, the intra-pair's skew and the mode's conversion.
+
+THE SKEW AND THE MODE'S CONVERSION
+
+The intra-pair's skew is the difference in the propagation's delay between the two lines of the pair. It arises from the length's mismatch, from the different dielectric's environment, from the different via's lengths, and from the fibre's weave of the board's material.
+
+The skew converts the differential's signal into the common-mode's signal, and the common-mode is what radiates, what couples and what the receiver rejects only imperfectly.
+
+The mode's conversion is the measure of this, and it is specified in the standards. A pair with a skew of a few picoseconds is acceptable at one gigabit per second and is not at twenty-five.
+
+The remedies are the length's matching, the pair's routing on the same layer with a constant spacing, the fibre's weave's compensation with an angle, and the careful via's design so that both lines of the pair have the same environment.
+
+REAL-LIFE PRACTICAL: THE PAIR THAT WAS MATCHED BUT SKEWED
+
+A design's differential's pairs were length-matched to within a fraction of a millimetre, as the design's rule required, and the link failed the mode's conversion's specification.
+
+The measurement showed that the skew was larger than the length's matching allowed, and the cause was the vias. The two lines of the pair entered the via's field in different positions, and the pair's via's pattern had the two signals on the opposite sides of the ground's via, so their delays differed by about five picoseconds per via.
+
+The remedy was the via's pattern's redesign, with the two signals symmetric about the ground's vias, and the mode's conversion fell within the specification.
+
+The lesson: the length's matching is a two-dimensional's criterion and the skew is a three-dimensional's phenomenon. The vias, the layer's changes and the dielectric's environment are as important as the trace's length, and the rule that checks only the length is a rule that misses the vias.
+
+HANDS-ON ACTIVITY: THE CROSSTALK'S ESTIMATE
+
+For two parallel traces of a known spacing and coupling's length, estimate the near-end and the far-end crosstalk with a published's formula or a field's solver. Then compute the effect of doubling the spacing and of adding a grounded's guard, and state which measure you would choose for a given board area.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the far-end crosstalk in a stripline small? Answer: because the capacitive and the inductive couplings travel at the same speed in a homogeneous dielectric, so their contributions arrive in antiphase at the far end and cancel, whereas in a microstrip the different effective permittivities prevent the cancellation.
+
+====================================================================
+MODULE FIVE: LOSS, DISPERSION AND EQUALISATION
+====================================================================
+
+The loss is the impairment that the modern links fight, because it grows with the frequency and the data rate, and the equalisation is the answer.
+
+THE TWO LOSSES
+
+The channel's attenuation has two parts.
+
+The conductor's loss arises from the resistance of the copper, which at the high frequencies is confined to a thin skin on the surface, whose thickness is the skin's depth, proportional to the inverse of the square root of the frequency. The loss therefore rises as the square root of the frequency.
+
+The dielectric's loss arises from the polarisation of the molecules of the board's material, which absorbs the energy, and it rises linearly with the frequency.
+
+The two together give a loss that rises faster than the square root and slower than linear, and the practical figure is a few decibels per ten centimetres at ten gigahertz for a typical board material, and about half of that for the low-loss's materials.
+
+The total loss of a channel is the sum of the board's, the connectors', the cables' and the package's, and the budget's dominant term is often the connector or the cable and not the board.
+
+DISPERSION AND THE EYE'S CLOSURE
+
+The loss is not the only effect. The different frequencies travel at different speeds, and the different frequencies are attenuated by different amounts, so the pulse is both smeared in time and reduced in amplitude.
+
+The result is the inter-symbol's interference: the energy of one symbol arrives during its neighbours and confuses the decision. The eye diagram's closure from the inter-symbol's interference is the characteristic signature: the eye narrows in the horizontal direction and its opening is reduced, and the pattern's dependence is visible when the data are a pseudorandom's sequence.
+
+THE EQUALISATION
+
+The modern's link compensates the channel at both ends.
+
+The transmitter's equalisation is the pre-emphasis or the de-emphasis: the transmitter boosts the high frequencies, or reduces the low, so that the channel's response is flattened. A three-tap finite impulse response's filter at the transmitter is the standard's form, and its coefficients are set by the standard's procedure.
+
+The receiver's equalisation is the continuous time's linear equaliser, which is a high-pass filter that compensates the channel's low-pass, and the decision feedback's equaliser, which subtracts the inter-symbol's interference predicted from the previously decided symbols.
+
+The decision feedback's equaliser has a specific benefit and a specific risk: it removes the post-cursor's interference without amplifying the noise, and it propagates the errors, because a wrong decision is subtracted from the next symbol's decision. The error's propagation is the reason that the equaliser's performance depends on the bit error's rate's target and not only on the channel's response.
+
+THE CHANNEL'S OPERATING MARGIN
+
+The industry's measure of the whole is the channel's operating margin, which is the ratio of the signal to the noise at the receiver's decision's point, computed with the standard's reference receiver and its equalisation, expressed in decibels, with the margin required by the standard.
+
+The computation requires the channel's S-parameters and the standard's model of the transmitter, the receiver and the noise, and it is the calculation that the compliance's testing implicitly performs.
+
+Its value is that it makes the channel a component with a specification: a channel that provides the required margin for a given standard is a compliant channel, independent of the transmitter and the receiver that will be used.
+
+REAL-LIFE PRACTICAL: THE CONNECTOR THAT DOMINATED THE BUDGET
+
+A link's loss's budget was computed for a channel of a metre of board, and the board's loss was estimated at twelve decibels at the Nyquist's frequency, with the margin expected to be comfortable.
+
+The measurement of the assembled channel showed twenty-two decibels.
+
+The difference was the two connectors, each of which contributed four decibels, and the cables between the boards, which contributed two.
+
+The connectors had been chosen for their mechanical's specification and their bandwidth had been assumed adequate. Their insertion's loss rose steeply above ten gigahertz, and the channel's Nyquist's frequency was twelve and a half.
+
+The remedy was a connector with a specified performance at the frequency of interest, and the budget's revision so that every component's loss was a measured figure and not an assumption.
+
+The lesson: the loss's budget must be built from measured components, and the connector is the component whose loss is most often assumed. A connector's data sheet that specifies the bandwidth by the data rate is a data sheet that has not specified the loss at the frequency that matters.
+
+HANDS-ON ACTIVITY: THE LOSS'S BUDGET
+
+Build the loss's budget for a channel of your choice: the board, the connectors, the cables and the packages. State each contribution at the Nyquist's frequency, mark which are measured and which are assumed, and compute the margin against the standard's requirement. Then state the term that you would measure first.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does the conductor's loss rise as the square root of the frequency while the dielectric's rises linearly? Answer: because the skin's depth falls as the inverse of the square root, so the resistance and hence the loss rise as the square root, while the dielectric's absorption is proportional to the frequency.
+
+====================================================================
+MODULE SIX: JITTER, NOISE AND THE EYE
+====================================================================
+
+The eye diagram is the summary of the signal's quality, and the jitter's decomposition is what makes the eye's measurement informative.
+
+THE EYE DIAGRAM
+
+The eye diagram is built by overlaying the waveform's segments of one or two unit intervals, triggered by the recovered clock or by the pattern's known timing.
+
+Its features are the eye's height, which is the voltage's margin at the sampling's instant; the eye's width, which is the timing's margin; the crossing's points; the overshoot; and the closure from the inter-symbol's interference and the noise.
+
+A single eye diagram is not the measurement. The eye must be measured over the pattern's length, over the temperature, over the voltage and over the life, and the standard specifies the conditions. A compliant eye is an eye that meets the mask at the specified bit error's rate, in the specified conditions, with the specified measurement's method.
+
+THE JITTER'S DECOMPOSITION
+
+The jitter is the variation of the crossing's time, and it decomposes into two parts.
+
+The random's jitter is unbounded and Gaussian, produced by the thermal and the shot noise of the electronics. It is described by its root-mean-square value, and it has no maximum, so it can only be specified as a contribution to the total at a given bit error's rate.
+
+The deterministic's jitter is bounded, produced by the mechanisms that repeat: the data's pattern's dependence, the duty cycle's distortion, the periodic's modulation from the power's supply or the clock's coupling, and the bounded uncorrelated's noise from the crosstalk. It is described by its peak-to-peak value.
+
+The total's jitter at a bit error's rate is the deterministic's plus a multiple of the random's, where the multiple depends on the rate: about fourteen times the root-mean-square for a rate of one in ten to the twelfth, assuming a Gaussian's distribution and the standard's model.
+
+The decomposition matters because the two are treated differently: the deterministic's can be reduced by the design and the random's can only be reduced by the noise's reduction or the equalisation's gain.
+
+THE BATHTUB AND THE BIT ERROR'S RATE
+
+The bathtub curve is the plot of the bit error's rate against the sampling's position in the unit interval. It is flat in the centre and rises steeply at the edges, and its shape is the eye's width expressed as the error's probability.
+
+The curve's width at a given rate is the timing's margin, and it is the number that the standard specifies. The measurement is made by scanning the sampling's phase and counting the errors, and the extrapolation to the lower rates uses the Gaussian's model of the random's jitter.
+
+The extrapolation is the vulnerable part of the measurement: it assumes the distribution's form beyond the observed range, and the assumption is where the measurement's uncertainty lives. A bathtub that is extrapolated over three decades of the error's rate from a measurement of a few errors is a bathtub with a model, and the model must be stated.
+
+THE MEASUREMENT'S OWN CONTRIBUTIONS
+
+The eye and the jitter's measurement has its own noise, and it is often the dominant term in a good link.
+
+The oscilloscope's noise adds to the signal's, and the scope's jitter adds to the signal's, and the trigger's jitter adds to the timing. The probe's and the cable's loss and the fixture's reflections add to the impairments.
+
+The correction is the de-embedding of the fixture and the subtraction of the scope's noise, and the modern's instruments provide it, and the report must state whether it was applied. A measurement of a jitter of one picosecond with a scope whose own jitter is one picosecond is not a measurement of the signal.
+
+THE PATTERN
+
+The pattern matters, and the standards specify it.
+
+A pseudorandom's binary sequence with a defined polynomial gives a broad spectrum and a representative mix of the symbol's transitions. A clock's pattern, which is a repeated one and zero, is the easiest for the channel because it is periodic and its spectrum is narrow. A worst-case's pattern is designed to excite the channel's worst inter-symbol's interference, such as the long run of one polarity followed by a single opposite symbol.
+
+A link that passes the clock's pattern and fails the pseudorandom's is a link whose equalisation is not adequate for the data. This is one of the most common discoveries in a compliance's test, and it is why the standard's pattern is not a formality.
+
+REAL-LIFE PRACTICAL: THE EYE THAT CLOSED IN PRODUCTION
+
+A design's link passed the compliance's test on the first prototype and failed on the production's units, with the eye's height reduced by about twenty-five per cent.
+
+The design was unchanged. The investigation compared the two builds and found a difference in the board's material: the prototype had used the low-loss's laminate as a sample, and the production had used the standard's laminate that the drawing specified, whose loss was about twice as high.
+
+The equalisation's settings had been optimised on the prototype, and the production's channel needed more.
+
+The remedy was the drawing's correction and the equalisation's settings derived from the measured channel rather than from the prototype, with the margin computed for the worst-case's material.
+
+The lesson: the prototype's material is part of the prototype's configuration, and the production's specification must match the material that was characterised. The loss's budget must be computed for the worst-case's laminate in the specification's range, and the equalisation must be validated on it.
+
+HANDS-ON ACTIVITY: THE JITTER'S BUDGET
+
+For a link's jitter's budget, list the random's and the deterministic's contributions, state which are measured and which are assumed, compute the total at a bit error's rate of one in ten to the twelfth, and compare with the standard's requirement. Then state the contribution that you would attack first and why.
+
+SELF-CHECK FOR MODULE SIX
+
+Why must the random's jitter be described by its root-mean-square and the deterministic by its peak? Answer: because the random's is unbounded and Gaussian, so it has no maximum and contributes to the total in proportion to the required bit error's rate, while the deterministic's is bounded and its worst case is finite.
+====================================================================
+MODULE SEVEN: MEASURING THE CHANNEL
+====================================================================
+
+The channel's measurement is the S-parameters in the frequency domain and the reflectometry in the time domain, and both require the fixture's correction.
+
+THE S-PARAMETERS
+
+The scattering's parameters describe a network by the ratios of the waves that leave its ports to the waves that enter them.
+
+For a two-port, four parameters describe the network: the input's reflection, the output's reflection, the forward's transmission and the reverse's transmission. For the channel's application, the forward's transmission's magnitude is the insertion's loss and its phase is the delay, and the input's reflection is the return's loss.
+
+The measurement is made with the vector network analyser, which sweeps the frequency and measures the amplitude and the phase at each port. The calibration removes the analyser's and the cables' effects, and it is performed with the standards' kit: the short, the open, the load and the thru for the coaxial's calibration, and the transmission line's standards for the on-board and the on-wafer's calibration.
+
+The calibration's plane is the reference plane, and it is the plane at which the standards were connected. Everything between that plane and the device is the fixture, and its effect must be removed if the device's parameters are to be reported.
+
+THE TIME DOMAIN'S REFLECTOMETRY AND THE TRANSMISSION
+
+The reflectometry has been introduced in Module Two. Its companion is the time domain's transmission, in which the step or the impulse's response is recorded at the output, and the impulse's response is the channel's response in the time domain.
+
+The two domains are related by the Fourier transform, and the modern's instruments convert freely. The time domain's view is the diagnostic: it shows the discontinuities at their distances, and it shows the echoes and the reflections that the frequency's plot averages.
+
+The time domain's resolution is set by the bandwidth of the measurement, and the frequency's resolution is set by the length of the time's window. This is the uncertainty principle of the measurement, and it is the same trade that the Fourier analysis of the first year taught.
+
+THE FIXTURE'S DE-EMBEDDING
+
+The fixture is the cables, the connectors, the probes and the launch on the board, and its effect is often larger than the device's.
+
+The de-embedding removes the fixture's response from the measurement, and its methods are the two-tier's calibration and the modelling.
+
+The two-tier's calibration, of which the transmission line's thru-reflect-line is the standard form, uses the standards that are fabricated on the same board with the same process, so that the fixture's characteristics are measured and removed. It is the accurate method and it requires the standards on the board.
+
+The modelling is the representation of the fixture by an equivalent circuit or by the electromagnetic's simulation, and its subtraction from the measurement. It is faster and it depends on the model's accuracy, which must be validated.
+
+The practical's warning: a de-embedding that removes too much or too little is worse than no de-embedding, because the error is invisible and it is attributed to the device. The check is the measurement of a known's standard through the same fixture, and the comparison with its known value.
+
+THE PROBING
+
+The probe adds a capacitance and an inductance to the point it touches, and it changes the circuit that it measures.
+
+The high-impedance's probe with a small capacitance is the least invasive, and its bandwidth is limited by the capacitance. The active's probe buffers the signal at the tip and presents a smaller load, and it is the choice for the high frequency.
+
+The probe's loading is a systematic error, and its estimate belongs in the measurement's uncertainty. A measurement of a clock's edge with a probe that adds a picofarad is a measurement of the probe and the circuit together.
+
+REAL-LIFE PRACTICAL: THE PROBE THAT MEASURED ITSELF
+
+An engineer measured the rise time of a driver's output as four hundred picoseconds, and the data sheet claimed one hundred and fifty.
+
+The investigation found that the probe's capacitance, together with the driver's output impedance, formed a time constant that added two hundred and fifty picoseconds, and the measurement was dominated by the probe.
+
+The remedy was an active's probe with a tenth of the capacitance and a short ground's lead, and the measured rise time became one hundred and eighty picoseconds, which was consistent with the data sheet and with the loading of the intended's receiver.
+
+The lesson: the instrument is part of the circuit at the high frequency, and the loading must be estimated before the result is believed. The rule is the one from EMI 920: the measurement must not change the thing measured by an amount comparable with the quantity.
+
+HANDS-ON ACTIVITY: THE CHANNEL'S MEASUREMENT'S PLAN
+
+Write the plan for measuring a channel: the analyser, the calibration's kit and its plane, the fixture and its de-embedding's method, the bandwidth and the frequency's points, the check against a known standard, and the uncertainty's terms. Then state how you would verify that the de-embedding is correct.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why must the fixture be de-embedded before the device's parameters are reported? Answer: because the fixture's loss, delay and reflections are comparable with or larger than the device's, so a measurement that includes them describes the fixture and the device together and cannot be compared with another measurement.
+
+====================================================================
+MODULE EIGHT: COMPLIANCE TESTING
+====================================================================
+
+The compliance's test is the formal demonstration that a product meets a standard, and it is a measurement's procedure with a specification, a method and an uncertainty.
+
+THE STRUCTURE OF A STANDARD
+
+A high-speed's interface's standard specifies the transmitter, the channel and the receiver, and for each it defines the parameters, the limits and the methods.
+
+The transmitter's specification includes the output's amplitude, the rise and fall times, the jitter and the equalisation's range. The channel's includes the insertion's loss, the return's loss, the crosstalk and the impedance. The receiver's includes the sensitivity, the tolerance of the jitter and the equalisation's capability.
+
+The test's methods are specified in detail: the test's pattern, the fixture, the reference's receiver's model, the measurement's bandwidth and the eye's mask. The detail is the point, because the compliance's test is a comparison between measurements made in different laboratories, and the comparison is only meaningful if the method is the same.
+
+THE REFERENCE RECEIVER
+
+The modern's standards define the receiver's compliance by a reference's receiver: a mathematical model of an ideal receiver with a specified equalisation, applied to the measured waveform.
+
+The model removes the need to build a physical receiver for each test, and it introduces the requirement that the waveform's measurement be accurate, because the model's output is only as good as its input.
+
+The reference's receiver is also the basis of the channel's operating margin, which we met in Module Five, and the two are the same calculation applied at different points of the link.
+
+THE COMPLIANCE VERSUS THE PRE-COMPLIANCE
+
+The compliance's test is performed in an accredited's laboratory with the specified instruments and the traceable calibration, and its result is the certificate that the market requires.
+
+The pre-compliance's test is performed in the developer's laboratory with the same methods and cheaper instruments, and its purpose is to find the failures before the laboratory does.
+
+The pre-compliance's value is the schedule's: a failure found in the developer's laboratory in the design's phase costs a revision; the same failure found in the compliance's laboratory in the certification's phase costs a delay and a resubmission.
+
+The limitation is the margin: the pre-compliance's instruments have a larger uncertainty, so the pre-compliance's pass does not guarantee the compliance's pass. The engineering's practice is to require a margin in the pre-compliance that covers the difference.
+
+THE MARGIN AND THE MEASUREMENT'S UNCERTAINTY
+
+The compliance's decision is a comparison of a measured value with a limit, and the comparison requires the measurement's uncertainty.
+
+The standards' committees increasingly require the uncertainty to be reported and the decision's rule to be stated, in the manner of EMI 918: the simple acceptance, the guard band, or the shared risk.
+
+A product that passes by a margin smaller than the measurement's uncertainty is a product whose compliance is not established, whatever the certificate says, and the prudent's practice is the guard band.
+
+WHOLE-SYSTEM'S ASPECTS
+
+A link's compliance is not a property of the board alone. The compliance's test is performed with the specified cable, the specified connector and the specified length, and a product that changes any of them has changed the channel and must be re-tested.
+
+This is the most common's cause of a field's failure in a product that passed the compliance's test: a substitution in production of a cable, a connector or a board's material, which was thought to be equivalent.
+
+REAL-LIFE PRACTICAL: THE CABLE THAT WAS EQUIVALENT
+
+A product passed the compliance's test and was certified. Six months later, the field's returns showed a failure's rate of two per cent on the interface.
+
+The production had changed the internal cable's supplier, because the original's lead time had grown. The new cable was specified as equivalent: the same impedance, the same length, the same connector.
+
+The measurement showed the new cable's insertion's loss was one and a half decibels higher at the Nyquist's frequency, and its skew was larger, because its construction differed in the shield's coverage and in the pair's twist.
+
+The margin that the design had at the compliance's test was one decibel, and the substitution consumed it.
+
+The lesson: the equivalence is a claim about the whole specification, and the specification must include the parameters that the standard measures. The design's margin should be specified so that a substitution within the specification's tolerance cannot consume it, and the substitution should require a re-test.
+
+HANDS-ON ACTIVITY: THE COMPLIANCE'S READINESS'S REVIEW
+
+For a link of your choice, list the standard's parameters for the transmitter, the channel and the receiver, and for each, state the measured value, the margin and the measurement's uncertainty. Then identify the two parameters with the smallest margin, and write the design's change that would increase them.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is the compliance's test specified in such detail? Answer: because it is a comparison between measurements made in different laboratories, and the comparison is only valid if the pattern, the fixture, the bandwidth and the analysis are the same.
+
+====================================================================
+MODULE NINE: DESIGNING FOR TEST AND DEBUGGING
+====================================================================
+
+A design that cannot be measured cannot be debugged, and the testability is a design's property.
+
+THE TEST POINTS AND THE ACCESS
+
+The test's access begins with the layout.
+
+The high-speed's traces should have the probing's pads, placed with the ground's via adjacent, at the points where the measurement is needed: the driver's output, the receiver's input and the mid-channel.
+
+The pads must be designed not to disturb the line: a pad that adds capacitance is a discontinuity, and the design's rule is the smallest pad that the probe can reliably contact, with the ground's return immediately beside it.
+
+The vias should be accessible from the bottom of the board for the probing of the inner layers, and the critical nets should be routed on the layers where the access is possible.
+
+THE LOOPS AND THE CURRENT'S PROBES
+
+The debugging often needs the current's measurement, and the loop's placement is a design's task.
+
+A small loop of a controlled area, broken out to a pair of pads, allows a current's probe to measure the current's derivative, and it is the tool for the power's integrity's investigation.
+
+The near-field's probes are the other tool: a small loop or a stub that measures the field's gradient near the board, and it is used to find the source of an emission or the path of a current.
+
+THE INSTRUMENTATION'S SET
+
+The debugging's instruments are the oscilloscope with the high-bandwidth's probe, the spectrum's analyser with the near-field's probe, the network's analyser for the channel, the time domain's reflectometer for the impedance, and the bit error's rate's tester for the link.
+
+The order of the use is the order of the question. If the link fails, the first question is whether the channel is as designed, which is the reflectometry and the S-parameters. If the channel is correct, the second is whether the signal at the receiver's input meets the eye's mask, which is the oscilloscope. If the eye is open and the link still fails, the third is whether the receiver is being disturbed in a way that the eye does not show, which is the spectrum and the near-field.
+
+THE "IT WORKS ON THE BENCH" PROBLEM
+
+The most common and the most expensive of the debugging's problems is that the system works in the development's laboratory and fails in the field.
+
+The causes are the environment, the configuration and the population.
+
+The environment: the temperature, the supply's quality, the electromagnetic's field, the vibration.
+
+The configuration: the cable's length, the neighbouring's equipment, the software's setting, the grounding.
+
+The population: the component's tolerance, the board's material, the assembly's variation, and the interface's speed's grade.
+
+The discipline is to test at the corners: the extremes of the temperature, the voltage and the components, and the worst case's configuration. A design that is tested at the centre of the specification is a design whose margin is unknown.
+
+REAL-LIFE PRACTICAL: THE BOARD THAT NEEDED A SECOND PERSON
+
+A design failed intermittently, and the failure could not be reproduced. The engineer's measurement with the probe showed a clean eye.
+
+The failure was reproduced when a second person touched the board's ground, and the investigation found that the board's ground was connected to the chassis through a single screw, which was the only path, and the probe's ground's lead provided the missing path when the engineer measured.
+
+The probe had fixed the problem that it was measuring. This is the classic's trap of the high-frequency's debug: the instrument's ground provides a return that the board lacks.
+
+The remedy was the chassis's bonding at multiple points, and the failure disappeared.
+
+The lesson: the measurement's setup must not change the circuit's return's path. The probe's ground should be connected to the point of the measurement's reference and not to the bench, and the check is the measurement with the probe's ground lifted, which should show the problem and not hide it.
+
+HANDS-ON ACTIVITY: THE TESTABILITY'S REVIEW
+
+Review a board's layout for the testability: the probing's pads, the ground's access, the vias' access, the current's loops and the connectors' access. Then write the list of the measurements that you would need to diagnose a link's failure, and mark the ones that the layout does not permit.
+
+SELF-CHECK FOR MODULE NINE
+
+Why can a probe hide the fault that it is measuring? Answer: because the probe's ground's lead provides a return's path that the board lacks, so the circuit's behaviour changes when the probe is connected, and the fault's mechanism is removed by the measurement's setup.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one investigation, and then set the exercises.
+
+THE PROBLEM
+
+A product's link at twenty-five gigabits per second per lane fails the compliance's test on the eye's height, with a margin of minus one point two decibels, and the design's loss's budget predicted a margin of plus two.
+
+THE FIRST MEASUREMENT
+
+The channel's S-parameters are measured with the network's analyser, calibrated to the connector's plane, and the insertion's loss is two decibels higher than the budget at the Nyquist's frequency of twelve and a half gigahertz.
+
+The measurement is checked against a known's standard through the same fixture, and the fixture's de-embedding is confirmed to be correct.
+
+THE DIAGNOSIS
+
+The reflectometry shows a discontinuity at the position of the connector between the board and the cable, and a second at the position of the vias where the signal changes the layer.
+
+The connector's discontinuity is about ten ohms of the impedance's change, and the via's is about five.
+
+The simulation of the channel with the measured discontinuities reproduces the extra two decibels, and the diagnosis is confirmed.
+
+THE CAUSE
+
+The connector had been chosen by the mechanical's specification and its high-frequency's performance had been assumed. Its launch's geometry was not matched to the board's stack-up, and the pad's capacitance and the via's inductance produced the mismatch.
+
+The via's discontinuity was the stub, which had not been back-drilled because the fabrication's note had specified the back-drilling only for the layers above the sixth.
+
+THE REMEDY
+
+The connector is replaced with a part whose launch is specified for the stack-up, and the fabrication's note is corrected to require the back-drilling for every high-speed's via.
+
+The re-measured channel's loss is within nought point three decibels of the budget, and the eye's margin becomes plus one point eight.
+
+THE LESSON IN THE MEASUREMENT'S DISCIPLINE
+
+Three measurements made the diagnosis possible: the S-parameters to quantify the loss, the reflectometry to localise the discontinuities, and the simulation to confirm the mechanism.
+
+A design's dispute would have produced an argument; the measurements produced a position, an impedance's change and a mechanism, and the argument ended.
+
+WHAT THE CASE TEACHES
+
+The budget was built from assumptions for two components, and both were wrong. The measurement localised the errors. The reflectometry's resolution was sufficient because the measurement's bandwidth was high enough. The de-embedding was verified before it was trusted. And the remedy was a specification's change in two places, the connector and the fabrication's note.
+
+THE EXERCISES
+
+Exercise one: compute the knee's frequency and the electrical length for a link, and classify the interconnect. (Module One.)
+
+Exercise two: compute the impedance and the delay of a line, and design the termination. (Module Two.)
+
+Exercise three: review a layout for the five return's path's failures. (Module Three.)
+
+Exercise four: estimate the crosstalk and choose the measure. (Module Four.)
+
+Exercise five: build the loss's budget from measured components. (Module Five.)
+
+Exercise six: decompose the jitter and compute the total at a bit error's rate. (Module Six.)
+
+Exercise seven: plan the channel's measurement with the de-embedding and the check. (Module Seven.)
+
+Exercise eight: review the compliance's readiness and the margins. (Module Eight.)
+
+Exercise nine: review the testability and list the measurements that the layout forbids. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the reflectometry localise the fault when the S-parameters could not? Answer: because the reflectometry resolves the reflection in time and hence in distance, so each discontinuity appears at its position, whereas the S-parameters measure the total response of the channel and combine all the discontinuities into one number.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the digital signal as a waveform with a bandwidth, the interconnect as a transmission line with a return path, and the measurement of the result as a measurement with a fixture and an uncertainty.
+
+We computed the knee's frequency from the rise time, and the electrical length from the delay. We treated the impedance, the reflection and the discontinuity, with the via's stub as the emblem. We treated the return's path, the five classic's failures and the stitching. We treated the crosstalk, the differential's pair and the mode's conversion. We treated the loss, the dispersion and the equalisation, with the channel's operating margin as the summary. We treated the jitter's decomposition and the eye. We treated the S-parameters, the reflectometry and the de-embedding. We treated the compliance's testing and its margins. And we treated the design for test and the debugging's traps.
+
+The sentence I would like you to remember: the signal has a return, and the measurement has a fixture, and both must be designed.
+
+For the examination, expect three kinds of question. The computational: the knee, the impedance, the delay, the stub's resonance, the loss's budget, the jitter's total. The diagnostic: given a signature, name the mechanism and the measurement that would confirm it. The design and test: given a data rate and a channel, produce the design's rules and the test's plan.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Bathtub curve: the plot of the bit error's rate against the sampling's phase, whose width gives the timing's margin.
+
+Characteristic impedance: the ratio of the voltage to the current of a wave on a transmission line.
+
+Crosstalk: the coupling of a signal from one trace to another, by the mutual capacitance and inductance.
+
+De-embedding: the removal of the fixture's effect from a measurement.
+
+Deterministic jitter: the bounded part of the jitter, produced by the repeating mechanisms.
+
+Differential pair: two lines carrying a signal and its inverse, whose difference is the signal.
+
+Eye diagram: the overlay of the waveform's segments, showing the voltage's and the timing's margins.
+
+Insertion loss: the attenuation of a channel, in decibels, as a function of the frequency.
+
+Knee frequency: the highest frequency of significance in a digital signal, approximately nought point three five divided by the rise time.
+
+Mode conversion: the conversion of a differential's signal into a common-mode's signal, caused by asymmetry.
+
+Pre-emphasis: the transmitter's boost of the high frequencies to compensate the channel's loss.
+
+Random jitter: the unbounded, Gaussian part of the jitter, described by its root-mean-square value.
+
+Reference plane: the plane at which a measurement's calibration is defined.
+
+Return path: the path of the current that returns to the source, which at high frequency lies in the reference plane beneath the trace.
+
+Skin depth: the depth to which a high-frequency current penetrates a conductor.
+
+Stub: an unused portion of a via that behaves as an open-circuited transmission line and resonates.
+
+Time domain reflectometry: the measurement of the impedance along a line from the reflection of a step or an impulse.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the rise time the governing parameter of a high-speed's interconnect?
+
+Model answer. Because the knee's frequency is inversely proportional to the rise time, so the rise time sets the bandwidth that the interconnect must pass, and hence the impedance's control, the loss and the crosstalk that matter.
+
+Question two. When must a trace be treated as a transmission line?
+
+Model answer. When its propagation's delay is a significant fraction of the rise time, conventionally more than one sixth, so the voltage is not uniform along it and the reflections and the terminations become relevant.
+
+Question three. Why does the return's current flow beneath the trace at high frequency?
+
+Model answer. Because the current distributes itself to minimise the loop's inductance, which places the return as close as possible to the outbound current, so it flows in the reference plane directly beneath the trace.
+
+Question four. Why is the far-end crosstalk in a stripline small?
+
+Model answer. Because the capacitive and the inductive contributions travel at the same speed in a homogeneous dielectric and arrive in antiphase at the far end, cancelling, whereas in a microstrip the different effective permittivities prevent the cancellation.
+
+Question five. Why is the intra-pair's skew dangerous in a differential's link?
+
+Model answer. Because it converts the differential's signal into a common-mode's signal, which radiates, couples and is rejected only imperfectly by the receiver, so the link's margin and its emission both degrade.
+
+Question six. Why does the decision feedback's equaliser propagate errors?
+
+Model answer. Because it subtracts the interference predicted from the previously decided symbols, so a wrong decision is subtracted from the next symbol's decision and can cause a further error.
+
+Question seven. Why is the random's jitter extrapolated rather than measured at the required bit error's rate?
+
+Model answer. Because the required rate, such as one in ten to the twelfth, would take too long to observe, so the measurement is made at a higher rate and the Gaussian's model extrapolates, which introduces the model's uncertainty.
+
+Question eight. Why must the fixture be de-embedded?
+
+Model answer. Because the fixture's loss and reflections are comparable with the device's, so the measurement that includes them describes the fixture and the device together and cannot be compared with another measurement or with a specification.
+
+Question nine. Why does a probe sometimes hide the fault it measures?
+
+Model answer. Because the probe's ground's lead can provide a return's path that the board lacks, so the circuit's behaviour changes when the probe is connected and the mechanism of the fault is removed.
+
+Question ten. Why must a substitution in production be treated as a channel's change?
+
+Model answer. Because the substituted component's loss, skew and impedance are part of the channel, so a change within the mechanical specification can still consume the compliance's margin, and the standard's measurement must be repeated.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The link's specification: the data rate, the rise time, the standard and the limit.
+The channel's description: the length, the layers, the connectors, the cables and the vias.
+The measurement's instrument: the analyser, the oscilloscope, the probe, with the calibration and the reference plane.
+The fixture and the de-embedding's method, with the verification against a known standard.
+The results: the insertion's loss, the return's loss, the reflectometry's impedance, the eye's height and width, the jitter's decomposition.
+The conditions: the temperature, the voltage, the pattern and the neighbouring's activity.
+The margin and the measurement's uncertainty.
+The discontinuities located and their diagnosis.
+The remedy and the re-measurement's result.
+Signature and the reviewer's check.
+
+End of EMI 926.
