@@ -34,8 +34,8 @@ electives are written leaner).
 
 **Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
 **Year 2 complete:** EMI 909–916, all eight courses delivered (132,810 words).
-**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,420 words). Electives: EMI 924–926 delivered (35,239 words); five remain (EMI 927–931).
-Programme total so far: 427,049 words across 27 courses.
+**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,420 words). Electives: EMI 924–927 delivered (46,318 words); four remain (EMI 928–931).
+Programme total so far: 438,128 words across 28 courses.
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
@@ -66,7 +66,7 @@ Programme total so far: 427,049 words across 27 courses.
 | EMI 924 | Real-Time Systems in Measurement | Elective | 12,515 | complete |
 | EMI 925 | Quantum Measurement Techniques | Elective | 11,380 | complete |
 | EMI 926 | Signal Integrity and Testing | Elective | 11,344 | complete |
-| EMI 927 | Advanced Robotics and Automation | Elective | — | pending |
+| EMI 927 | Advanced Robotics and Automation | Elective | 11,079 | complete |
 | EMI 928 | Environmental Measurement Techniques | Elective | — | pending |
 | EMI 929 | Virtual Instrumentation | Elective | — | pending |
 | EMI 930 | Data Analysis and Visualization | Elective | — | pending |

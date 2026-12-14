@@ -1,0 +1,891 @@
+====================================================================
+EMI 927: ADVANCED ROBOTICS AND AUTOMATION
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Advanced Robotics and Automation. This elective treats the robot as an instrument, and the automated cell as a measurement system. That is the angle the programme has prepared you for, and it is the angle that most robotics courses do not take.
+
+The usual course in robotics teaches the kinematics, the dynamics and the control, and it is a good course. It leaves out the question that decides whether a robot is useful in a factory or in a laboratory: how accurately does it do what it says? A robot is a machine that moves to a commanded pose, and every pose it takes is a measurement of its own position, made by the encoders in its joints, transformed by a kinematic model that may be wrong, under a load that deflects it and at a temperature that expands it.
+
+Once you see that, the subject changes. The robot's accuracy is a calibration problem. Its repeatability is a noise problem. Its settling time is a dynamic measurement. Its safety system is a functional-safety measurement. And the cell's throughput is a timing problem, with all the discipline that the real-time systems elective taught.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that accuracy and repeatability are different, and the difference is the source of most commissioning's misery. A robot that returns to the same wrong place every time is perfectly repeatable and useless for the task. A robot that scatters around the right place is inaccurate and may be adequate, if the task can average. The specification, the acceptance's test and the measurement are different for the two, and confusing them is the classic error.
+
+The second is that the cell is a system, and its performance is not the sum of its components' specifications. The vision's accuracy, the robot's repeatability, the gripper's repeatability and the fixture's location combine in a way that must be computed, and the combination is often dominated by the component that no one specified.
+
+HOW TO USE THESE LECTURES
+
+Modules One and Two establish the robot as an instrument and the geometry that relates the command to the pose. Modules Three and Four treat the sensing and the control that close the loop. Module Five is the heart of the course for this programme: the measurement of a robot's performance, its calibration and its uncertainty. Modules Six and Seven treat the trajectory and the perception-driven operation. Module Eight is the safety, which is a design's constraint and a measurement's subject. Module Nine is the cell's integration and testing. Module Ten is the case study and the exercises.
+
+Do the geometry with your hands. Draw the frames, compute the transform, and check the units. Most of the errors in this field are frame errors, and they are found by drawing.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the engineering of robotic and automated measurement and production systems, with the emphasis on the robot's metrological behaviour. It covers the representation of the pose and the kinematic's model, the sensors of position, force and vision, the control architectures from the joint's servo to the impedance's control, the measurement of accuracy, repeatability and path's accuracy with the relevant standards, the calibration of the robot and of the cell, the trajectory's generation and the settling, the perception-driven operation with the propagation of the pose's uncertainty, the functional safety of the collaborative and the industrial cells, and the integration and commissioning of the automated test and production system.
+
+AIMS
+
+The aims are to enable you to specify a robot for a task in terms of the accuracy, the repeatability and the cycle time that the task requires; to enable you to build and to check the kinematic and the cell's models; to enable you to measure a robot's performance and to state its uncertainty; to enable you to design the sensing and the control for the task's requirement; and to enable you to design and to validate the safety of the automated cell.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Distinguish the accuracy from the repeatability, and specify each for a task.
+
+Two. Represent a pose with the homogeneous transformations, and compute the forward and the inverse kinematics of a simple manipulator.
+
+Three. Identify a singularity and explain its consequences for the control and the accuracy.
+
+Four. Specify and calibrate the sensors of position, force and vision, and perform a hand-eye's calibration.
+
+Five. Design the control architecture for a task requiring the position, the force or the impedance's control.
+
+Six. Measure the repeatability, the accuracy and the path's accuracy of a robot against a standard, and state the measurement's uncertainty.
+
+Seven. Calibrate the kinematic's model of a robot and quantify the improvement.
+
+Eight. Compute the uncertainty of a vision-guided pick and the probability of a successful grasp.
+
+Nine. Perform a risk assessment and specify a safety function with its validation.
+
+Ten. Integrate and commission an automated cell, and measure its performance.
+
+====================================================================
+MODULE ONE: THE ROBOT AS AN INSTRUMENT
+====================================================================
+
+Let me begin with the distinction that the whole course depends on, and let me make it concrete with a story that every commissioning engineer has lived.
+
+ACCURACY AND REPEATABILITY
+
+The repeatability is the closeness of the agreement between the poses that the robot reaches when it is commanded to the same pose several times, approached from the same direction. It is a measure of the scatter, and it is a property of the machine's mechanics, its encoders and its control.
+
+The accuracy is the closeness of the agreement between the pose that the robot reaches and the pose that was commanded. It is a measure of the systematic error, and it is a property of the kinematic's model, the calibration and the thermal's state.
+
+A typical industrial robot has a repeatability of a few hundredths of a millimetre and an accuracy of a few tenths to a millimetre. The repeatability is a hundred times better than the accuracy, and the reason is that the repeatability is what the manufacturer optimises, because it is what the production's task needs when the robot is taught the positions by a human.
+
+The teach-and-repeat's paradigm depends entirely on the repeatability. The operator jogs the robot to the right place, the controller records the joint's angles, and the robot returns to those angles. The kinematic's model's error is present but constant, so it cancels. This is why a robot with a two-millimetre accuracy can assemble a part with a nought point one millimetre's clearance.
+
+THE CONSEQUENCE FOR THE MEASUREMENT AND FOR THE TASK
+
+The consequence is that a robot used for a task which requires the commanded pose to be correct — the measurement, the offline programming, the vision-guided placement, the interchangeable's cell — must be calibrated, and the calibration is a measurement of the machine.
+
+The consequence for the specification is that a data sheet's repeatability's figure and accuracy's figure answer different questions, and a purchaser who asks for the accuracy and is quoted the repeatability has been answered a different question.
+
+THE SEVEN SOURCES OF POSE ERROR
+
+The pose's error has seven sources, and the engineer should be able to name them.
+
+The geometric: the errors in the link's lengths and the joint's offsets, which are the parameter's errors of the kinematic's model.
+
+The thermal: the expansion of the links and the arms as the motors and the environment heat them, which produces a slow drift that is often the largest term over a shift.
+
+The elastic: the deflection of the links and the joints under the load and the robot's own weight, which depends on the pose and the payload.
+
+The kinematic's non-model: the backlash, the compliance of the gearboxes and the non-linearity of the transmission, which produce the hysteresis of the approach direction.
+
+The dynamic: the vibration and the settling after a motion, which is the reason that the measurement is taken after a dwell.
+
+The sensor's: the encoder's resolution and its errors, the reference's switch's repeatability and the joint's zero's calibration.
+
+And the control's: the servo's steady-state error, the friction's compensation and the interpolation's approximation.
+
+THE MEASUREMENT'S STANDPOINT
+
+From the measurement's standpoint, the robot's pose is a measurand, and its uncertainty's budget has the seven terms above, plus the measurement's own, which is the instrument that establishes the true pose: the laser tracker, the theodolite, the touch probe or the artefact.
+
+A robot's pose's measurement with a laser tracker has an uncertainty of tens of micrometres over several metres, which is adequate for the calibration's purpose and not for the verification of a hundredth of a millimetre's repeatability. The instrument's uncertainty must be a fraction of the quantity, as always, and the naive's test that measures the repeatability with a ruler is a test that measures the ruler.
+
+REAL-LIFE PRACTICAL: THE ROBOT THAT WAS REPEATABLE AND WRONG
+
+A cell was commissioned to place a seal into a groove, with a clearance of nought point two millimetres, and the robot's repeatability was specified at nought point nought five.
+
+The parts were taught by the operator, and the cell worked in the development's phase. In production, the cell failed on about one part in fifty, and the failures were not random: they occurred after the cell had been running for two hours.
+
+The investigation measured the pose with a laser tracker and found that the robot's tool centre point had moved by nought point six millimetres after two hours of operation, in a direction that corresponded to the growth of the arm under the motors' heat.
+
+The repeatability was unaffected, because the drift was slow and the teaching had been done in a cool cell; the error was a thermal's accuracy's error, and it appeared only when the cell was hot.
+
+The remedy was the thermal's compensation: the controller's model was extended with the measured thermal's coefficients, and the teaching was repeated at the operating's temperature. The failures ceased.
+
+The lesson: the repeatability's specification was met and the task failed, because the task required the accuracy over the shift and not the repeatability at one time. The specification must name the condition — cold, hot, over the shift — and the acceptance's test must be performed at the condition that the production experiences.
+
+HANDS-ON ACTIVITY: THE TWO NUMBERS
+
+For a task that you know or can imagine, write the two requirements: the repeatability that the task needs, and the accuracy that the task needs, with the condition and the time over which they must hold. Then name the three sources of the pose's error that would dominate each, and the measurement that would establish it.
+
+SELF-CHECK FOR MODULE ONE
+
+Why can a robot with a one-millimetre accuracy assemble a part with a nought point one millimetre's clearance? Answer: because the teach-and-repeat's method records the joint's angles at the correct pose, so the kinematic's model's systematic error is present at the teaching and at the repetition and cancels, leaving the repeatability as the relevant figure.
+
+====================================================================
+MODULE TWO: THE POSE, THE KINEMATICS AND THE SINGULARITY
+====================================================================
+
+The robot's geometry is the map from the joint's angles to the tool's pose, and the map's correctness is the accuracy's foundation.
+
+THE FRAMES AND THE TRANSFORMATIONS
+
+A pose is a position and an orientation, and it is represented by a homogeneous transformation: a four by four matrix whose upper left three by three is the rotation and whose right column is the translation.
+
+The transformation from the base to the tool is the product of the transformations of the links, each of which is a function of one joint's variable.
+
+The composition's order matters, and the convention must be stated: the transformation from the frame A to the frame B, applied to a point expressed in the B's frame, gives the point in the A's frame, and the inverse reverses the direction.
+
+Most of the errors in a robotics' project are the errors of this bookkeeping: a transformation applied in the wrong order or in the wrong direction, a rotation about the wrong axis, a unit's mismatch between the millimetres and the metres.
+
+THE CONVENTIONS
+
+Two conventions dominate the literature, and a project should choose one and state it.
+
+The Denavit and Hartenberg's convention assigns each link a set of four parameters and builds the transformation from them, and it is compact and standard and awkward for the machines with the parallel joints or the offset wrists.
+
+The product of the exponentials uses the screw's axes of the joints and multiplies the exponentials of the joint's motions, and it is more intuitive for the modern's machines and more convenient for the calibration, because the parameters are the axes' positions and the joint's offsets, which are the quantities that the manufacturing's errors affect.
+
+The practical's advice: use the convention that your controller uses, or state your own explicitly, and validate it against the manufacturer's forward kinematics at several poses before you use it for anything.
+
+THE INVERSE KINEMATICS
+
+The inverse kinematics computes the joint's angles that place the tool at a given pose, and it is what the controller does for every commanded point.
+
+For the six-axis's serial manipulator with a spherical wrist, the inverse has a closed form: the wrist's centre is located from the tool's pose and the wrist's offset, the first three angles are computed from the geometry of the arm, and the last three from the orientation.
+
+For the general machine, the inverse is numerical, with an iteration from an initial guess, and its convergence depends on the guess and on the Jacobian's conditioning.
+
+The inverse's multiple solutions are the reason that the controller's configuration matters: the same pose can be reached with the elbow up or down, with the wrist flipped or not, and the choice determines the path, the clearance and the singularity's proximity. A program that does not specify the configuration will produce a motion that the programmer did not intend, sometimes through the workpiece.
+
+THE JACOBIAN AND THE SINGULARITY
+
+The Jacobian relates the joint's velocities to the tool's velocities, and its determinant measures the machine's ability to move in each direction.
+
+A singularity is a configuration in which the Jacobian loses rank: the tool cannot move in some direction, however the joints move. The wrist's singularity occurs when the wrist's axes align; the shoulder's and the elbow's singularities occur at the boundary of the workspace and at the fully extended arm.
+
+The consequences are three. The inverse kinematics becomes ill-conditioned, so a small change in the commanded pose requires a large change in the joint's angles, and the joint's velocities become large. The accuracy degrades, because the same joint's error produces a larger tool's error. And the control may become unstable, because the servo's gains are tuned for the normal configuration.
+
+The practical's response is the avoidance: the programmer keeps the path away from the singularities, the CAM's software flags the proximity, and the controller's singularity's handling slows the motion near the region. A path that passes through a singularity is a path that will produce a joint's velocity's spike and a bad surface.
+
+THE TOOL CENTRE POINT
+
+The tool centre point is the point of the tool that the program commands, and its position in the flange's frame is a parameter that must be calibrated.
+
+The calibration's method is the four-point or the six-point: the tool is brought to touch a fixed point from several orientations, and the constraint that the same point is touched gives the equations for the tool's offset. The wrist's orientation's changes make the offset observable, and the residual of the fit is the calibration's uncertainty.
+
+A tool centre point's error of one millimetre is a task's error of one millimetre for every motion that rotates the tool, and it is one of the most common's causes of a cell's failure.
+
+REAL-LIFE PRACTICAL: THE PATH THROUGH THE SINGULARITY
+
+A cell deburred the edge of a casting with a path that passed over the top of the part, and the surface's finish was poor on one section, with a visible ripple.
+
+The investigation found that the section corresponded to the wrist's singularity, where the tool's orientation's change required a large wrist's motion while the position was nearly stationary. The controller had reduced the speed near the singularity, and the interpolation had produced the ripple.
+
+The remedy was the fixture's rotation, so that the path's orientation did not align the wrist's axes, and the surface's finish was restored.
+
+The lesson: the singularity is a geometric property of the machine and the path, and it can be designed out by changing the part's presentation. The programmer who knows the singularity can move the fixture; the programmer who does not will try to fix the ripple in the servo's tuning.
+
+HANDS-ON ACTIVITY: THE TRANSFORM'S CHECK
+
+Write the transformation from the base to the tool for a two-link planar arm with the link's lengths and the joint's angles. Compute the tool's position for two poses, and verify the result with a drawing to scale. Then compute the Jacobian and find the configurations in which the determinant is zero, and interpret them physically.
+
+SELF-CHECK FOR MODULE TWO
+
+Why does the accuracy degrade near a singularity? Answer: because the Jacobian is ill-conditioned there, so a given joint's error maps to a much larger tool's error, and the inverse's solution requires large joint's motions for small tool's motions.
+====================================================================
+MODULE THREE: SENSORS AND PERCEPTION
+====================================================================
+
+The robot knows its own pose through its encoders and it knows the world through its external sensors, and both must be calibrated to a common frame.
+
+THE JOINT'S POSITION SENSING
+
+The encoder is the primary sensor, and its types have different consequences.
+
+The incremental encoder counts the increments from a reference, and it requires the homing's procedure at the power's up. Its resolution is set by the disc's lines and the interpolation, and its accuracy is limited by the disc's eccentricity and the interpolation's error.
+
+The absolute encoder reports the position without homing, and it is the choice for the machines that must recover from a power's loss, at a higher cost.
+
+The resolver is an analogue's transformer whose two outputs give the sine and the cosine of the angle, and it is robust in the dirty and the hot environments. Its interface's electronics converts the pair to an angle, and the conversion's accuracy is the sensor's.
+
+The encoder's resolution is not its accuracy, and the distinction matters. A twenty-three-bit encoder reports a step of about nought point four arcseconds, and its accuracy may be a few arcseconds, and its repeatability may be better than both. As always, the resolution is the smallest change that can be reported, the accuracy is the closeness to the true angle, and the repeatability is the scatter.
+
+THE FORCE AND THE TORQUE'S SENSING
+
+A six-axis force and torque's transducer at the wrist measures the three forces and the three moments, and it transforms the robot from a position's machine into a compliant one.
+
+Its calibration is a matrix that maps the six strain gauge's bridges to the six components, and its accuracy is specified as a percentage of the full scale, which means that the measurement's uncertainty rises with the transducer's range rather than with the signal. A transducer rated at five hundred newtons used at five newtons has a relative uncertainty a hundred times worse than its specification suggests, and this is the most common's misuse of a force sensor.
+
+The sensor's resolution is limited by the noise and by the crosstalk between the axes, and the crosstalk's correction is a part of the calibration's matrix.
+
+THE VISION
+
+The camera gives the cell the information that the robot's pose cannot provide: the part's actual position, the defect's location, the position of a person.
+
+The camera's model is the pinhole with the distortion, and its parameters are the focal lengths, the principal point, the distortion's coefficients and the pose of the camera in its frame. The calibration is performed with a target of known geometry, and the result's uncertainty is the reprojection's error.
+
+The two-dimensional camera gives a projection, and the depth is lost, so the part's height must be known or measured by another sensor. The stereo's pair recovers the depth from the disparity, and its accuracy falls with the square of the distance. The structured light's and the time of flight's sensors give the depth directly, with their own error's characteristics: the structured light's is accurate on the diffuse surfaces and fails on the specular, and the time of flight's is uniform in the depth and suffers from the multipath.
+
+THE HAND-EYE'S CALIBRATION
+
+The hand-eye's calibration determines the transformation between the camera's frame and the robot's tool's frame, and it is the transformation that the cell's operation depends on.
+
+The method is to move the robot to several poses, image the target at each, and solve for the transformation that is consistent with all of them. The eye-in-hand's configuration has the camera on the wrist, and the eye-to-hand's has it fixed to the cell, and the two have different equations and the same idea.
+
+The solution's quality depends on the poses' spread. A set of poses that are all similar in orientation does not constrain the rotation, and the calibration appears to succeed while the rotation's error is large. The practice is to span the orientations and the positions, and to report the residual.
+
+THE SENSOR'S FUSION
+
+The cell's sensors are fused at the level of the pose's estimate, and the fusion's arithmetic is the weighted average by the inverse variance that the earlier courses taught.
+
+The trap is the correlation: the vision's estimate and the robot's encoder's estimate are not independent, because the vision's estimate is expressed in the robot's frame through the calibration, which was derived from the robot's encoders. The fusion's weights must account for the common term, or the fused estimate's uncertainty is understated.
+
+REAL-LIFE PRACTICAL: THE FORCE SENSOR THAT WAS TOO BIG
+
+A cell performed an insertion with the force's control, and the force's limit was set at twenty newtons to protect the part.
+
+The transducer was rated at one thousand newtons, and its specified accuracy was nought point five per cent of the full scale, which is five newtons.
+
+The limit was twenty, the accuracy was five, and the control could not distinguish a normal insertion from a jam until the force had exceeded the limit by a quarter. The cell damaged the parts and could not be tuned.
+
+The remedy was a transducer rated at fifty newtons, with an accuracy of nought point two five newtons, and the control's limit became meaningful.
+
+The lesson: a sensor's relative accuracy is quoted against its full scale, so a sensor used far below its range has a poor relative accuracy. The sensor's range must be chosen for the measurement and not for the maximum that the machine could produce.
+
+HANDS-ON ACTIVITY: THE FRAME'S DIAGRAM
+
+Draw the frames of a cell: the robot's base, the tool, the camera, the part, the fixture. Write the transformation chain from the camera to the part, and mark the links that are calibrated and the ones that are assumed. Then state the link whose error would dominate, and how you would measure it.
+
+SELF-CHECK FOR MODULE THREE
+
+Why can a high-resolution encoder be less accurate than its resolution suggests? Answer: because the resolution is the smallest step it reports, while the accuracy is limited by the disc's eccentricity, the interpolation's error and the mechanical's mounting, all of which can exceed the step.
+
+====================================================================
+MODULE FOUR: CONTROL
+====================================================================
+
+The control closes the loop from the sensor to the motor, and its architecture determines what the robot can do.
+
+THE JOINT'S SERVO
+
+The joint's servo is a cascade: a current's loop inside a velocity's loop inside a position's loop.
+
+The current's loop is the fastest, with a bandwidth of a few kilohertz, and it makes the motor a torque's source whose output is proportional to the command.
+
+The velocity's loop is the middle, with a bandwidth of a few hundred hertz, and it damps the mechanical's resonance.
+
+The position's loop is the outer, with a bandwidth of tens of hertz, and it determines the stiffness and the settling.
+
+The cascade's advantage is that each loop can be tuned against a plant that the inner loop has simplified: the position's controller sees a velocity's source, not a motor with its electrical dynamics.
+
+THE RESONANCE AND THE NOTCH
+
+Every robot has a mechanical resonance, or several, from the elasticity of the arm and the compliance of the gearbox.
+
+The resonance appears in the response as a peak, and the position's loop's bandwidth must be kept below it, or the loop will oscillate at the resonance. The remedies are the notch's filter in the velocity's loop, tuned to the resonance's frequency, and the mechanical's stiffening.
+
+The resonance's frequency changes with the pose and the payload, and a notch that is tuned at one configuration may be wrong at another. The adaptive's and the robust's control address this, and the practical's answer is usually to keep the bandwidth low enough that the variation is tolerable.
+
+THE CARTESIAN AND THE JOINT'S CONTROL
+
+The joint's control commands the joint's angles, and the Cartesian's control commands the tool's pose.
+
+The joint's control is simpler and it is what the industrial controllers use, with the Cartesian's command converted to the joint's by the inverse kinematics in the trajectory's generation.
+
+The Cartesian's control computes the joint's torques from the desired tool's wrench by the Jacobian's transpose, and it handles the singularity and the configuration's dependence explicitly. It is used for the force's and the impedance's control, where the quantity to be controlled is the tool's interaction.
+
+THE FORCE AND THE IMPEDANCE'S CONTROL
+
+The position's control makes the robot stiff: it resists the disturbances with all its authority, which is right for a machining's operation and wrong for an assembly.
+
+The force's control regulates the interaction's force, and it is implemented as the outer loop around the position's or the velocity's loop: the force's error drives a position's correction through the compliance's model.
+
+The impedance's control gives the robot a virtual mass, spring and damper, so that it behaves as a mechanical impedance rather than as a position's source. It is the appropriate model for the contact's tasks, and its parameters are the design's choice: the stiffness for the insertion, the damping for the contact's stability.
+
+The stability of the contact's control is the central issue. The contact's stiffness, the robot's stiffness and the loop's delay determine whether the loop is stable, and the contact's stiffness is unknown and varies. The practical's rule is to keep the robot's stiffness below the contact's and the delay's small, and to validate at the stiffest contact that the task will meet.
+
+THE SETTLING AND THE DWELL
+
+Every motion ends with a settling, and the settling's duration is a part of the cycle's time and of the measurement's validity.
+
+The settling is the decay of the residual vibration after the trajectory ends. Its duration depends on the damping, the trajectory's jerk and the resonance's frequency.
+
+The measurement's practice is to wait for the settling before the measurement is taken, and the wait is specified as a dwell in the program. The question that decides the cell's cycle is whether the dwell can be shortened, and the answer is a measurement: the vibration's amplitude against the dwell, with the tolerance's requirement as the criterion.
+
+REAL-LIFE PRACTICAL: THE INSERTION THAT SANG
+
+A cell inserted a bearing into a housing with the force's control, and the insertion produced a loud squeal and a poor surface on a fraction of the parts.
+
+The investigation recorded the force and the position at a high rate and found an oscillation at about eight hundred hertz that grew during the insertion.
+
+The oscillation's frequency corresponded to the contact's stiffness and the robot's effective mass, and the loop's gain was too high for the stiff contact. The controller had been tuned on a soft's test part.
+
+The remedy was the impedance's control with a lower stiffness and a higher damping, and the validation at the stiffest contact in the production's range.
+
+The lesson: the contact's control's stability depends on the contact's stiffness, which the task's variation changes. The tuning must be validated across the range and not at the nominal, and the oscillation's frequency is the diagnostic that identifies the mechanism.
+
+HANDS-ON ACTIVITY: THE LOOP'S BUDGET
+
+Draw the cascade of a joint's servo with the three loops and their bandwidths. Mark the mechanical resonance, and state the constraint that it imposes on the position's loop. Then state the settling's criterion for a task of your choice and the dwell that would meet it.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why is the impedance's control appropriate for an assembly's task? Answer: because the task requires a controlled interaction rather than a position, so the robot's behaviour as a virtual mass, spring and damper regulates the contact's force and absorbs the part's misalignment without generating excessive force.
+
+====================================================================
+MODULE FIVE: MEASURING AND CALIBRATING THE ROBOT
+====================================================================
+
+This is the module that makes the robot an instrument, and it is the one that the programme's discipline prepares you for.
+
+THE STANDARD'S TESTS
+
+The performance of an industrial robot is characterised by a standard that defines the tests and the quantities.
+
+The pose's repeatability is measured by commanding the same pose many times, approaching from the same direction, and computing the scatter: the radius of the sphere that contains the reached points at a stated probability, or the standard's own definition.
+
+The pose's accuracy is measured by comparing the reached poses with the commanded ones, and the definition depends on the set of the poses and the direction of the comparison.
+
+The path's accuracy is measured by moving along a path and comparing the actual path with the commanded, and it has the two quantities: the path's deviation from the commanded geometry and the orientation's deviation.
+
+The static compliance is measured by applying a force and measuring the deflection, and the dynamic's behaviour by the response to a step or a sine.
+
+Each test specifies the load, the speed, the temperature and the number of the cycles, and the specification is meaningless without them.
+
+THE MEASUREMENT'S INSTRUMENT
+
+The instrument for the pose's measurement is the laser tracker, the theodolite's pair, the articulated arm or the camera's system.
+
+The laser tracker measures the distance by the interferometry or by the time of flight and the angles by the encoders, and it tracks a retroreflector mounted on the tool. Its uncertainty is typically fifteen to fifty micrometres at a few metres, and it depends on the geometry: the angle's error produces a position's error that grows with the distance.
+
+The measurement's uncertainty is a part of the test's uncertainty, and it must be a fraction of the repeatability that is being measured. A tracker with a fifty-micrometre uncertainty cannot verify a twenty-micrometre repeatability.
+
+THE THERMAL'S TEST
+
+The thermal's behaviour is measured by running the robot through a representative cycle and measuring the pose's drift at the reference points, over the hours that the production runs.
+
+The result is a curve of the drift against the time, and its shape is the exponential's approach to the steady state, with the time constant of the thermal's mass.
+
+The thermal's calibration fits the coefficients that relate the drift to the joint's temperatures, which the controller measures, and the model's prediction is subtracted from the commanded pose.
+
+THE KINEMATIC'S CALIBRATION
+
+The kinematic's calibration identifies the parameters of the model — the link's lengths, the joint's offsets and the axes' positions — from a set of measurements of the pose at many configurations.
+
+The procedure has four steps. The measurement of the poses at a set of configurations that span the workspace and the orientations. The identification of the parameters by the least squares or the robust's estimation. The validation on a separate set of the poses, which were not used in the identification. And the implementation of the corrected model in the controller.
+
+The improvement is typically a factor of five to twenty in the accuracy, from a millimetre to tens of micrometres, and the residual is dominated by the non-geometric terms: the elasticity, the backlash and the thermal's drift.
+
+The validation's independence is the point that the earlier courses made about the models: a calibration validated on the data that produced it has demonstrated only the fit.
+
+THE UNCERTAINTY OF THE ROBOT AS A MEASURING MACHINE
+
+When the robot is used to measure — to touch a surface, to position a probe, to scan a part — its pose's uncertainty becomes the measurement's uncertainty, and the budget has five terms.
+
+The repeatability, which is the machine's noise.
+
+The kinematic's residual, which is the model's error after the calibration.
+
+The thermal's drift, over the measurement's duration.
+
+The load's deflection, which depends on the probe's force and the pose.
+
+And the instrument's, which is the probe's or the tracker's.
+
+The sum, in the manner of the earlier courses, is the robot's measurement's uncertainty, and it is typically tens of micrometres for a calibrated industrial robot in a controlled environment.
+
+That number is the answer to the question of whether a robot can be a measuring machine. It can, for the tolerances of tens of micrometres, and it cannot for the tolerances of micrometres, and the boundary is set by the budget and not by the marketing.
+
+REAL-LIFE PRACTICAL: THE CALIBRATION THAT FAILED THE VALIDATION
+
+A cell's robot was calibrated with a laser tracker, and the residual of the identification was fifty micrometres, which was excellent.
+
+The accuracy in the production's test was no better than before.
+
+The investigation found that the calibration's poses had all been in the same region of the workspace, because the tracker could only see the reflector there, and the model's parameters were well determined in that region and poorly determined outside it. The production used a different region.
+
+The remedy was the calibration with the tracker's re-siting, so that the poses covered the whole workspace, and the accuracy improved by a factor of eight.
+
+The lesson: the calibration's set must span the workspace that the task uses, and the residual of the fit is not the measure of the extrapolation's quality. The validation's set must be in the task's region and must be independent.
+
+HANDS-ON ACTIVITY: THE PERFORMANCE'S TEST PLAN
+
+Write the test plan for a robot's performance: the quantities (repeatability, accuracy, path's accuracy), the instrument and its uncertainty, the number of the poses and their distribution, the load, the speed, the temperature, the number of the cycles, and the acceptance's criteria. Then write the sentence that states the robot's measurement's uncertainty.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why must the calibration's validation use a separate set of poses? Answer: because the parameters are fitted to the identification's set, so the residual on that set measures the fit's quality, while only an independent set measures the model's predictive accuracy.
+====================================================================
+MODULE SIX: TRAJECTORIES, TIMING AND THE CYCLE
+====================================================================
+
+The trajectory is the path plus the time's law, and its design decides the cycle's duration and the machine's wear.
+
+THE TRAJECTORY'S GENERATION
+
+A trajectory is specified in the joint's space or in the Cartesian's space, and the two have different properties.
+
+The joint's trajectory is smooth by construction, because each joint moves from one angle to another with a profile that the controller's generator produces, and it cannot pass through a singularity or leave the workspace, because the angles are interpolated directly. Its disadvantage is that the tool's path is not the straight line that the Cartesian's specification intends.
+
+The Cartesian's trajectory specifies the tool's path as a line or a curve, and the controller converts it to the joint's angles by the inverse kinematics at each step. Its advantage is that the process, such as the welding or the gluing, requires the tool's path to be the specified curve. Its disadvantage is the singularity and the configuration's issue, which the previous modules described.
+
+The interpolation is linear or the spline or the circular, and the choice affects the path's smoothness and the cycle's time.
+
+THE VELOCITY'S PROFILE AND THE JERK
+
+The velocity's profile has three forms, and their difference is the acceleration's continuity.
+
+The trapezoidal's profile accelerates at a constant rate, cruises, and decelerates at a constant rate. Its acceleration is discontinuous, so the jerk is infinite at the transitions, which excites the mechanical resonance.
+
+The s-curve's profile limits the jerk, so the acceleration is continuous, and the excitation is reduced, at the cost of a slightly longer move.
+
+The higher-order's profiles, with the snap's limits, are used for the machines with the tight settling's requirements.
+
+The cycle's time's calculation is straightforward: the distance, the velocity's limit, the acceleration's limit and the jerk's limit give the profile's duration, and the sum over the moves gives the cycle. The engineering's work is the comparison of the profile's parameters with the settling's requirement, because a faster move with a longer settling can be slower than a slower move.
+
+THE BLENDING
+
+The blending is the smoothing of the transition between two moves, so that the robot does not stop at the intermediate point.
+
+The blend's radius is the parameter: a small radius follows the point closely and slows the motion; a large radius rounds the corner and speeds it, at the cost of the path's accuracy at the corner.
+
+For a process that requires the path's accuracy, the blend is a risk, and the programmer must decide whether the corner is on the process's path or merely a travel's waypoint.
+
+THE SETTLING AND THE DWELL
+
+The settling has been introduced, and here is its place in the cycle's budget.
+
+The cycle is the sum of the moves, the blends, the settling's dwells and the process's time. In a measurement or an assembly's cell, the dwell is often a significant fraction of the cycle, and it is the item that is set by the tolerance and not by the machine.
+
+The measurement's practice is to establish the dwell from the vibration's measurement: the residual's amplitude at the dwell's end must be smaller than the tolerance's fraction, and the dwell is the time at which that condition is met.
+
+A dwell that is set by the programmer's habit is a dwell that is either too long, which costs the cycle, or too short, which costs the accuracy.
+
+THE CYCLE'S MEASUREMENT
+
+The cycle's time is a measurement, and its distribution matters, because the production's planning uses the worst case and the average differently.
+
+The measurement is the timestamped log of the cell's states, over a representative production's run, with the causes of the variation identified: the part's variation, the operator's actions, the tool's wear, the temperature.
+
+The overall equipment effectiveness, the product of the availability, the performance and the quality, is the summary that the production's engineering uses, and each of its three factors has a measurement behind it.
+
+REAL-LIFE PRACTICAL: THE FASTER MOVE THAT WAS SLOWER
+
+A cell's cycle was reduced by increasing the robot's speed and acceleration on the travel's moves, and the cycle's time rose by eight per cent.
+
+The investigation logged the states and found that the faster travel produced a larger residual vibration at the arrival, so the settling's dwell, which was fixed in the program, was no longer sufficient, and the quality's failures in the first hours were attributed to a tool's wear until the log showed the correlation with the travel's speed.
+
+The fix was the dwell's increase for the fast moves and the reduction of the jerk, and the net cycle was five per cent shorter than the original.
+
+The lesson: the cycle is the sum of the moves and the settling, and the two trade against each other. The optimisation must be performed on the measured sum and not on the move's time, and the dwell must be derived from the vibration and not from the habit.
+
+HANDS-ON ACTIVITY: THE PROFILE'S CALCULATION
+
+For a move of a given distance with a stated velocity, acceleration and jerk's limit, compute the trapezoidal and the s-curve's durations. Then state the settling's dwell that would be required if the jerk's limit were halved, and compute the net effect on the cycle.
+
+SELF-CHECK FOR MODULE SIX
+
+Why can a faster move produce a longer cycle? Answer: because the increased acceleration and jerk excite a larger residual vibration, which requires a longer dwell before the measurement or the process can proceed, so the gain in the move's time is lost in the settling.
+
+====================================================================
+MODULE SEVEN: PERCEPTION-DRIVEN AUTOMATION
+====================================================================
+
+The cell that sees is the cell that can tolerate the part's variation, and the tolerance is a matter of the uncertainty's arithmetic.
+
+THE PICK AND PLACE'S UNCERTAINTY
+
+A vision-guided pick has a chain of uncertainties, and the success's probability is computed from them.
+
+The camera's calibration's uncertainty, which is the reprojection's error referred to the working plane.
+
+The pose's estimation's uncertainty, which depends on the part's features, the lighting, the occlusion and the algorithm.
+
+The hand-eye's calibration's uncertainty, which relates the camera's frame to the tool's.
+
+The robot's positioning's uncertainty, which is the accuracy or the repeatability depending on the method.
+
+And the grasp's tolerance, which is the gripper's repeatability plus the part's placement's tolerance plus the clearance.
+
+The sum's comparison with the clearance gives the probability of the successful grasp, and the calculation is the same convolution that the decision's theory of EMI 918 used: the probability that the sum of the errors exceeds the clearance.
+
+THE TWO STRATEGIES
+
+There are two strategies for the vision-guided placement, and they have different requirements.
+
+The first is the correction: the robot moves to the taught pose, the camera measures the part's offset, and the robot's pose is corrected by the offset. The robot's repeatability matters, because the correction is relative, and the accuracy does not, which is why this strategy works with an uncalibrated robot.
+
+The second is the absolute: the camera measures the part's pose in the cell's frame, and the robot moves to that pose. The robot's accuracy matters, and the calibration of the whole chain matters, which is why this strategy requires the calibration.
+
+The choice between them is a design's decision, and it is often made by accident. A cell that uses the absolute's strategy with an uncalibrated robot will fail on the parts at the workspace's edge, and the failure will be attributed to the vision.
+
+THE LIGHTING AND THE ROBUSTNESS
+
+The vision's uncertainty is dominated by the lighting more often than by the camera.
+
+The diffuse's illumination reduces the specular's highlights, which the algorithm reads as the edges. The backlight's illumination gives the silhouette, which is the most robust for the part's outline and useless for the surface's features. The structured's light gives the depth, with the specular's problem.
+
+The algorithm's robustness is tested by the variation's set: the parts from the production's range, the lighting's variation, the contamination, the orientation's extremes. A vision's system tested on the ten good parts is a system whose failure's rate is unknown.
+
+THE SAFETY'S PERCEPTION
+
+The perception is also the safety's sensor in the collaborative's cell, and the requirement is different in kind.
+
+A safety's sensor must detect the presence of a person with a specified reliability, which is a functional-safety's requirement, and it must fail to the safe state. The camera that is used for the part's location is not a safety's device, whatever its resolution, because its failure's modes are not analysed and its detection is not guaranteed.
+
+The safety's scanners and the light curtains are the devices with the certification, and their use in the speed and separation's monitoring is the subject of the next module.
+
+REAL-LIFE PRACTICAL: THE GRIPPER THAT WAS THE PROBLEM
+
+A vision-guided pick failed on two per cent of the parts, and the vision's system was investigated for a month.
+
+The measurement of the failure's parts showed that the vision's estimate was correct and the gripper's position was not: the gripper's fingers had a compliance that allowed the part to rotate by about two degrees, which at the part's dimension was a millimetre of the position's error at the far end.
+
+The remedy was the gripper's mechanical's improvement and the grasp's strategy's change to grip at the part's centre of mass, and the failure's rate fell to nought point one per cent.
+
+The lesson: the chain's uncertainty includes the gripper, and the gripper is the component that the vision's engineers forget. The budget must be built from the part's frame to the part's frame, through every component that touches it.
+
+HANDS-ON ACTIVITY: THE PICK'S BUDGET
+
+Build the uncertainty's budget for a vision-guided pick: the camera's calibration, the pose's estimation, the hand-eye, the robot's positioning, the gripper's repeatability and the clearance. Compute the probability of the successful grasp for a stated clearance, and identify the term that dominates.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why does the correction's strategy tolerate an uncalibrated robot? Answer: because the correction is relative to the taught pose, so the robot's systematic error is present at the teaching and at the corrected move and cancels, leaving only the repeatability to matter.
+
+====================================================================
+MODULE EIGHT: SAFETY AND THE COLLABORATIVE CELL
+====================================================================
+
+The safety of an automated cell is a design's constraint with a measurement's evidence, and it is not a chapter that can be added at the end.
+
+THE RISK'S ASSESSMENT
+
+The risk's assessment identifies the hazards, estimates the risk for each, and specifies the measures that reduce it to the acceptable level.
+
+The hazards of a robot's cell are the impact, the crushing, the trapping, the cutting, the ejection, the electrical, the thermal, the noise and the ergonomic.
+
+The measures follow the hierarchy that the earlier courses stated: the elimination and the substitution, then the engineering's controls such as the guarding and the safety's functions, then the administrative's controls such as the procedures and the training, and finally the protective's equipment.
+
+The risk's assessment is a document, and it is the basis of the safety's functions' specification and of their validation.
+
+THE SAFETY'S FUNCTIONS
+
+A safety's function is a function whose failure could lead to the hazard, and it is specified with a required performance's level.
+
+The functions of a robot's cell are the protective stop, the emergency's stop, the enabling's device, the speed and separation's monitoring, the power and force's limiting and the safe's torque's off.
+
+Each function has an architecture — the redundancy, the monitoring, the test — that achieves the required performance's level, and the architecture's evidence is the analysis, the diagnostic's coverage and the validation's test.
+
+THE COLLABORATIVE'S OPERATION
+
+The collaborative's operation allows the human and the robot to share the workspace, and it has four techniques.
+
+The safety-rated monitored stop: the robot stops when the human enters the collaborative's space and resumes when the human leaves.
+
+The hand guiding: the operator guides the robot with a device, and the robot's speed and force are limited.
+
+The speed and separation's monitoring: the robot's speed is reduced as the human approaches, so that the stopping's distance is always less than the separation. The function requires a sensor that measures the separation, and its uncertainty enters the calculation.
+
+The power and force's limiting: the robot's contact with the human is limited in force and pressure, and the limits are specified by the standard for the body's regions.
+
+THE MEASUREMENT OF THE LIMITS
+
+The speed and separation's monitoring and the power and force's limiting are both measurements, and both require validation.
+
+The separation's measurement: the sensor's range, resolution, field of view, response time and detection's reliability. The stopping's distance: the robot's speed, the reaction's time, the braking's deceleration and the load. The two combine into the condition that the separation must exceed the stopping's distance, and the safety's margin is the difference.
+
+The force's measurement: the contact's force is measured with a calibrated force's transducer at the specified locations, at the specified speeds and the specified contact's areas. The standard's limits are expressed as the force and the pressure, and the pressure's limit depends on the contact's area, which the measurement must establish.
+
+A validation that does not measure the contact's force, but only refers to the robot's specification, is a validation that has not been performed.
+
+REAL-LIFE PRACTICAL: THE COLLABORATION THAT WAS TOO CLOSE
+
+A collaborative's cell used the speed and separation's monitoring, and the commission's test passed with the robot stopping well before the operator.
+
+In production, an operator reached across the cell's table while the robot was moving, and the robot's arm contacted the operator's shoulder with a force that was uncomfortable and left a bruise.
+
+The investigation found that the safety's scanner's field of view had a blind zone near the table's edge, because the scanner was mounted above and the table's overhang shadowed the region. The operator's arm had entered through the blind zone.
+
+The remedy was the scanner's second unit at the table's level and the re-validation with the operator's approaches from all the directions, and the risk's assessment's update.
+
+The lesson: the safety's sensor has a field of view, and the field of view has a shadow. The validation must exercise the approaches from every direction, and the blind zone is the first thing that a competent's assessment looks for.
+
+HANDS-ON ACTIVITY: THE SAFETY'S FUNCTION'S SPECIFICATION
+
+For a cell of your choice, perform the risk's assessment for the three most significant hazards. Then specify one safety's function: its purpose, its performance's level, its architecture, its sensors, its response and its validation's test. Write the measurement that would demonstrate its performance.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why is a part-location camera not acceptable as a safety's sensor? Answer: because its failure's modes have not been analysed and its detection's reliability is not guaranteed, whereas a safety's function requires an architecture with a specified diagnostic's coverage and a validation that demonstrates it.
+
+====================================================================
+MODULE NINE: INTEGRATION AND COMMISSIONING
+====================================================================
+
+The cell is a system of systems, and its integration is where the specification meets the reality.
+
+THE CELL'S ARCHITECTURE
+
+The cell's architecture has the robot's controller, the cell's controller — usually a programmable logic controller — the safety's controller, the vision's system, the tooling and the host.
+
+The functions are distributed, and the distribution is a design's decision. The robot's controller does the motion and the process; the cell's controller does the sequencing, the interlocks and the handshakes; the safety's controller does the protective functions independently.
+
+The independence of the safety's controller is not a preference. The safety's functions must be independent of the standard's control, so that a fault in the sequencing cannot defeat the protection.
+
+THE HANDSHAKE AND THE TIMING
+
+The handshake between the controllers is the cell's nervous system, and its timing is the source of the subtle failures.
+
+A handshake that uses a level rather than an edge, or an edge that is not latched, can be missed when the controllers' cycles are not synchronised. A signal that is set and cleared within one scan of the receiving controller is invisible to it, and the part is not picked.
+
+The practice is the handshake's protocol: the request, the acknowledge, the data and the completion, with the handshakes held until acknowledged, and with the timeouts that produce a defined fault rather than a hang.
+
+The timing's budget is the one from the real-time's elective: the sensor's response, the controller's scan, the network's cycle, the robot's reaction and the actuator's motion. The scan's time of a programmable logic controller is often a few milliseconds and is not constant, and the handshake's design must be robust to its variation.
+
+THE COMMISSIONING'S SEQUENCE
+
+The commissioning has an order, and the order protects the equipment and the people.
+
+The mechanical's installation and the alignment. The electrical's installation and the insulation's test. The safety's functions' test, before any motion. The manual's motion at the reduced speed. The calibration of the tool and the frames. The automatic's operation at the reduced speed. The performance's test. The production's trial.
+
+Each stage's acceptance is a document, and the document is the evidence that the next stage's risk is acceptable.
+
+THE PERFORMANCE'S TEST
+
+The cell's performance is measured against the specification: the cycle's time, the repeatability of the placement, the first-pass yield, the availability, the failure's modes.
+
+The measurement's plan is the one from the earlier courses: the quantities, the instruments, the sample's size, the conditions and the acceptance's criteria. A commissioning that ends with a handshake and a demonstration of ten parts is a commissioning without evidence.
+
+THE DOCUMENTATION
+
+The cell's documentation is the record that allows the maintenance and the improvement: the drawings, the programs, the calibration's records, the safety's validation, the risk's assessment, the spare's list and the change's log.
+
+The change's log is the item that the production values most, because every change to the cell is a change to its validated state, and the log is what allows the re-validation to be scoped.
+
+REAL-LIFE PRACTICAL: THE HANDSHAKE THAT LOST A PART
+
+A cell's throughput was ninety-five per cent of the specification, and the shortfall was intermittent.
+
+The log showed that the robot occasionally failed to pick, and the vision's system had recorded a part at the position. The investigation traced the sequence and found that the cell's controller set the pick's request and cleared it after fifty milliseconds, and the robot's controller, whose scan was sixty milliseconds under load, occasionally missed the pulse.
+
+The remedy was the handshake's change to the request held until the acknowledge, with the timeout at two hundred milliseconds, and the throughput rose to the specification.
+
+The lesson: a handshake that depends on the receiving controller's scan's timing is a handshake that fails under the load. The protocol must hold the request until it is acknowledged, and the timeout must be long enough for the worst-case's scan and short enough to detect the fault.
+
+HANDS-ON ACTIVITY: THE CELL'S SEQUENCE
+
+Draw the sequence of a cell's cycle as a timing's diagram, with the sensors, the controllers, the robot and the tool. Mark the handshakes and their types, the scan's times, the network's cycles and the worst-case's sums. Then identify the handshake that is most vulnerable to the timing's variation, and redesign it.
+
+SELF-CHECK FOR MODULE NINE
+
+Why must a handshake's request be held until it is acknowledged? Answer: because the receiving controller samples the input at its own scan's rate, so a request that is shorter than the worst-case's scan interval may be missed entirely, producing an intermittent failure that depends on the load.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one system, and then set the exercises.
+
+THE TASK
+
+A cell must inspect a large cast component for the position of twelve machined features, to a tolerance of nought point three millimetres, at a rate of forty parts per hour, with the evidence recorded and traceable.
+
+THE ROBOT'S CHOICE
+
+The requirement's tolerance of nought point three millimetres is compared with the robot's repeatability of nought point nought five and its accuracy of nought point five.
+
+The repeatability is adequate by a factor of six; the accuracy is not. The task therefore requires the calibration, or the strategy that cancels the systematic error.
+
+The chosen strategy is the touch probing of three reference features on each part, which establishes the part's frame, and the inspection of the twelve features relative to that frame. The relative's measurement cancels the robot's global error, and the repeatability and the kinematic's residual in the local region govern.
+
+THE MEASUREMENT'S CHAIN
+
+The probe is a touch trigger with a repeatability of two micrometres and a pre-travel that is calibrated.
+
+The robot's pose's uncertainty in the local region is the repeatability of nought point nought five plus the kinematic's residual of nought point one after the calibration plus the thermal's drift of nought point nought three over the hour, which combine to about nought point one two at the coverage's factor of two.
+
+The probe's contact's force's deflection is estimated at five micrometres and corrected by the calibration.
+
+The total is about nought point one three millimetres, which is a factor of two against the tolerance, and the decision's rule with the guard band is satisfied.
+
+THE CALIBRATION
+
+The robot is calibrated with a laser tracker over the whole workspace, with the identification's set and the validation's set separated, and the accuracy improves from nought point five to nought point one two.
+
+The tool centre point is calibrated with the six-point's method, and the probe's stylus is calibrated against a sphere of known diameter.
+
+The thermal's model is identified from the drift's measurement over a shift, and its coefficients are entered in the controller.
+
+THE CYCLE
+
+The cycle is composed of the twelve measurements, each with a travel, a probe's approach, the contact and the retract.
+
+The travel's moves are blended; the approach is not, because the contact requires the controlled speed. The settling's dwell is established from the vibration's measurement at nought point one five seconds, and the probe's contact takes nought point four.
+
+The twelve measurements with the overheads give eighty seconds, and the forty parts per hour require ninety, so the margin is ten seconds.
+
+THE VERIFICATION
+
+The cell's performance is verified by a certified artefact with twelve features of known position, measured twenty times, and by a comparison with a coordinate measuring machine on five production's parts.
+
+The artefact's results show a repeatability of nought point nought six and a bias of nought point nought eight, which is consistent with the budget.
+
+The comparison with the coordinate measuring machine shows an agreement within nought point one five, which is within the combined uncertainty.
+
+THE INCIDENT
+
+In the third month, the cell's results drifted by nought point two millimetres over a week, and the production's parts were accepted when they were out of tolerance.
+
+The investigation found that the reference features' probing had been affected by the chips: the swarf had accumulated on the reference pads, and the probe had touched the chips rather than the pads, shifting the part's frame.
+
+The remedy was the air blast at the reference pads and the check of the reference's consistency between the three features, which the acceptance's rule now uses as a validity's test.
+
+The lesson: the reference's features are as exposed as the part, and the assumption that they are clean is an assumption that must be tested. The frame's consistency is the check that detects the problem, and it belongs in the measurement's procedure.
+
+WHAT THE CASE TEACHES
+
+The requirement's tolerance drove the strategy, and the strategy cancelled the systematic error. The calibration improved the accuracy and was validated on the independent set. The uncertainty's budget identified the terms and gave the margin. The cycle's budget was measured and not assumed. The verification used an artefact and an independent method. And the incident was detected by a consistency's check that should have been part of the procedure from the beginning.
+
+THE EXERCISES
+
+Exercise one: specify the repeatability and the accuracy for a task. (Module One.)
+
+Exercise two: compute the transformations and the Jacobian for a simple arm. (Module Two.)
+
+Exercise three: draw the cell's frames and identify the calibration's chain. (Module Three.)
+
+Exercise four: draw the servo's cascade and state the resonance's constraint. (Module Four.)
+
+Exercise five: write the performance's test plan and the uncertainty's budget. (Module Five.)
+
+Exercise six: compute the trajectory's profiles and the cycle. (Module Six.)
+
+Exercise seven: build the pick's uncertainty's budget. (Module Seven.)
+
+Exercise eight: perform a risk's assessment and specify a safety's function. (Module Eight.)
+
+Exercise nine: draw the cell's sequence and redesign the weakest handshake. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the relative's strategy make the robot's accuracy irrelevant? Answer: because the part's frame was established by the touch probing on each part, so the robot's global systematic error affected the reference's probing and the feature's probing equally and cancelled in the difference.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the robot as an instrument and the cell as a measurement system.
+
+We distinguished the accuracy from the repeatability, and named the seven sources of the pose's error. We treated the pose's representation, the forward and the inverse kinematics, the singularity and the tool centre point. We treated the sensors of the joint, the force and the vision, and the hand-eye's calibration. We treated the control's cascade, the resonance, the force and the impedance's control, and the settling. We treated the measurement of the robot's performance and its calibration, and the uncertainty of the robot as a measuring machine. We treated the trajectory and the cycle, the perception-driven pick and its uncertainty, the safety's functions and the collaborative's operation, and the integration and the commissioning.
+
+The sentence I would like you to remember: the robot is a machine that measures its own position, so its accuracy is a calibration and its repeatability is its noise.
+
+For the examination, expect three kinds of question. The geometric: the transformations, the inverse kinematics, the singularity. The metrological: the repeatability, the accuracy, the calibration, the uncertainty's budget. And the system: the strategy, the cycle, the safety and the integration.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Accuracy: the closeness of the reached pose to the commanded pose.
+
+Blending: the smoothing of the transition between two moves, with a radius that trades the path's fidelity for the speed.
+
+Collaborative operation: the sharing of the workspace by the human and the robot, with the safety's functions that make it acceptable.
+
+Degrees of freedom: the number of the independent motions of the mechanism.
+
+Dwell: the pause at a pose, during which the vibration settles and the measurement or the process is performed.
+
+End effector: the tool at the end of the manipulator.
+
+Hand-eye calibration: the determination of the transformation between the camera's and the tool's frames.
+
+Impedance control: the control of the robot's dynamic behaviour as a virtual mass, spring and damper.
+
+Jacobian: the matrix relating the joint's velocities to the tool's velocities.
+
+Kinematic calibration: the identification of the model's parameters from the measured poses.
+
+Repeatability: the closeness of the agreement among the poses reached when the same pose is commanded several times.
+
+Risk assessment: the identification of the hazards and the estimation and reduction of the risk.
+
+Safety function: a function whose failure could lead to the hazard, specified with a required performance's level.
+
+Singularity: a configuration in which the Jacobian loses rank and the tool cannot move in some direction.
+
+Speed and separation monitoring: the safety's function that reduces the speed as the human approaches, so that the stopping's distance remains less than the separation.
+
+Teach and repeat: the programming method that records the joint's angles at the taught poses and repeats them.
+
+Tool centre point: the point of the tool that the program commands.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why is the repeatability usually much better than the accuracy?
+
+Model answer. Because the repeatability is set by the machine's mechanics, its encoders and its control, which the manufacturer optimises, while the accuracy is limited by the kinematic's model, the calibration and the thermal's state, which are the systematic terms.
+
+Question two. Why can teach and repeat tolerate a large accuracy's error?
+
+Model answer. Because the taught positions are recorded as joint's angles, so the systematic error of the model is present at the teaching and at the repetition and cancels, leaving the repeatability as the relevant figure.
+
+Question three. What are the consequences of a singularity?
+
+Model answer. The inverse kinematics becomes ill-conditioned, so small tool's motions require large joint's motions, the accuracy degrades because a joint's error maps to a larger tool's error, and the control may become unstable.
+
+Question four. Why is the relative's strategy preferred for the inspection of a large part?
+
+Model answer. Because establishing the part's frame from the reference features on the part cancels the robot's global systematic error, leaving the repeatability and the local kinematic's residual as the governing terms.
+
+Question five. Why is a force transducer used far below its range inaccurate in relative terms?
+
+Model answer. Because its accuracy is specified as a percentage of the full scale, so the absolute uncertainty is fixed by the range and becomes a large fraction of the small signal.
+
+Question six. Why does the impedance's control suit the assembly?
+
+Model answer. Because the task requires a controlled interaction, so the robot's behaviour as a virtual mass, spring and damper regulates the contact's force and absorbs the misalignment without generating an excessive force.
+
+Question seven. Why can a faster move lengthen the cycle?
+
+Model answer. Because the larger acceleration and jerk excite a larger residual vibration, which requires a longer settling's dwell before the process or the measurement, so the gain in the move's time is lost.
+
+Question eight. Why must the calibration's validation set be independent and in the task's region?
+
+Model answer. Because the parameters are fitted to the identification's set, so the residual there measures the fit, and only the independent set in the region of use measures the model's predictive accuracy.
+
+Question nine. Why must a handshake's request be held until acknowledged?
+
+Model answer. Because the receiving controller samples at its own scan's rate, so a request shorter than the worst-case's scan interval can be missed, producing an intermittent failure that depends on the load.
+
+Question ten. Why is a part-location camera not a safety's device?
+
+Model answer. Because its failure's modes are not analysed and its detection's reliability is not guaranteed, whereas a safety's function requires an architecture with a specified diagnostic's coverage and a validation that demonstrates it.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The task and the requirement: the tolerance, the cycle's time, the conditions.
+The robot and the cell: the model, the configuration, the tool, the fixture.
+The frames and the calibrations used, with their dates and residuals.
+The measurement's instrument: the laser tracker, the probe, the artefact, with its calibration.
+The poses or the parts measured, with their distribution over the workspace.
+The results: the repeatability, the accuracy, the path's accuracy.
+The conditions: the temperature, the load, the speed and the duration.
+The uncertainty's budget and the dominant term.
+The anomalies and the incidents, with their investigation.
+The corrective actions and the re-measurement.
+Signature and the reviewer's check.
+
+End of EMI 927.
