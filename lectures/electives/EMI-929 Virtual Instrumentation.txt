@@ -1,0 +1,888 @@
+====================================================================
+EMI 929: VIRTUAL INSTRUMENTATION
+A COMPLETE SPOKEN LECTURE COURSE
+====================================================================
+
+WELCOME TO THE COURSE
+
+Welcome to Virtual Instrumentation. This elective is about the instrument that is made of software, and about the metrological problem that this creates.
+
+A conventional instrument is a box. Its function is fixed by its circuits and its firmware, its specification is printed on a data sheet, its calibration is a certificate, and its behaviour is whatever the manufacturer built. You can trust it, or not, but you know what it is.
+
+A virtual instrument is a measurement system whose function is defined by software: a digitiser or a signal generator or a set of instruments on a bus, driven by a program that acquires, scales, filters, averages, decides, displays and records. The same hardware, with a different program, is a different instrument. A spectrum analyser becomes a network analyser becomes a transient recorder becomes a production's test station, and the difference is the code.
+
+That flexibility is the reason the approach has taken over the laboratory. And it is the reason that the metrology of a virtual instrument is harder than the metrology of a box: the measurement's chain now includes the software, and the software has no data sheet, no certificate, and no obvious way to know whether it is doing what you think.
+
+THE TWO IDEAS THAT RUN THROUGH THE COURSE
+
+The first is that the software is part of the measurement's chain, and it must be validated like any other part. A scaling's factor in the code is a calibration's constant. A filter in the code is a signal's conditioning. An averaging's routine in the code is a part of the measurement's definition. And a bug in any of them is a systematic error that no amount of careful hardware will fix, and that the calibration's certificate does not cover, because the certificate covers the box and not the program.
+
+The second is that the virtual instrument's advantage is the reuse, and the reuse is the discipline. A driver written once and tested once, a configuration that lives in a file rather than in the code, a version under control, a simulated instrument for the tests: these are what allow fifty systems to be built from ten components without fifty sets of mistakes.
+
+HOW TO USE THESE LECTURES
+
+Modules One and Two establish the idea and the architecture: where the measurement is made, and where the uncertainty enters. Module Three treats the control of the instruments, which is where most of the practical pain lives. Module Four treats the programming models, and Module Five the timing, which is the software's version of the real-time's problem. Module Six treats the analysis in software, which is the part that quietly changes the result. Module Seven treats the engineering of the code, Module Eight the human interface, and Module Nine the validation and the regulatory's requirements. Module Ten is the case study and the exercises.
+
+If you program, read the modules with your own code open. If you do not program, read them to be able to specify and to challenge the code that someone else writes for you, because you will be the person whose name is on the result.
+
+====================================================================
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+====================================================================
+
+COURSE DESCRIPTION
+
+This course develops the engineering and the metrology of software-defined measurement systems. It covers the architecture of a virtual instrument from the transducer to the user interface, the control of the instruments over the standard buses and the command's languages, the programming models that structure the acquisition and the analysis, the timing and the determinism of the software-driven measurement, the implementation of the calibration and the analysis in software, the engineering practices that make the code reliable and reusable, the design of the operator's interface, and the validation of the software as a part of the measurement's chain, including the requirements of the accredited and the regulated laboratories.
+
+AIMS
+
+The aims are to enable you to design a virtual instrument as a measurement system with a stated uncertainty; to enable you to control the instruments reliably and to diagnose the bus and the driver's problems; to enable you to structure the software so that the acquisition's timing and the analysis's correctness are assured; to enable you to implement the calibration and the analysis in a way that is verifiable; and to enable you to validate and to document the software to the standard that the application requires.
+
+LEARNING OUTCOMES
+
+On completion you should be able to do the following.
+
+One. Define the measurand and the calibration's chain of a virtual instrument, and identify where the uncertainty enters.
+
+Two. Specify the hardware and the software's partition for a measurement's requirement.
+
+Three. Control an instrument over a standard bus, diagnose a communication's failure, and explain the timing of the queries and the responses.
+
+Four. Choose a programming model and justify it against the acquisition's and the interface's requirements.
+
+Five. Design the acquisition's loop for the required rate and jitter, and explain why the software's loop is not a real-time system.
+
+Six. Implement the scaling, the calibration and the analysis in software, with the constants under control and the units checked.
+
+Seven. Structure the code for the reuse and the test, with the configuration externalised and the instrument simulated.
+
+Eight. Design an operator's interface for the use that the operator actually makes of it.
+
+Nine. Validate the software as a part of the measurement's chain, and produce the evidence that an accredited or a regulated laboratory requires.
+
+Ten. Diagnose a measurement's error that is caused by the software, and correct it without invalidating the historical data.
+
+====================================================================
+MODULE ONE: WHAT A VIRTUAL INSTRUMENT IS
+====================================================================
+
+Let me begin with a definition that is useful rather than fashionable.
+
+THE DEFINITION
+
+A virtual instrument is a measurement system in which the acquisition's hardware provides the raw signal's conversion and the software provides the function: the configuration, the scaling, the analysis, the decision, the display and the record.
+
+The hardware's part is small and generic: the digitiser's resolution and rate, the amplifier's range, the source's accuracy, the bus's bandwidth. The software's part is large and specific: the instrument is what the program says it is.
+
+Three consequences follow, and the rest of the course elaborates them.
+
+THE CONSEQUENCE FOR THE SPECIFICATION
+
+The first consequence is that the specification is not on a data sheet.
+
+A box's specification is a set of numbers with the conditions, and the manufacturer's reputation stands behind them. A virtual instrument's specification is a set of numbers that you have assembled: the digitiser's, the amplifier's, the sensor's, the software's analysis. The assembly's uncertainty is yours to compute, and the software's contribution is the one that no data sheet supplies.
+
+The practical's consequence: a virtual instrument's uncertainty's budget must have a line for the software. That line contains the scaling's error, the analysis's error, the rounding, the timing's effect and the version's identity. It is often small and it is occasionally enormous, and the difference is the validation.
+
+THE CONSEQUENCE FOR THE CALIBRATION
+
+The second consequence is that the calibration's chain runs through the software.
+
+The calibration's certificate covers the hardware. The software's scaling converts the hardware's counts to the engineering's units, and the scaling's constant is a calibration's constant that the certificate does not cover.
+
+If the constant is typed into the code, it is a calibration that is invisible in the certificate, unversioned in the records and vulnerable to the next person's edit. If it lives in a file with a version and a record, it is a calibration that the quality's system can see.
+
+The discipline is therefore: every constant that affects the result lives in a controlled place, with a version and an owner, and every change is recorded. This is the same discipline that the environmental's course applied to the calibration's interval, applied to the code.
+
+THE CONSEQUENCE FOR THE RECORD
+
+The third consequence is that the record must include the software's identity.
+
+A measurement's result that cannot be attributed to a version of the software is a result whose reproduction requires the same version, which may no longer exist. The record therefore contains the software's version, the configuration's file, the driver's version, the operating system's version and the instrument's firmware.
+
+This is not a bureaucratic's flourish. It is the same traceability that the certificate provides for the hardware, extended to the part that the certificate does not reach.
+
+THE FLEXIBILITY'S PRICE
+
+The flexibility's price is the validation's burden, and it is worth stating plainly.
+
+A box that is used within its specification needs no validation beyond its calibration, because the manufacturer has validated it. A virtual instrument's every function is a new instrument, and the validation is the evidence that the function does what the specification says.
+
+A laboratory that builds its own virtual instruments and does not validate them has, in effect, a set of uncalibrated instruments whose errors are unknown. That is the central message of this elective, and the rest of the course is the method.
+
+REAL-LIFE PRACTICAL: THE SCREENSHOT THAT WAS THE RECORD
+
+A production's test station recorded its results by the operator's taking a screenshot of the display and saving it to a folder.
+
+The station ran for two years, and an audit asked for the evidence of a particular unit's test. The screenshot existed, and it showed the pass's indication and the measured value.
+
+The audit then asked how the value had been computed, and the answer was that the station's program had applied a temperature's correction and a gain's correction whose coefficients were in the code, and that the version of the code that had produced the screenshot could not be identified, because the program had been edited nine times in the two years, and the screenshots did not record the version.
+
+The result could not be defended. The station's measurements were probably correct and the evidence was insufficient, and the whole production's batch required a re-test.
+
+The lesson: the record must be the data plus the identity of everything that produced it. A screenshot is an image of a number, and a number without its provenance is not evidence.
+
+HANDS-ON ACTIVITY: THE ARCHITECTURE'S DRAWING
+
+Draw the chain of a virtual instrument that you use or can imagine: the transducer, the conditioning, the digitiser, the driver, the program, the analysis, the display and the record. For each link, write the component, its specification's source and where its uncertainty enters. Then mark the links that are hardware and the links that are software, and count how many of the software's links have a documented validation.
+
+SELF-CHECK FOR MODULE ONE
+
+Why must a virtual instrument's uncertainty's budget contain a line for the software? Answer: because the software performs the scaling, the filtering and the analysis that convert the hardware's counts to the reported value, so its correctness affects the result and its error is not covered by the hardware's calibration.
+
+====================================================================
+MODULE TWO: THE ARCHITECTURE
+====================================================================
+
+The architecture is a layered one, and each layer's boundary is a place where the measurement can be lost or captured.
+
+THE LAYERS
+
+The physical layer is the transducer and the conditioning: the bridge, the charge's amplifier, the filter, the isolation. Its specification is the sensor's and the analogue's, and its uncertainty is the one that the earlier courses taught.
+
+The conversion's layer is the digitiser, the source or both, with its resolution, its rate, its range and its accuracy.
+
+The driver's layer is the vendor's software that talks to the hardware: the API, the register's access, the interrupt's handling, the buffering.
+
+The transport's layer is the bus: the PCI, the USB, the Ethernet, the GPIB, with its latency, its bandwidth and its determinism.
+
+The application's layer is your program: the configuration, the acquisition's sequence, the analysis and the decision.
+
+The presentation's layer is the display and the record, which is what the operator sees and what the audit reads.
+
+THE BOUNDARIES
+
+Each boundary between the layers is a place where the data change their form, and each is a place where a mistake can be made.
+
+At the conversion's boundary, the counts become the volts, and the scaling's constant is applied. At the driver's boundary, the volts become the samples in a buffer, and the timestamp is attached or lost. At the transport's boundary, the samples become the packets, and the ordering and the loss can occur. At the application's boundary, the samples become the engineering's units, and the calibration's chain is completed. At the presentation's boundary, the values become the display and the record, and the rounding and the formatting occur.
+
+The engineering's practice is to define each boundary's contract: the units, the type, the range, the timestamp, the validity's flag and the metadata. A boundary whose contract is undefined is a boundary where an error will be introduced and attributed to the wrong layer.
+
+THE PARTITION
+
+The partition between the hardware and the software is a design's decision, and it is one of the most consequential in the system.
+
+The hardware's timing is deterministic; the software's is not. So anything that must happen at an exact time belongs in the hardware: the sample's clock, the trigger, the gating, the averaging over a fixed window, the first-in-first-out buffer.
+
+The software's strength is the decision, the analysis and the presentation, which are not time-critical in the same sense.
+
+A design that puts the timing in the software has a system whose timing varies with the computer's load, and the course's Module Five will show what that costs.
+
+THE SYSTEM'S EXAMPLE
+
+Consider a strain's measurement on a rotating shaft.
+
+The hardware: the strain gauges, the bridge, the amplifier, the slip ring or the telemetry, the antialiasing's filter, the digitiser with its sample's clock.
+
+The software: the configuration of the digitiser's rate and range, the conversion to the strain with the gauge's factor and the bridge's excitation, the filtering and the averaging, the detection of the once-per-revolution's marker, the order's analysis, the display and the record.
+
+The partition's decisions: the sample's rate is set by the hardware's clock, the marker's capture is by the hardware's trigger, the averaging is in the software because it is over the revolutions and not over the time. The timing-critical parts are in the hardware, and the analysis is in the software, and the boundary's contract is the array of the samples with the sample's rate and the marker's index.
+
+That is an architecture, and it can be reviewed, tested and validated. A program that does all of it in one loop, with the timing derived from the loop's speed, is not an architecture; it is a hope.
+
+REAL-LIFE PRACTICAL: THE BUFFER THAT WAS TOO SMALL
+
+A system measured the vibration of a machine's start-up, which lasted four seconds and included the transient that the engineer wanted.
+
+The digitiser was configured for one hundred thousand samples per second, and the driver's buffer was the default of ten thousand samples, which is a tenth of a second.
+
+The program read the buffer every fifty milliseconds, and at the start-up's peak the data's rate exceeded the read's rate for a few milliseconds, and the buffer overflowed. The driver's overflow's flag was not read, and the recorded waveform had a gap of fifteen milliseconds in the middle of the transient.
+
+The engineer's analysis showed a spectral feature that was the artefact of the gap, and a month was spent looking for the mechanical cause.
+
+The remedy was the buffer's size for the whole record's duration, the read's rate independent of the display, and the overflow's flag as a part of the record's validity.
+
+The lesson: the buffer's sizing is a design's calculation, not a default. The buffer must hold the worst-case's burst between the reads, and the overflow must be detected and recorded, as the real-time's course taught for the acquisition.
+
+HANDS-ON ACTIVITY: THE BOUNDARY'S CONTRACT
+
+For each of the five boundaries of a virtual instrument, write the contract: the units, the data's type, the range, the timestamp, the validity and the metadata. Then mark the contract's items that are currently undocumented in your system, and rank them by the risk that they create.
+
+SELF-CHECK FOR MODULE TWO
+
+Why should the timing-critical functions be placed in the hardware? Answer: because the hardware's timing is deterministic and the software's is not, so a function that must occur at an exact time cannot be guaranteed in the software, whose execution depends on the operating system's scheduling and the machine's load.
+====================================================================
+MODULE THREE: CONTROLLING THE INSTRUMENTS
+====================================================================
+
+The control of the instruments is the part of the work that consumes the most engineering's time, and most of it is avoidable with a little knowledge.
+
+THE BUSES
+
+The bus carries the commands and the data between the computer and the instrument, and its characteristics determine the achievable rate and the determinism.
+
+The GPIB, the general purpose interface bus, is the veteran: eight data's lines, a handshake, a controller and up to fifteen devices. It is slow by modern standards, a few hundred kilobytes per second, and it is deterministic enough for the instrument's control, and it remains in the calibration's laboratories because the instruments last for decades.
+
+The USB is the modern's choice, with the test and measurement class as the standard's profile. Its advantages are the ubiquity and the rate; its difficulty is the latency and the driver's behaviour, because the USB's transactions are scheduled by the host's controller and the latency varies from a fraction of a millisecond to several milliseconds with the load.
+
+The Ethernet, with the local's instrument's extensions, gives the rate and the distance, and its determinism is the network's determinism, which the earlier elective treated.
+
+The VXI and the PXI are the card-based buses in the chassis, with the shared clock and the trigger's lines, and they are the choice for the high-channel-count and the tightly synchronised systems.
+
+The serial's buses, the RS-232 and the RS-485, persist for the simple and the legacy's instruments, and their timing is the character's rate.
+
+THE COMMAND'S LANGUAGE
+
+The instruments are controlled by the commands, and the dominant language is the standard's commands for the programmable instruments.
+
+A command sets a parameter, a query asks for a value, and the query's response must be read before the next command is sent, or the instrument's output's buffer fills and the next command is lost or the instrument reports an error.
+
+The unit's suffix is a part of the command, and a value without the unit is interpreted in the instrument's default. The classic error is the command that sets a voltage in millivolts when the instrument's default is volts, and the error's result is a measurement a thousand times wrong that every subsequent check confirms, because the check uses the same command.
+
+The status's registers are the other half of the language, and they are the part that the users ignore. The instrument's status's byte reports whether the command was accepted, whether the data are ready, whether an error occurred; the standard defines the bits and the query. A program that does not read the status is a program that cannot tell a failure from a success.
+
+THE TRANSPORT'S ABSTRACTION
+
+The software that sits between the program and the bus is the library that the industry calls the virtual instrument's software architecture, and its role is to present the same call whatever the bus is.
+
+The program opens a session to the instrument's address, writes the command, reads the response, and the library handles the bus's details. The driver's specific libraries sit above, providing the instrument's functions: the set of the range, the trigger, the read of the waveform.
+
+The rule that saves the most time: use the vendor's driver rather than the raw commands where the driver exists, because the driver encodes the instrument's peculiarities, and use the raw commands only for the functions that the driver does not expose, and then with the status checked.
+
+THE TIMING OF THE QUERIES
+
+The query and the response have a timing that the programmer must respect.
+
+The instrument may take a variable time to process the command, depending on the range's change, the filter's settling or the trigger. The read that is issued too early returns the previous value or times out; the read with the fixed delay that is too short for the worst case fails intermittently.
+
+The correct pattern is the completion's query: the program sends the operation's command, then asks the instrument whether the operation is complete, and reads when it is. The alternative is the status's polling or the service's request, and the choice depends on the instrument's support.
+
+THE TIMEOUT
+
+The timeout is the protocol's protection, and its value is a design's decision.
+
+A timeout that is too short produces the intermittent failures that appear only under the load; a timeout that is too long converts the failure into a hang that costs the operator an hour.
+
+The design's rule is the timeout of a few times the expected's worst case, with the error reported and the recovery attempted, and with the time of the failure recorded. The recovery is the part that the production's systems need: the instrument is reset, the function is retried once, and the failure is logged with the state.
+
+REAL-LIFE PRACTICAL: THE INSTRUMENT THAT ANSWERED THE PREVIOUS QUESTION
+
+A calibration's bench read the instrument's readings with a fixed delay of fifty milliseconds after the trigger, and the bench failed on about one measurement in a thousand, with a value that was plausible and about one step off.
+
+The investigation found that the instrument's range's change took up to two hundred milliseconds, and when the range changed, the read returned the value from the previous measurement, which was plausible because the readings were similar.
+
+The remedy was the completion's query with the status's check, and the timeout at the worst-case's duration. The failure's rate went to zero.
+
+The lesson: a fixed delay is a guess about the instrument's timing, and the guess fails at the worst moment. The completion's query is the correct pattern, and the status's check is what makes the failure visible rather than plausible.
+
+HANDS-ON ACTIVITY: THE COMMUNICATION'S REVIEW
+
+Review a program that controls an instrument: the bus, the command's sequence, the queries, the timeouts, the status's check and the error's handling. Then write the corrected sequence for one operation, with the completion's query, the status's check, the timeout and the recovery.
+
+SELF-CHECK FOR MODULE THREE
+
+Why must the query's response be read before the next command is sent? Answer: because the instrument's output's buffer retains the unread response, so the next command's execution and the subsequent reads become misaligned, and the program receives the previous query's answer.
+
+====================================================================
+MODULE FOUR: THE PROGRAMMING MODELS
+====================================================================
+
+The structure of the program determines whether the measurement is reliable, and the structure has a few proven forms.
+
+THE DATAFLOW MODEL
+
+The dataflow's model, which the graphical languages make visible, executes a node when its inputs are available, so the program's flow is the data's path rather than a sequence of statements.
+
+Its advantage is the correspondence with the measurement's chain: the samples flow from the acquisition to the scaling to the filter to the display, and the diagram looks like the architecture. Its discipline is that each node must be a pure function of its inputs, with no hidden state, or the execution's order becomes significant and the diagram lies.
+
+Its loop structures are the ones that matter: the while loop for the continuous's acquisition, the for loop for the fixed's number of the iterations, and the structure that carries the data between the iterations.
+
+THE EVENT'S MODEL
+
+The event's model responds to the user's actions and the instrument's notifications, and it is the model of the graphical operating systems.
+
+Its role in the instrument is the interface: the button, the menu, the timer, the alarm. Its danger is the interference with the acquisition: an event's handler that runs in the same thread as the acquisition blocks the acquisition, and the measurement's timing becomes the operator's clicking's rate.
+
+THE STATE MACHINE
+
+The state machine is the model for the sequence of the operations, and it is the correct one for the test's procedure.
+
+The states are the steps: the initialise, the configure, the acquire, the analyse, the decide, the record, the shut down. The transitions are the conditions: the command's received, the data's ready, the error's occurred. The machine's virtue is that every state is explicit and every transition is defined, so the procedure is reviewable and the failure's paths are visible.
+
+For the automated test's systems, the state machine is what makes the difference between a program that works and a program that can be described in the operating's procedure.
+
+THE PRODUCER AND THE CONSUMER
+
+The producer and the consumer's structure is the model for the decoupling of the slow from the fast.
+
+The acquisition produces the samples into a queue, and the analysis, the display and the record consume them at their own rates. The queue's depth is the buffer between the rates, and its behaviour when full is the design's decision: the drop with the flag, the block with the timing's consequence, or the size that makes the case impossible.
+
+This is the same structure as the ring buffer of the real-time's course, and it is the right answer to the problem of the display's slowness delaying the acquisition.
+
+THE ANTI-PATTERNS
+
+Four anti-patterns account for most of the failures of the virtual instruments.
+
+The polling's loop: the program repeatedly asks whether the data are ready, without the wait, and consumes the processor so that the other functions starve. The remedy is the event or the blocking's read.
+
+The race: two parts of the program touch the same data without the coordination, and the result depends on the timing. The remedy is the single owner or the lock, and the recognition that the shared's state is the source of the races.
+
+The user interface's thread doing the measurement: the acquisition runs in the interface's thread, so the display's update blocks the acquisition, and the measurement's timing depends on the screen's drawing. The remedy is the separation of the threads, with the queue between them.
+
+And the hidden's configuration: the parameters spread through the code, so the same program produces different results depending on which constant was edited. The remedy is the configuration's file, which Module Seven treats.
+
+REAL-LIFE PRACTICAL: THE DISPLAY THAT CHANGED THE MEASUREMENT
+
+A system measured a slowly varying signal at ten samples per second and displayed it on a chart that redrew the whole history at each sample.
+
+The measurement was correct when the chart was closed and noisy when it was open, and the noise's spectrum depended on the window's size.
+
+The investigation found that the redraw took about a hundred and eighty milliseconds, and the acquisition ran in the same thread, so the effective sample's period was the redraw's duration plus the intended interval. The signal's values were correct, and their times were wrong, and the computed rate of change was wrong by the ratio of the periods.
+
+The remedy was the producer and the consumer's structure: the acquisition in its own loop with the hardware's clock, the queue, and the chart that draws what it finds without blocking the acquisition.
+
+The lesson: the display is a consumer and it must not be in the acquisition's path. The separation is the structure that the real-time's discipline requires, and its absence produces a measurement that depends on the size of the window.
+
+HANDS-ON ACTIVITY: THE MODEL'S CHOICE
+
+For a measurement's system that you know, identify the model that it uses for the acquisition, the sequence and the interface. Then write which anti-pattern it contains, and the smallest structural change that would remove it.
+
+SELF-CHECK FOR MODULE FOUR
+
+Why must the display not be in the acquisition's path? Answer: because the display's drawing time is variable and often long, so if the acquisition waits for it, the sample's interval becomes the drawing's duration, and the timing of the measurement depends on the interface rather than on the measurement's requirement.
+
+====================================================================
+MODULE FIVE: TIMING AND DETERMINISM IN THE SOFTWARE
+====================================================================
+
+The software's timing is the subject that the virtual instrument's designer must understand, because it is where the instrument's performance is silently lost.
+
+THE SOFTWARE-TIMED LOOP
+
+The simplest acquisition is the software-timed loop: the program reads the instrument, waits, reads again, and the sample's interval is the loop's duration.
+
+Its timing is the sum of the read's duration, the processing and the wait, and each varies with the instrument, the driver and the computer's load. The resulting sample's interval has a jitter of milliseconds and occasionally of tens of milliseconds, and the timestamps that the program assigns are the times of the reads and not of the conversions.
+
+The software-timed loop is adequate for the measurements whose bandwidth is a few hertz and whose requirement does not include the timing's accuracy. It is not adequate for the vibration, the transient, the control or anything whose frequency's content matters, and the reason is the sampling's theorem: an irregular sampling of a fast signal aliases the content and produces a spectrum that is an artefact of the loop's jitter.
+
+THE HARDWARE-TIMED ACQUISITION
+
+The hardware-timed acquisition puts the sample's clock in the digitiser, and the software's role is the configuration and the retrieval.
+
+The digitiser's clock defines the interval exactly, and the samples are stored in the hardware's buffer with the timestamps that the clock provides. The program retrieves the blocks, and the block's rate must exceed the sample's rate on average, with the buffer absorbing the variation.
+
+The consequences are the deterministic's sampling and the well-defined's bandwidth. The jitter's contribution to the measurement is then the clock's jitter, which is specified in picoseconds, and not the software's, which is in milliseconds.
+
+THE TRIGGER
+
+The trigger is the event that starts or gates the acquisition, and it belongs in the hardware for the same reason.
+
+An edge or a level or a pattern or a window triggers the acquisition, and the triggering is performed by the digitiser's comparator, with a resolution of a sample and a rearm's time that the data sheet states.
+
+A start that is issued by the software has the software's latency, which is why the fast transients are captured with the hardware's trigger and the pre-trigger's samples.
+
+THE MULTI-DEVICE SYNCHRONISATION
+
+A system with several instruments must sample them together, and the synchronisation is a design's problem that the earlier elective treated.
+
+The mechanisms are the shared clock's line, the trigger's line, the time's protocol over the network and the timestamped's approach with the common's time base.
+
+The error's magnitudes differ by orders: the shared clock gives nanoseconds, the network's protocol gives microseconds, and the software's sequential reads give milliseconds.
+
+THE REAL-TIME'S QUESTION
+
+The virtual instrument on a general-purpose computer is not a real-time system, and the honest design recognizes it.
+
+The operating system schedules the program's threads without the guarantee, the drivers' and the interrupts' latencies are not bounded, and the machine's other software competes.
+
+The consequences for the design are three. The timing's critical functions go into the hardware. The software's loops are written to tolerate the delay, with the queues and the buffers. And the requirements that are truly real-time go to a real-time's target: the programmable logic, the real-time's operating system or the dedicated's processor.
+
+The modern's platforms allow the same program to be built for both the desktop and the deterministic's target, and the code's structure can be the same while the execution's guarantees differ. The design must state which guarantees apply to which part.
+
+REAL-LIFE PRACTICAL: THE FREQUENCY THAT WAS THE COMPUTER'S
+
+A laboratory's system measured the impedance of a cell by sweeping the frequency, and the phase's measurement showed a peak at about fifty hertz that no electrochemical's mechanism explained.
+
+The peak was the mains's interference, and the investigation found that the software-timed loop's sample's interval was locked to the mains's period through the operating system's timer, so the interference appeared at a specific frequency in the computed spectrum, and the averaging did not suppress it because it was coherent with the sampling.
+
+The remedy was the hardware-timed acquisition with a sample's rate that was not a multiple of the mains's frequency, and the peak disappeared.
+
+The lesson: a software-timed loop has a spectrum, and the spectrum is the computer's. The sampling's clock in the hardware removes the artefact, and the choice of a rate that is not harmonically related to the interference is the second measure.
+
+HANDS-ON ACTIVITY: THE TIMING'S SPECIFICATION
+
+For a measurement's system, state the sample's rate, the bandwidth, the required jitter, the trigger's requirement and the synchronisation's requirement. Then state which of them can be met by the software and which require the hardware, and write the sentence that justifies the partition.
+
+SELF-CHECK FOR MODULE FIVE
+
+Why does an irregular sampling of a fast signal produce an artefact? Answer: because the sampling's theorem applies to a uniform grid, so the irregular intervals alias the high-frequency content into the low frequencies, and the resulting spectrum is a product of the loop's jitter as well as of the signal.
+====================================================================
+MODULE SIX: THE ANALYSIS IN SOFTWARE
+====================================================================
+
+The analysis is where the measurement's numbers are made, and it is where the quiet errors live.
+
+THE WAVEFORM AND ITS METADATA
+
+A waveform is not an array. It is an array with the timing and the units, and the software's data type that carries the three together is the one to use.
+
+The array alone loses the sample's interval and the first sample's time, so every frequency's calculation and every time's calculation depends on a parameter that someone must remember, and someone eventually forgets.
+
+The metadata also carries the calibration's state, the channel's identity, the range, the filter's setting and the validity's flags. A waveform without its metadata is a set of numbers whose interpretation depends on a document that may not exist.
+
+THE SCALING AND THE UNITS
+
+The scaling converts the digitiser's counts to the engineering's units, and its correctness is the first duty of the analysis.
+
+The conversion's chain is: the counts to the volts by the range and the resolution; the volts to the sensor's output by the amplifier's gain; the output to the physical quantity by the sensor's sensitivity and the bridge's or the circuit's constants.
+
+Each step's constant has a unit and an uncertainty, and the chain's uncertainty is computed by the propagation. The software's job is to make the chain explicit: the constants in named variables with units, the conversion in one place, and the result's unit checked against the expected.
+
+THE HAZARD OF THE SCATTERED CONSTANT
+
+The classic's hazard is the constant that appears in several places.
+
+A gain's factor is used in the acquisition's scaling, in the display's axis and in the report's calculation, and one of the three is edited and the other two are not. The result is a measurement that is consistent internally and wrong in the report, or a display that disagrees with the record.
+
+The defence is the single source: the constant is defined once, in a configuration's file, and the three uses read it. The change's record then shows the change and the validator can check the three uses at once.
+
+THE FILTERING AND THE AVERAGING
+
+The filters and the averages in the software are a part of the measurement's definition, and they must be documented as such.
+
+A moving average of ten samples is a low-pass filter with a defined response, and it changes the bandwidth and the phase. A median's filter removes the spikes at the cost of the edges. A smoothing's spline changes the values at the peaks.
+
+The documentation must state the filter, its parameters and its effect on the bandwidth, and the raw data must be preserved so that the effect can be revisited. A result computed from a filtered signal and a result computed from the raw signal are different measurements, and the report must say which.
+
+THE NUMERICAL'S PRECISION
+
+The floating-point arithmetic has a precision, and the analysis can lose it.
+
+The accumulation of a million samples in single precision loses the low bits; the subtraction of two nearly equal values loses the significant figures; the integer's overflow in the counter is silent in some languages.
+
+The practical's rules: the double precision for the accumulation, the compensated summation for the long sums, the integer's widths that the range requires, and the check of the result against an independent's calculation.
+
+THE VERSION AND THE REPRODUCIBILITY
+
+The analysis is a computation, and a computation is reproducible only if the code, the parameters and the input are known.
+
+The version's control, the configuration's file, the input's archive and the record of the parameters are the four items, and their absence is the reason that a result cannot be defended a year later.
+
+REAL-LIFE PRACTICAL: THE CORRECTION THAT WAS APPLIED TWICE
+
+A test station applied a temperature's correction to the measured value, and the report applied a correction to the corrected value, because the report's template had been written before the station's software added the correction.
+
+The error was a few per cent, in the conservative's direction, so the product's pass's rate was slightly low and no one noticed for a year.
+
+The discovery came from the comparison with a second station that had only one correction, and the difference's magnitude was a function of the temperature, which made the cause visible.
+
+The lesson: a correction is a step in the chain, and the chain must be drawn and reviewed. The single source of the constant and the single place of the correction are the structural defences, and the cross-station's comparison is the test that finds what the structure missed.
+
+HANDS-ON ACTIVITY: THE CHAIN'S AUDIT
+
+Write the scaling's chain of a measurement as a series of equations, with the units and the uncertainty of each constant. Then search your code for every occurrence of each constant, and list the places where a value is applied more than once. That list is your risk.
+
+SELF-CHECK FOR MODULE SIX
+
+Why is a waveform more than an array? Answer: because the interpretation of the values requires the sample's interval, the first sample's time, the units and the validity, and an array without them forces the interpretation to depend on an external assumption that is easily lost.
+
+====================================================================
+MODULE SEVEN: ENGINEERING THE CODE
+====================================================================
+
+The code is a part of the instrument, and the practices of the software's engineering are the practices that make the instrument reliable.
+
+THE MODULARITY
+
+The modularity is the division of the program into the parts with the defined interfaces, and its criterion is the test: a module can be tested alone.
+
+The acquisition's module, the analysis's module, the decision's module and the record's module should each be testable with an input that comes from a file rather than from an instrument.
+
+The modularity's payoff is the reuse, which is the virtual instrument's economic's advantage, and the validation, which is the ability to test the analysis once and to trust it in fifty systems.
+
+THE CONFIGURATION'S FILE
+
+Everything that varies between the applications belongs in a configuration's file, and everything that does not vary belongs in the code.
+
+The instrument's address, the channel's list, the ranges, the rates, the constants, the limits and the file's paths are the configuration. The algorithm's structure, the units' conversions and the error's handling are the code.
+
+The file's format should be text so that it can be diffed and versioned, and the file should carry a version and a validation's schema, so that a missing or a wrong entry produces a clear message rather than a silent default.
+
+THE SIMULATION
+
+The simulated instrument is the practice that makes the code testable, and it is the analogue of the calibration's artefact.
+
+A simulated driver that produces a known waveform, or a recorded file that is replayed, allows the analysis's and the decision's modules to be tested without the hardware, at any time, by anyone, deterministically.
+
+The simulations should cover the normal case, the boundary's cases, the failure's cases and the adversarial's cases: the saturation, the timeout, the missing sample, the out-of-range's value.
+
+THE VERSION'S CONTROL
+
+The version's control is the record that ties the result to the code, and it is mandatory in any application whose results are relied upon.
+
+The practice: a repository for the code and the configuration, a tagged version for every release, the commit's message that explains the change, and the version's identifier recorded with the data.
+
+The branch's discipline is the minimal one: the main's branch is the validated state, and the changes are made in the branches and merged with the review.
+
+THE UNIT'S TESTS
+
+A unit's test is a check of the module against a known input and output, and it is the software's version of the calibration's check.
+
+The test's set for a virtual instrument covers the scaling's chain with the known values, the analysis with the known signals, the decision's logic with the boundary's cases, and the record's format with the known content.
+
+The tests are run automatically at each change, which is the practice that the software's engineering calls the continuous's integration, and its value is the confidence that the change did not break the measurement.
+
+THE ERROR'S HANDLING
+
+The error's handling is the part of the code that the operator meets at three in the morning, and it deserves the design.
+
+Every failure must be detected, and the detection is the status's check, the range's check and the timeout. Every failure must be reported in the language of the operator: what happened, what it means, what to do. And every failure must leave the system in a defined state, so that the next step is not a corrupted file or a stuck instrument.
+
+The worst's failure is the silent one: the value that is reported when the instrument did not answer, the default that is used when the configuration is missing, the pass that is declared when the test did not run.
+
+REAL-LIFE PRACTICAL: THE UPDATE THAT CHANGED THE RESULTS
+
+A laboratory's system was updated to fix a display's bug, and the measurements' values shifted by about one point five per cent.
+
+The update had also changed a library's function that the analysis used, and the function's averaging's behaviour had changed from the arithmetic to the harmonic's mean, which the analysis's code had relied upon without stating it.
+
+The shift was small and systematic, and it was found only because the laboratory's control's chart showed the step.
+
+The remedy was the pinning of the library's version, the unit's test that compared the analysis's output against the reference's values with the tolerance, and the review's rule that any dependency's change is a change to the measurement.
+
+The lesson: a dependency is a part of the measurement's chain. The library's version belongs in the record with the application's, and the unit's test with the known values is the check that catches the change before the data do.
+
+HANDS-ON ACTIVITY: THE TEST'S PLAN
+
+Write the test's plan for a virtual instrument's analysis's module: the inputs, the expected outputs, the tolerance and the sources. Then write the three failure's cases that the plan must include, and the check that would catch a silent failure in the acquisition.
+
+SELF-CHECK FOR MODULE SEVEN
+
+Why is the simulated instrument essential to the validation? Answer: because it allows the analysis and the decision to be tested against a known input, deterministically and without the hardware, which is the only way to establish that a result's change comes from the analysis and not from the instrument.
+
+====================================================================
+MODULE EIGHT: THE OPERATOR AND THE INTERFACE
+====================================================================
+
+The interface is the part of the instrument that the user experiences, and it determines whether the instrument's capability is used or wasted.
+
+WHO THE OPERATOR IS
+
+The interface's design begins with the question of who the user is and what they are doing.
+
+The test's technician runs the same sequence two hundred times a day, and needs the speed, the consistency and the error's message that says what to do.
+
+The engineer developing the test runs it twice a day and changes everything, and needs the access to the parameters and the visibility of the intermediate's values.
+
+The auditor reads the record a year later and needs the traceability of the values, the version and the conditions.
+
+The manager sees the summary and needs the trends and the exceptions.
+
+A single interface that serves all four serves none, and the design must choose the primary user and provide the access for the others.
+
+THE PRINCIPLES
+
+The interface's principles are the classical human factors, and they are worth stating because they are the ones that the field's interfaces violate.
+
+The visibility of the state: the operator must be able to see at a glance whether the system is running, waiting, failed or complete, and what it is doing.
+
+The prevention rather than the correction: the control that cannot be pressed at the wrong time is better than the error's message after the press.
+
+The confirmation for the destructive: the actions that lose the data or move the hardware require the deliberate confirmation, and the confirmation must be a real decision and not a reflex.
+
+The consistency: the same control does the same thing in every screen, and the same colour means the same state.
+
+The feedback: every action produces a response within the time that the operator expects, even if the response is "working".
+
+And the readability at the distance and the lighting of the real use, which is not the developer's desk.
+
+THE ALARM
+
+The alarm is the interface's most consequential element, and it has its own discipline.
+
+An alarm must be actionable, that is, it must tell the operator what to do. An alarm that says "error 47" is a message; an alarm that says "the pressure's transducer has not answered; check the cable at the rear of the rack and press retry" is an alarm.
+
+An alarm must be prioritised, because the operator cannot respond to twenty at once. The hierarchy of the safety's, the quality's and the informational is the standard's approach.
+
+And the alarm must not be cry-wolf: the nuisance's alarm trains the operator to ignore the panel, and the ignored panel is the one that misses the real event.
+
+THE LOG AND THE RECORD
+
+The log is the interface's other product, and its purpose is different from the display's.
+
+The display shows the present; the log records the past, and the past is what the audit, the investigation and the improvement need.
+
+The log's content: the time from a monotonic and a wall clock, the event, the values, the user, the version and the outcome. The log's format: the machine-readable and the append-only, so that it can be analysed and cannot be edited.
+
+THE FAMOUS FAILURE
+
+The interface's failures are famous in the literature because they are the ones that destroy the systems.
+
+The mode's error: the interface that does the same action differently in two modes, and the operator who does not know which mode is active.
+
+The unit's error: the display in one unit and the input in another, and the value that is a factor of a thousand wrong and plausible.
+
+The default's error: the parameter that is left at the default because the screen did not make it visible, and the test that passed with the wrong setting.
+
+REAL-LIFE PRACTICAL: THE UNIT THAT WAS NOT ON THE SCREEN
+
+A bench's operator entered the part's nominal's dimension in millimetres and the program interpreted it in micrometres, because the program's internal unit was the micrometre and the field's label said only "nominal".
+
+The parts were a factor of a thousand out, and the test rejected all of them, and the operator's response was to widen the tolerance until the parts passed.
+
+The whole batch was accepted under a tolerance that was a thousand times the intended, and the discovery came from the design's review of a product that failed in the field.
+
+The lesson: the unit must be on the label and in the value's type. The physical quantity's type that carries its unit is the structural defence, and the review of the screen's labels is a part of the validation.
+
+HANDS-ON ACTIVITY: THE INTERFACE'S REVIEW
+
+Review an interface that you use: the state's visibility, the prevention, the confirmation, the consistency, the feedback, the alarm's actionability and the units' labels. Then write the three changes that would most reduce the risk of the operator's error, and the test that would demonstrate each.
+
+SELF-CHECK FOR MODULE EIGHT
+
+Why must an alarm be actionable? Answer: because the operator's response to an alarm is a decision about what to do, so an alarm that does not identify the action leaves the operator to guess, and the guessing is where the time and the errors are lost.
+
+====================================================================
+MODULE NINE: VALIDATION AND THE REGULATED LABORATORY
+====================================================================
+
+The virtual instrument in a laboratory whose results are relied upon must be validated, and the validation has a defined content.
+
+WHAT THE VALIDATION MUST ESTABLISH
+
+The validation must establish four things, and each has its evidence.
+
+That the software performs the intended function, which is the functional's test against the specification.
+
+That the function is correct in the metrological sense, which is the comparison against the reference's values with the uncertainty.
+
+That the software is under control, which is the version's record, the change's control and the access.
+
+And that the software's failures are detected and handled, which is the failure's test and the diagnostic's coverage.
+
+THE ACCREDITED LABORATORY'S REQUIREMENTS
+
+The laboratory's accreditation's standard requires that the software used in the measurements be validated for its intended use, and the guidance is specific.
+
+The software's identification and the version, the configuration's control, the validation's records, the protection against the unauthorised's change, the data's integrity and the traceability of the computation.
+
+The commercial software that is widely used is validated by the manufacturer and by the laboratory's own verification of the functions it uses; the laboratory's own software requires the full validation; and the spreadsheet, which is the most common of all, is the one that the laboratories most often forget: a spreadsheet with a formula that is wrong is an unvalidated instrument.
+
+THE REGULATED ENVIRONMENT
+
+In the regulated environments, the requirements are stricter and they have names.
+
+The electronic records' and signatures' rules require the audit's trail, the access's control, the record's retention and the signature's meaning.
+
+The medical device's and the pharmaceutical's standards require the validation of the computerised systems through the life cycle, with the plan, the specification, the test and the traceability.
+
+The pattern is the same in all of them: the software is a part of the product or the measurement, and its development is controlled, documented and verified in proportion to the risk.
+
+THE SPREADSHEET AND THE SCRIPT
+
+Two practical cases deserve a specific word.
+
+The spreadsheet is a virtual instrument that nobody validates. Its formulas are invisible, its versions proliferate, its cells are edited by everyone, and its results are trusted because they are in a familiar grid. The laboratory's policy should be: no spreadsheet in a measurement's chain unless it is validated, locked and versioned, and preferably not at all.
+
+The script is the same problem in a different dress: a short program written by the researcher to compute the result, unversioned, undocumented, and used for the paper. The reproducibility's requirement of the dissertation's course applies: the script is the method, and the method must be recorded.
+
+THE VALIDATION'S RECORD
+
+The validation's record is the document that the auditor reads, and it contains the plan, the specification of the function, the test's cases and results, the deviations and their resolution, the version and the sign-off.
+
+It is the same structure as the calibration's certificate, applied to the software, and its absence is the same as an uncalibrated instrument.
+
+REAL-LIFE PRACTICAL: THE SPREADSHEET THAT COST THE ACCREDITATION
+
+A laboratory's uncertainty's budget was computed in a spreadsheet that had been developed over ten years and used in every certificate.
+
+An assessment found that the spreadsheet's combining's formula summed the contributions arithmetically rather than in quadrature, for one of the two branches that the laboratory used, because the branch had been copied from an older sheet and the formula had not been updated with the standard's change.
+
+The laboratory's reported uncertainties had been overestimated by a factor of about two for that branch for six years, which was conservative and which was wrong.
+
+The finding was a non-conformity, and the remedy was the correction, the re-issue of the affected certificates and the validation of the spreadsheet with the test's cases.
+
+The lesson: the spreadsheet is software and it must be validated. Its invisibility is the reason it is the most dangerous instrument in the laboratory, and the test's cases with the known values are the minimum's defence.
+
+HANDS-ON ACTIVITY: THE VALIDATION'S PLAN
+
+Write the validation's plan for a virtual instrument or a spreadsheet in your own work: the function's specification, the test's cases with the expected values, the tolerance, the reference's source, the failure's cases, the version's control and the sign-off. Then identify the one function that you could not test today because its expected value is not documented.
+
+SELF-CHECK FOR MODULE NINE
+
+Why is a spreadsheet in a measurement's chain a risk even when its arithmetic is correct? Answer: because its formulas are invisible and its version is uncontrolled, so an edit changes the result without a record, and there is no evidence of what computed a historical value.
+
+====================================================================
+MODULE TEN: CASE STUDY AND EXERCISES
+====================================================================
+
+We now assemble the course into one system, and then set the exercises.
+
+THE REQUIREMENT
+
+A production's test station must measure a pressure sensor's output at three temperatures and three pressures, compute the sensitivity and the offset, decide the pass, and record the result with the traceability.
+
+THE HARDWARE
+
+A pressure controller with its own transducer, a climatic's chamber, a programmable supply and a six-and-a-half-digit multimeter.
+
+THE ARCHITECTURE
+
+The chamber and the pressure controller are controlled over the Ethernet; the multimeter over the USB with the vendor's driver. The acquisition is hardware-timed in the multimeter for the readings' blocks, and the pressure's stability is confirmed by the controller's own reading before each measurement.
+
+The partition: the timing of the readings is in the multimeter; the pressures' set points and the stability's check are in the software; the decision and the record are in the software.
+
+THE SEQUENCE
+
+The program is a state machine: the initialise, the chamber's ramp, the pressure's set, the stability's wait, the reading's block, the analysis, the next point, the decision, the record, the shut down.
+
+Each transition has the condition and the timeout, and the failure's path is defined: the retry once, the log, the safe state and the operator's message.
+
+THE ANALYSIS
+
+The scaling's chain is the counts to the volts, the volts to the pressure with the reference's calibration, and the sensitivity from the regression.
+
+The constants are in a configuration's file, versioned and signed; the analysis is a module with the unit's tests against the known values; and the reference's values are the artefact's certificate with the compensation for the temperature.
+
+THE DECISION
+
+The pass's limits are the product's specification, and the decision uses the guard band that the uncertainty's budget requires, in the manner of EMI 918.
+
+THE RECORD
+
+The record contains the raw readings, the configuration's version, the software's version, the driver's version, the instruments' identities and calibration's dates, the conditions, the computed values, the decision and the operator's identity.
+
+THE INCIDENT
+
+After a year, the station's results were compared with a second station, and the sensitivities differed by one point two per cent.
+
+The investigation found that the multimeter's driver had been updated, and the update had changed the default for the reading's resolution, so the readings were taken at a lower resolution, which the analysis's averaging did not compensate.
+
+The unit's test with the known values would have caught it if the test had covered the resolution's effect; the test had covered the linearity but not the resolution.
+
+The remedy was the pinning of the driver's version, the additional test of the resolution's effect, and the review's rule that the driver's update is a change to the measurement.
+
+WHAT THE CASE TEACHES
+
+The architecture put the timing in the hardware. The sequence was a state machine with the failure's paths. The analysis had the single source of the constants and the unit's tests. The decision used the guard band. The record had the provenance. And the incident was a dependency's change that the validation's scope did not cover, which is the lesson: the validation's scope must include the dependencies, and the tests must cover the parameters that the dependencies can change.
+
+THE EXERCISES
+
+Exercise one: draw the architecture and mark where the uncertainty enters. (Module One.)
+
+Exercise two: write the five boundary's contracts. (Module Two.)
+
+Exercise three: review a communication's sequence and correct it. (Module Three.)
+
+Exercise four: identify the programming model and the anti-pattern. (Module Four.)
+
+Exercise five: specify the timing and the hardware-software partition. (Module Five.)
+
+Exercise six: audit the scaling's chain for the repeated constants. (Module Six.)
+
+Exercise seven: write the test's plan for the analysis's module. (Module Seven.)
+
+Exercise eight: review the interface and the alarm's actionability. (Module Eight.)
+
+Exercise nine: write the validation's plan for a virtual instrument or a spreadsheet. (Module Nine.)
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the driver's update escape the validation? Answer: because the validation's tests covered the functions and the parameters that were documented as significant, and the driver's default for the resolution was not among them, so the change produced a real effect that no test was designed to detect.
+
+====================================================================
+COURSE WRAP-UP AND EXAMINATION GUIDANCE
+====================================================================
+
+We have treated the software as a part of the measurement's chain, and the virtual instrument as an instrument that must be specified, calibrated, validated and recorded.
+
+We defined the virtual instrument and its three consequences for the specification, the calibration and the record. We laid out the architecture's layers and the contracts at their boundaries. We treated the buses, the command's language, the completion's queries and the timeouts. We treated the programming models and the anti-patterns. We treated the timing, with the software's loop against the hardware's clock, and the honest recognition that the general-purpose computer is not real-time. We treated the analysis, with the waveform's metadata, the scaling's chain, the single source of the constants and the numerical precision. We treated the engineering of the code, with the modularity, the configuration, the simulation, the version's control and the unit's tests. We treated the operator's interface and the alarm. And we treated the validation and the regulated requirements, with the spreadsheet as the emblem of the unvalidated instrument.
+
+The sentence I would like you to remember: the software is a part of the instrument, so its version is a part of the certificate.
+
+For the examination, expect three kinds of question. The architectural: draw the chain and the partition, and justify it. The diagnostic: given a symptom, identify the layer and the mechanism. The validation: produce the plan, the tests and the record for a function.
+
+====================================================================
+GLOSSARY OF KEY TERMS
+====================================================================
+
+Anti-pattern: a recurrent structure that appears reasonable and produces the failures.
+
+Completion's query: the command that asks the instrument whether the operation is complete, used instead of a fixed delay.
+
+Configuration's file: the external file containing the parameters that vary between the applications, versioned with the code.
+
+Continuous integration: the practice of running the automated tests at each change.
+
+Dataflow: the programming model in which a node executes when its inputs are available.
+
+Driver: the software that communicates with the instrument's hardware and presents its functions.
+
+Hardware-timed acquisition: the acquisition whose sample's clock is in the hardware, giving a deterministic interval.
+
+Producer and consumer: the structure in which one part produces the data into a queue and another consumes them at its own rate.
+
+Simulated instrument: a substitute driver or a recorded file that allows the software to be tested without the hardware.
+
+Software-timed loop: the acquisition whose interval is the loop's duration, with the jitter of the software.
+
+State machine: the model of the sequence in which every state and every transition is explicit.
+
+Status's register: the instrument's report of the command's acceptance, the data's availability and the errors.
+
+Unit's test: the automated check of a module against a known input and output.
+
+Validation: the documented evidence that the software performs its intended function correctly.
+
+Virtual instrument: a measurement system whose function is defined by software.
+
+====================================================================
+REVIEW QUESTIONS WITH MODEL ANSWERS
+====================================================================
+
+Question one. Why must a virtual instrument's uncertainty's budget include the software?
+
+Model answer. Because the software performs the scaling, the filtering and the analysis that produce the reported value, so its errors affect the result and are not covered by the hardware's calibration's certificate.
+
+Question two. Why should the timing-critical functions be in the hardware?
+
+Model answer. Because the hardware's timing is deterministic while the software's depends on the operating system's scheduling and the machine's load, so only the hardware can guarantee the exact time.
+
+Question three. Why is a fixed delay after a command a poor pattern?
+
+Model answer. Because the instrument's processing time varies with the operation and the range's change, so the delay is either too short, producing the stale reading, or too long, wasting the time, and the worst case is not known.
+
+Question four. Why must the status's register be read?
+
+Model answer. Because the instrument reports through it whether the command was accepted, whether the data are ready and whether an error occurred, so without it the program cannot distinguish a success from a failure.
+
+Question five. Why must the display be decoupled from the acquisition?
+
+Model answer. Because the display's drawing time is variable and long, so if the acquisition waits for it the sample's interval becomes the drawing's duration and the measurement's timing depends on the interface.
+
+Question six. Why does an irregular sampling produce an artefact?
+
+Model answer. Because the sampling's theorem applies to a uniform grid, so the irregular intervals alias the high-frequency content and the spectrum contains the loop's jitter as well as the signal.
+
+Question seven. Why is a constant in three places a hazard?
+
+Model answer. Because a change in one place is not propagated to the others, so the acquisition, the display and the report can disagree, and the disagreement may be invisible until an audit.
+
+Question eight. Why is a simulated instrument essential for the validation?
+
+Model answer. Because it provides a known input without the hardware, so the analysis and the decision can be tested deterministically and a change in the result can be attributed to the analysis.
+
+Question nine. Why is a spreadsheet a risk in a measurement's chain?
+
+Model answer. Because its formulas are invisible and its version is uncontrolled, so an edit changes the result without a record and the computation of a historical value cannot be reconstructed.
+
+Question ten. Why must a dependency's version be recorded with the data?
+
+Model answer. Because a library's change can alter the computation, as a driver's change can alter the reading, so the result's reproduction requires the version of everything in the chain.
+
+====================================================================
+LABORATORY AND FIELD LOGBOOK TEMPLATE
+====================================================================
+
+Record number and date.
+The measurement's function and the requirement.
+The hardware: the instruments, their identities and their calibration's dates.
+The software: the application's version, the configuration's file and its version, the drivers' and the operating system's versions.
+The architecture: the layers, the buses and the timing's partition.
+The sequence and the state machine, with the failures and the recoveries.
+The analysis: the scaling's chain, the constants' source, the filters and the averaging.
+The results, the decision and the guard band.
+The tests performed and the validation's references.
+The deviations, the incidents and their investigation.
+Signature and the reviewer's check.
+
+End of EMI 929.
