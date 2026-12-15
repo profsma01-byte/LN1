@@ -1,0 +1,4 @@
+# Installed font-source packages (font files are copied into publisher/fonts/)
+node_modules/
+__pycache__/
+*.pyc
