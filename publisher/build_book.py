@@ -59,6 +59,10 @@ stList      = S("ListBody", alignment=TA_LEFT, spaceAfter=3, leftIndent=20, firs
 stOption    = S("Option", alignment=TA_LEFT, spaceAfter=1, leftIndent=26, firstLineIndent=0)
 stCaption   = S("Caption", fontName="Sans", fontSize=8.6, leading=11.5, alignment=TA_CENTER,
                 textColor=colors.HexColor("#4A5A6A"), spaceBefore=5, spaceAfter=12)
+stStat      = S("StatValue", fontName="Display-Bold", fontSize=19, leading=23, alignment=TA_CENTER,
+                textColor=NAVY, spaceBefore=10, spaceAfter=1, keepWithNext=1)
+stStatLabel = S("StatLabel", fontName="Sans", fontSize=9.5, leading=12.5, alignment=TA_CENTER,
+                textColor=SLATE, spaceAfter=10)
 stH1        = S("H1", fontName="Sans-Bold", fontSize=13.5, leading=17, textColor=NAVY,
                 spaceBefore=16, spaceAfter=7, keepWithNext=1)
 stH2        = S("H2", fontName="Sans-Bold", fontSize=11.3, leading=15, textColor=TEAL,
@@ -134,6 +138,7 @@ SKIP_EXACT = {"Continuation", "Completed sections", "0 / 15", "Questions answere
   "Average self-reported learning rating", "3.00 / 5",
   "TRIUNE BIBLICAL UNIVERSITY GLOBAL EXTENSION USA", "### BACK MATTER"}
 SEC_RE = re.compile(r"^###\s+(\d+)\.(\d+)(?:\.(\d+))?\s*(.*)$")
+STAT_RE = re.compile(r"^(-?\d[\d.,]*%?(?:\s*/\s*\d+)?|\d[\d.]*–\d[\d.]*|[A-C])$")
 CH_RE = re.compile(r"^###\s+Chapter\s+(\d+)\s*(?:—\s*(.*))?$")
 
 def parse():
@@ -216,6 +221,22 @@ def parse():
             target.append(KeepTogether([Paragraph(f"[Figure {fid} — illustration to be inserted]", stCaption), cap]))
         state["no_indent"] = True
 
+    def stat_callout(h, i):
+        """Interactive-widget statistic display (big value + short label), not a heading."""
+        target.append(Paragraph(inline(h), stStat)); count(h)
+        following = nxt(i)
+        if (following and len(following) <= 60 and not following.startswith("###")
+                and not following.startswith("|") and not following.startswith("* ")
+                and not re.match(r"^\d+\.\s", following)
+                and not re.match(r"^Figure\s+\d+\.\d+\.", following)):
+            j = i + 1
+            while j < N and not lines[j].strip(): j += 1
+            target.append(Paragraph(inline(following), stStatLabel)); count(following)
+            state["no_indent"] = True
+            return j
+        state["no_indent"] = True
+        return i
+
     def add_table(rows):
         rows = [r for r in rows if not all(re.match(r"^:?-{2,}:?$", c.strip()) for c in r if c.strip() != "")]
         if len(rows) < 2: return
@@ -265,6 +286,9 @@ def parse():
         raw = lines[i]; line = raw.strip()
         if not line: i += 1; continue
         # --- cleanup of interactive-edition artefacts ---
+        if "Copy assessment results" in line:
+            line = line.replace("Copy assessment results", "").strip()
+            if not line: i += 1; continue
         if "Copy development ratings" in line:
             line = line.replace("Copy development ratings", "").strip()
             if not line: i += 1; continue
@@ -311,7 +335,14 @@ def parse():
         # --- headings ---
         if line.startswith("### "):
             h = line[4:].strip()
+            if re.match(r"^\d+\.\d+\s*/\s*5$", h):
+                i += 1; continue  # self-assessment slider average artefact
+            if STAT_RE.match(h):
+                i = stat_callout(h, i) + 1; continue
             msec = SEC_RE.match(line)
+            if msec and not (1 <= int(msec.group(1)) <= 16 and 1 <= int(msec.group(2)) <= 40
+                             and not msec.group(4).strip().startswith(("%", "–", "-", "/"))):
+                i = stat_callout(h, i) + 1; continue
             if msec:
                 title = msec.group(4).strip()
                 if not title:
