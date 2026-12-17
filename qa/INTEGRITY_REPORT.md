@@ -1,14 +1,15 @@
 # Cross-artefact integrity report
 
-Generated 2026-12-04T23:17:17+00:00
+Generated 2026-12-17T12:58:54+00:00
 
-**PASSED** — 0 fail, 0 warn, 18 ok.
+**PASSED** — 0 fail, 1 warn, 18 ok.
 
 This audit checks that the artefacts agree with the source and with each other. It complements, and does not replace, the manuscript QA report.
 
 | Check | Status | Detail |
 |---|---|---|
-| contents_rows_checked | OK | 62 |
+| contents_rows_checked | OK | 61 |
+| contents_row_unmatched | WARN | 09 Cultures Invisible Script |
 | pdf_folio_positions | OK | 664 body pages checked; 41 blind by design; faults: [] |
 | pdf_blind_folios | OK | 41 blind pages, all blank versos or part titles |
 | pdf_sparse_recto | OK | near-empty recto pages: [] |
@@ -19,7 +20,7 @@ This audit checks that the artefacts agree with the source and with each other. 
 | workbook_practice_parity | OK | 40/40 practices reproduced verbatim in the built workbook |
 | epub_manifest_files | OK | 75 items, missing [] |
 | epub_spine | OK | 67 spine items, unknown [] |
-| epub_internal_links | OK | 736 links checked; broken: [] |
+| epub_internal_links | OK | 680 links checked; broken: [] |
 | epub_image_alt | OK | 0 images without alt text |
 | docx_image_alt | OK | 6 images, 0 without alt text |
 | docx_headings | OK | 635 heading paragraphs |

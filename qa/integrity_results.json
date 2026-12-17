@@ -1,14 +1,19 @@
 {
-  "generated_utc": "2026-12-04T23:17:17+00:00",
+  "generated_utc": "2026-12-17T12:58:54+00:00",
   "verdict": "PASSED",
   "fail": 0,
-  "warn": 0,
+  "warn": 1,
   "ok": 18,
   "results": [
     {
       "check": "contents_rows_checked",
       "status": "OK",
-      "detail": "62"
+      "detail": "61"
+    },
+    {
+      "check": "contents_row_unmatched",
+      "status": "WARN",
+      "detail": "09 Cultures Invisible Script"
     },
     {
       "check": "pdf_folio_positions",
@@ -63,7 +68,7 @@
     {
       "check": "epub_internal_links",
       "status": "OK",
-      "detail": "736 links checked; broken: []"
+      "detail": "680 links checked; broken: []"
     },
     {
       "check": "epub_image_alt",

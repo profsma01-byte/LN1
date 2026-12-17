@@ -2,17 +2,17 @@
 
 694 pages measured from the rendered PDF, not from the source.
 
-**0 major / 0 minor / 275 informational**
+**0 major / 2 minor / 291 informational**
 
 | Fault | Count | Severity |
 |---|---|---|
 | overfull | 0 | major |
 | stranded_heading | 0 | major |
 | widow | 0 | minor |
-| orphan | 0 | minor |
+| orphan | 2 | minor |
 | hyphen_ladder | 0 | info |
-| runt | 274 | info |
-| optical_overhang | 1 | info |
+| runt | 291 | info |
+| optical_overhang | 0 | info |
 
 ## Definitions
 
@@ -30,7 +30,8 @@
 | Page | Fault | Detail | Text |
 |---|---|---|---|
 | 10 | runt | paragraph closes on a single short word | integration. |
-| 15 | runt | paragraph closes on a single short word | 2risk. |
+| 15 | runt | paragraph closes on a single short word | risk. |
+| 16 | orphan | paragraph's first line alone at the foot; it continues overleaf | If you find a claim here that you believe is wrong, overstated or |
 | 17 | runt | paragraph closes on a single short word | used. |
 | 25 | runt | paragraph closes on a single short word | lowing: |
 | 26 | runt | paragraph closes on a single short word | thing. |
@@ -59,8 +60,8 @@
 | 85 | runt | paragraph closes on a single short word | pattern. |
 | 88 | runt | paragraph closes on a single short word | alternative. |
 | 89 | runt | paragraph closes on a single short word | tion. |
-| 90 | runt | paragraph closes on a single short word | 42cells. |
-| 94 | runt | paragraph closes on a single short word | 6039factors. |
+| 90 | runt | paragraph closes on a single short word | cells4. |
+| 94 | runt | paragraph closes on a single short word | factors6. |
 | 96 | runt | paragraph closes on a single short word | made. |
 | 97 | runt | paragraph closes on a single short word | poorly. |
 | 99 | runt | paragraph closes on a single short word | age. |
@@ -73,6 +74,7 @@
 | 116 | runt | paragraph closes on a single short word | sequences. |
 | 117 | runt | paragraph closes on a single short word | often. |
 | 121 | runt | paragraph closes on a single short word | sentences. |
+| 122 | runt | paragraph closes on a single short word | stances. |
 | 124 | runt | paragraph closes on a single short word | mental. |
 | 128 | runt | paragraph closes on a single short word | perament. |
 | 131 | runt | paragraph closes on a single short word | hold. |
@@ -94,7 +96,9 @@
 | 173 | runt | paragraph closes on a single short word | less. |
 | 173 | runt | paragraph closes on a single short word | receive. |
 | 183 | runt | paragraph closes on a single short word | ception. |
+| 184 | runt | paragraph closes on a single short word | remembered. |
 | 186 | runt | paragraph closes on a single short word | question. |
+| 187 | orphan | paragraph's first line alone at the foot; it continues overleaf | paganda, and the system will discount it. |
 | 190 | runt | paragraph closes on a single short word | rospect. |
 | 190 | runt | paragraph closes on a single short word | quires. |
 | 191 | runt | paragraph closes on a single short word | stop. |
@@ -102,12 +106,16 @@
 | 196 | runt | paragraph closes on a single short word | out. |
 | 199 | runt | paragraph closes on a single short word | home. |
 | 200 | runt | paragraph closes on a single short word | action. |
+| 203 | runt | paragraph closes on a single short word | ment. |
+| 204 | runt | paragraph closes on a single short word | ting. |
 | 206 | runt | paragraph closes on a single short word | caring. |
 | 207 | runt | paragraph closes on a single short word | running. |
 | 210 | runt | paragraph closes on a single short word | with. |
 | 212 | runt | paragraph closes on a single short word | order. |
+| 215 | runt | paragraph closes on a single short word | alone. |
 | 216 | runt | paragraph closes on a single short word | made. |
 | 216 | runt | paragraph closes on a single short word | ment. |
+| 217 | runt | paragraph closes on a single short word | read. |
 | 219 | runt | paragraph closes on a single short word | tensity. |
 | 219 | runt | paragraph closes on a single short word | regulation. |
 | 220 | runt | paragraph closes on a single short word | fails. |
@@ -118,6 +126,8 @@
 | 229 | runt | paragraph closes on a single short word | ination. |
 | 229 | runt | paragraph closes on a single short word | arousal. |
 | 229 | runt | paragraph closes on a single short word | dinary. |
+| 230 | runt | paragraph closes on a single short word | minutes. |
+| 231 | runt | paragraph closes on a single short word | consulted. |
 | 232 | runt | paragraph closes on a single short word | costly. |
 | 235 | runt | paragraph closes on a single short word | stated. |
 | 236 | runt | paragraph closes on a single short word | breviated. |
@@ -139,14 +149,4 @@
 | 265 | runt | paragraph closes on a single short word | adversarial. |
 | 266 | runt | paragraph closes on a single short word | first. |
 | 268 | runt | paragraph closes on a single short word | pression. |
-| 269 | runt | paragraph closes on a single short word | quarter. |
-| 271 | runt | paragraph closes on a single short word | lief. |
-| 273 | runt | paragraph closes on a single short word | weekly. |
-| 275 | runt | paragraph closes on a single short word | moving. |
-| 275 | runt | paragraph closes on a single short word | negative. |
-| 276 | runt | paragraph closes on a single short word | mode. |
-| 276 | runt | paragraph closes on a single short word | register. |
-| 280 | runt | paragraph closes on a single short word | avoidance. |
-| 281 | runt | paragraph closes on a single short word | tions. |
-| 282 | runt | paragraph closes on a single short word | used. |
-| … | | 155 further findings in the JSON | |
+| … | | 173 further findings in the JSON | |

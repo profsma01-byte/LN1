@@ -2,7 +2,7 @@
 
 **Title:** The Patterns We Carry — Understanding the Experiences That Shape Who We Are  
 **Author:** Dr. Doddy Abili (PhD)  
-**Generated:** 2026-12-04T23:17:12+00:00  
+**Generated:** 2026-12-17T12:58:26+00:00  
 **Manuscript status:** IN PRODUCTION — NOT FINAL
 
 ## Verdict
@@ -95,7 +95,7 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
       "/AAAAAA+SourceSerif4Display-Regular",
       "/Helvetica"
     ],
-    "bytes": 1541835,
+    "bytes": 1611385,
     "encrypted": false,
     "chapters_opening_on_verso": []
   },
@@ -123,7 +123,7 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
       "EPUB/nav.xhtml"
     ],
     "images": 6,
-    "bytes": 1676295
+    "bytes": 1667711
   },
   "txt": {
     "bytes": 1053067,

@@ -2,8 +2,8 @@
   "pages": 694,
   "stats": {
     "blank_pages": 37,
-    "runt": 274,
-    "optical_overhang": 1
+    "runt": 291,
+    "orphan": 2
   },
   "findings": [
     {
@@ -16,7 +16,13 @@
       "kind": "runt",
       "pdf_page": 15,
       "detail": "paragraph closes on a single short word",
-      "text": "2risk."
+      "text": "risk."
+    },
+    {
+      "kind": "orphan",
+      "pdf_page": 16,
+      "detail": "paragraph's first line alone at the foot; it continues overleaf",
+      "text": "If you find a claim here that you believe is wrong, overstated or"
     },
     {
       "kind": "runt",
@@ -190,13 +196,13 @@
       "kind": "runt",
       "pdf_page": 90,
       "detail": "paragraph closes on a single short word",
-      "text": "42cells."
+      "text": "cells4."
     },
     {
       "kind": "runt",
       "pdf_page": 94,
       "detail": "paragraph closes on a single short word",
-      "text": "6039factors."
+      "text": "factors6."
     },
     {
       "kind": "runt",
@@ -269,6 +275,12 @@
       "pdf_page": 121,
       "detail": "paragraph closes on a single short word",
       "text": "sentences."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 122,
+      "detail": "paragraph closes on a single short word",
+      "text": "stances."
     },
     {
       "kind": "runt",
@@ -398,9 +410,21 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 184,
+      "detail": "paragraph closes on a single short word",
+      "text": "remembered."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 186,
       "detail": "paragraph closes on a single short word",
       "text": "question."
+    },
+    {
+      "kind": "orphan",
+      "pdf_page": 187,
+      "detail": "paragraph's first line alone at the foot; it continues overleaf",
+      "text": "paganda, and the system will discount it."
     },
     {
       "kind": "runt",
@@ -446,6 +470,18 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 203,
+      "detail": "paragraph closes on a single short word",
+      "text": "ment."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 204,
+      "detail": "paragraph closes on a single short word",
+      "text": "ting."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 206,
       "detail": "paragraph closes on a single short word",
       "text": "caring."
@@ -470,6 +506,12 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 215,
+      "detail": "paragraph closes on a single short word",
+      "text": "alone."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 216,
       "detail": "paragraph closes on a single short word",
       "text": "made."
@@ -479,6 +521,12 @@
       "pdf_page": 216,
       "detail": "paragraph closes on a single short word",
       "text": "ment."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 217,
+      "detail": "paragraph closes on a single short word",
+      "text": "read."
     },
     {
       "kind": "runt",
@@ -539,6 +587,18 @@
       "pdf_page": 229,
       "detail": "paragraph closes on a single short word",
       "text": "dinary."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 230,
+      "detail": "paragraph closes on a single short word",
+      "text": "minutes."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 231,
+      "detail": "paragraph closes on a single short word",
+      "text": "consulted."
     },
     {
       "kind": "runt",
@@ -686,6 +746,12 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 274,
+      "detail": "paragraph closes on a single short word",
+      "text": "it."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 275,
       "detail": "paragraph closes on a single short word",
       "text": "moving."
@@ -779,6 +845,12 @@
       "pdf_page": 306,
       "detail": "paragraph closes on a single short word",
       "text": "inside."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 307,
+      "detail": "paragraph closes on a single short word",
+      "text": "struggling."
     },
     {
       "kind": "runt",
@@ -941,6 +1013,12 @@
       "pdf_page": 374,
       "detail": "paragraph closes on a single short word",
       "text": "pendence."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 374,
+      "detail": "paragraph closes on a single short word",
+      "text": "admired."
     },
     {
       "kind": "runt",
@@ -1178,6 +1256,12 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 501,
+      "detail": "paragraph closes on a single short word",
+      "text": "addressed."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 502,
       "detail": "paragraph closes on a single short word",
       "text": "feels."
@@ -1187,6 +1271,12 @@
       "pdf_page": 504,
       "detail": "paragraph closes on a single short word",
       "text": "son."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 504,
+      "detail": "paragraph closes on a single short word",
+      "text": "format."
     },
     {
       "kind": "runt",
@@ -1229,6 +1319,12 @@
       "pdf_page": 509,
       "detail": "paragraph closes on a single short word",
       "text": "month."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 509,
+      "detail": "paragraph closes on a single short word",
+      "text": "tern."
     },
     {
       "kind": "runt",
@@ -1400,6 +1496,12 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 567,
+      "detail": "paragraph closes on a single short word",
+      "text": "bids."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 569,
       "detail": "paragraph closes on a single short word",
       "text": "outside."
@@ -1469,12 +1571,6 @@
       "pdf_page": 587,
       "detail": "paragraph closes on a single short word",
       "text": "ended."
-    },
-    {
-      "kind": "optical_overhang",
-      "pdf_page": 588,
-      "detail": "1.8 pt italic side bearing, within optical tolerance",
-      "text": "You’re always the one who rings. Can we put the first Sunday oflently."
     },
     {
       "kind": "runt",
@@ -1550,6 +1646,12 @@
     },
     {
       "kind": "runt",
+      "pdf_page": 607,
+      "detail": "paragraph closes on a single short word",
+      "text": "five."
+    },
+    {
+      "kind": "runt",
       "pdf_page": 610,
       "detail": "paragraph closes on a single short word",
       "text": "equivalent."
@@ -1565,6 +1667,12 @@
       "pdf_page": 612,
       "detail": "paragraph closes on a single short word",
       "text": "stance."
+    },
+    {
+      "kind": "runt",
+      "pdf_page": 613,
+      "detail": "paragraph closes on a single short word",
+      "text": "sions."
     },
     {
       "kind": "runt",

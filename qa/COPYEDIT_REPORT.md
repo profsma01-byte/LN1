@@ -1,6 +1,6 @@
 # Copy-edit consistency sweep
 
-Generated 2026-12-04T23:17:27+00:00
+Generated 2026-12-17T12:58:28+00:00
 
 Advisory consistency sweep. It does not read for sense and does not replace a copy-edit or proofread.
 

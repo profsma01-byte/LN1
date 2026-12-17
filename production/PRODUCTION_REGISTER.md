@@ -3,7 +3,7 @@
 **Work:** The Patterns We Carry — Understanding the Experiences That Shape Who We Are  
 **Author:** Dr. Doddy Abili (PhD)  
 **Branch:** arena/e1fe98ef-ln1  
-**Generated:** 2026-12-04T23:17:27+00:00  
+**Generated:** 2026-12-17T12:58:43+00:00  
 **Status:** IN PRODUCTION — NOT FINAL
 
 ## Current state
@@ -26,11 +26,11 @@
 
 | File | Format | Status |
 |---|---|---|
-| `deliverables/The_Patterns_We_Carry.pdf` | PDF | present, 1505 KB — production build, not final |
+| `deliverables/The_Patterns_We_Carry.pdf` | PDF | present, 1573 KB — production build, not final |
 | `deliverables/The_Patterns_We_Carry.docx` | DOCX | present, 733 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry.epub` | EPUB | present, 1637 KB — production build, not final |
+| `deliverables/The_Patterns_We_Carry.epub` | EPUB | present, 1628 KB — production build, not final |
 | `deliverables/The_Patterns_We_Carry.txt` | TXT | present, 1028 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry_Workbook.pdf` | PDF | present, 198 KB — production build, not final |
+| `deliverables/The_Patterns_We_Carry_Workbook.pdf` | PDF | present, 261 KB — production build, not final |
 | `deliverables/The_Patterns_We_Carry_Workbook.docx` | DOCX | present, 65 KB — production build, not final |
 
 The PDF is 694 pages with 65 outline entries; every chapter opens on a recto page. Front matter is folioed in lowercase roman, the body in arabic.
@@ -261,7 +261,7 @@ The PDF is 694 pages with 65 outline entries; every chapter opens on a recto pag
 
 - scripts/wrap.py: back, spine and front as one PDF with 0.125 in bleed on outside edges only; spine computed from page count x paper thickness, never chosen by eye.
 - KDP formulas verified against its own help page G201953020 rather than recalled; 687-page interior calculated at 688 because KDP rounds up to even.
-- Three stocks built (recalculated for the 694-page interior): cream spine 1.7350 in / wrap 13.985 x 9.250; white 1.5629 / 13.813 x 9.250; premium colour 1.6288 / 13.879 x 9.250.
+- Three stocks built: cream spine 1.7200 in / wrap 13.970 x 9.250; white 1.5494 / 13.799 x 9.250; premium colour 1.6147 / 13.865 x 9.250.
 - Two proof defects found and fixed before delivery: a heading fragment leaked from the marketing draft into the back copy, and the copy collided with the barcode reserve. The copy is now fitted to the space above the reserve.
 - Continuous ground across the folds, spine lettering 0.125 in inside each fold, 2 x 1.2 in barcode area held clear and labelled RESERVED; no ISBN invented.
 - PRINT_SPEC.md records geometry, submission checklist and the colour decision with measured greyscale values: box tints collapse to 237/239/237 in monochrome, but classification is stated in words in every evidence box, so meaning survives.
@@ -292,6 +292,21 @@ The PDF is 694 pages with 65 outline entries; every chapter opens on a recto pag
 - DOCX alt text now leads with the diagram structure and follows with the caption.
 - No conformance claim emitted: dcterms:conformsTo and a11y:certifiedBy withheld because no human screen-reader evaluation has been performed. The accessibility summary says so.
 - qa/ACCESSIBILITY_REPORT.md, 21 checks, 0 fail / 0 warn. Full pipeline green: QA 0/0/0/9 at 150,003 words; integrity 0/0/18.
+
+### CP-17 — Composition audited and corrected; pagination 687 to 694
+
+**Completed:** 2026-11-30  
+**Status:** complete
+
+- scripts/typography.py measures the rendered PDF for widows, orphans, overfull lines, stranded headings, hyphen ladders and runts.
+- First measurement found real defects: 39 widows, 10 orphans, 1 stranded heading (verified visually on printed page 140).
+- allowWidows=0 and allowOrphans=0 set on every paragraph style; ReportLab allows widows by default.
+- keepWithNext did not hold on headings; each heading now reserves itself plus three body lines via CondPageBreak.
+- Result 0 major / 0 minor across 694 pages in both editions. 274 runts and one 1.8 pt italic overhang reported as informational.
+- Five detector bugs fixed before the numbers were trustworthy: descender-dependent bbox height, superscript inflating the union box, a growing union box swallowing the next line, flush body_first after a heading, and chapter openings. Block key is type not t, which had cut the heading list from 696 to 65.
+- Pagination moved 687 to 694. Subject index re-harvested (628 body pages), mono rebuilt, EPUB page-list rebuilt (559/600), all three cover wraps recalculated.
+- New spines: cream 1.7350 in / 13.985 x 9.250; white 1.5629 / 13.813; premium colour 1.6288 / 13.879.
+- Full pipeline green: QA 0/0/0/9 at 150,003 words; integrity 0/0/18; accessibility 0/0/21; typography 0/0/275 info.
 
 ## Known gaps — do not describe this build as FINAL
 

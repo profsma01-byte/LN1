@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-04T23:17:12+00:00",
+  "generated_utc": "2026-12-17T12:58:26+00:00",
   "status": "IN PRODUCTION — NOT FINAL",
   "verdict": "PASSED",
   "mechanical_checks_clear": true,
@@ -539,7 +539,7 @@
         "/AAAAAA+SourceSerif4Display-Regular",
         "/Helvetica"
       ],
-      "bytes": 1541835,
+      "bytes": 1611385,
       "encrypted": false,
       "chapters_opening_on_verso": []
     },
@@ -567,7 +567,7 @@
         "EPUB/nav.xhtml"
       ],
       "images": 6,
-      "bytes": 1676295
+      "bytes": 1667711
     },
     "txt": {
       "bytes": 1053067,
