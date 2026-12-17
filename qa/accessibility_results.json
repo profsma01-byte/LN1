@@ -47,12 +47,12 @@
   {
     "check": "a11y_pagebreak_anchors",
     "status": "OK",
-    "detail": "559 anchors, 0 duplicate ids"
+    "detail": "503 anchors, 0 duplicate ids"
   },
   {
     "check": "a11y_pagebreak_labels",
     "status": "OK",
-    "detail": "559 numeric labels, range 3–628"
+    "detail": "503 numeric labels, range 4–628"
   },
   {
     "check": "a11y_pagelist_targets",
@@ -87,7 +87,7 @@
   {
     "check": "a11y_language",
     "status": "OK",
-    "detail": "dc:language = en"
+    "detail": "dc:language = en-GB"
   },
   {
     "check": "a11y_reflowable",

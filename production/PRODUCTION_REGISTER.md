@@ -261,7 +261,7 @@ The PDF is 694 pages with 65 outline entries; every chapter opens on a recto pag
 
 - scripts/wrap.py: back, spine and front as one PDF with 0.125 in bleed on outside edges only; spine computed from page count x paper thickness, never chosen by eye.
 - KDP formulas verified against its own help page G201953020 rather than recalled; 687-page interior calculated at 688 because KDP rounds up to even.
-- Three stocks built: cream spine 1.7200 in / wrap 13.970 x 9.250; white 1.5494 / 13.799 x 9.250; premium colour 1.6147 / 13.865 x 9.250.
+- Three stocks built (recalculated for the 694-page interior): cream spine 1.7350 in / wrap 13.985 x 9.250; white 1.5629 / 13.813 x 9.250; premium colour 1.6288 / 13.879 x 9.250.
 - Two proof defects found and fixed before delivery: a heading fragment leaked from the marketing draft into the back copy, and the copy collided with the barcode reserve. The copy is now fitted to the space above the reserve.
 - Continuous ground across the folds, spine lettering 0.125 in inside each fold, 2 x 1.2 in barcode area held clear and labelled RESERVED; no ISBN invented.
 - PRINT_SPEC.md records geometry, submission checklist and the colour decision with measured greyscale values: box tints collapse to 237/239/237 in monochrome, but classification is stated in words in every evidence box, so meaning survives.

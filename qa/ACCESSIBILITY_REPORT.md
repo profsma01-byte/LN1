@@ -15,15 +15,15 @@ Result: **0 fail / 0 warn / 21 ok**
 | a11y_nav_toc | OK | present |
 | a11y_nav_landmarks | OK | present |
 | a11y_nav_page-list | OK | present |
-| a11y_pagebreak_anchors | OK | 559 anchors, 0 duplicate ids |
-| a11y_pagebreak_labels | OK | 559 numeric labels, range 3–628 |
+| a11y_pagebreak_anchors | OK | 503 anchors, 0 duplicate ids |
+| a11y_pagebreak_labels | OK | 503 numeric labels, range 4–628 |
 | a11y_pagelist_targets | OK | every page-list link resolves |
 | a11y_alt_present | OK | 6 images, 0 without alt |
 | a11y_alt_substantive | OK | 0 alt texts under 8 words; shortest is 23 words |
 | a11y_long_description | OK | declared |
 | a11y_table_scope | OK | 85/85 header cells carry scope |
 | a11y_body_semantics | OK | 66/66 content documents carry epub:type on body |
-| a11y_language | OK | dc:language = en |
+| a11y_language | OK | dc:language = en-GB |
 | a11y_reflowable | OK | reflowable (no fixed-layout declaration) |
 | a11y_display_transformable | OK | no !important font-size locks in the stylesheet |
 | a11y_conformance_claim | OK | withheld — no human evaluation has been performed; no certifier is named. This is intentional, not an omission. |

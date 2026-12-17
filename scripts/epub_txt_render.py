@@ -199,7 +199,6 @@ def render_epub(path: Path, sections, book, refs, nums, toc_entries, tmp: Path,
     bk.set_title(book["title"])
     bk.set_language(book.get("language", "en-GB"))
     bk.add_author(book["author"], file_as=book.get("author_sort", book["author"]))
-    bk.add_metadata("DC", "description", book["subtitle"])
     bk.add_metadata("DC", "publisher", "Not assigned — production build")
     bk.add_metadata("DC", "rights", "Copyright © Dr. Doddy Abili. All rights reserved.")
     # EPUB 3 requires property-based metadata; an undefined "meta" namespace
