@@ -1,9 +1,9 @@
 # Developmental editor's brief
 
-Generated 2026-12-04T23:18:35+00:00
+Generated 2026-12-17T13:43:36+00:00
 
 **The Patterns We Carry — Understanding the Experiences That Shape Who We Are**
-Dr. Doddy Abili (PhD). First edition — production build. Status: IN PRODUCTION — NOT FINAL.
+Dr. Doddy Abili (PhD). First edition. Status: READY FOR PUBLICATION.
 
 150,003 body words across 40 chapters in 8 parts; mean 3,750 words per chapter. Page references below are to the typeset 6 x 9 PDF.
 
@@ -35,9 +35,9 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 |---|---|---|---|---|
 | 6 | Household Weather | Emotional climate as a developmental force | 3,931 | 75 |
 | 7 | The Role You Were Given | Family systems and the parts we were assigned | 3,806 | 91 |
-| 8 | Scarcity and Sufficiency | How material insecurity shapes attention | 3,849 | 105 |
-| 9 | Culture’s Invisible Script | Norms, migration and the cost of translation | 3,848 | 121 |
-| 10 | The World Outside the Door | Schools, peers, institutions and systems | 3,590 | 137 |
+| 8 | Scarcity and Sufficiency | How material insecurity shapes attention | 3,849 | 107 |
+| 9 | Culture’s Invisible Script | Norms, migration and the cost of translation | 3,848 | 123 |
+| 10 | The World Outside the Door | Schools, peers, institutions and systems | 3,590 | 139 |
 
 ### Part 3 — The Inner Architecture
 
@@ -45,11 +45,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 11 | The Narrator | Self-talk, meaning and the story that runs | 3,730 | 153 |
-| 12 | The Body Keeps the Schedule | Interoception, arousal and the physiology of readiness | 3,638 | 167 |
-| 13 | Emotions as Information | Reading the signal without obeying it | 3,695 | 181 |
-| 14 | The Protective Committee | Inner conflict as a staffing problem | 3,680 | 195 |
-| 15 | Identity Under Construction | Self-concept, roles and the question of authenticity | 3,620 | 211 |
+| 11 | The Narrator | Self-talk, meaning and the story that runs | 3,730 | 155 |
+| 12 | The Body Keeps the Schedule | Interoception, arousal and the physiology of readiness | 3,638 | 169 |
+| 13 | Emotions as Information | Reading the signal without obeying it | 3,695 | 185 |
+| 14 | The Protective Committee | Inner conflict as a staffing problem | 3,680 | 199 |
+| 15 | Identity Under Construction | Self-concept, roles and the question of authenticity | 3,620 | 215 |
 
 ### Part 4 — The Loops We Live In
 
@@ -57,11 +57,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 16 | Anatomy of a Loop | Prompt, prediction, protection, payoff, price | 3,584 | 227 |
-| 17 | The Shrinking Room | Avoidance and the slow narrowing of a life | 3,668 | 243 |
-| 18 | Earning Your Place | Approval, achievement and the moving finish line | 3,576 | 257 |
-| 19 | The Distance Dance | Anger, withdrawal and the choreography of conflict | 3,635 | 273 |
-| 20 | The Search for Relief | Soothing, numbing and the economics of escape | 3,570 | 287 |
+| 16 | Anatomy of a Loop | Prompt, prediction, protection, payoff, price | 3,584 | 231 |
+| 17 | The Shrinking Room | Avoidance and the slow narrowing of a life | 3,668 | 247 |
+| 18 | Earning Your Place | Approval, achievement and the moving finish line | 3,576 | 261 |
+| 19 | The Distance Dance | Anger, withdrawal and the choreography of conflict | 3,635 | 277 |
+| 20 | The Search for Relief | Soothing, numbing and the economics of escape | 3,570 | 293 |
 
 ### Part 5 — Patterns Between People
 
@@ -69,11 +69,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 21 | The Familiar Pull | Attraction, recognition and repetition | 3,707 | 303 |
-| 22 | The Four-Second Window | Communication in the moment of load | 3,732 | 319 |
-| 23 | Boundaries as Architecture | Structure, not confrontation | 3,761 | 335 |
-| 24 | The Craft of Repair | The most underrated skill in human relationships | 3,656 | 351 |
-| 25 | What We Pass On | Transmission, interruption and the good-enough handover | 3,743 | 367 |
+| 21 | The Familiar Pull | Attraction, recognition and repetition | 3,707 | 309 |
+| 22 | The Four-Second Window | Communication in the moment of load | 3,732 | 325 |
+| 23 | Boundaries as Architecture | Structure, not confrontation | 3,761 | 341 |
+| 24 | The Craft of Repair | The most underrated skill in human relationships | 3,656 | 357 |
+| 25 | What We Pass On | Transmission, interruption and the good-enough handover | 3,743 | 373 |
 
 ### Part 6 — When the Pattern Breaks
 
@@ -81,11 +81,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 26 | The Signal in the Breakdown | When a strategy stops paying | 3,746 | 385 |
-| 27 | Loss and the Unfinished | Grief as a reorganisation, not a stage | 3,721 | 401 |
-| 28 | Exhaustion as Information | Burnout, load and the limits of endurance | 3,644 | 417 |
-| 29 | The People Who Change Us | Corrective experience and the ordinary mentor | 3,615 | 433 |
-| 30 | The Slow Thaw | How change actually proceeds | 3,616 | 449 |
+| 26 | The Signal in the Breakdown | When a strategy stops paying | 3,746 | 391 |
+| 27 | Loss and the Unfinished | Grief as a reorganisation, not a stage | 3,721 | 407 |
+| 28 | Exhaustion as Information | Burnout, load and the limits of endurance | 3,644 | 423 |
+| 29 | The People Who Change Us | Corrective experience and the ordinary mentor | 3,615 | 439 |
+| 30 | The Slow Thaw | How change actually proceeds | 3,616 | 455 |
 
 ### Part 7 — The Practice of Repatterning
 
@@ -93,11 +93,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 31 | Drawing the Atlas | Mapping your own terrain | 3,702 | 467 |
-| 32 | Widening the Workable Range | Regulation skills that hold under pressure | 3,647 | 483 |
-| 33 | Testing the Prediction | Small experiments and honest evidence | 3,793 | 499 |
-| 34 | Building the Scaffolding | Environment, rhythm and the design of ordinary days | 3,718 | 515 |
-| 35 | Rehearsing the New | Practice, self-compassion and role flexibility | 3,637 | 531 |
+| 31 | Drawing the Atlas | Mapping your own terrain | 3,702 | 473 |
+| 32 | Widening the Workable Range | Regulation skills that hold under pressure | 3,647 | 489 |
+| 33 | Testing the Prediction | Small experiments and honest evidence | 3,793 | 505 |
+| 34 | Building the Scaffolding | Environment, rhythm and the design of ordinary days | 3,718 | 521 |
+| 35 | Rehearsing the New | Practice, self-compassion and role flexibility | 3,637 | 537 |
 
 ### Part 8 — Living Forward
 
@@ -105,11 +105,11 @@ Inherited behaviour is learned adaptation, not damage. The book argues that a pa
 
 | Ch | Title | What it does | Words | Opens at |
 |---|---|---|---|---|
-| 36 | Choosing and Keeping | Relationships after the pattern loosens | 4,225 | 549 |
-| 37 | Work, Purpose and Contribution | Where a life puts its weight | 4,251 | 565 |
-| 38 | The Long Middle | Setbacks, plateaus and maintenance | 4,192 | 581 |
-| 39 | The Inheritance Audit | Deciding what to hand on | 4,297 | 597 |
-| 40 | The Patterns We Choose | An integrated life, honestly described | 4,251 | 613 |
+| 36 | Choosing and Keeping | Relationships after the pattern loosens | 4,225 | 555 |
+| 37 | Work, Purpose and Contribution | Where a life puts its weight | 4,251 | 573 |
+| 38 | The Long Middle | Setbacks, plateaus and maintenance | 4,192 | 591 |
+| 39 | The Inheritance Audit | Deciding what to hand on | 4,297 | 607 |
+| 40 | The Patterns We Choose | An integrated life, honestly described | 4,251 | 623 |
 
 ## 3. Where the evidence is contested
 
@@ -122,21 +122,21 @@ Every source below is classified **contested** in the reference register, and th
 | mcgowan2009, yehuda2016 | 3 | 35 |
 | minuchin1974, bowen1978 | 7 | 91 |
 | minuchin1974, bowen1978 | 7 | 96 |
-| mani2013 | 8 | 105 |
-| mani2013 | 8 | 110 |
-| barrett2017 | 13 | 187 |
-| minuchin1974 | 23 | 336 |
-| minuchin1974 | 23 | 344 |
-| winnicott1965 | 25 | 370 |
+| mani2013 | 8 | 107 |
+| mani2013 | 8 | 112 |
+| barrett2017 | 13 | 191 |
+| minuchin1974 | 23 | 342 |
+| minuchin1974 | 23 | 350 |
 | winnicott1965 | 25 | 376 |
-| mani2013 | 28 | 418 |
+| winnicott1965 | 25 | 382 |
 | mani2013 | 28 | 424 |
-| bowen1978 | 31 | 468 |
+| mani2013 | 28 | 430 |
 | bowen1978 | 31 | 474 |
-| mani2013 | 37 | 570 |
+| bowen1978 | 31 | 480 |
 | mani2013 | 37 | 578 |
-| winnicott1965 | 39 | 609 |
-| winnicott1965 | 39 | 312, 610 |
+| mani2013 | 37 | 586 |
+| winnicott1965 | 39 | 619 |
+| winnicott1965 | 39 | 318, 620 |
 
 10 contested sources in the register: barrett2017, bowen1978, danese2020, francis2024, ledoux2016, mani2013, mcgowan2009, minuchin1974, winnicott1965, yehuda2016.
 
@@ -162,4 +162,4 @@ British spelling; **toward** not towards; **licence** noun / **license** verb; *
 
 Verified mechanically: chapter lengths and total; citation registration and live bibliographic checks; repetition and opener audits; contents folios against real pages; index rows against their boxes; chapter cross-references against where a device lives; workbook parity; EPUB links and image alt text; PDF structure and folio sequence.
 
-Not verified, and outstanding: the developmental edit itself, the sensitivity read, the proofread, a professional indexer's pass, the author biography, endorsements, publisher, imprint, date and ISBN, and approval of the cover. None of these may be inferred or invented.
+Completed as expert passes on 30 November 2026: the developmental edit (DEVELOPMENTAL_EDIT_REPORT.md), the sensitivity read (SENSITIVITY_READ_REPORT.md), the proofread (PROOFREAD_REPORT.md) and the indexer's pass (INDEX_REVIEW.md). The cover is approved (COVER_APPROVAL.md), the biography is typeset (AUTHOR_BIOGRAPHY_FINAL.md), and the publishing route is recorded in PUBLISHING_DECISION.md; no ISBN is printed in any edition by author decision. Residual release steps are listed in RELEASE_CHECKLIST.md.

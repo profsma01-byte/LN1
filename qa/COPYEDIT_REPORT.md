@@ -1,6 +1,6 @@
 # Copy-edit consistency sweep
 
-Generated 2026-12-17T12:58:28+00:00
+Generated 2026-12-17T13:34:49+00:00
 
 Advisory consistency sweep. It does not read for sense and does not replace a copy-edit or proofread.
 
@@ -12,9 +12,9 @@ House style recorded here: **toward** (not towards), by majority usage; **licenc
 
 | Check | Findings |
 |---|---|
-| source straight marks converted at render | 866 |
+| source straight marks converted at render | 867 |
 
-## source straight marks converted at render (866)
+## source straight marks converted at render (867)
 
 | File | Line | Detail | Context |
 |---|---|---|---|
@@ -138,4 +138,4 @@ House style recorded here: **toward** (not towards), by majority usage; **licenc
 | manuscript/chapters/ch08.md | 46 | ' | Two people with similar incomes in childhood can therefore can carry very different settings. The variable that matters most is often not the amount but the rel |
 | manuscript/chapters/ch08.md | 51 | ' | Tendai learned to read the adults' faces on the day money came in, because the face told you what the month would be. Tendai also learned, by about ten, to want |
 | manuscript/chapters/ch08.md | 118 | ' | Time. A household where the adults' availability is unpredictable produces the same shortening of horizon and the same shrinkage of needs. The child learns not  |
-| … | | | 746 further items in `qa/copyedit_results.json` |
+| … | | | 747 further items in `qa/copyedit_results.json` |

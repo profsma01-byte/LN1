@@ -2,7 +2,7 @@
 
 **Work:** The Patterns We Carry — Understanding the Experiences That Shape Who We Are  
 **Author:** Dr. Doddy Abili (PhD)  
-**Generated:** 2026-12-17T12:58:43+00:00  
+**Generated:** 2026-12-17T13:42:52+00:00  
 **Status:** working document, published with the book
 
 ## Purpose and method

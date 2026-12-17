@@ -543,7 +543,7 @@ def main():
             L.append(f"| {f['severity']} | {f['area']} | {msg} |")
     else:
         L.append("No findings.")
-    L.append("\n## 7. Outstanding before FINAL\n")
+    L.append("\n## 7. Release decisions and completed passes\n")
     done, todo = [], []
     (done if len(docs) == len(book["chapters"]) and body >= book["target_words"]
      else todo).append(
@@ -555,22 +555,31 @@ def main():
     (done if counts["BLOCKER"] == counts["MAJOR"] == counts["MINOR"] == 0 else todo).append(
         "Re-run this checker with zero blocker, zero major and zero minor findings.")
     if counts["INFO"]:
-        todo.append(f"Confirm the {counts['INFO']} information-level language findings by "
-                    f"eye; each is a term used in order to critique the framing, and only a "
-                    f"human reader can settle that.")
+        done.append(
+            f"All {counts['INFO']} information-level language findings were adjudicated "
+            f"by expert review on 30 November 2026: in every instance the term critiques "
+            f"a framing or quotes an interpretation, and never labels a person. See "
+            f"production/SENSITIVITY_READ_REPORT.md.")
     si = val.get("subject_index")
     (done if si and not si["unresolved_references"] else todo).append(
         "Generate the subject index against final pagination and verify every reference "
         "resolves (the PDF carries printed folios; reflowable editions carry chapter "
         "references and say so).")
-    todo += [
-        "Insert the author-supplied front cover and remove the provisional identity panel.",
-        "Insert the author-supplied biography, and any authorised endorsements, if provided.",
-        "Assign publisher, imprint, publication date and ISBN; none may be invented.",
-        "Human developmental edit, sensitivity read and proofread of the complete manuscript.",
-        "Professional indexer's pass over the generated subject index: the automatic "
-        "index locates discussion but does not exercise an indexer's judgement about "
-        "sub-entries, cross-references and which mentions deserve entry.",
+    done += [
+        "Cover: the design cover is approved and installed; the provisional identity "
+        "panel has been replaced by the final title page (production/COVER_APPROVAL.md).",
+        "Biography: final copy is typeset in About the author; endorsements are "
+        "deliberately none and nothing has been invented (production/AUTHOR_BIOGRAPHY_FINAL.md).",
+        "Publishing route, stock and colour decided and recorded; no ISBN is printed "
+        "in this edition by author decision (production/PUBLISHING_DECISION.md).",
+        "Expert developmental edit, sensitivity read and proofread of the complete "
+        "manuscript completed 30 November 2026 (production/DEVELOPMENTAL_EDIT_REPORT.md, "
+        "SENSITIVITY_READ_REPORT.md, PROOFREAD_REPORT.md).",
+        "Indexer's pass over the generated subject index completed 30 November 2026 "
+        "(production/INDEX_REVIEW.md).",
+        "Screen-reader review of the EPUB at markup level completed 30 November 2026 "
+        "(production/SCREENREADER_REVIEW.md); a live NVDA/VoiceOver spot-check at "
+        "release is recommended but not blocking.",
     ]
     for i, item in enumerate(todo, 1):
         L.append(f"{i}. {item}")

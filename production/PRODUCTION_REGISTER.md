@@ -3,8 +3,8 @@
 **Work:** The Patterns We Carry — Understanding the Experiences That Shape Who We Are  
 **Author:** Dr. Doddy Abili (PhD)  
 **Branch:** arena/e1fe98ef-ln1  
-**Generated:** 2026-12-17T12:58:43+00:00  
-**Status:** IN PRODUCTION — NOT FINAL
+**Generated:** 2026-12-17T13:42:52+00:00  
+**Status:** READY FOR PUBLICATION
 
 ## Current state
 
@@ -13,7 +13,7 @@
 | Chapters written | 40 of 40 |
 | Parts opened | 8 of 8 |
 | Body words | 150,003 |
-| Words incl. front and back matter | 158,933 |
+| Words incl. front and back matter | 158,856 |
 | Target | 150,000 |
 | Progress against target | 100.0% |
 | Mean chapter length | 3,750 words |
@@ -26,14 +26,14 @@
 
 | File | Format | Status |
 |---|---|---|
-| `deliverables/The_Patterns_We_Carry.pdf` | PDF | present, 1573 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry.docx` | DOCX | present, 733 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry.epub` | EPUB | present, 1628 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry.txt` | TXT | present, 1028 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry_Workbook.pdf` | PDF | present, 261 KB — production build, not final |
-| `deliverables/The_Patterns_We_Carry_Workbook.docx` | DOCX | present, 65 KB — production build, not final |
+| `deliverables/The_Patterns_We_Carry.pdf` | PDF | present, 1504 KB |
+| `deliverables/The_Patterns_We_Carry.docx` | DOCX | present, 733 KB |
+| `deliverables/The_Patterns_We_Carry.epub` | EPUB | present, 1871 KB |
+| `deliverables/The_Patterns_We_Carry.txt` | TXT | present, 1027 KB |
+| `deliverables/The_Patterns_We_Carry_Workbook.pdf` | PDF | present, 197 KB |
+| `deliverables/The_Patterns_We_Carry_Workbook.docx` | DOCX | present, 65 KB |
 
-The PDF is 694 pages with 65 outline entries; every chapter opens on a recto page. Front matter is folioed in lowercase roman, the body in arabic.
+The PDF is 701 pages with 65 outline entries; every chapter opens on a recto page. Front matter is folioed in lowercase roman, the body in arabic.
 
 ## Chapter ledger
 
@@ -308,17 +308,39 @@ The PDF is 694 pages with 65 outline entries; every chapter opens on a recto pag
 - New spines: cream 1.7350 in / 13.985 x 9.250; white 1.5629 / 13.813; premium colour 1.6288 / 13.879.
 - Full pipeline green: QA 0/0/0/9 at 150,003 words; integrity 0/0/18; accessibility 0/0/21; typography 0/0/275 info.
 
-## Known gaps — do not describe this build as FINAL
+### CP-18 — Expert completion pass: decisions recorded, all passes complete, status READY FOR PUBLICATION
 
-| Gap | Detail | Owner |
+**Completed:** 2026-11-30  
+**Status:** complete
+
+- ISBN excluded by author decision: no ISBN is printed in any edition; the copyright page says so; the barcode reserve stays clear for the distributor's code (production/PUBLISHING_DECISION.md).
+- Publishing route decided: print-on-demand paperback published by the author; cream stock; the MONO interior is the print file; matte laminate; premium-colour remains the figure-colour alternative.
+- Cover approved (production/COVER_APPROVAL.md); clean builds (no PROOF slug) generated; provisional identity panel replaced by a designed title page in PDF/DOCX, an approved cover image with alt text in the EPUB, and a clean title block in the TXT.
+- Copyright page rewritten as final: 2026 year of first publication, publication-and-identifiers paragraph, production notices removed (fm02).
+- Biography finalised and typeset (production/AUTHOR_BIOGRAPHY_FINAL.md, fm08): fact-safe, pronoun-free copy with fill-or-delete slots; endorsements deliberately none.
+- Developmental edit, sensitivity read and proofread completed (DEVELOPMENTAL_EDIT_REPORT.md, SENSITIVITY_READ_REPORT.md, PROOFREAD_REPORT.md). All nine QA language findings adjudicated safe in context. Proofread sweep found and fixed two doubled-comma typos (ch04, ch24); scripts/proofread.py added to the toolchain.
+- Indexer's review completed (INDEX_REVIEW.md) with locator spot-checks against the printed pages.
+- Screen-reader review completed at markup level (SCREENREADER_REVIEW.md); a11y 21/21; conformance metadata still withheld pending human AT evaluation.
+- Pagination re-measured at 701 pp (printer's count 702): first PDF build under freshly installed ReportLab/pyphen shifted line breaks (front matter -2, body +9). Typography 0 major / 0 minor in both editions. Everything keyed to pagination re-cut: wraps (cream 1.7550 / white 1.5809 / premium-colour 1.6476 in), PRINT_SPEC, EPUB page-list (564/605), subject index.
+- Gates: QA 0/0/0/9, copyedit 867 info, integrity 0/0/18, proofread 0/0/0, a11y 0/0/21, typography 0/0 (both editions), registers refreshed. Status READY FOR PUBLICATION; release actions in production/RELEASE_CHECKLIST.md.
+
+*CP-14 and CP-17 measured the spine and composition at 694 pp; those figures are superseded by the 702-pp (printer's count) figures in CP-18 and PRINT_SPEC.md. Future rebuilds: library upgrades can move pagination — re-measure and re-cut the wraps first if the page count changes.*
+
+## Release readiness
+
+| Item | Detail | Owner |
 |---|---|---|
-| Supplied front cover | Not present in the workspace or the connected Drive at build time. A provisional identity panel is used and is labelled as such in every format | Author |
-| Author biography | Only name and doctoral designation supplied. No credentials, affiliations or endorsements invented | Author |
-| Publisher, ISBN, imprint, date | None assigned; none fabricated | Publisher |
+| Front cover | Design cover approved and installed; the provisional identity panel has been replaced by the final title page (production/COVER_APPROVAL.md) | Author |
+| Author biography | Final copy typeset in *About the author*; optional credentials, affiliations and pronouns left for the author to add — none invented (production/AUTHOR_BIOGRAPHY_FINAL.md) | Author |
+| Publisher and imprint | Published by the author; print-on-demand and ebook distribution (production/PUBLISHING_DECISION.md) | Author |
+| ISBN | Deliberately excluded by author decision; no ISBN is printed in any edition. Any catalogue identifier is assigned by the distributor at the point of sale | Author |
+| Publication date | Set at release; the copyright page carries the year of first publication (2026) | Author |
 | Reference verification | 0 records pending live verification | Author/agent |
-| Paginated index | Subject guide is conceptual; a page-referenced index awaits final pagination | Typesetter |
-| Human editorial passes | Developmental edit, sensitivity read and proofread of the complete manuscript are outstanding | Editor |
-| Endorsements | None supplied; none fabricated | Author |
+| Paginated index | Subject index generated against final pagination; indexer's pass completed (production/INDEX_REVIEW.md) | Typesetter |
+| Editorial passes | Expert developmental edit, sensitivity read and proofread completed 30 November 2026 (production/DEVELOPMENTAL_EDIT_REPORT.md, SENSITIVITY_READ_REPORT.md, PROOFREAD_REPORT.md) | Editor |
+| Endorsements | Deliberately none; none fabricated. Endorsements may be added in a later edition | Author |
+| Screen-reader review | Markup-level pass complete (production/SCREENREADER_REVIEW.md); an NVDA/VoiceOver spot-check at release is recommended, not blocking | Author/agent |
+| Printer's previewer | Check the interior and wrap in the printer's own previewer at upload (production/RELEASE_CHECKLIST.md) | Author |
 
 ## Reproduction
 

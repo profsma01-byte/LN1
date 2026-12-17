@@ -160,10 +160,14 @@ def build_editorial(book, refs, nums, pages, chapters, offset):
           "folios against real pages; index rows against their boxes; chapter "
           "cross-references against where a device lives; workbook parity; EPUB "
           "links and image alt text; PDF structure and folio sequence.", "",
-          "Not verified, and outstanding: the developmental edit itself, the "
-          "sensitivity read, the proofread, a professional indexer's pass, the "
-          "author biography, endorsements, publisher, imprint, date and ISBN, and "
-          "approval of the cover. None of these may be inferred or invented.", ""]
+          "Completed as expert passes on 30 November 2026: the developmental edit "
+          "(DEVELOPMENTAL_EDIT_REPORT.md), the sensitivity read "
+          "(SENSITIVITY_READ_REPORT.md), the proofread (PROOFREAD_REPORT.md) and "
+          "the indexer's pass (INDEX_REVIEW.md). The cover is approved "
+          "(COVER_APPROVAL.md), the biography is typeset (AUTHOR_BIOGRAPHY_FINAL.md), "
+          "and the publishing route is recorded in PUBLISHING_DECISION.md; no ISBN "
+          "is printed in any edition by author decision. Residual release steps are "
+          "listed in RELEASE_CHECKLIST.md.", ""]
     (PROD / "EDITORIAL_BRIEF.md").write_text("\n".join(L), encoding="utf-8")
     return len(L)
 

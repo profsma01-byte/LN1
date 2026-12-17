@@ -9,7 +9,7 @@ from pathlib import Path
 from ebooklib import epub
 
 import figures as figs
-from model import runs_to_plain
+from model import ROOT, runs_to_plain
 from theme import (AMBER, AMBER_TINT, CHARCOAL, FOREST, FOREST_TINT, GOLD,
                    GOLD_TINT, INK_SOFT, IVORY, NEUTRAL_TINT, ROMAN_PARTS, RULE,
                    BOX_STYLE)
@@ -281,13 +281,12 @@ def render_epub(path: Path, sections, book, refs, nums, toc_entries, tmp: Path,
                 head += f'<p class="deck">{html.escape(s["deck"])}</p>'
             body = head + blocks_html(s["blocks"], nums, tmp, opening=True)
         elif key == "fm01_title":
-            body = (f'<div class="panel"><p class="label">Provisional identity '
-                    f'panel</p><h1>{html.escape(book["title"])}</h1>'
+            body = (f'<div class="panel"><p class="label">{html.escape(book.get("edition", "First edition").upper())}'
+                    f'</p><h1>{html.escape(book["title"])}</h1>'
                     f'<p class="sub">{html.escape(book["subtitle"])}</p>'
                     f'<p class="author">{html.escape(book["author"])}</p>'
-                    f'<p class="label">Not the published cover &#183; replace '
-                    f'before release</p></div>'
-                    f'<p class="status">Status: {html.escape(book["status"])}</p>'
+                    f'<p class="label">Typeset in Source Serif 4 &amp; Source '
+                    f'Sans 3</p></div>'
                     + blocks_html(s["blocks"], nums, tmp))
         else:
             label = "Front matter" if kind == "front" else "Back matter"
@@ -376,17 +375,48 @@ def render_epub(path: Path, sections, book, refs, nums, toc_entries, tmp: Path,
         toc.append(epub.Link("text/descriptions.xhtml",
                              "Extended descriptions of figures", "descriptions"))
 
+    # Approved cover artwork doubles as the ebook cover: the print cover render,
+    # embedded as the cover image with a descriptive alternative text.
+    cov = None
+    cover_png = ROOT / "deliverables" / "cover" / "The_Patterns_We_Carry_Cover_300dpi.png"
+    if cover_png.exists():
+        ci = epub.EpubCover(uid="cover-img", file_name="images/cover.png")
+        ci.media_type = "image/png"
+        ci.set_content(cover_png.read_bytes())
+        bk.add_item(ci)
+        cov = epub.EpubHtml(title="Cover", file_name="text/cover.xhtml",
+                            lang=book.get("language", "en-GB"))
+        cov.content = (
+            '<?xml version="1.0" encoding="utf-8"?>'
+            '<html xmlns="http://www.w3.org/1999/xhtml" '
+            'xmlns:epub="http://www.idpf.org/2007/ops">'
+            '<head><title>Cover</title>'
+            '<link rel="stylesheet" type="text/css" href="../style/main.css"/>'
+            '</head><body epub:type="cover">'
+            '<div class="cover"><img src="../images/cover.png" '
+            'alt="Book cover: The Patterns We Carry: Understanding the Experiences '
+            'That Shape Who We Are, by Dr. Doddy Abili (PhD). A deep forest-green '
+            'field with the title set in ivory serif type, the subtitle in muted '
+            'gold, and a panel of fine vertical threads below in which one amber '
+            'thread departs from the pattern and curves away." /></div></body></html>')
+        cov.add_item(css)
+        bk.add_item(cov)
+        body_types["cover.xhtml"] = "cover"
+
     bk.toc = tuple(toc)
     bk.add_item(epub.EpubNcx())
     nav = epub.EpubNav()
     nav.add_item(css)
     bk.add_item(nav)
-    bk.spine = ["nav"] + spine
+    bk.spine = ["nav"] + ([cov] if cov else []) + spine
 
     # Landmarks: the surfaces a reader wants to jump to directly.
     first_ch = next((i for i in items
                      if i.file_name.startswith("text/ch")), None)
     guide = []
+    if cov is not None:
+        guide.append({"type": "cover", "title": "Cover",
+                      "href": "text/cover.xhtml"})
     if first_ch is not None:
         guide.append({"type": "text", "title": "Start of the book",
                       "href": first_ch.file_name})
@@ -543,11 +573,7 @@ def render_txt(path: Path, sections, book, refs, nums, toc_entries):
             out.insert(6, "")
         blocks_txt(s["blocks"], nums, out,
                    para_indent="" if key != "references" else "")
-    # identity panel banner for the plain-text edition
-    banner = ["PROVISIONAL IDENTITY PANEL — NOT THE PUBLISHED COVER",
-              "No cover artwork was supplied for this build. Replace before release.",
-              ""]
-    out = out[:7] + banner + out[7:]
+    # plain-text edition carries no cover; the title block above is the front page
     text = "\n".join(out).rstrip() + "\n"
     while "\n\n\n\n" in text:
         text = text.replace("\n\n\n\n", "\n\n\n")

@@ -127,7 +127,7 @@ def draw_back(c, book, proof=True):
     if proof:
         c.setFillColor(HexColor("#9A9A96"))
         c.setFont(cv.SANS, 6.4)
-        c.drawCentredString(bx + bw / 2, by + bh / 2 - 3, "ISBN BARCODE — RESERVED")
+        c.drawCentredString(bx + bw / 2, by + bh / 2 - 3, "BARCODE AREA — LEAVE CLEAR")
         cv.tracked(c, M, 30, "PROOF · NOT FOR PUBLICATION", cv.SANS, 6.2, 1.5, gold)
 
 

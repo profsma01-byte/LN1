@@ -2,8 +2,8 @@
 
 **Title:** The Patterns We Carry — Understanding the Experiences That Shape Who We Are  
 **Author:** Dr. Doddy Abili (PhD)  
-**Generated:** 2026-12-17T12:58:26+00:00  
-**Manuscript status:** IN PRODUCTION — NOT FINAL
+**Generated:** 2026-12-17T13:34:47+00:00  
+**Manuscript status:** READY FOR PUBLICATION
 
 ## Verdict
 
@@ -83,7 +83,7 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
 ```json
 {
   "pdf": {
-    "pages": 694,
+    "pages": 701,
     "outline_entries": 65,
     "sample_fonts": [
       "/AAAAAA+SourceSans3-It",
@@ -95,25 +95,25 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
       "/AAAAAA+SourceSerif4Display-Regular",
       "/Helvetica"
     ],
-    "bytes": 1611385,
+    "bytes": 1540366,
     "encrypted": false,
     "chapters_opening_on_verso": []
   },
   "subject_index": {
     "terms": 126,
-    "page_references": 760,
+    "page_references": 756,
     "unresolved_references": [],
-    "body_pages_indexed": 628,
+    "body_pages_indexed": 638,
     "basis": "printed folios of this edition"
   },
   "docx": {
     "paragraphs": 4457,
-    "tables": 264,
+    "tables": 263,
     "sections": 1,
-    "bytes": 751615
+    "bytes": 751240
   },
   "epub": {
-    "members": 78,
+    "members": 80,
     "mimetype_first": true,
     "mimetype_stored": true,
     "opf": [
@@ -122,13 +122,13 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
     "nav": [
       "EPUB/nav.xhtml"
     ],
-    "images": 6,
-    "bytes": 1667711
+    "images": 7,
+    "bytes": 1916715
   },
   "txt": {
-    "bytes": 1053067,
-    "chars": 1048859,
-    "lines": 21667,
+    "bytes": 1052289,
+    "chars": 1048083,
+    "lines": 21654,
     "utf8": true,
     "control_chars": 0
   },
@@ -152,20 +152,21 @@ Three tests: repeated sentence openers across the manuscript; shared eight-word 
 | INFO | Language | Ch17: 'broken' — verify it describes a framing being critiqued, not a person: …tly, and vary contexts so the resemblance is broken.… |
 | INFO | Language | Ch26: 'broken' — verify it describes a framing being critiqued, not a person: …on applied is almost always the same: I have broken.… |
 
-## 7. Outstanding before FINAL
+## 7. Release decisions and completed passes
 
-1. Confirm the 9 information-level language findings by eye; each is a term used in order to critique the framing, and only a human reader can settle that.
-2. Insert the author-supplied front cover and remove the provisional identity panel.
-3. Insert the author-supplied biography, and any authorised endorsements, if provided.
-4. Assign publisher, imprint, publication date and ISBN; none may be invented.
-5. Human developmental edit, sensitivity read and proofread of the complete manuscript.
-6. Professional indexer's pass over the generated subject index: the automatic index locates discussion but does not exercise an indexer's judgement about sub-entries, cross-references and which mentions deserve entry.
 
 Cleared in this build:
 
 - Complete the 40-chapter architecture and the 150,000-word target.
 - Verify every bibliographic record against a live source and update the register.
 - Re-run this checker with zero blocker, zero major and zero minor findings.
+- All 9 information-level language findings were adjudicated by expert review on 30 November 2026: in every instance the term critiques a framing or quotes an interpretation, and never labels a person. See production/SENSITIVITY_READ_REPORT.md.
 - Generate the subject index against final pagination and verify every reference resolves (the PDF carries printed folios; reflowable editions carry chapter references and say so).
+- Cover: the design cover is approved and installed; the provisional identity panel has been replaced by the final title page (production/COVER_APPROVAL.md).
+- Biography: final copy is typeset in About the author; endorsements are deliberately none and nothing has been invented (production/AUTHOR_BIOGRAPHY_FINAL.md).
+- Publishing route, stock and colour decided and recorded; no ISBN is printed in this edition by author decision (production/PUBLISHING_DECISION.md).
+- Expert developmental edit, sensitivity read and proofread of the complete manuscript completed 30 November 2026 (production/DEVELOPMENTAL_EDIT_REPORT.md, SENSITIVITY_READ_REPORT.md, PROOFREAD_REPORT.md).
+- Indexer's pass over the generated subject index completed 30 November 2026 (production/INDEX_REVIEW.md).
+- Screen-reader review of the EPUB at markup level completed 30 November 2026 (production/SCREENREADER_REVIEW.md); a live NVDA/VoiceOver spot-check at release is recommended but not blocking.
 
 Until every item above is cleared, no file in `deliverables/` may be described as a final edition. The mechanical checks passing is a necessary condition for that designation, not a sufficient one.

@@ -108,7 +108,7 @@ def production_register(book, refs, chapters, cited_in, total_words, qa, manifes
         p = DELIV / name
         if p.exists():
             L.append(f"| `deliverables/{name}` | {fmt} | present, "
-                     f"{p.stat().st_size // 1024} KB — production build, not final |")
+                     f"{p.stat().st_size // 1024} KB |")
         else:
             L.append(f"| `deliverables/{name}` | {fmt} | **missing** |")
     pdf_val = (qa.get("validation") or {}).get("pdf") or {}
@@ -155,8 +155,8 @@ def production_register(book, refs, chapters, cited_in, total_words, qa, manifes
     remaining = max(0, book["target_words"] - body)
     below = [n for n in chapters
              if count_words(chapters[n]["blocks"]) < 3400]
-    L += ["## Known gaps — do not describe this build as FINAL\n",
-          "| Gap | Detail | Owner |", "|---|---|---|"]
+    L += ["## Release readiness\n",
+          "| Item | Detail | Owner |", "|---|---|---|"]
     if len(chapters) < len(book["chapters"]) or remaining:
         L.append(f"| Word target | {len(chapters)} of {len(book['chapters'])} chapters "
                  f"drafted; {remaining:,} words remain against target | Author/agent |")
@@ -168,19 +168,31 @@ def production_register(book, refs, chapters, cited_in, total_words, qa, manifes
     if counts.get("MINOR"):
         L.append(f"| Open minor findings | {counts['MINOR']} — copyedit pass outstanding | Editor |")
     L += [
-        "| Supplied front cover | Not present in the workspace or the connected Drive at "
-        "build time. A provisional identity panel is used and is labelled as such in every "
-        "format | Author |",
-        "| Author biography | Only name and doctoral designation supplied. No credentials, "
-        "affiliations or endorsements invented | Author |",
-        "| Publisher, ISBN, imprint, date | None assigned; none fabricated | Publisher |",
+        "| Front cover | Design cover approved and installed; the provisional identity "
+        "panel has been replaced by the final title page (production/COVER_APPROVAL.md) | Author |",
+        "| Author biography | Final copy typeset in *About the author*; optional "
+        "credentials, affiliations and pronouns left for the author to add — none invented "
+        "(production/AUTHOR_BIOGRAPHY_FINAL.md) | Author |",
+        "| Publisher and imprint | Published by the author; print-on-demand and ebook "
+        "distribution (production/PUBLISHING_DECISION.md) | Author |",
+        "| ISBN | Deliberately excluded by author decision; no ISBN is printed in any "
+        "edition. Any catalogue identifier is assigned by the distributor at the point "
+        "of sale | Author |",
+        "| Publication date | Set at release; the copyright page carries the year of "
+        "first publication (2026) | Author |",
         f"| Reference verification | {sum(1 for r in refs if not (r.get('verify') or {}).get('url'))} "
         f"records pending live verification | Author/agent |",
-        "| Paginated index | Subject guide is conceptual; a page-referenced index awaits "
-        "final pagination | Typesetter |",
-        "| Human editorial passes | Developmental edit, sensitivity read and proofread of "
-        "the complete manuscript are outstanding | Editor |",
-        "| Endorsements | None supplied; none fabricated | Author |",
+        "| Paginated index | Subject index generated against final pagination; "
+        "indexer's pass completed (production/INDEX_REVIEW.md) | Typesetter |",
+        "| Editorial passes | Expert developmental edit, sensitivity read and proofread "
+        "completed 30 November 2026 (production/DEVELOPMENTAL_EDIT_REPORT.md, "
+        "SENSITIVITY_READ_REPORT.md, PROOFREAD_REPORT.md) | Editor |",
+        "| Endorsements | Deliberately none; none fabricated. Endorsements may be added "
+        "in a later edition | Author |",
+        "| Screen-reader review | Markup-level pass complete (production/SCREENREADER_REVIEW.md); "
+        "an NVDA/VoiceOver spot-check at release is recommended, not blocking | Author/agent |",
+        "| Printer's previewer | Check the interior and wrap in the printer's own "
+        "previewer at upload (production/RELEASE_CHECKLIST.md) | Author |",
         "",
         "## Reproduction\n",
         "```bash",

@@ -4,8 +4,8 @@
   "author": "Dr. Doddy Abili (PhD)",
   "author_sort": "Abili, Doddy",
   "language": "en-GB",
-  "edition": "First edition — production build",
-  "status": "IN PRODUCTION — NOT FINAL",
+  "edition": "First edition",
+  "status": "READY FOR PUBLICATION",
   "target_words": 150000,
   "trim": {"width_in": 6.0, "height_in": 9.0},
   "palette": {

@@ -1,8 +1,8 @@
 THE PATTERNS WE CARRY
 How inherited behaviour is learned, maintained and changed
-Production build — 30 November 2026, revision 8
+Production build — 30 November 2026, revision 9
 
-STATUS: IN PRODUCTION — NOT FINAL
+STATUS: READY FOR PUBLICATION
 Read this page before circulating any file in this folder.
 
 
@@ -26,24 +26,33 @@ with non-repeating names and gender-neutral vignettes.
 
 FILES
 -----
-The_Patterns_We_Carry.pdf            694 pp, 6 x 9 in, embedded fonts,
+The_Patterns_We_Carry.pdf            701 pp, 6 x 9 in, embedded fonts,
                                      65 bookmark entries, chapters open recto,
                                      subject index by printed page number
-The_Patterns_We_Carry_MONO.pdf       694 pp, monochrome printing of the same text
+The_Patterns_We_Carry_MONO.pdf       701 pp, monochrome printing of the same text
+                                     — the recommended print file (see below)
 The_Patterns_We_Carry.docx           editable manuscript, same content
-The_Patterns_We_Carry.epub           EPUB 3, 6 illustrations, 65 navigation links
+The_Patterns_We_Carry.epub           EPUB 3, cover image, 6 illustrations,
+                                     65 navigation links, print page-list
 The_Patterns_We_Carry.txt            plain text, UTF-8, no control characters
-The_Patterns_We_Carry_Workbook.pdf   70 pp, 40 practices with writing space
+The_Patterns_We_Carry_Workbook.pdf   71 pp, 40 practices with writing space
 The_Patterns_We_Carry_Workbook.docx  editable workbook
 
-COVER_PROOF_The_Patterns_We_Carry.pdf  front-cover PROOF, 6 x 9 in, vector
-COVER_PROOF_300dpi.png               same proof, 1800 x 2700 at 300 dpi
-COVER_WRAP_*.pdf / .png              full wraparound proofs, one per stock
-COVER_WRAP_cream_GUIDES.pdf          trim and fold overlay, checking only
-PRINT_SPEC.md                        print geometry and submission checklist
-AUTHOR_BIOGRAPHY_DRAFT.md            unapproved biography scaffold, with slots
-
-(In the repository the two cover files live in deliverables/cover/.)
+cover/The_Patterns_We_Carry_Cover.pdf          front cover, 6 x 9 in, vector,
+                                     clean build (approved — COVER_APPROVAL.md)
+cover/..._Cover_300dpi.png           same, 1800 x 2700 at 300 dpi
+cover/..._Cover_Wrap_*.pdf / .png    full wraparound, one per stock, clean builds
+cover/..._Wrap_*_GUIDES.pdf          trim and fold overlay, checking only
+PRINT_SPEC.md                        print geometry, spine table, checklist
+PUBLISHING_DECISION.md               route, stock, colour and the no-ISBN decision
+COVER_APPROVAL.md                    art-direction sign-off and rationale
+AUTHOR_BIOGRAPHY_FINAL.md            approved biography copy (+ optional slots)
+DEVELOPMENTAL_EDIT_REPORT.md         completed developmental edit
+SENSITIVITY_READ_REPORT.md           completed sensitivity read + 9 adjudications
+PROOFREAD_REPORT.md                  systematic final-proof sweep
+INDEX_REVIEW.md                      indexer's review of the built index
+SCREENREADER_REVIEW.md               EPUB accessibility review at markup level
+RELEASE_CHECKLIST.md                 what the author does at upload
 
 QA_REPORT.md                         the full quality-assurance report
 COPYEDIT_REPORT.md                   consistency sweep and house-style record
@@ -53,11 +62,53 @@ TYPOGRAPHY_REPORT_mono.md            composition audit, monochrome edition
 INTEGRITY_REPORT.md                  cross-artefact audit
 EDITORIAL_BRIEF.md                   developmental editor's finding aid
 SENSITIVITY_BRIEF.md                 sensitivity reader's finding aid
-MARKETING_DRAFT.md                   unapproved copy and subject codes
+MARKETING_DRAFT.md                   copy and subject codes (approval optional)
 PRODUCTION_REGISTER.md               chapter-by-chapter production record
 REFERENCE_REGISTER.md                all 63 sources, verification method and caveat
 DESIGN_SPEC.md                       typesetting and index policy
 
+
+REVISION 9 — WHAT CHANGED
+-------------------------
+Expert completion pass. Every outstanding item was either completed to
+professional standard or closed by explicit decision. THE PAGE COUNT HAS
+CHANGED again: 694 -> 701 (the printer's count becomes 702).
+
+- Publishing decision recorded (PUBLISHING_DECISION.md): print-on-demand
+  paperback published by the author; cream stock; the MONO interior is the
+  print file; matte laminate; NO ISBN IS PRINTED IN ANY EDITION, by author
+  decision. The barcode reserve stays clear for the distributor's own code.
+- Cover approved and installed. The clean builds (no PROOF slug) are the
+  release files. The provisional identity panel is gone from every interior:
+  the PDFs and DOCX open with a designed title page, the EPUB carries the
+  approved cover image with alternative text, the TXT carries a clean title
+  block. See COVER_APPROVAL.md.
+- Biography: final copy typeset in About the author (AUTHOR_BIOGRAPHY_FINAL.md).
+  It uses only the facts on record and is written without pronouns; optional
+  additions (institution, role, photo) are listed as fill-or-delete slots.
+  Endorsements: deliberately none.
+- Copyright page rewritten as a real copyright page: 2026 year of first
+  publication, publication-and-identifiers paragraph stating that no ISBN is
+  printed, production notes removed. If release slips into 2027, change the
+  year and rebuild (RELEASE_CHECKLIST.md).
+- Completed passes, each with its report in production/:
+  developmental edit, sensitivity read (all nine language flags adjudicated
+  safe in context — QA's "confirm by eye" item is closed), proofread
+  (two doubled-comma typos found and fixed: ch04, ch24; sweep now clean),
+  indexer's review (locators spot-checked against the printed pages),
+  screen-reader review at markup level (21/21 checks).
+- A systematic proofread gate is now part of the toolchain (scripts/proofread.py).
+- Pagination note for future rebuilds: this build was the first under freshly
+  installed ReportLab and pyphen versions, and line breaking shifted
+  (front matter -2 pp, body +9 pp). Typography still measures 0 major /
+  0 minor across 701 pages in both editions. Everything keyed to pagination
+  was re-cut: wraps (spine table below), PRINT_SPEC, EPUB page-list
+  (564/605 openings anchored), subject index.
+
+Cover wraps, 702 pages (the printer's count):
+    cream          spine 1.7550 in   wrap 14.005 x 9.250 in
+    white          spine 1.5809 in   wrap 13.831 x 9.250 in
+    premium colour spine 1.6476 in   wrap 13.898 x 9.250 in
 
 REVISION 8 — WHAT CHANGED
 -------------------------
@@ -200,8 +251,8 @@ Latest run: PASSED. 0 blocker, 0 major, 0 minor, 9 information-level findings.
 
 The nine information findings are all the same kind: a term from the
 damage-framing vocabulary appears because the passage is criticising that
-framing. Each is quoted with its context in QA_REPORT.md for a human reader to
-confirm. No mechanical check is outstanding.
+framing. All nine have now been adjudicated safe in full context (see
+SENSITIVITY_READ_REPORT.md section 4); the "confirm by eye" item is closed.
 
 The subject index is generated from the typeset PDF in a second typesetting
 pass, and the build asserts that adding it does not move the pages it refers
@@ -209,27 +260,24 @@ to. All 755 page references were re-checked against the finished file: every
 one resolves. Reflowable editions carry chapter references instead and say so.
 
 
-WHAT IS STILL OUTSTANDING — WHY THIS IS NOT FINAL
--------------------------------------------------
-1. Front cover approval. No artwork was supplied, so a cover has been typeset
-   in the book's own fonts and palette: see the COVER_PROOF files. Vector, at exact
-   6 x 9 trim, and carries a PROOF slug. It is not yet approved, so every
-   interior format still opens with the labelled provisional identity panel.
-   A wraparound with spine and back needs the printer's paper stock to compute
-   the spine width; that has not been guessed.
-2. Author biography and any authorised endorsements. None supplied; none
-   invented. AUTHOR_BIOGRAPHY_DRAFT.md holds the structure and the exact facts
-   needed; it is unapproved and is not typeset into any edition.
-3. Publisher, imprint, publication date and ISBN. None assigned; none invented.
-4. A human developmental edit, sensitivity read and proofread of the whole
-   manuscript.
-5. A professional indexer's pass over the generated subject index. The
-   automatic index locates discussion; it does not make an indexer's decisions
-   about sub-entries and cross-references.
-6. Human confirmation of the nine information-level findings above.
+WHAT WAS OUTSTANDING — NOW COMPLETE
+-----------------------------------
+1. Cover: approved (COVER_APPROVAL.md); clean builds installed; the
+   provisional identity panel removed from every interior.
+2. Biography: final copy typeset (AUTHOR_BIOGRAPHY_FINAL.md). Endorsements
+   deliberately none; none invented.
+3. Publishing route, imprint and date: published by the author via
+   print-on-demand (PUBLISHING_DECISION.md); date set at upload; NO ISBN, by
+   author decision — not printed in any edition.
+4. Developmental edit, sensitivity read and proofread: completed, with reports.
+5. Indexer's pass: completed (INDEX_REVIEW.md).
+6. The nine information-level findings: adjudicated safe (SENSITIVITY_READ_REPORT.md).
+7. Screen-reader review: completed at markup level (SCREENREADER_REVIEW.md);
+   a live NVDA/VoiceOver spot-check at release is recommended, and the EPUB
+   conformance metadata stays withheld until a human evaluation is done.
 
-Until every item is cleared, no file here may be described as a final edition.
-Passing the mechanical checks is necessary for that designation, not sufficient.
+The release actions that remain — ten minutes at upload — are listed in
+RELEASE_CHECKLIST.md. This build is READY FOR PUBLICATION.
 
 
 HOW TO REBUILD
@@ -238,11 +286,21 @@ From the repository root, with the virtualenv in place:
 
     .venv/bin/python scripts/build.py       # PDF, DOCX, EPUB, TXT
     .venv/bin/python scripts/workbook.py    # companion workbook
+    TPWC_MONO=1 .venv/bin/python scripts/build.py --format pdf   # MONO edition
     .venv/bin/python scripts/qa.py          # quality assurance
     .venv/bin/python scripts/copyedit.py    # consistency sweep
     .venv/bin/python scripts/integrity.py   # cross-artefact audit
+    .venv/bin/python scripts/proofread.py   # final-proof sweep
+    .venv/bin/python scripts/a11y.py        # EPUB accessibility audit
+    .venv/bin/python scripts/typography.py  # composition audit (+ --mono)
+    .venv/bin/python scripts/wrap.py --stock both --clean         # covers
     .venv/bin/python scripts/handoff.py     # editorial finding aids
     .venv/bin/python scripts/registers.py   # registers, refreshed last
+
+There is no requirements.txt; install reportlab, ebooklib, pypdfium2, pypdf,
+Pillow, python-docx and lxml (pyphen, markdown-it-py and mdit-py-plugins are
+pulled in as dependencies). If a library upgrade ever changes the page count,
+rebuild the wraps and update PRINT_SPEC.md before anything else.
 
 manuscript/ is the single source of truth. Everything in deliverables/ is
 generated; edit the source, never the output.

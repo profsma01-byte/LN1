@@ -1,29 +1,24 @@
 {
-  "generated_utc": "2026-12-17T12:58:54+00:00",
+  "generated_utc": "2026-12-17T13:34:54+00:00",
   "verdict": "PASSED",
   "fail": 0,
-  "warn": 1,
+  "warn": 0,
   "ok": 18,
   "results": [
     {
       "check": "contents_rows_checked",
       "status": "OK",
-      "detail": "61"
-    },
-    {
-      "check": "contents_row_unmatched",
-      "status": "WARN",
-      "detail": "09 Cultures Invisible Script"
+      "detail": "62"
     },
     {
       "check": "pdf_folio_positions",
       "status": "OK",
-      "detail": "664 body pages checked; 41 blind by design; faults: []"
+      "detail": "673 body pages checked; 46 blind by design; faults: []"
     },
     {
       "check": "pdf_blind_folios",
       "status": "OK",
-      "detail": "41 blind pages, all blank versos or part titles"
+      "detail": "46 blind pages, all blank versos or part titles"
     },
     {
       "check": "pdf_sparse_recto",
@@ -58,17 +53,17 @@
     {
       "check": "epub_manifest_files",
       "status": "OK",
-      "detail": "75 items, missing []"
+      "detail": "77 items, missing []"
     },
     {
       "check": "epub_spine",
       "status": "OK",
-      "detail": "67 spine items, unknown []"
+      "detail": "68 spine items, unknown []"
     },
     {
       "check": "epub_internal_links",
       "status": "OK",
-      "detail": "680 links checked; broken: []"
+      "detail": "742 links checked; broken: []"
     },
     {
       "check": "epub_image_alt",
@@ -88,7 +83,7 @@
     {
       "check": "mono_pagination",
       "status": "OK",
-      "detail": "colour 694 pages, monochrome 694 pages"
+      "detail": "colour 701 pages, monochrome 701 pages"
     },
     {
       "check": "mono_text_parity",

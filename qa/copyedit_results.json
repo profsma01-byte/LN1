@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-17T12:58:28+00:00",
+  "generated_utc": "2026-12-17T13:34:49+00:00",
   "scope": "chapters, front matter, back matter, workbook; reference titles exempt",
   "note": "Advisory consistency sweep. It does not read for sense and does not replace a copy-edit or proofread.",
   "counts": {
-    "source_straight_marks_converted_at_render": 866
+    "source_straight_marks_converted_at_render": 867
   },
   "output_quote_marks": {
     "apostrophe": 0,
     "double": 0,
-    "curly_apostrophe": 822,
+    "curly_apostrophe": 823,
     "curly_open": 30,
     "curly_close": 30
   },
@@ -4924,13 +4924,19 @@
       },
       {
         "file": "manuscript/frontmatter/fm02_copyright.md",
-        "line": 17,
-        "context": "Cover. The front cover supplied by the author was not present in the production workspace when this build was assembled. The identity panel that opens this file",
+        "line": 15,
+        "context": "Publication and identifiers. This edition is published by the author for print-on-demand and ebook distribution. No ISBN is printed in this edition. Any catalog",
         "detail": "'"
       },
       {
         "file": "manuscript/frontmatter/fm02_copyright.md",
-        "line": 19,
+        "line": 15,
+        "context": "Publication and identifiers. This edition is published by the author for print-on-demand and ebook distribution. No ISBN is printed in this edition. Any catalog",
+        "detail": "'"
+      },
+      {
+        "file": "manuscript/frontmatter/fm02_copyright.md",
+        "line": 17,
         "context": "Illustrations. All case illustrations in this book are fictional. They were written for this book to demonstrate ideas. They are not clinical records, they do n",
         "detail": "'"
       },
@@ -5044,13 +5050,13 @@
       },
       {
         "file": "manuscript/frontmatter/fm08_author.md",
-        "line": 17,
+        "line": 15,
         "context": "The research cited here belongs to the people who conducted it. Where this book simplifies, the simplification is the author's, and the reference register is pr",
         "detail": "'"
       },
       {
         "file": "manuscript/frontmatter/fm08_author.md",
-        "line": 19,
+        "line": 17,
         "context": "The case illustrations are invented. The errors, if any remain, are the author's too.",
         "detail": "'"
       },

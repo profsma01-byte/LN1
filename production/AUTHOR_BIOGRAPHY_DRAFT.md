@@ -1,6 +1,8 @@
 # Author biography — working draft
 
-**Status: UNAPPROVED DRAFT — NOT FOR PUBLICATION**
+**Status: SUPERSEDED — see `AUTHOR_BIOGRAPHY_FINAL.md` (approved 30 November 2026).**
+This file is retained as the record of what was supplied when. Do not typeset
+from it.
 Prepared 30 November 2026 for Dr. Doddy Abili (PhD), author of *The Patterns We
 Carry: Understanding the Experiences That Shape Who We Are*.
 

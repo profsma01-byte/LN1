@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-17T12:58:26+00:00",
-  "status": "IN PRODUCTION — NOT FINAL",
+  "generated_utc": "2026-12-17T13:34:47+00:00",
+  "status": "READY FOR PUBLICATION",
   "verdict": "PASSED",
   "mechanical_checks_clear": true,
   "final_designation": false,
@@ -527,7 +527,7 @@
   "references_verified": 63,
   "validation": {
     "pdf": {
-      "pages": 694,
+      "pages": 701,
       "outline_entries": 65,
       "sample_fonts": [
         "/AAAAAA+SourceSans3-It",
@@ -539,25 +539,25 @@
         "/AAAAAA+SourceSerif4Display-Regular",
         "/Helvetica"
       ],
-      "bytes": 1611385,
+      "bytes": 1540366,
       "encrypted": false,
       "chapters_opening_on_verso": []
     },
     "subject_index": {
       "terms": 126,
-      "page_references": 760,
+      "page_references": 756,
       "unresolved_references": [],
-      "body_pages_indexed": 628,
+      "body_pages_indexed": 638,
       "basis": "printed folios of this edition"
     },
     "docx": {
       "paragraphs": 4457,
-      "tables": 264,
+      "tables": 263,
       "sections": 1,
-      "bytes": 751615
+      "bytes": 751240
     },
     "epub": {
-      "members": 78,
+      "members": 80,
       "mimetype_first": true,
       "mimetype_stored": true,
       "opf": [
@@ -566,13 +566,13 @@
       "nav": [
         "EPUB/nav.xhtml"
       ],
-      "images": 6,
-      "bytes": 1667711
+      "images": 7,
+      "bytes": 1916715
     },
     "txt": {
-      "bytes": 1053067,
-      "chars": 1048859,
-      "lines": 21667,
+      "bytes": 1052289,
+      "chars": 1048083,
+      "lines": 21654,
       "utf8": true,
       "control_chars": 0
     },

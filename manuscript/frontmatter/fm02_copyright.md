@@ -4,17 +4,15 @@ title: Copyright and publication notice
 
 **The Patterns We Carry: Understanding the Experiences That Shape Who We Are**
 
-Copyright © Dr. Doddy Abili. All rights reserved.
+Copyright © 2026 Dr. Doddy Abili. All rights reserved.
 
 The moral right of the author to be identified as the author of this work is asserted.
 
 No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means — electronic, mechanical, photocopying, recording or otherwise — without the prior written permission of the copyright holder, except for brief quotations used in reviews, scholarship or criticism, and except as permitted by applicable law.
 
-**Edition.** First edition, production build. This document is a pre-publication working edition prepared for editorial and design review. It is not a released trade edition.
+**Edition.** First edition.
 
-**Publication details not yet assigned.** At the time this build was produced, no publisher, imprint, publication date, ISBN, edition number or catalogue record had been assigned to this work. None has been invented for this document. Those fields will be completed by the publishing entity that releases the work, and any copy of this book that displays an ISBN or imprint not supplied by that entity should be treated as unauthorised.
-
-**Cover.** The front cover supplied by the author was not present in the production workspace when this build was assembled. The identity panel that opens this file is a temporary placeholder in the book's interior palette. It is not the published cover and must be replaced before release. The interior design has been developed to sit alongside the stated cover palette of warm ivory, forest green, amber, muted gold and charcoal.
+**Publication and identifiers.** This edition is published by the author for print-on-demand and ebook distribution. No ISBN is printed in this edition. Any catalogue identifier attached to a copy of this book is assigned by the distributor at the point of sale and does not appear in these pages. Any copy of this book that displays a publisher's imprint other than the author's own has been produced without authority.
 
 **Illustrations.** All case illustrations in this book are fictional. They were written for this book to demonstrate ideas. They are not clinical records, they do not describe identifiable people, and no real person's story is reproduced. Details of setting, occupation, family structure and sequence have been invented or deliberately varied. Any resemblance to an actual person is coincidental. A fuller statement appears in *About the case illustrations*.
 

@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-17T12:58:48+00:00",
-  "status": "IN PRODUCTION — NOT FINAL",
+  "generated_utc": "2026-12-17T13:28:18+00:00",
+  "status": "READY FOR PUBLICATION",
   "sections": 9,
   "practices_extracted": 40,
   "practices_expected": 40,
@@ -8,11 +8,11 @@
   "outputs": {
     "pdf": {
       "path": "deliverables/The_Patterns_We_Carry_Workbook.pdf",
-      "bytes": 202567
+      "bytes": 202483
     },
     "docx": {
       "path": "deliverables/The_Patterns_We_Carry_Workbook.docx",
-      "bytes": 66922
+      "bytes": 66891
     }
   }
 }

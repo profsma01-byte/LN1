@@ -212,10 +212,6 @@ def build_pdf(book, refs, nums, sections, entries):
         # p1 title page (recto) — p2 copyright (verso) — p3 about this book
         out.append(pr.IdentityPanel(book, height=372.0))
         out.append(Spacer(1, 16))
-        out.append(pr.TrackedText(f"STATUS: {book['status']}", size=7.2,
-                                  tracking=1.4, color=pr.INK_SOFT, space_after=6))
-        out.append(pr.TrackedText(book["edition"].upper(), size=6.8, tracking=1.2,
-                                  color=pr.GOLD, space_after=6))
         out.append(pr.Anchor(fm01["key"], "Title page", level=0))
         out.append(PageBreak())
         out.append(pr.Anchor(fm02["key"], "Copyright and publication notice", level=0))

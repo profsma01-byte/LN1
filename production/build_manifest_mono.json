@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-04T23:16:55+00:00",
-  "status": "IN PRODUCTION — NOT FINAL",
+  "generated_utc": "2026-12-17T13:28:37+00:00",
+  "status": "READY FOR PUBLICATION",
   "chapters_written": [
     1,
     2,
@@ -45,18 +45,18 @@
   ],
   "chapters_planned": 40,
   "body_words": 150003,
-  "total_words_including_matter": 160372,
+  "total_words_including_matter": 160295,
   "target_words": 150000,
   "percent_of_target": 100.0,
   "per_file_words": {
     "manuscript/frontmatter/fm01_title.md": 155,
-    "manuscript/frontmatter/fm02_copyright.md": 590,
+    "manuscript/frontmatter/fm02_copyright.md": 496,
     "manuscript/frontmatter/fm03_before_you_begin.md": 795,
     "manuscript/frontmatter/fm04_evidence.md": 736,
     "manuscript/frontmatter/fm05_illustrations.md": 556,
     "manuscript/frontmatter/fm06_language.md": 702,
     "manuscript/frontmatter/fm07_support.md": 699,
-    "manuscript/frontmatter/fm08_author.md": 225,
+    "manuscript/frontmatter/fm08_author.md": 242,
     "manuscript/chapters/ch01.md": 3558,
     "manuscript/chapters/ch02.md": 3580,
     "manuscript/chapters/ch03.md": 3608,
@@ -120,7 +120,7 @@
   "outputs": {
     "pdf": {
       "path": "deliverables/The_Patterns_We_Carry_MONO.pdf",
-      "bytes": 1499734,
+      "bytes": 1498256,
       "subject_index": "page references, verified stable across passes"
     }
   }

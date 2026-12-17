@@ -47,12 +47,12 @@
   {
     "check": "a11y_pagebreak_anchors",
     "status": "OK",
-    "detail": "503 anchors, 0 duplicate ids"
+    "detail": "564 anchors, 0 duplicate ids"
   },
   {
     "check": "a11y_pagebreak_labels",
     "status": "OK",
-    "detail": "503 numeric labels, range 4–628"
+    "detail": "564 numeric labels, range 3–638"
   },
   {
     "check": "a11y_pagelist_targets",
@@ -62,7 +62,7 @@
   {
     "check": "a11y_alt_present",
     "status": "OK",
-    "detail": "6 images, 0 without alt"
+    "detail": "7 images, 0 without alt"
   },
   {
     "check": "a11y_alt_substantive",
@@ -82,7 +82,7 @@
   {
     "check": "a11y_body_semantics",
     "status": "OK",
-    "detail": "66/66 content documents carry epub:type on body"
+    "detail": "67/67 content documents carry epub:type on body"
   },
   {
     "check": "a11y_language",

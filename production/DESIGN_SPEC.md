@@ -383,6 +383,35 @@ down; a paragraph after a heading is set flush and is not a continuation; and a
 chapter opening is not a continuation either. Block keys are `type`, not `t`,
 which silently reduced the heading list from 696 entries to 65.
 
+## 7i. Completion pass (30 November 2026)
+
+The expert completion pass closed every open item and moved the status line to
+READY FOR PUBLICATION. Decisions taken and where they are recorded:
+
+- **No ISBN, by author decision** — printed nowhere; the copyright page states
+  it; the cover's barcode reserve stays clear (`PUBLISHING_DECISION.md`).
+- **Route and stock** — print-on-demand, published by the author, cream stock,
+  the monochrome interior as the print file (`PUBLISHING_DECISION.md`,
+  `PRINT_SPEC.md` §4).
+- **Cover approved and installed** — clean builds replace the proof slug; the
+  provisional identity panel is gone: PDF/DOCX open with a designed title page
+  (edition label and typesetting colophon replace the provisional labels), the
+  EPUB embeds the approved cover image as `cover-image` with a descriptive
+  alternative text and a `epub:type="cover"` page, the TXT carries a clean
+  title block (`COVER_APPROVAL.md`).
+- **Biography** — final copy typeset from verified facts only, pronoun-free,
+  with fill-or-delete slots for anything the author may add later
+  (`AUTHOR_BIOGRAPHY_FINAL.md`).
+- **Passes completed** — developmental edit, sensitivity read (the nine
+  language flags adjudicated safe in context), proofread (two doubled-comma
+  typos fixed; `scripts/proofread.py` added as a standing gate), indexer's
+  review, screen-reader review at markup level. Reports in `production/`.
+- **Pagination re-measured: 694 → 701 pp** (printer's count 702). The first
+  PDF build under freshly installed ReportLab/pyphen re-broke lines across the
+  book. Composition remains 0 major / 0 minor in both editions; everything
+  keyed to pagination was re-cut (wraps, PRINT_SPEC, EPUB page-list, index).
+  If a future library upgrade moves the page count again, re-cut the same set.
+
 ## 8. File map
 
 ```

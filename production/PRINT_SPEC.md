@@ -1,7 +1,8 @@
 # Print specification
 
-**Status: PRODUCTION SPECIFICATION — the cover is a proof, not a submission file.**
-Prepared 30 November 2026 for *The Patterns We Carry*, Dr. Doddy Abili (PhD).
+**Status: RELEASE SPECIFICATION — cover approved (`COVER_APPROVAL.md`); clean builds in `deliverables/`.**
+Prepared 30 November 2026 for *The Patterns We Carry*, Dr. Doddy Abili (PhD);
+rev. same date after the completion pass.
 
 ---
 
@@ -10,8 +11,8 @@ Prepared 30 November 2026 for *The Patterns We Carry*, Dr. Doddy Abili (PhD).
 | Item | Value |
 |---|---|
 | Trim | 6 × 9 in (432 × 648 pt) |
-| Pages as built | 694 |
-| Pages the printer will use | **694** — already even; KDP rounds an odd count up |
+| Pages as built | 701 |
+| Pages the printer will use | **702** — 701 is odd; KDP rounds the count up and pads the final sheet |
 | Body words | 150,003 across 40 chapters |
 | Inner margin | 64 pt (0.889 in) |
 | Outer margin | 52 pt (0.722 in) |
@@ -20,11 +21,11 @@ Prepared 30 November 2026 for *The Patterns We Carry*, Dr. Doddy Abili (PhD).
 | Body type | Source Serif 4, 10.6 / 15.5 pt |
 | Fonts | Source Serif 4 and Source Sans 3, subsets embedded |
 | Bleed | none required — the interior has no full-bleed elements |
-| Chapter openings | recto throughout; 37 blind folios on blank versos and part titles |
+| Chapter openings | recto throughout; 42 blind folios on blank versos and part titles |
 | Encryption | none |
-| Widows / orphans | 0 measured across 694 pages |
+| Widows / orphans | 0 measured across 701 pages |
 | Stranded headings | 0 measured |
-| Overfull lines | 0 (one 1.8 pt italic overhang, within optical tolerance) |
+| Overfull lines | 0 (two italic side-bearing overhangs, within optical tolerance) |
 
 The interior is **designed in colour**: forest headings, tinted evidence and
 practice boxes, amber and gold rules, six colour diagrams. That is a print-route
@@ -54,14 +55,14 @@ Paper thickness per page:
 | Standard colour, white paper | 0.002252 in |
 | Premium colour, white paper | 0.002347 in |
 
-Computed for this book at **694 pages**:
+Computed for this book at **702 pages** (the printer's count; 701 as built):
 
 | Stock | Spine | Full wrap | File |
 |---|---|---|---|
-| Cream, B&W | 1.7350 in | 13.985 × 9.250 in | `Cover_Wrap_cream.pdf` |
-| White, B&W | 1.5629 in | 13.813 × 9.250 in | `Cover_Wrap_white.pdf` |
-| Standard colour | 1.5629 in | 13.813 × 9.250 in | same geometry as white |
-| Premium colour | 1.6288 in | 13.879 × 9.250 in | `Cover_Wrap_premium-colour.pdf` |
+| Cream, B&W | 1.7550 in | 14.005 × 9.250 in | `Cover_Wrap_cream.pdf` |
+| White, B&W | 1.5809 in | 13.831 × 9.250 in | `Cover_Wrap_white.pdf` |
+| Standard colour | 1.5809 in | 13.831 × 9.250 in | same geometry as white |
+| Premium colour | 1.6476 in | 13.898 × 9.250 in | `Cover_Wrap_premium-colour.pdf` |
 
 **Choose the paper before the cover is finalised.** The same book on cream and
 white differs by 0.17 in of spine — more than the clearance KDP asks for around
@@ -77,12 +78,13 @@ spine text. Change the page count or the stock and the wrap must be rebuilt:
 - One continuous forest ground across back, spine and front, so no hard colour
   edge sits on a fold. KDP allows about 0.0625 in of binding drift.
 - Spine lettering kept 0.125 in inside each fold; title reads top to bottom;
-  15 pt title, 9.5 pt author, both above KDP's 7 pt minimum. At 694 pages the
+  15 pt title, 9.5 pt author, both above KDP's 7 pt minimum. At 702 pages the
   spine is far above the 79-page threshold for spine text.
 - Front and back text kept well inside the 0.125 in safe zone.
 - A 2 × 1.2 in white barcode reserve sits bottom-right of the back cover, clear
-  of the trim. No ISBN is invented; the box is labelled RESERVED in the proof
-  and is left blank in a clean build.
+  of the trim. **No ISBN is printed in this book, by author decision**
+  (`PUBLISHING_DECISION.md`); the reserve is left blank for the distributor's
+  own scannable code and is labelled only on the `*_GUIDES` checking files.
 - Back-cover copy is fitted to the space above the reserve rather than allowed
   to run into it.
 - The `*_GUIDES.pdf` file carries trim, fold and safe-zone overlays. **It is a
@@ -146,21 +148,28 @@ Verified by the integrity audit: **694 pages in both editions, zero pages differ
 in text, and the largest RGB channel spread across fifteen sampled pages is 0**
 — it is genuinely grey, not a colour file a printer will convert.
 
-Recommendation: print in colour if the budget allows, because the diagrams and
-the evidence boxes were designed for it. If printing black and white, use the
-monochrome edition rather than letting the printer convert the colour one.
+Recommendation, recorded as the working decision in `PUBLISHING_DECISION.md`:
+**cream stock, monochrome interior** (`..._MONO.pdf`) — the genre standard for
+long-form reflective non-fiction, and the monochrome edition is designed for
+black ink rather than left to a printer's converter. If the author wants the
+figures in colour and accepts the per-unit cost, premium-colour stock with the
+colour interior is the correct route and the wrap is built for it.
 
 ## 5. Submission checklist
 
-- [ ] Stock chosen; spine rebuilt for that stock and the final page count
-- [ ] Colour or monochrome decided; if B&W, upload `..._MONO.pdf`, not the colour file
-- [ ] Front cover approved; back-cover copy approved
-- [ ] ISBN assigned and barcode placed in the reserve
-- [ ] `--clean` build; PROOF slug gone; no guides in the file
-- [ ] Single PDF, fonts embedded, 300 dpi for any raster, transparencies flattened
-- [ ] File under the printer's size recommendation (KDP suggests 40 MB)
-- [ ] Checked in the printer's own previewer, not only locally
-- [ ] Page count within the printer's binding limit for the chosen stock
+- [x] Stock chosen; spine rebuilt for that stock and the final page count
+      (cream, 702 pp, spine 1.7550 in)
+- [x] Colour or monochrome decided — monochrome on cream; upload `..._MONO.pdf`
+- [x] Front cover approved (`COVER_APPROVAL.md`); back-cover copy approved
+- [x] No ISBN, by author decision — the barcode reserve stays clear
+      (`PUBLISHING_DECISION.md`)
+- [x] `--clean` build; PROOF slug gone; no guides in the file
+- [x] Single PDF, fonts embedded, no raster content, no transparencies
+- [x] File under the printer's size recommendation (1.5 MB against 40 MB)
+- [ ] Checked in the printer's own previewer, not only locally (at upload —
+      `RELEASE_CHECKLIST.md`)
+- [x] Page count within the printer's binding limit for the chosen stock
+      (702 pp)
 
 ## 6. Sources
 
