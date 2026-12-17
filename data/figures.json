@@ -1,0 +1,548 @@
+[
+  {
+    "id": "pattern-loop",
+    "title": "The Pattern Loop",
+    "caption": "The Pattern Loop: an original teaching model. A prompt activates a prediction; the prediction recruits a protection; the protection delivers a short-term payoff and a long-term price. The price is usually paid later, which is why the loop feels justified in the moment.",
+    "width": 100,
+    "height": 70,
+    "paper": "#FAF6EC",
+    "nodes": [
+      {
+        "id": "prompt",
+        "x": 38.5,
+        "y": 1.5,
+        "w": 23,
+        "h": 11,
+        "label": "Prompt",
+        "sub": "what shows up",
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C"
+      },
+      {
+        "id": "prediction",
+        "x": 66.1,
+        "y": 21.5,
+        "w": 23,
+        "h": 11,
+        "label": "Prediction",
+        "sub": "what I expect",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E"
+      },
+      {
+        "id": "protection",
+        "x": 55.5,
+        "y": 54,
+        "w": 23,
+        "h": 11,
+        "label": "Protection",
+        "sub": "what I do",
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A"
+      },
+      {
+        "id": "payoff",
+        "x": 21.5,
+        "y": 54,
+        "w": 23,
+        "h": 11,
+        "label": "Payoff",
+        "sub": "what it buys",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E"
+      },
+      {
+        "id": "price",
+        "x": 10.9,
+        "y": 21.5,
+        "w": 23,
+        "h": 11,
+        "label": "Price",
+        "sub": "what it costs",
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prompt",
+        "to": "prediction",
+        "gap": 1.9
+      },
+      {
+        "from": "prediction",
+        "to": "protection",
+        "gap": 1.9
+      },
+      {
+        "from": "protection",
+        "to": "payoff",
+        "gap": 1.9
+      },
+      {
+        "from": "payoff",
+        "to": "price",
+        "gap": 1.9
+      },
+      {
+        "from": "price",
+        "to": "prompt",
+        "style": "dashed",
+        "gap": 1.9
+      }
+    ],
+    "labels": [
+      {
+        "x": 50,
+        "y": 33,
+        "text": "THE PATTERN LOOP",
+        "size": 3.5,
+        "font": "SourceSans3-Semibold",
+        "color": "#1F3D2E",
+        "align": "center"
+      },
+      {
+        "x": 50,
+        "y": 38.5,
+        "text": "an original teaching model",
+        "size": 2.7,
+        "font": "SourceSerif4-It",
+        "align": "center"
+      }
+    ],
+    "alt": "A closed loop of five stages. A prompt leads to a prediction, the prediction to a protection, the protection to a payoff, and the payoff to a price; a dashed arrow returns from price to prompt, so the sequence repeats.",
+    "longdesc": "The Pattern Loop is drawn as a ring of five boxes read clockwise from the top. Prompt, subtitled 'what shows up', sits at the top. An arrow leads down and right to Prediction, 'what I expect'. From Prediction an arrow leads down to Protection, 'what I do'. From Protection an arrow leads left to Payoff, 'what it buys'. From Payoff an arrow leads up and left to Price, 'what it costs'. A dashed arrow closes the ring from Price back to Prompt; the dashed style marks the return leg, which is what turns a single episode into a repeating pattern. The centre of the ring carries the title 'THE PATTERN LOOP' and the line 'an original teaching model', so the diagram is presented as this book's organising device rather than as an empirical finding. No stage is privileged as the cause: the loop is the claim."
+  },
+  {
+    "id": "prediction-chain",
+    "title": "How experience becomes expectation",
+    "caption": "Experience is not stored as a recording. It is distilled into an expectation, the expectation selects a response, and the response helps produce an outcome that is then read as confirmation. The dashed return path is where a pattern becomes self-sustaining.",
+    "width": 100,
+    "height": 42,
+    "paper": "#FAF6EC",
+    "nodes": [
+      {
+        "id": "exp",
+        "x": 1,
+        "y": 4,
+        "w": 22,
+        "h": 13,
+        "label": "Experience",
+        "sub": "what happened",
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C"
+      },
+      {
+        "id": "expect",
+        "x": 27,
+        "y": 4,
+        "w": 22,
+        "h": 13,
+        "label": "Expectation",
+        "sub": "what I assume",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E"
+      },
+      {
+        "id": "resp",
+        "x": 53,
+        "y": 4,
+        "w": 22,
+        "h": 13,
+        "label": "Response",
+        "sub": "what I do",
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A"
+      },
+      {
+        "id": "out",
+        "x": 79,
+        "y": 4,
+        "w": 20,
+        "h": 13,
+        "label": "Outcome",
+        "sub": "what follows",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E"
+      }
+    ],
+    "edges": [
+      {
+        "from": "exp",
+        "to": "expect",
+        "gap": 1.9
+      },
+      {
+        "from": "expect",
+        "to": "resp",
+        "gap": 1.9
+      },
+      {
+        "from": "resp",
+        "to": "out",
+        "gap": 1.9
+      },
+      {
+        "from": "out",
+        "to": "exp",
+        "style": "dashed",
+        "curve": -14,
+        "label": "read as confirmation",
+        "labelsize": 2.7,
+        "gap": 1.0,
+        "anchor": "bottom"
+      }
+    ],
+    "alt": "Four boxes in a left-to-right chain: experience becomes expectation, expectation selects a response, and the response produces an outcome. A dashed curve returns from outcome to experience, labelled 'read as confirmation'.",
+    "longdesc": "Four boxes sit in a single row, connected left to right by solid arrows. The first is Experience, subtitled 'what happened'. The second is Expectation, 'what I assume'. The third is Response, 'what I do'. The fourth is Outcome, 'what follows'. Beneath the row a dashed curve runs back from Outcome to Experience and carries the label 'read as confirmation'. The dashed return is the point of the diagram: the outcome is not filed as new information but read as proof that the expectation was right, which is how an expectation survives evidence that ought to revise it. The solid arrows describe a sequence; the dashed arrow describes an interpretation."
+  },
+  {
+    "id": "workable-range",
+    "title": "The workable range",
+    "caption": "The workable range is the band of activation in which a person can still think, listen and choose. Above it, urgency takes over; below it, contact and energy fade. The band is not fixed: it narrows with poor sleep, illness and load, and widens with practice, safety and support. This is an educational adaptation of the clinical 'window of tolerance' idea, not a measurement.",
+    "width": 100,
+    "height": 44,
+    "paper": "#FAF6EC",
+    "bands": [
+      {
+        "x": 2,
+        "y": 2,
+        "w": 96,
+        "h": 10,
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C",
+        "lw": 0.4
+      },
+      {
+        "x": 2,
+        "y": 14,
+        "w": 96,
+        "h": 16,
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E",
+        "lw": 0.6
+      },
+      {
+        "x": 2,
+        "y": 32,
+        "w": 96,
+        "h": 10,
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A",
+        "lw": 0.4
+      }
+    ],
+    "labels": [
+      {
+        "x": 6,
+        "y": 8.5,
+        "text": "OVER-ACTIVATED",
+        "size": 3.1,
+        "font": "SourceSans3-Semibold",
+        "color": "#C2761C"
+      },
+      {
+        "x": 40,
+        "y": 8.5,
+        "text": "urgency · racing · argument · escape",
+        "size": 2.8,
+        "font": "SourceSerif4-It"
+      },
+      {
+        "x": 6,
+        "y": 21,
+        "text": "WORKABLE RANGE",
+        "size": 3.4,
+        "font": "SourceSans3-Semibold",
+        "color": "#1F3D2E"
+      },
+      {
+        "x": 6,
+        "y": 26.5,
+        "text": "able to notice, name, weigh and choose",
+        "size": 2.9,
+        "font": "SourceSerif4-It"
+      },
+      {
+        "x": 6,
+        "y": 38.5,
+        "text": "UNDER-ACTIVATED",
+        "size": 3.1,
+        "font": "SourceSans3-Semibold",
+        "color": "#B4975A"
+      },
+      {
+        "x": 40,
+        "y": 38.5,
+        "text": "flatness · fog · withdrawal · shutdown",
+        "size": 2.8,
+        "font": "SourceSerif4-It"
+      }
+    ],
+    "alt": "Three stacked horizontal bands. The top band is over-activated, the wide middle band is the workable range, and the bottom band is under-activated. Only the middle band allows a person to notice, name, weigh and choose.",
+    "longdesc": "Three horizontal bands are stacked vertically, each labelled at its left edge with a description running to the right. The top band, narrower than the middle, is headed OVER-ACTIVATED and described as 'urgency, racing, argument, escape'. The middle band, the widest of the three and drawn with a heavier outline, is headed WORKABLE RANGE and described as 'able to notice, name, weigh and choose'. The bottom band, again narrower, is headed UNDER-ACTIVATED and described as 'flatness, fog, withdrawal, shutdown'. The vertical arrangement is a scale of activation, not a ranking of worth: both the upper and lower bands sit outside the range in which deliberate choice is possible. The middle band is drawn wider and heavier because it is the state the book's practices aim to restore."
+  },
+  {
+    "id": "evidence-ladder",
+    "title": "The evidence ladder",
+    "caption": "The evidence ladder used throughout this book. Every substantive claim is placed on one of four rungs so that the reader can always tell what kind of statement is being made.",
+    "width": 100,
+    "height": 50,
+    "paper": "#FAF6EC",
+    "nodes": [
+      {
+        "id": "e1",
+        "x": 2,
+        "y": 2,
+        "w": 96,
+        "h": 10,
+        "label": "Established",
+        "sub": "replicated across independent samples; broadly accepted",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E",
+        "size": 3.4
+      },
+      {
+        "id": "e2",
+        "x": 2,
+        "y": 14,
+        "w": 96,
+        "h": 10,
+        "label": "Converging",
+        "sub": "accumulating evidence; direction plausible, details unsettled",
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A",
+        "size": 3.4
+      },
+      {
+        "id": "e3",
+        "x": 2,
+        "y": 26,
+        "w": 96,
+        "h": 10,
+        "label": "Contested",
+        "sub": "actively disputed, weakly replicated, or theoretically driven",
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C",
+        "size": 3.4
+      },
+      {
+        "id": "e4",
+        "x": 2,
+        "y": 38,
+        "w": 96,
+        "h": 10,
+        "label": "Original",
+        "sub": "this book's teaching models; organising devices, not empirical claims",
+        "fill": "#F2EFE5",
+        "stroke": "#56564F",
+        "size": 3.4
+      }
+    ],
+    "alt": "Four stacked rungs, strongest at the top: established, converging, contested, and original. Each rung names how much confidence a claim deserves, and the bottom rung marks this book's own teaching models as organising devices rather than empirical claims.",
+    "longdesc": "Four full-width bars are stacked vertically, each carrying a heading and a definition. The top bar is Established, defined as 'replicated across independent samples; broadly accepted'. The second is Converging, 'accumulating evidence; direction plausible, details unsettled'. The third is Contested, 'actively disputed, weakly replicated, or theoretically driven'. The fourth is Original, 'this book's teaching models; organising devices, not empirical claims'. The bars descend in the strength of warrant they represent, and the fourth is deliberately separated in kind from the first three: it does not describe weak evidence but a different sort of statement altogether. Every substantive claim in the book is placed on one of these four rungs, and the classification is stated in words in the text as well as shown by the box's styling, so it survives black-and-white printing and screen-reader rendering."
+  },
+  {
+    "id": "nested-contexts",
+    "title": "The nested contexts of development",
+    "caption": "A pattern is never built by a household alone. Settings sit inside larger settings, and each layer supplies both constraints and resources. The diagram is an original simplification of ecological models of development.",
+    "width": 100,
+    "height": 64,
+    "paper": "#FAF6EC",
+    "bands": [
+      {
+        "x": 1,
+        "y": 1,
+        "w": 98,
+        "h": 62,
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A",
+        "lw": 0.5
+      },
+      {
+        "x": 8,
+        "y": 12,
+        "w": 84,
+        "h": 45,
+        "fill": "#EFE9DA",
+        "stroke": "#B4975A",
+        "lw": 0.4
+      },
+      {
+        "x": 15,
+        "y": 23,
+        "w": 70,
+        "h": 28,
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E",
+        "lw": 0.4
+      },
+      {
+        "x": 22,
+        "y": 34,
+        "w": 56,
+        "h": 12,
+        "fill": "#FAF6EC",
+        "stroke": "#C2761C",
+        "lw": 0.7
+      }
+    ],
+    "labels": [
+      {
+        "x": 5,
+        "y": 7.5,
+        "text": "SOCIETY",
+        "size": 3.1,
+        "font": "SourceSans3-Semibold",
+        "color": "#B4975A"
+      },
+      {
+        "x": 22,
+        "y": 7.5,
+        "text": "culture · economy · law · history",
+        "size": 2.8,
+        "font": "SourceSerif4-It"
+      },
+      {
+        "x": 12,
+        "y": 18.5,
+        "text": "COMMUNITY",
+        "size": 3.1,
+        "font": "SourceSans3-Semibold",
+        "color": "#B4975A"
+      },
+      {
+        "x": 33,
+        "y": 18.5,
+        "text": "school · work · services · neighbourhood",
+        "size": 2.8,
+        "font": "SourceSerif4-It"
+      },
+      {
+        "x": 19,
+        "y": 29.5,
+        "text": "HOUSEHOLD",
+        "size": 3.1,
+        "font": "SourceSans3-Semibold",
+        "color": "#1F3D2E"
+      },
+      {
+        "x": 41,
+        "y": 29.5,
+        "text": "caregivers · siblings · daily climate",
+        "size": 2.8,
+        "font": "SourceSerif4-It"
+      },
+      {
+        "x": 50,
+        "y": 41.5,
+        "text": "THE DEVELOPING PERSON",
+        "size": 3.3,
+        "font": "SourceSans3-Semibold",
+        "color": "#C2761C",
+        "align": "center"
+      }
+    ],
+    "alt": "Four rectangles nested inside one another. Society contains community, community contains the household, and the household contains the developing person at the centre.",
+    "longdesc": "Four rectangles are drawn one inside another, each labelled along its top edge with examples running to the right. The outermost is SOCIETY, 'culture, economy, law, history'. Inside it sits COMMUNITY, 'school, work, services, neighbourhood'. Inside that sits HOUSEHOLD, 'caregivers, siblings, daily climate'. At the centre, drawn with the heaviest outline, is THE DEVELOPING PERSON. The nesting is the argument: a pattern is never built by a household alone, because each surrounding layer supplies both constraints and resources to the layer it contains. The innermost box is centred and emphasised, but it is not drawn as independent — it is enclosed on every side."
+  },
+  {
+    "id": "repair-ladder",
+    "title": "The repair ladder",
+    "caption": "The repair ladder: an original five-rung sequence for restoring contact after a rupture. Each rung is small enough to attempt while still unsettled, which is the point — repair rarely waits for calm.",
+    "width": 100,
+    "height": 50,
+    "paper": "#FAF6EC",
+    "nodes": [
+      {
+        "id": "r1",
+        "x": 1,
+        "y": 38,
+        "w": 18.5,
+        "h": 11,
+        "label": "Notice",
+        "sub": "something broke",
+        "fill": "#F7EEDF",
+        "stroke": "#C2761C",
+        "size": 3.1,
+        "subsize": 2.5
+      },
+      {
+        "id": "r2",
+        "x": 20.8,
+        "y": 29,
+        "w": 18.5,
+        "h": 11,
+        "label": "Name",
+        "sub": "say what happened",
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A",
+        "size": 3.1,
+        "subsize": 2.5
+      },
+      {
+        "id": "r3",
+        "x": 40.6,
+        "y": 20,
+        "w": 18.5,
+        "h": 11,
+        "label": "Own",
+        "sub": "take your share",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E",
+        "size": 3.1,
+        "subsize": 2.5
+      },
+      {
+        "id": "r4",
+        "x": 60.4,
+        "y": 11,
+        "w": 18.5,
+        "h": 11,
+        "label": "Ask",
+        "sub": "find out the impact",
+        "fill": "#F3EDDF",
+        "stroke": "#B4975A",
+        "size": 3.1,
+        "subsize": 2.5
+      },
+      {
+        "id": "r5",
+        "x": 80.2,
+        "y": 2,
+        "w": 18.5,
+        "h": 11,
+        "label": "Adjust",
+        "sub": "change one thing",
+        "fill": "#E9EFE9",
+        "stroke": "#1F3D2E",
+        "size": 3.1,
+        "subsize": 2.5
+      }
+    ],
+    "edges": [
+      {
+        "from": "r1",
+        "to": "r2",
+        "gap": 0.6
+      },
+      {
+        "from": "r2",
+        "to": "r3",
+        "gap": 0.6
+      },
+      {
+        "from": "r3",
+        "to": "r4",
+        "gap": 0.6
+      },
+      {
+        "from": "r4",
+        "to": "r5",
+        "gap": 0.6
+      }
+    ],
+    "alt": "Five steps rising left to right: notice, name, own, ask, adjust. Each step is a small action for restoring contact after a rupture, and the sequence is meant to be attempted while still unsettled.",
+    "longdesc": "Five boxes are arranged as an ascending staircase from lower left to upper right, joined by short arrows. The lowest step is Notice, subtitled 'something broke'. The next is Name, 'say what happened'. The third is Own, 'take your share'. The fourth is Ask, 'find out the impact'. The highest is Adjust, 'change one thing'. The ascent is a sequence, not a hierarchy of difficulty: the point of the device is that each rung is small enough to attempt while the person is still unsettled, so repair does not have to wait for calm. The order matters — owning a share before finding out the impact risks guessing at the harm — but the ladder can be stopped at any rung and resumed."
+  }
+]

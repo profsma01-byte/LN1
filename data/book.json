@@ -1,0 +1,138 @@
+{
+  "title": "The Patterns We Carry",
+  "subtitle": "Understanding the Experiences That Shape Who We Are",
+  "author": "Dr. Doddy Abili (PhD)",
+  "author_sort": "Abili, Doddy",
+  "language": "en",
+  "edition": "First edition — production build",
+  "status": "IN PRODUCTION — NOT FINAL",
+  "target_words": 150000,
+  "trim": {"width_in": 6.0, "height_in": 9.0},
+  "palette": {
+    "ivory": "#FAF6EC",
+    "forest": "#1F3D2E",
+    "amber": "#C2761C",
+    "gold": "#B4975A",
+    "charcoal": "#2B2B29",
+    "ink_soft": "#56564F",
+    "forest_tint": "#E9EFE9",
+    "amber_tint": "#F7EEDF",
+    "gold_tint": "#F3EDDF",
+    "rule": "#D9CDAE"
+  },
+  "parts": [
+    {
+      "n": 1,
+      "slug": "part1",
+      "title": "The Map We Inherit",
+      "strapline": "How experience becomes expectation",
+      "blurb": "Before we can change a pattern we have to see how it was built. This part traces the ordinary machinery of learning that turns what happened to us into what we now assume will happen — and why that machinery is a sign of a working mind rather than a broken one.",
+      "chapters": [1, 2, 3, 4, 5]
+    },
+    {
+      "n": 2,
+      "slug": "part2",
+      "title": "The Rooms We Grew Up In",
+      "strapline": "The contexts that shaped the map",
+      "blurb": "No pattern is built in a vacuum. Emotional climate, assigned roles, money, culture and institutions all leave fingerprints. This part widens the lens from the individual to the settings that made certain responses reasonable.",
+      "chapters": [6, 7, 8, 9, 10]
+    },
+    {
+      "n": 3,
+      "slug": "part3",
+      "title": "The Inner Architecture",
+      "strapline": "The structures that hold a pattern in place",
+      "blurb": "Patterns live in five places at once: the story we tell, the body that keeps time, the emotions that signal, the parts that protect, and the identity that organises them. Understanding the architecture is what makes change structural rather than cosmetic.",
+      "chapters": [11, 12, 13, 14, 15]
+    },
+    {
+      "n": 4,
+      "slug": "part4",
+      "title": "The Loops We Live In",
+      "strapline": "Recurring behaviour, read closely",
+      "blurb": "Here the book's central tool is introduced in full: the Pattern Loop. Five common loops are examined in detail — avoidance, earning, distance, relief and their relatives — with attention to what each one buys and what each one costs.",
+      "chapters": [16, 17, 18, 19, 20]
+    },
+    {
+      "n": 5,
+      "slug": "part5",
+      "title": "Patterns Between People",
+      "strapline": "Where two maps meet",
+      "blurb": "Most of our patterns are relational. This part looks at attraction, communication under load, boundaries, repair and the question of transmission — what we hand to the people who come after us.",
+      "chapters": [21, 22, 23, 24, 25]
+    },
+    {
+      "n": 6,
+      "slug": "part6",
+      "title": "When the Pattern Breaks",
+      "strapline": "Disruption as information",
+      "blurb": "Patterns rarely change because we decide they should. They change when they stop working. This part reads breakdown, loss, exhaustion, encounter and gradual thaw as sources of information rather than as failures.",
+      "chapters": [26, 27, 28, 29, 30]
+    },
+    {
+      "n": 7,
+      "slug": "part7",
+      "title": "The Practice of Repatterning",
+      "strapline": "Method, not motivation",
+      "blurb": "The working core of the book. Five practices, each with protocols, failure modes and realistic timeframes: mapping, regulation, prediction-testing, scaffolding and rehearsal.",
+      "chapters": [31, 32, 33, 34, 35]
+    },
+    {
+      "n": 8,
+      "slug": "part8",
+      "title": "Living Forward",
+      "strapline": "Integration across a life",
+      "blurb": "The last part asks what a repatterned life actually looks like: in relationships, in work, across the long unglamorous middle, in what we transmit, and in the patterns we deliberately choose.",
+      "chapters": [36, 37, 38, 39, 40]
+    }
+  ],
+  "chapters": [
+    {"n": 1,  "part": 1, "slug": "ch01", "title": "The Shape of a Life",              "deck": "Why the same situation keeps finding us"},
+    {"n": 2,  "part": 1, "slug": "ch02", "title": "How Experience Becomes Expectation", "deck": "The prediction machinery underneath habit"},
+    {"n": 3,  "part": 1, "slug": "ch03", "title": "Before Words",                        "deck": "What early experience can and cannot settle"},
+    {"n": 4,  "part": 1, "slug": "ch04", "title": "Adaptation, Not Damage",             "deck": "Reading a strategy by the job it was hired to do"},
+    {"n": 5,  "part": 1, "slug": "ch05", "title": "The First Mirror",                    "deck": "Attachment, and the limits of what it explains"},
+
+    {"n": 6,  "part": 2, "slug": "ch06", "title": "Household Weather",                   "deck": "Emotional climate as a developmental force"},
+    {"n": 7,  "part": 2, "slug": "ch07", "title": "The Role You Were Given",             "deck": "Family systems and the parts we were assigned"},
+    {"n": 8,  "part": 2, "slug": "ch08", "title": "Scarcity and Sufficiency",            "deck": "How material insecurity shapes attention"},
+    {"n": 9,  "part": 2, "slug": "ch09", "title": "Culture's Invisible Script",          "deck": "Norms, migration and the cost of translation"},
+    {"n": 10, "part": 2, "slug": "ch10", "title": "The World Outside the Door",          "deck": "Schools, peers, institutions and systems"},
+
+    {"n": 11, "part": 3, "slug": "ch11", "title": "The Narrator",                        "deck": "Self-talk, meaning and the story that runs"},
+    {"n": 12, "part": 3, "slug": "ch12", "title": "The Body Keeps the Schedule",         "deck": "Interoception, arousal and the physiology of readiness"},
+    {"n": 13, "part": 3, "slug": "ch13", "title": "Emotions as Information",             "deck": "Reading the signal without obeying it"},
+    {"n": 14, "part": 3, "slug": "ch14", "title": "The Protective Committee",            "deck": "Inner conflict as a staffing problem"},
+    {"n": 15, "part": 3, "slug": "ch15", "title": "Identity Under Construction",         "deck": "Self-concept, roles and the question of authenticity"},
+
+    {"n": 16, "part": 4, "slug": "ch16", "title": "Anatomy of a Loop",                   "deck": "Prompt, prediction, protection, payoff, price"},
+    {"n": 17, "part": 4, "slug": "ch17", "title": "The Shrinking Room",                  "deck": "Avoidance and the slow narrowing of a life"},
+    {"n": 18, "part": 4, "slug": "ch18", "title": "Earning Your Place",                  "deck": "Approval, achievement and the moving finish line"},
+    {"n": 19, "part": 4, "slug": "ch19", "title": "The Distance Dance",                  "deck": "Anger, withdrawal and the choreography of conflict"},
+    {"n": 20, "part": 4, "slug": "ch20", "title": "The Search for Relief",               "deck": "Soothing, numbing and the economics of escape"},
+
+    {"n": 21, "part": 5, "slug": "ch21", "title": "The Familiar Pull",                   "deck": "Attraction, recognition and repetition"},
+    {"n": 22, "part": 5, "slug": "ch22", "title": "The Four-Second Window",              "deck": "Communication in the moment of load"},
+    {"n": 23, "part": 5, "slug": "ch23", "title": "Boundaries as Architecture",          "deck": "Structure, not confrontation"},
+    {"n": 24, "part": 5, "slug": "ch24", "title": "The Craft of Repair",                 "deck": "The most underrated skill in human relationships"},
+    {"n": 25, "part": 5, "slug": "ch25", "title": "What We Pass On",                     "deck": "Transmission, interruption and the good-enough handover"},
+
+    {"n": 26, "part": 6, "slug": "ch26", "title": "The Signal in the Breakdown",         "deck": "When a strategy stops paying"},
+    {"n": 27, "part": 6, "slug": "ch27", "title": "Loss and the Unfinished",             "deck": "Grief as a reorganisation, not a stage"},
+    {"n": 28, "part": 6, "slug": "ch28", "title": "Exhaustion as Information",           "deck": "Burnout, load and the limits of endurance"},
+    {"n": 29, "part": 6, "slug": "ch29", "title": "The People Who Change Us",            "deck": "Corrective experience and the ordinary mentor"},
+    {"n": 30, "part": 6, "slug": "ch30", "title": "The Slow Thaw",                       "deck": "How change actually proceeds"},
+
+    {"n": 31, "part": 7, "slug": "ch31", "title": "Drawing the Atlas",                   "deck": "Mapping your own terrain"},
+    {"n": 32, "part": 7, "slug": "ch32", "title": "Widening the Workable Range",         "deck": "Regulation skills that hold under pressure"},
+    {"n": 33, "part": 7, "slug": "ch33", "title": "Testing the Prediction",              "deck": "Small experiments and honest evidence"},
+    {"n": 34, "part": 7, "slug": "ch34", "title": "Building the Scaffolding",            "deck": "Environment, rhythm and the design of ordinary days"},
+    {"n": 35, "part": 7, "slug": "ch35", "title": "Rehearsing the New",                  "deck": "Practice, self-compassion and role flexibility"},
+
+    {"n": 36, "part": 8, "slug": "ch36", "title": "Choosing and Keeping",                "deck": "Relationships after the pattern loosens"},
+    {"n": 37, "part": 8, "slug": "ch37", "title": "Work, Purpose and Contribution",      "deck": "Where a life puts its weight"},
+    {"n": 38, "part": 8, "slug": "ch38", "title": "The Long Middle",                     "deck": "Setbacks, plateaus and maintenance"},
+    {"n": 39, "part": 8, "slug": "ch39", "title": "The Inheritance Audit",               "deck": "Deciding what to hand on"},
+    {"n": 40, "part": 8, "slug": "ch40", "title": "The Patterns We Choose",              "deck": "An integrated life, honestly described"}
+  ]
+}

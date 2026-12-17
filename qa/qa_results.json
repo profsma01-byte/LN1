@@ -1,0 +1,630 @@
+{
+  "generated_utc": "2026-12-04T23:17:12+00:00",
+  "status": "IN PRODUCTION — NOT FINAL",
+  "verdict": "PASSED",
+  "mechanical_checks_clear": true,
+  "final_designation": false,
+  "final_designation_note": "Mechanical checks are a necessary condition, not a sufficient one. Author-supplied assets, publication metadata and human editorial passes remain outstanding; see section 7 of the report.",
+  "chapters_written": 40,
+  "chapters_planned": 40,
+  "body_words": 150003,
+  "target_words": 150000,
+  "percent_of_target": 100.0,
+  "counts": {
+    "BLOCKER": 0,
+    "MAJOR": 0,
+    "MINOR": 0,
+    "INFO": 9
+  },
+  "per_chapter": {
+    "1": {
+      "title": "The Shape of a Life",
+      "words": 3558,
+      "kinds": {
+        "case": 1,
+        "evidence": 2,
+        "framework": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 9
+    },
+    "2": {
+      "title": "How Experience Becomes Expectation",
+      "words": 3580,
+      "kinds": {
+        "case": 1,
+        "evidence": 1,
+        "framework": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 7
+    },
+    "3": {
+      "title": "Before Words",
+      "words": 3608,
+      "kinds": {
+        "case": 1,
+        "evidence": 2,
+        "framework": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 9
+    },
+    "4": {
+      "title": "Adaptation, Not Damage",
+      "words": 3548,
+      "kinds": {
+        "case": 1,
+        "framework": 2,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 8
+    },
+    "5": {
+      "title": "The First Mirror",
+      "words": 3635,
+      "kinds": {
+        "case": 1,
+        "evidence": 1,
+        "framework": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 12
+    },
+    "6": {
+      "title": "Household Weather",
+      "words": 3931,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 8
+    },
+    "7": {
+      "title": "The Role You Were Given",
+      "words": 3806,
+      "kinds": {
+        "framework": 2,
+        "case": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "8": {
+      "title": "Scarcity and Sufficiency",
+      "words": 3849,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "9": {
+      "title": "Culture’s Invisible Script",
+      "words": 3848,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 7
+    },
+    "10": {
+      "title": "The World Outside the Door",
+      "words": 3590,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 5
+    },
+    "11": {
+      "title": "The Narrator",
+      "words": 3730,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 1
+    },
+    "12": {
+      "title": "The Body Keeps the Schedule",
+      "words": 3638,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "care": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "13": {
+      "title": "Emotions as Information",
+      "words": 3695,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "14": {
+      "title": "The Protective Committee",
+      "words": 3680,
+      "kinds": {
+        "framework": 2,
+        "case": 1,
+        "care": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "15": {
+      "title": "Identity Under Construction",
+      "words": 3620,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "16": {
+      "title": "Anatomy of a Loop",
+      "words": 3584,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "17": {
+      "title": "The Shrinking Room",
+      "words": 3668,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "18": {
+      "title": "Earning Your Place",
+      "words": 3576,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "19": {
+      "title": "The Distance Dance",
+      "words": 3635,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "care": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 2
+    },
+    "20": {
+      "title": "The Search for Relief",
+      "words": 3570,
+      "kinds": {
+        "case": 1,
+        "care": 1,
+        "framework": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 5
+    },
+    "21": {
+      "title": "The Familiar Pull",
+      "words": 3707,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "care": 1,
+        "evidence": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "22": {
+      "title": "The Four-Second Window",
+      "words": 3732,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "23": {
+      "title": "Boundaries as Architecture",
+      "words": 3761,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "note": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "24": {
+      "title": "The Craft of Repair",
+      "words": 3656,
+      "kinds": {
+        "case": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "25": {
+      "title": "What We Pass On",
+      "words": 3743,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 5
+    },
+    "26": {
+      "title": "The Signal in the Breakdown",
+      "words": 3746,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "27": {
+      "title": "Loss and the Unfinished",
+      "words": 3721,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "28": {
+      "title": "Exhaustion as Information",
+      "words": 3644,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "29": {
+      "title": "The People Who Change Us",
+      "words": 3615,
+      "kinds": {
+        "case": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 6
+    },
+    "30": {
+      "title": "The Slow Thaw",
+      "words": 3616,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "31": {
+      "title": "Drawing the Atlas",
+      "words": 3702,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "32": {
+      "title": "Widening the Workable Range",
+      "words": 3647,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "33": {
+      "title": "Testing the Prediction",
+      "words": 3793,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "34": {
+      "title": "Building the Scaffolding",
+      "words": 3718,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 3
+    },
+    "35": {
+      "title": "Rehearsing the New",
+      "words": 3637,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "36": {
+      "title": "Choosing and Keeping",
+      "words": 4225,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "37": {
+      "title": "Work, Purpose and Contribution",
+      "words": 4251,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "38": {
+      "title": "The Long Middle",
+      "words": 4192,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "39": {
+      "title": "The Inheritance Audit",
+      "words": 4297,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    },
+    "40": {
+      "title": "The Patterns We Choose",
+      "words": 4251,
+      "kinds": {
+        "case": 1,
+        "framework": 1,
+        "evidence": 1,
+        "care": 1,
+        "practice": 1,
+        "reflect": 1
+      },
+      "citations": 4
+    }
+  },
+  "references_total": 63,
+  "references_cited": 63,
+  "references_verified": 63,
+  "validation": {
+    "pdf": {
+      "pages": 694,
+      "outline_entries": 65,
+      "sample_fonts": [
+        "/AAAAAA+SourceSans3-It",
+        "/AAAAAA+SourceSans3-Regular",
+        "/AAAAAA+SourceSans3-Semibold",
+        "/AAAAAA+SourceSerif4-It",
+        "/AAAAAA+SourceSerif4-Regular",
+        "/AAAAAA+SourceSerif4-Semibold",
+        "/AAAAAA+SourceSerif4Display-Regular",
+        "/Helvetica"
+      ],
+      "bytes": 1541835,
+      "encrypted": false,
+      "chapters_opening_on_verso": []
+    },
+    "subject_index": {
+      "terms": 126,
+      "page_references": 760,
+      "unresolved_references": [],
+      "body_pages_indexed": 628,
+      "basis": "printed folios of this edition"
+    },
+    "docx": {
+      "paragraphs": 4457,
+      "tables": 264,
+      "sections": 1,
+      "bytes": 751615
+    },
+    "epub": {
+      "members": 78,
+      "mimetype_first": true,
+      "mimetype_stored": true,
+      "opf": [
+        "EPUB/content.opf"
+      ],
+      "nav": [
+        "EPUB/nav.xhtml"
+      ],
+      "images": 6,
+      "bytes": 1676295
+    },
+    "txt": {
+      "bytes": 1053067,
+      "chars": 1048859,
+      "lines": 21667,
+      "utf8": true,
+      "control_chars": 0
+    },
+    "parity": {
+      "chapter_titles_present_in_txt": 40
+    }
+  },
+  "findings": [
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch01: 'defective' — verify it describes a framing being critiqued, not a person: …ything well learned; it is not evidence of a defective will.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch04: 'broken' — verify it describes a framing being critiqued, not a person: …son they are now costly is not that they are broken — it is that the conditions changed an…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch04: 'damaged' — verify it describes a framing being critiqued, not a person: …k squarely at their own patterns, is usually damaged.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch04: 'damaged' — verify it describes a framing being critiqued, not a person: …“Sami is hypervigilant because of a damaged childhood” is not.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch06: 'broken' — verify it describes a framing being critiqued, not a person: …Nothing was broken.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch06: 'damaged' — verify it describes a framing being critiqued, not a person: …and it does not license describing anyone as damaged.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch08: 'damaged' — verify it describes a framing being critiqued, not a person: …rces, not an argument that poor children are damaged.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch17: 'broken' — verify it describes a framing being critiqued, not a person: …tly, and vary contexts so the resemblance is broken.…"
+    },
+    {
+      "severity": "INFO",
+      "area": "Language",
+      "message": "Ch26: 'broken' — verify it describes a framing being critiqued, not a person: …on applied is almost always the same: I have broken.…"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "check": "a11y_meta_accessMode",
+    "status": "OK",
+    "detail": "textual, visual"
+  },
+  {
+    "check": "a11y_meta_accessibilityFeature",
+    "status": "OK",
+    "detail": "alternativeText, tableOfContents, readingOrder, structuralNavigation, unlocked, longDescription, displayTransformability, printPageNumbers, pageNavigation"
+  },
+  {
+    "check": "a11y_meta_accessibilityHazard",
+    "status": "OK",
+    "detail": "none"
+  },
+  {
+    "check": "a11y_required_features",
+    "status": "OK",
+    "detail": "alternativeText, structuralNavigation, readingOrder all declared"
+  },
+  {
+    "check": "a11y_summary",
+    "status": "OK",
+    "detail": "All six figures carry substantive alternative text and a linked extended description, so the diagrams are avai"
+  },
+  {
+    "check": "a11y_access_mode_sufficient",
+    "status": "OK",
+    "detail": "textual"
+  },
+  {
+    "check": "a11y_nav_toc",
+    "status": "OK",
+    "detail": "present"
+  },
+  {
+    "check": "a11y_nav_landmarks",
+    "status": "OK",
+    "detail": "present"
+  },
+  {
+    "check": "a11y_nav_page-list",
+    "status": "OK",
+    "detail": "present"
+  },
+  {
+    "check": "a11y_pagebreak_anchors",
+    "status": "OK",
+    "detail": "559 anchors, 0 duplicate ids"
+  },
+  {
+    "check": "a11y_pagebreak_labels",
+    "status": "OK",
+    "detail": "559 numeric labels, range 3–628"
+  },
+  {
+    "check": "a11y_pagelist_targets",
+    "status": "OK",
+    "detail": "every page-list link resolves"
+  },
+  {
+    "check": "a11y_alt_present",
+    "status": "OK",
+    "detail": "6 images, 0 without alt"
+  },
+  {
+    "check": "a11y_alt_substantive",
+    "status": "OK",
+    "detail": "0 alt texts under 8 words; shortest is 23 words"
+  },
+  {
+    "check": "a11y_long_description",
+    "status": "OK",
+    "detail": "declared"
+  },
+  {
+    "check": "a11y_table_scope",
+    "status": "OK",
+    "detail": "85/85 header cells carry scope"
+  },
+  {
+    "check": "a11y_body_semantics",
+    "status": "OK",
+    "detail": "66/66 content documents carry epub:type on body"
+  },
+  {
+    "check": "a11y_language",
+    "status": "OK",
+    "detail": "dc:language = en"
+  },
+  {
+    "check": "a11y_reflowable",
+    "status": "OK",
+    "detail": "reflowable (no fixed-layout declaration)"
+  },
+  {
+    "check": "a11y_display_transformable",
+    "status": "OK",
+    "detail": "no !important font-size locks in the stylesheet"
+  },
+  {
+    "check": "a11y_conformance_claim",
+    "status": "OK",
+    "detail": "withheld — no human evaluation has been performed; no certifier is named. This is intentional, not an omission."
+  }
+]

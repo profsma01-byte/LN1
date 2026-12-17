@@ -1,0 +1,821 @@
+[
+  {
+    "key": "ainsworth1978",
+    "sort": "Ainsworth 1978",
+    "evidence": "established",
+    "citation": "Ainsworth, M. D. S., Blehar, M. C., Waters, E., & Wall, S. (1978). Patterns of attachment: A psychological study of the Strange Situation. Lawrence Erlbaum Associates.",
+    "used_for": "Origins of the observational classification of infant–caregiver attachment patterns.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/Patterns_of_Attachment.html?id=PKA2vgAACAAJ",
+      "note": "Lawrence Erlbaum Associates, 1978, xviii+391 pp., ISBN 9780898594614 confirmed. Strange Situation procedure and A/B/C classifications. Author order commonly given Ainsworth, Blehar, Waters & Wall; some records list Wall before Waters."
+    }
+  },
+  {
+    "key": "anda2020",
+    "sort": "Anda 2020",
+    "evidence": "established",
+    "citation": "Anda, R. F., Porter, L. E., & Brown, D. W. (2020). Inside the adverse childhood experience score: Strengths, limitations, and misapplications. American Journal of Preventive Medicine, 59(2), 293–295. https://doi.org/10.1016/j.amepre.2020.01.009",
+    "used_for": "Authors of the original ACE study warning against individual ACE-score screening and risk assignment.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://schoolsocialwork.net/misapplying-the-aces-trauma-study-a-sswn-research-brief/",
+      "note": "Title, authors, journal, year, volume/pages and DOI cross-confirmed across three independent sources."
+    }
+  },
+  {
+    "key": "baldwin2019",
+    "sort": "Baldwin 2019",
+    "evidence": "established",
+    "citation": "Baldwin, J. R., Reuben, A., Newbury, J. B., & Danese, A. (2019). Agreement between prospective and retrospective measures of childhood maltreatment: A systematic review and meta-analysis. JAMA Psychiatry, 76(6), 584–593. https://doi.org/10.1001/jamapsychiatry.2019.0097",
+    "used_for": "Poor agreement (κ = 0.19) between records made at the time and adult recall; 16 studies, 25,471 participants.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://research-information.bris.ac.uk/en/publications/agreement-between-prospective-and-retrospective-measures-of-child/",
+      "note": "Full bibliographic record and effect size confirmed."
+    }
+  },
+  {
+    "key": "bandura1977",
+    "sort": "Bandura 1977",
+    "evidence": "established",
+    "citation": "Bandura, A. (1977). Self-efficacy: Toward a unifying theory of behavioral change. Psychological Review, 84(2), 191–215.",
+    "used_for": "Mastery experience as the strongest source of efficacy belief; basis for the small-experiment method.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1037/0033-295X.84.2.191",
+      "note": "Psychological Review 84(2):191–215 confirmed. Efficacy expectations derived from performance accomplishments, vicarious experience, verbal persuasion and physiological states; mastery experience is the strongest source."
+    }
+  },
+  {
+    "key": "barrett2017",
+    "sort": "Barrett 2017",
+    "evidence": "contested",
+    "citation": "Barrett, L. F. (2017). How emotions are made: The secret life of the brain. Houghton Mifflin Harcourt.",
+    "used_for": "Constructed-emotion account; presented as an influential but debated theory, not settled fact.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/How_Emotions_Are_Made.html?id=OK0btAEACAAJ",
+      "note": "Houghton Mifflin Harcourt, 2017, xv+425 pp., ISBN 9780544133310 confirmed. Theory of constructed emotion. A contested theoretical position, not settled consensus — present as such and contrast with basic-emotion accounts."
+    }
+  },
+  {
+    "key": "baumrind1966",
+    "sort": "Baumrind 1966",
+    "evidence": "established",
+    "citation": "Baumrind, D. (1966). Effects of authoritative parental control on child behavior. Child Development, 37(4), 887–907.",
+    "used_for": "Origin of the parenting-style typology; used with the caveat that the typology travels imperfectly across cultures.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://www.devpsy.org/teaching/parent/baumrind_parenting_styles.pdf",
+      "note": "Child Development 37(4):887–907 confirmed; full text transcribed at DevPsy. Note her most-cited paper on the typology is the 1967 Genetic Psychology Monographs article. Categories derived from a narrow sample; cross-cultural generalisation contested."
+    }
+  },
+  {
+    "key": "berry1997",
+    "sort": "Berry 1997",
+    "evidence": "established",
+    "citation": "Berry, J. W. (1997). Immigration, acculturation, and adaptation. Applied Psychology: An International Review, 46(1), 5–34.",
+    "used_for": "Acculturation strategies framework used in the chapter on culture and migration.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1111/j.1464-0597.1997.tb01087.x",
+      "note": "Applied Psychology: An International Review 46(1):5–34 confirmed. Four acculturation strategies. Framework, not a measurement of individuals; orientations shift by domain and over time."
+    }
+  },
+  {
+    "key": "bhugra2005",
+    "sort": "Bhugra 2005",
+    "evidence": "converging",
+    "citation": "Bhugra, D., & Becker, M. A. (2005). Migration, cultural bereavement and cultural identity. World Psychiatry, 4(1), 18–24.",
+    "used_for": "Cultural bereavement as a distinct, non-pathological loss process in migration.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16633496/",
+      "note": "World Psychiatry 4(1):18–24 confirmed; PMID 16633496. Cultural bereavement and cultural identity; reception context including rejection and poor support is part of the picture, not background."
+    }
+  },
+  {
+    "key": "border2019",
+    "sort": "Border 2019",
+    "evidence": "established",
+    "citation": "Border, R., Johnson, E. C., Evans, L. M., Smolen, A., Berley, N., Sullivan, P. F., & Keller, M. C. (2019). No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression across multiple large samples. American Journal of Psychiatry, 176(5), 376–387.",
+    "used_for": "Evidence that famous single-gene × environment findings did not replicate; used to caution against deterministic stories.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1176/appi.ajp.2018.18070881",
+      "note": "Am J Psychiatry 176(5):376–387 confirmed; PMID 30845820. Consistently null results for historical candidate-gene and gene×environment hypotheses across multiple large samples. Cite as a corrective to single-gene determinism, never as 'genes do not matter'."
+    }
+  },
+  {
+    "key": "bouton2004",
+    "sort": "Bouton 2004",
+    "evidence": "established",
+    "citation": "Bouton, M. E. (2004). Context and behavioral processes in extinction. Learning & Memory, 11(5), 485–494.",
+    "used_for": "Extinction is new context-dependent learning, not erasure; explains return of old patterns under stress or in old settings.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25545982/",
+      "note": "Journal, year, volume and page range confirmed in indexed reference lists."
+    }
+  },
+  {
+    "key": "bowen1978",
+    "sort": "Bowen 1978",
+    "evidence": "contested",
+    "citation": "Bowen, M. (1978). Family therapy in clinical practice. Jason Aronson.",
+    "used_for": "Family-systems concepts (roles, triangles, differentiation) presented as clinical theory with limited experimental testing.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://openlibrary.org/books/OL4572917M/Family_therapy_in_clinical_practice",
+      "note": "Jason Aronson, 1978, 565 pp., ISBN 9780876683347 confirmed (later printings 584 pp.). Collected papers; triangulation and intergenerational transmission. Clinical theory, not experimentally established."
+    }
+  },
+  {
+    "key": "bowlby1982",
+    "sort": "Bowlby 1982",
+    "evidence": "established",
+    "citation": "Bowlby, J. (1982). Attachment and loss: Vol. 1. Attachment (2nd ed.). Basic Books. (Original work published 1969)",
+    "used_for": "Internal working models; the attachment behavioural system.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://socialsci.libretexts.org/Courses/Pittsburg_State_University/The_Developing_Child/13%3A_Social_and_Emotional_Development_in_Infancy_and_Toddlerhood/13.05%3A_Attachment/13.5.02%3A_Bowlby's_Attachment_Theory",
+      "note": "Attachment and Loss Vol. 1, Basic Books; 1st ed. 1969, 2nd ed. 1982 confirmed. Secure base and internal working models. Foundational theory; the strong monotropy claim is not supported by later distributed-care evidence."
+    }
+  },
+  {
+    "key": "bronfenbrenner1979",
+    "sort": "Bronfenbrenner 1979",
+    "evidence": "established",
+    "citation": "Bronfenbrenner, U. (1979). The ecology of human development: Experiments by nature and design. Harvard University Press.",
+    "used_for": "Nested-systems model organising Part Two.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/The_Ecology_of_Human_Development.html?id=OCmbzWka6xUC",
+      "note": "Harvard University Press, 1979, xviii+330 pp., ISBN 9780674224575 confirmed. Micro/meso/exo/macrosystem framework; a theoretical model, later extended to the bioecological PPCT form."
+    }
+  },
+  {
+    "key": "clark2013",
+    "sort": "Clark 2013",
+    "evidence": "converging",
+    "citation": "Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. Behavioral and Brain Sciences, 36(3), 181–204.",
+    "used_for": "Predictive-processing account of perception and expectation; presented as a productive framework, not a proven description of every mechanism.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1017/S0140525X12000477",
+      "note": "Behavioral and Brain Sciences 36(3):181–204 confirmed. Predictive-processing review with open peer commentary; a theoretical framework, not a settled empirical result."
+    }
+  },
+  {
+    "key": "copeland2013",
+    "sort": "Copeland 2013",
+    "evidence": "established",
+    "citation": "Copeland, W. E., Wolke, D., Angold, A., & Costello, E. J. (2013). Adult psychiatric outcomes of bullying and being bullied by peers in childhood and adolescence. JAMA Psychiatry, 70(4), 419–426.",
+    "used_for": "Prospective evidence linking peer victimisation to adult outcomes.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2013.504",
+      "note": "JAMA Psychiatry 70(4):419–426 confirmed. Great Smoky Mountains prospective cohort. Victims and bully-victims show elevated young-adult disorder, but also elevated childhood disorder and family hardship — adjustment matters. Bully-victims worst outcomes; bullies elevated antisocial personality only. Association, not assigned exposure."
+    }
+  },
+  {
+    "key": "craig2009",
+    "sort": "Craig 2009",
+    "evidence": "converging",
+    "citation": "Craig, A. D. (2009). How do you feel — now? The anterior insula and human awareness. Nature Reviews Neuroscience, 10(1), 59–70.",
+    "used_for": "Interoception and the neural representation of bodily state.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1038/nrn2555",
+      "note": "Nature Reviews Neuroscience 10(1):59–70 confirmed. Published as an Opinion/Perspective proposing anterior insula re-representation of interoception as a basis of subjective feeling; influential hypothesis, not settled fact."
+    }
+  },
+  {
+    "key": "craske2014",
+    "sort": "Craske 2014",
+    "evidence": "converging",
+    "citation": "Craske, M. G., Treanor, M., Conway, C. C., Zbozinek, T., & Vervliet, B. (2014). Maximizing exposure therapy: An inhibitory learning approach. Behaviour Research and Therapy, 58, 10–23.",
+    "used_for": "Design principles for expectation-violating experiments.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/j.brat.2014.04.006",
+      "note": "Behaviour Research and Therapy 58:10–23 confirmed. Inhibitory-learning model of exposure; eight/nine optimisation strategies including expectancy violation, variability, multiple contexts and removal of safety signals. Book borrows the learning principles, not the clinical protocol."
+    }
+  },
+  {
+    "key": "cummings2010",
+    "sort": "Cummings 2010",
+    "evidence": "established",
+    "citation": "Cummings, E. M., & Davies, P. T. (2010). Marital conflict and children: An emotional security perspective. Guilford Press.",
+    "used_for": "Emotional security theory; how inter-adult conflict registers in children.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/Marital_Conflict_and_Children.html?id=twRHZwaPoCQC",
+      "note": "Guilford Press, 2010, 320 pp., ISBN 9781606235201 confirmed. Emotional security perspective: conflict form and resolution, not conflict presence alone. Scholarly monograph synthesising the authors' programme."
+    }
+  },
+  {
+    "key": "danese2020",
+    "sort": "Danese 2020",
+    "evidence": "contested",
+    "citation": "Danese, A., & Widom, C. S. (2020). Objective and subjective experiences of child maltreatment and their relationships with psychopathology. Nature Human Behaviour, 4(8), 811–818. https://doi.org/10.1038/s41562-020-0880-3",
+    "used_for": "Court-documented maltreatment without adult recall showed little elevated psychiatric risk; interpretation is actively disputed and is presented as such.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://kclpure.kcl.ac.uk/portal/en/publications/objective-and-subjective-experiences-of-child-maltreatment-and-th/",
+      "note": "Bibliographic record confirmed; competing interpretations confirmed via Francis et al. (2023) and Francis et al. (2024) methodological critique."
+    }
+  },
+  {
+    "key": "deci2000",
+    "sort": "Deci 2000",
+    "evidence": "established",
+    "citation": "Deci, E. L., & Ryan, R. M. (2000). The \"what\" and \"why\" of goal pursuits: Human needs and the self-determination of behavior. Psychological Inquiry, 11(4), 227–268.",
+    "used_for": "Autonomy, competence and relatedness as organising needs in the repatterning chapters.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1207/S15327965PLI1104_01",
+      "note": "Psychological Inquiry 11(4):227–268 confirmed. Self-determination theory: competence, autonomy, relatedness as basic needs. Need-universality claim is debated cross-culturally; see Kağıtçıbaşı 2005."
+    }
+  },
+  {
+    "key": "elder1994",
+    "sort": "Elder 1994",
+    "evidence": "established",
+    "citation": "Elder, G. H., Jr. (1994). Time, human agency, and social change: Perspectives on the life course. Social Psychology Quarterly, 57(1), 4–15.",
+    "used_for": "Life-course principles: timing, linked lives, agency within constraint.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.2307/2786971",
+      "note": "Social Psychology Quarterly 57(1):4–15 confirmed. Life-course principles: timing, linked lives, agency within constraint, historical time."
+    }
+  },
+  {
+    "key": "felitti1998",
+    "sort": "Felitti 1998",
+    "evidence": "established",
+    "citation": "Felitti, V. J., Anda, R. F., Nordenberg, D., Williamson, D. F., Spitz, A. M., Edwards, V., Koss, M. P., & Marks, J. S. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The Adverse Childhood Experiences (ACE) Study. American Journal of Preventive Medicine, 14(4), 245–258. https://doi.org/10.1016/S0749-3797(98)00017-8",
+    "used_for": "Graded population-level association between breadth of early adversity and adult health risk.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9635069/",
+      "note": "Record confirmed, including 2019 reprint notice."
+    }
+  },
+  {
+    "key": "fraley2002",
+    "sort": "Fraley 2002",
+    "evidence": "established",
+    "citation": "Fraley, R. C. (2002). Attachment stability from infancy to adulthood: Meta-analysis and dynamic modeling of developmental mechanisms. Personality and Social Psychology Review, 6(2), 123–151.",
+    "used_for": "Moderate, not deterministic, continuity of attachment across development.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1207/S15327957PSPR0602_03",
+      "note": "Personality and Social Psychology Review 6(2):123–151 confirmed. Meta-analysis plus dynamic modelling; supports modest test–retest stability with an enduring-factor model rather than a fixed-type model."
+    }
+  },
+  {
+    "key": "francis2023",
+    "sort": "Francis 2023",
+    "evidence": "converging",
+    "citation": "Francis, E. R., Tsaligopoulou, A., Stock, S. E., Pingault, J.-B., & Baldwin, J. R. (2023). Subjective and objective experiences of childhood adversity: A meta-analysis of their agreement and relationships with psychopathology. Journal of Child Psychology and Psychiatry. https://doi.org/10.1111/jcpp.13803",
+    "used_for": "Meta-analytic follow-up complicating the objective/subjective contrast.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/jcpp.13803",
+      "note": "Title, authors, journal and DOI confirmed; volume/page details omitted pending verification."
+    }
+  },
+  {
+    "key": "francis2024",
+    "sort": "Francis 2024",
+    "evidence": "contested",
+    "citation": "Francis, E. R., and colleagues (2024). The future of childhood maltreatment research: Diversity and equity-informed perspectives for inclusive methodology and social justice. Development and Psychopathology.",
+    "used_for": "Methodological and equity critique of the 'objective versus subjective' framing.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://www.cambridge.org/core/journals/development-and-psychopathology/article/future-of-childhood-maltreatment-research-diversity-and-equityinformed-perspectives-for-inclusive-methodology-and-social-justice/C5AEC14E939D681A131711D79387A6A0",
+      "note": "Article and journal confirmed; full author list and pagination pending verification."
+    }
+  },
+  {
+    "key": "gershoff2016",
+    "sort": "Gershoff 2016",
+    "evidence": "established",
+    "citation": "Gershoff, E. T., & Grogan-Kaylor, A. (2016). Spanking and child outcomes: Old controversies and new meta-analyses. Journal of Family Psychology, 30(4), 453–469.",
+    "used_for": "Meta-analytic evidence on physical punishment; supports non-stigmatising, non-violent guidance.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1037/fam0000191",
+      "note": "Journal of Family Psychology 30(4):453–469 confirmed. Meta-analysis of spanking: consistent associations with detrimental outcomes and no evidence of benefit. Do not soften; do not use to label individuals."
+    }
+  },
+  {
+    "key": "gollwitzer2006",
+    "sort": "Gollwitzer 2006",
+    "evidence": "established",
+    "citation": "Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119.",
+    "used_for": "If–then planning as a scaffolding technique.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1",
+      "note": "Advances in Experimental Social Psychology 38:69–119 confirmed. Meta-analysis of if–then planning; medium-to-large effect on getting started (d≈.61) and on goal attainment overall."
+    }
+  },
+  {
+    "key": "gottman1992",
+    "sort": "Gottman 1992",
+    "evidence": "established",
+    "citation": "Gottman, J. M., & Levenson, R. W. (1992). Marital processes predictive of later dissolution: Behavior, physiology, and health. Journal of Personality and Social Psychology, 63(2), 221–233.",
+    "used_for": "Observational predictors of relationship deterioration; physiological flooding.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1037/0022-3514.63.2.221",
+      "note": "Journal of Personality and Social Psychology 63(2):221–233 confirmed. Observed interaction behaviour and physiological arousal predict later dissolution. Note the widely circulated 'prediction accuracy' figures come from later, differently specified analyses and have been criticised for post-hoc fitting — do not quote a percentage."
+    }
+  },
+  {
+    "key": "gross2015",
+    "sort": "Gross 2015",
+    "evidence": "established",
+    "citation": "Gross, J. J. (2015). Emotion regulation: Current status and future prospects. Psychological Inquiry, 26(1), 1–26.",
+    "used_for": "Process model of emotion regulation; situational strategies versus suppression.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1080/1047840X.2014.940781",
+      "note": "Psychological Inquiry 26(1):1–26 confirmed. Process model of emotion regulation; strategy effectiveness is context-dependent rather than universally ranked."
+    }
+  },
+  {
+    "key": "henrich2010",
+    "sort": "Henrich 2010",
+    "evidence": "established",
+    "citation": "Henrich, J., Heine, S. J., & Norenzayan, A. (2010). The weirdest people in the world? Behavioral and Brain Sciences, 33(2–3), 61–83.",
+    "used_for": "Sampling bias in psychological science; grounds the book's international framing.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1017/S0140525X0999152X",
+      "note": "Behavioral and Brain Sciences 33(2–3):61–83 confirmed. WEIRD samples are frequent outliers across many domains; limits generalisation from single-population samples."
+    }
+  },
+  {
+    "key": "hobfoll2007",
+    "sort": "Hobfoll 2007",
+    "evidence": "converging",
+    "citation": "Hobfoll, S. E., Watson, P., Bell, C. C., Bryant, R. A., Brymer, M. J., Friedman, M. J., Friedman, M., Gersons, B. P. R., de Jong, J. T. V. M., Layne, C. M., Maguen, S., Neria, Y., Norwood, A. E., Pynoos, R. S., Reissman, D., Ruzek, J. I., Shalev, A. Y., Solomon, Z., Steinberg, A. M., & Ursano, R. J. (2007). Five essential elements of immediate and mid-term mass trauma intervention: Empirical evidence. Psychiatry, 70(4), 283–315.",
+    "used_for": "Safety, calming, efficacy, connectedness and hope as organising principles for support.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1521/psyc.2007.70.4.283",
+      "note": "Psychiatry 70(4):283–315 (discussion 316–369) confirmed; PMID 18181708. Expert-consensus synthesis of five principles: sense of safety, calming, self- and collective efficacy, connectedness, hope. Consensus derived from evidence, not a randomised test of the five elements."
+    }
+  },
+  {
+    "key": "hughes2017",
+    "sort": "Hughes 2017",
+    "evidence": "established",
+    "citation": "Hughes, K., Bellis, M. A., Hardcastle, K. A., Sethi, D., Butchart, A., Mikton, C., Jones, L., & Dunne, M. P. (2017). The effect of multiple adverse childhood experiences on health: A systematic review and meta-analysis. The Lancet Public Health, 2(8), e356–e366. https://doi.org/10.1016/S2468-2667(17)30118-4",
+    "used_for": "Pooled risk estimates for four or more ACEs across 23 outcomes; heterogeneity reported alongside.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29253477/",
+      "note": "Full record, sample size (253,719) and outcome pattern confirmed."
+    }
+  },
+  {
+    "key": "kagitcibasi2005",
+    "sort": "Kagitcibasi 2005",
+    "evidence": "converging",
+    "citation": "Kağıtçıbaşı, Ç. (2005). Autonomy and relatedness in cultural context: Implications for self and family. Journal of Cross-Cultural Psychology, 36(4), 403–422.",
+    "used_for": "Autonomous–related self; counters a purely Western reading of independence.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1177/0022022105275959",
+      "note": "Journal of Cross-Cultural Psychology 36(4):403–422 confirmed. Autonomous-relational self: autonomy and relatedness are not opposites; agency can coexist with close interdependence. DOI corrected to 10.1177/0022022105275959 on second check."
+    }
+  },
+  {
+    "key": "lally2010",
+    "sort": "Lally 2010",
+    "evidence": "converging",
+    "citation": "Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. European Journal of Social Psychology, 40(6), 998–1009.",
+    "used_for": "Wide individual variation in habit-formation time; used to retire the '21 days' myth.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1002/ejsp.674",
+      "note": "European Journal of Social Psychology 40(6):998–1009 confirmed. 96 volunteers, 82 analysed, 84 days, asymptotic automaticity curves. Median ~66 days, range 18–254 — the '21 days' claim is not supported by this study."
+    }
+  },
+  {
+    "key": "ledoux2016",
+    "sort": "LeDoux 2016",
+    "evidence": "contested",
+    "citation": "LeDoux, J. E., & Pine, D. S. (2016). Using neuroscience to help understand fear and anxiety: A two-system framework. American Journal of Psychiatry, 173(11), 1083–1093. https://doi.org/10.1176/appi.ajp.2016.16030353",
+    "used_for": "Separation of defensive survival circuits from conscious feeling; explicitly flagged as debated.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://nyuscholars.nyu.edu/en/publications/using-neuroscience-to-help-understand-fear-and-anxiety-a-two-syst",
+      "note": "Record confirmed; published critiques located in the same journal and in Frontiers."
+    }
+  },
+  {
+    "key": "maier2016",
+    "sort": "Maier 2016",
+    "evidence": "converging",
+    "citation": "Maier, S. F., & Seligman, M. E. P. (2016). Learned helplessness at fifty: Insights from neuroscience. Psychological Review, 123(4), 349–367. https://doi.org/10.1037/rev0000033",
+    "used_for": "Revision of the original theory: passivity is the default mammalian response; detection of control is learned. Animal-derived; human extension is speculative and labelled as such.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://www.semanticscholar.org/paper/Learned-helplessness-at-fifty:-Insights-from-Maier-Seligman/aa331e73445bf575c3a00e6173bc1c60b9c86cbb",
+      "note": "Record and reversed mechanism confirmed across multiple sources."
+    }
+  },
+  {
+    "key": "mani2013",
+    "sort": "Mani 2013",
+    "evidence": "contested",
+    "citation": "Mani, A., Mullainathan, S., Shafir, E., & Zhao, J. (2013). Poverty impedes cognitive function. Science, 341(6149), 976–980.",
+    "used_for": "Scarcity and cognitive bandwidth; presented with replication caveats.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1126/science.1238041",
+      "note": "Science 341(6149):976–980 confirmed. Mall priming study plus Tamil Nadu farmers across the harvest cycle. Strong causal framing is contested and replication is uneven; book uses only the weaker attentional-load claim."
+    }
+  },
+  {
+    "key": "markus1991",
+    "sort": "Markus 1991",
+    "evidence": "established",
+    "citation": "Markus, H. R., & Kitayama, S. (1991). Culture and the self: Implications for cognition, emotion, and motivation. Psychological Review, 98(2), 224–253.",
+    "used_for": "Independent and interdependent self-construals.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1037/0033-295X.98.2.224",
+      "note": "Psychological Review 98(2):224–253 confirmed. Independent vs interdependent self-construals. Widely used and subsequently criticised for over-broad East/West binaries — cite as a framework, not a taxonomy of persons."
+    }
+  },
+  {
+    "key": "masten2001",
+    "sort": "Masten 2001",
+    "evidence": "established",
+    "citation": "Masten, A. S. (2001). Ordinary magic: Resilience processes in development. American Psychologist, 56(3), 227–238. https://doi.org/10.1037/0003-066X.56.3.227",
+    "used_for": "Resilience as the operation of ordinary protective systems rather than exceptional traits.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://link.springer.com/chapter/10.1007/0-306-48572-9_2",
+      "note": "Record confirmed across several independent citing sources."
+    }
+  },
+  {
+    "key": "mcewen1998",
+    "sort": "McEwen 1998",
+    "evidence": "established",
+    "citation": "McEwen, B. S. (1998). Protective and damaging effects of stress mediators. New England Journal of Medicine, 338(3), 171–179.",
+    "used_for": "Allostasis and allostatic load; the cost of repeated adaptation.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17290796/",
+      "note": "Journal, year, volume and pages confirmed in indexed citation."
+    }
+  },
+  {
+    "key": "mcgowan2009",
+    "sort": "McGowan 2009",
+    "evidence": "contested",
+    "citation": "McGowan, P. O., Sasaki, A., D'Alessio, A. C., Dymov, S., Labonté, B., Szyf, M., Turecki, G., & Meaney, M. J. (2009). Epigenetic regulation of the glucocorticoid receptor in hippocampus of suicide victims. Nature Neuroscience, 12(3), 342–348.",
+    "used_for": "Human post-mortem epigenetic association; small samples, causal direction unresolved.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1038/nn.2270",
+      "note": "Nature Neuroscience 12(3):342–348 confirmed; PMID 19234457. Post-mortem hippocampal NR3C1 methylation in suicide decedents with childhood abuse. Small sample, post-mortem, correlational — never present as proof that experience rewrites genes in a living person."
+    }
+  },
+  {
+    "key": "mikulincer2016",
+    "sort": "Mikulincer 2016",
+    "evidence": "established",
+    "citation": "Mikulincer, M., & Shaver, P. R. (2016). Attachment in adulthood: Structure, dynamics, and change (2nd ed.). Guilford Press.",
+    "used_for": "Adult attachment dimensions and their dynamic activation.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://www.vitalsource.com/products/attachment-in-adulthood-second-edition-mario-mikulincer-phillip-r-v9781462525560",
+      "note": "Guilford Press, 2nd ed. 2016, 690 pp., print ISBN 9781462525546 confirmed. Two-dimensional adult attachment model; attachment-system activation under threat; relationship-specific figures."
+    }
+  },
+  {
+    "key": "miller2010",
+    "sort": "Miller 2010",
+    "evidence": "converging",
+    "citation": "Miller, K. E., & Rasmussen, A. (2010). War exposure, daily stressors, and mental health in conflict and post-conflict settings: Bridging the divide between trauma-focused and psychosocial frameworks. Social Science & Medicine, 70(1), 7–16.",
+    "used_for": "Daily stressors as mediators; supports a contextual rather than purely event-focused reading.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/j.socscimed.2009.09.029",
+      "note": "Social Science & Medicine 70(1):7–16 confirmed. Daily stressors mediate much of the war-exposure–mental-health relationship; sequenced intervention repairing the social ecology first. Note published exchange with Neuner in the same issue disputing the sequencing recommendation."
+    }
+  },
+  {
+    "key": "minuchin1974",
+    "sort": "Minuchin 1974",
+    "evidence": "contested",
+    "citation": "Minuchin, S. (1974). Families and family therapy. Harvard University Press.",
+    "used_for": "Structural family concepts: subsystems, boundaries, hierarchy. Clinical theory, not experimental finding.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.co.za/books/about/FAMILIES_AND_FAMILY_THERAPY.html?id=3lRdLKNTEYcC",
+      "note": "Harvard University Press, 1974, 268 pp., ISBN 9780674292369 confirmed. Structural family therapy: subsystems, boundaries, hierarchy. Clinical theory, not experimentally established."
+    }
+  },
+  {
+    "key": "neff2003",
+    "sort": "Neff 2003",
+    "evidence": "converging",
+    "citation": "Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85–101.",
+    "used_for": "Self-compassion construct used in the rehearsal chapter.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1080/15298860309032",
+      "note": "Self and Identity 2(2):85–101 confirmed. Three components: self-kindness, common humanity, mindfulness. Conceptual paper; the companion scale paper is 2(3):223–250."
+    }
+  },
+  {
+    "key": "noble2015",
+    "sort": "Noble 2015",
+    "evidence": "converging",
+    "citation": "Noble, K. G., Houston, S. M., Brito, N. H., Bartsch, H., Kan, E., Kuperman, J. M., Akshoomoff, N., Amaral, D. G., Bloss, C. S., Libiger, O., Schork, N. J., Murray, S. S., Casey, B. J., Chang, L., Ernst, T. M., Frazier, J. A., Gruen, J. R., Kennedy, D. N., Van Zijl, P., Mostofsky, S., Kaufmann, W. E., Kenet, T., Dale, A. M., Jernigan, T. L., & Sowell, E. R. (2015). Family income, parental education and brain structure in children and adolescents. Nature Neuroscience, 18(5), 773–778. https://doi.org/10.1038/nn.3983",
+    "used_for": "Logarithmic income–cortical surface area association in 1,099 young people; correlational, not deterministic.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4414816/",
+      "note": "Record, sample size and logarithmic relationship confirmed."
+    }
+  },
+  {
+    "key": "rescorla1972",
+    "sort": "Rescorla 1972",
+    "evidence": "established",
+    "citation": "Rescorla, R. A., & Wagner, A. R. (1972). A theory of Pavlovian conditioning: Variations in the effectiveness of reinforcement and nonreinforcement. In A. H. Black & W. F. Prokasy (Eds.), Classical conditioning II: Current research and theory (pp. 64–99). Appleton-Century-Crofts.",
+    "used_for": "Prediction error as the engine of associative learning.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "http://www.scholarpedia.org/article/Rescorla-Wagner_model",
+      "note": "Chapter in Black & Prokasy (eds), Classical Conditioning II, Appleton-Century-Crofts, 1972, pp. 64–99 confirmed. Error-driven associative learning. Known limits: latent inhibition, spontaneous recovery, configural learning."
+    }
+  },
+  {
+    "key": "rogoff2003",
+    "sort": "Rogoff 2003",
+    "evidence": "established",
+    "citation": "Rogoff, B. (2003). The cultural nature of human development. Oxford University Press.",
+    "used_for": "Development as participation in culturally organised practices.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/The_Cultural_Nature_of_Human_Development.html?id=Sk1nDAAAQBAJ",
+      "note": "Oxford University Press, 2003, 434 pp., ISBN 9780195131338 confirmed. Development as transformation of participation in cultural activities; guided participation."
+    }
+  },
+  {
+    "key": "roorda2011",
+    "sort": "Roorda 2011",
+    "evidence": "established",
+    "citation": "Roorda, D. L., Koomen, H. M. Y., Spilt, J. L., & Oort, F. J. (2011). The influence of affective teacher–student relationships on students' school engagement and achievement: A meta-analytic approach. Review of Educational Research, 81(4), 493–529.",
+    "used_for": "Teacher relationship quality as a modifiable protective factor.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.3102/0034654311421793",
+      "note": "Review of Educational Research 81(4):493–529 confirmed. Meta-analysis of 99 studies, preschool to high school; positive and negative affective teacher–student relationship qualities relate to engagement and achievement. Correlational."
+    }
+  },
+  {
+    "key": "rutter1987",
+    "sort": "Rutter 1987",
+    "evidence": "established",
+    "citation": "Rutter, M. (1987). Psychosocial resilience and protective mechanisms. American Journal of Orthopsychiatry, 57(3), 316–331.",
+    "used_for": "Resilience as process; turning points and the reduction of negative chain reactions.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1111/j.1939-0025.1987.tb03541.x",
+      "note": "American Journal of Orthopsychiatry 57(3):316–331 confirmed. Four protective processes: reducing risk impact, reducing negative chain reactions, maintaining self-esteem/self-efficacy, opening opportunities. Turning points matter."
+    }
+  },
+  {
+    "key": "schultz1997",
+    "sort": "Schultz 1997",
+    "evidence": "established",
+    "citation": "Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of prediction and reward. Science, 275(5306), 1593–1599.",
+    "used_for": "Dopamine signalling of reward prediction error.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1126/science.275.5306.1593",
+      "note": "Science 275(5306):1593–1599 confirmed. Primate dopamine neurons signal reward prediction error. Animal electrophysiology; human extension is inferential."
+    }
+  },
+  {
+    "key": "sonugabarke2017",
+    "sort": "Sonuga-Barke 2017",
+    "evidence": "established",
+    "citation": "Sonuga-Barke, E. J. S., Kennedy, M., Kumsta, R., Knights, N., Golm, D., Rutter, M., Maughan, B., Schlotz, W., & Kreppner, J. (2017). Child-to-adult neurodevelopmental and mental health trajectories after early life deprivation: The young adult follow-up of the longitudinal English and Romanian Adoptees study. The Lancet, 389(10078), 1539–1548.",
+    "used_for": "Duration-dependent effects of severe early deprivation, with substantial recovery in many.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/S0140-6736(17)30045-4",
+      "note": "Lancet 389(10078):1539–1548 confirmed. English and Romanian Adoptees young-adult follow-up. >6 months institutional deprivation associated with persistent social/emotional difficulties despite decades of supportive adoptive care; cognitive impairment largely remitted. Deprivation-specific, not generalisable to ordinary households."
+    }
+  },
+  {
+    "key": "sroufe2005",
+    "sort": "Sroufe 2005",
+    "evidence": "established",
+    "citation": "Sroufe, L. A., Egeland, B., Carlson, E. A., & Collins, W. A. (2005). The development of the person: The Minnesota study of risk and adaptation from birth to adulthood. Guilford Press.",
+    "used_for": "Prospective continuity and discontinuity; early experience as probabilistic, not fate.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.com/books/about/The_Development_of_the_Person.html?id=pM5Bq-OF8m4C",
+      "note": "Guilford Press, 2005, 384 pp., ISBN 9781606237342 confirmed. Minnesota longitudinal study, birth to adulthood; probabilistic pathways, early experience influential but not determinative."
+    }
+  },
+  {
+    "key": "super1986",
+    "sort": "Super 1986",
+    "evidence": "established",
+    "citation": "Super, C. M., & Harkness, S. (1986). The developmental niche: A conceptualization at the interface of child and culture. International Journal of Behavioral Development, 9(4), 545–569.",
+    "used_for": "Settings, customs and caregiver psychology as the child's developmental niche.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1177/016502548600900409",
+      "note": "International Journal of Behavioral Development 9(4):545–569 confirmed. Developmental niche: settings, customs of child-rearing, caretaker psychology. Some indexes list 545–570; the article record gives 545–569."
+    }
+  },
+  {
+    "key": "tronick1978",
+    "sort": "Tronick 1978",
+    "evidence": "established",
+    "citation": "Tronick, E., Als, H., Adamson, L., Wise, S., & Brazelton, T. B. (1978). The infant's response to entrapment between contradictory messages in face-to-face interaction. Journal of the American Academy of Child Psychiatry, 17(1), 1–13.",
+    "used_for": "Still-face paradigm; rupture and repair in early interaction.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/S0002-7138(09)62273-1",
+      "note": "J Am Acad Child Psychiatry 17(1):1–13 confirmed. Original still-face report; infants expect reciprocity, attempt repair, then withdraw. Widely replicated; see Mesman et al. 2009 meta-analysis."
+    }
+  },
+  {
+    "key": "turkheimer2000",
+    "sort": "Turkheimer 2000",
+    "evidence": "established",
+    "citation": "Turkheimer, E. (2000). Three laws of behavior genetics and what they mean. Current Directions in Psychological Science, 9(5), 160–164.",
+    "used_for": "Heritability of behavioural traits; non-shared environment; guards against parent-blaming narratives.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1111/1467-8721.00084",
+      "note": "Current Directions in Psychological Science 9(5):160–164 confirmed. Third law: a substantial portion of variation is not accounted for by genes or shared family environment. Do NOT read as 'parenting does not matter'."
+    }
+  },
+  {
+    "key": "ungar2011",
+    "sort": "Ungar 2011",
+    "evidence": "converging",
+    "citation": "Ungar, M. (2011). The social ecology of resilience: Addressing contextual and cultural ambiguity of a nascent construct. American Journal of Orthopsychiatry, 81(1), 1–17.",
+    "used_for": "Resilience as navigation to, and negotiation for, culturally meaningful resources.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1111/j.1939-0025.2010.01067.x",
+      "note": "American Journal of Orthopsychiatry 81(1):1–17 confirmed. Resilience as both navigation to resources and negotiation for culturally meaningful provision; depends on availability and accessibility, not only on the individual."
+    }
+  },
+  {
+    "key": "verhage2016",
+    "sort": "Verhage 2016",
+    "evidence": "established",
+    "citation": "Verhage, M. L., Schuengel, C., Madigan, S., Fearon, R. M. P., Oosterman, M., Cassibba, R., Bakermans-Kranenburg, M. J., & van IJzendoorn, M. H. (2016). Narrowing the transmission gap: A synthesis of three decades of research on intergenerational transmission of attachment. Psychological Bulletin, 142(4), 337–366. https://doi.org/10.1037/bul0000038",
+    "used_for": "95 samples, N = 4,819; transmission confirmed but weaker than earlier estimates (r = .31 secure-autonomous).",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://research.vu.nl/en/publications/narrowing-the-transmission-gap-a-synthesis-of-three-decades-of-re/",
+      "note": "Full record and effect sizes confirmed; behavioural-genetics commentary also located."
+    }
+  },
+  {
+    "key": "weaver2004",
+    "sort": "Weaver 2004",
+    "evidence": "converging",
+    "citation": "Weaver, I. C. G., Cervoni, N., Champagne, F. A., D'Alessio, A. C., Sharma, S., Seckl, J. R., Dymov, S., Szyf, M., & Meaney, M. J. (2004). Epigenetic programming by maternal behavior. Nature Neuroscience, 7(8), 847–854.",
+    "used_for": "Rodent evidence that early care alters stress-response gene regulation; species limits stated explicitly.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1038/nn1276",
+      "note": "Nature Neuroscience 7(8):847–854 confirmed; PMID 15220929. Rat maternal licking/grooming alters hippocampal glucocorticoid-receptor methylation. Rodent work; human extension is inferential."
+    }
+  },
+  {
+    "key": "werner2001",
+    "sort": "Werner 2001",
+    "evidence": "established",
+    "citation": "Werner, E. E., & Smith, R. S. (2001). Journeys from childhood to midlife: Risk, resilience, and recovery. Cornell University Press.",
+    "used_for": "Kauai longitudinal cohort; recovery across decades and the role of one reliable adult.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://books.google.co.ug/books/about/Journeys_from_Childhood_to_Midlife.html?id=oRbHTAe0t1oC",
+      "note": "Cornell University Press, 2001, 236 pp., ISBN 9780801487385 confirmed. Kauai 1955 birth cohort (~500), followed to age 40; most high-risk children who recovered did so via ordinary protective resources and turning points in the third and fourth decades."
+    }
+  },
+  {
+    "key": "winnicott1965",
+    "sort": "Winnicott 1965",
+    "evidence": "contested",
+    "citation": "Winnicott, D. W. (1965). The maturational processes and the facilitating environment: Studies in the theory of emotional development. Hogarth Press. (Includes 'Ego distortion in terms of true and false self', originally 1960)",
+    "used_for": "True/false self and the 'good-enough' caregiver; psychoanalytic theory offered as a useful lens, not empirical fact.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://www.pep-web.org/document.php?id=ipl.064.0001a",
+      "note": "Hogarth Press / Institute of Psycho-Analysis, International Psycho-Analytical Library 64:1–276, 1965 confirmed. Holding environment, good-enough care, false self. Psychoanalytic clinical theory — classified contested as an empirical claim."
+    }
+  },
+  {
+    "key": "wood2016",
+    "sort": "Wood 2016",
+    "evidence": "established",
+    "citation": "Wood, W., & Rünger, D. (2016). Psychology of habit. Annual Review of Psychology, 67, 289–314.",
+    "used_for": "Cue–response learning, context stability and the limits of intention.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1146/annurev-psych-122414-033417",
+      "note": "Annual Review of Psychology 67:289–314 confirmed; PMID 26361052. Habits as context-cued default responses; frequency is misread as intention. Supports environmental rather than motivational intervention."
+    }
+  },
+  {
+    "key": "yehuda2016",
+    "sort": "Yehuda 2016",
+    "evidence": "contested",
+    "citation": "Yehuda, R., Daskalakis, N. P., Bierer, L. M., Bader, H. N., Klengel, T., Holsboer, F., & Binder, E. B. (2016). Holocaust exposure induced intergenerational effects on FKBP5 methylation. Biological Psychiatry, 80(5), 372–380.",
+    "used_for": "Small-sample intergenerational epigenetic association; presented as contested and not a basis for claims of inherited trauma.",
+    "verify": {
+      "method": "web-search",
+      "date": "2026-11-30",
+      "url": "https://doi.org/10.1016/j.biopsych.2015.08.005",
+      "note": "Biological Psychiatry 80(5):372–380 confirmed; PMID 26410355. FKBP5 methylation differences in Holocaust survivors and offspring, correlated parent–offspring. Small sample; direction differs between generations; mechanism (in utero, behavioural, shared environment) not established."
+    }
+  }
+]
