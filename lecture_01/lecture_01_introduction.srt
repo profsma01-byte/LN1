@@ -1,0 +1,1119 @@
+1
+00:00:08,000 --> 00:00:10,117
+Look at the coastline before us.
+
+2
+00:00:10,117 --> 00:00:12,565
+A ship is carrying gas toward a port.
+
+3
+00:00:12,565 --> 00:00:14,484
+Wind turbines turn beyond it.
+
+4
+00:00:14,484 --> 00:00:16,998
+A pipeline disappears under the water.
+
+5
+00:00:16,998 --> 00:00:24,408
+The power lines at the edge of the frame connect distant generators with homes, hospitals, mines, and factories.
+
+6
+00:00:24,408 --> 00:00:26,261
+Each object looks technical.
+
+7
+00:00:26,261 --> 00:00:29,039
+Each is also part of a legal relationship.
+
+8
+00:00:29,039 --> 00:00:31,355
+Who may explore beneath the seabed?
+
+9
+00:00:31,355 --> 00:00:32,877
+Who grants the licence?
+
+10
+00:00:32,877 --> 00:00:36,119
+Which country controls the route of the pipeline?
+
+11
+00:00:36,119 --> 00:00:42,073
+What happens when the project affects a fishing ground, a local community, or the climate?
+
+12
+00:00:42,073 --> 00:00:46,308
+Who pays if the project fails, and where can a dispute be heard?
+
+13
+00:00:46,308 --> 00:00:50,410
+These are not questions that engineering can answer by itself.
+
+14
+00:00:50,410 --> 00:00:54,247
+Welcome to International Energy and Natural Resources Law.
+
+15
+00:00:54,247 --> 00:01:04,171
+This course studies how law allocates authority over energy and resources, enables projects, regulates their consequences, and resolves disagreements.
+
+16
+00:01:04,171 --> 00:01:07,810
+Today we will build the map for the rest of the course.
+
+17
+00:01:07,810 --> 00:01:21,506
+By the end, you should be able to identify the life cycle of a resource project, name the main kinds of legal sources and actors, and see why one project can be governed by several overlapping legal regimes.
+
+18
+00:01:21,506 --> 00:01:27,923
+The legal perspective is deliberately different from an engineering diagram or a market forecast.
+
+19
+00:01:27,923 --> 00:01:40,163
+Engineering asks whether a system can operate; economics asks how costs and value move; law asks which powers, rights, duties, and procedures make a decision legitimate and enforceable.
+
+20
+00:01:40,163 --> 00:01:43,405
+In practice, each perspective informs the others.
+
+21
+00:01:43,405 --> 00:01:53,727
+A technically sound project can still face legal barriers, and a legally authorised project can still raise serious questions of fairness or sustainability.
+
+22
+00:01:53,727 --> 00:01:55,113
+Start with two terms.
+
+23
+00:01:55,113 --> 00:02:04,491
+Energy is the capacity to do work, but in law we usually encounter it through particular resources, technologies, markets, and infrastructure.
+
+24
+00:02:04,491 --> 00:02:13,539
+Oil, natural gas, coal, uranium, sunlight, wind, flowing water, geothermal heat, and biomass do not have identical legal characteristics.
+
+25
+00:02:13,539 --> 00:02:15,784
+Some are extracted from a deposit.
+
+26
+00:02:15,784 --> 00:02:18,294
+Some are captured as a recurring flow.
+
+27
+00:02:18,294 --> 00:02:25,096
+Some require a grid, pipeline, storage facility, or international supply chain before they can be used.
+
+28
+00:02:25,096 --> 00:02:27,606
+Natural resources is a wider category.
+
+29
+00:02:27,606 --> 00:02:34,540
+It includes minerals, water, forests, fisheries, land, biological resources, and resources of the seabed.
+
+30
+00:02:34,540 --> 00:02:37,182
+Some resources cross borders physically.
+
+31
+00:02:37,182 --> 00:02:42,663
+Others move across borders as commodities, capital, data, or environmental effects.
+
+32
+00:02:42,663 --> 00:02:44,975
+A river may connect several states.
+
+33
+00:02:44,975 --> 00:02:48,541
+A mineral deposit may lie beneath a maritime boundary.
+
+34
+00:02:48,541 --> 00:02:53,296
+Emissions from one energy system contribute to a global climate problem.
+
+35
+00:02:53,296 --> 00:03:13,439
+The course therefore does not ask only, “What is this resource?” It asks, “What legal status does it have in this place, who has authority over it, and what obligations shape its use?” The answer can change with geography, technology, treaty commitments, and the people whose lives depend on the resource.
+
+36
+00:03:13,439 --> 00:03:17,335
+Resources also differ in how they are physically available.
+
+37
+00:03:17,335 --> 00:03:27,836
+A mineral deposit is finite and located; sunlight and wind are recurring flows but vary by place and time; water can be renewable and still scarce or polluted.
+
+38
+00:03:27,836 --> 00:03:33,846
+Law may allocate access to a site, a flow, a deposit, a technology, or a share of a market.
+
+39
+00:03:33,846 --> 00:03:38,865
+Those distinctions affect what can be owned, licensed, conserved, or shared.
+
+40
+00:03:38,865 --> 00:03:43,877
+A helpful way to see the field is to follow a project from beginning to end.
+
+41
+00:03:43,877 --> 00:03:46,977
+First comes geological or technical assessment.
+
+42
+00:03:46,977 --> 00:03:56,342
+Then exploration, licensing, financing, construction, and extraction—or, for renewables, the capture of energy from wind, sun, water, or heat.
+
+43
+00:03:56,342 --> 00:04:01,420
+Next come processing, conversion, storage, transport, trading, and final use.
+
+44
+00:04:01,420 --> 00:04:07,553
+At the end there may be decommissioning, mine closure, restoration, and long-term monitoring.
+
+45
+00:04:07,553 --> 00:04:09,268
+Law appears at every step.
+
+46
+00:04:09,268 --> 00:04:29,976
+A state may award a licence; a company may negotiate a joint operating agreement; a lender may require environmental safeguards; a regulator may set safety conditions; a pipeline may cross a border; a commodity may be traded under commercial terms; and a community may seek information, participation, or a remedy.
+
+47
+00:04:29,976 --> 00:04:33,933
+Closure obligations can remain after production has stopped.
+
+48
+00:04:33,933 --> 00:04:42,045
+The value-chain approach prevents a common mistake: treating “energy law” as one rule about drilling or electricity prices.
+
+49
+00:04:42,045 --> 00:04:45,936
+A resource project is a sequence of decisions and handoffs.
+
+50
+00:04:45,936 --> 00:04:55,235
+The legal question at the exploration stage is not always the legal question at the export terminal, the trading desk, or the abandoned site.
+
+51
+00:04:55,235 --> 00:05:00,181
+As we study each sector, keep asking where in the chain the problem occurs.
+
+52
+00:05:00,181 --> 00:05:03,611
+Transitions between stages are especially important.
+
+53
+00:05:03,611 --> 00:05:11,327
+A government may grant an exploration right, but that right does not necessarily guarantee a later production permit.
+
+54
+00:05:11,327 --> 00:05:17,988
+A financing agreement may assume a construction schedule that a pending environmental review changes.
+
+55
+00:05:17,988 --> 00:05:23,528
+A sale contract may distribute delivery risk differently from the public-law permit.
+
+56
+00:05:23,528 --> 00:05:32,629
+Mapping the handoffs helps us locate who made a decision, what conditions applied, and where responsibility may sit when assumptions fail.
+
+57
+00:05:32,629 --> 00:05:38,437
+If states regulate resources within their territories, why do we need international law?
+
+58
+00:05:38,437 --> 00:05:42,463
+Because the relevant relationships do not stop at the border.
+
+59
+00:05:42,463 --> 00:05:48,602
+Oil, gas, minerals, electricity, technology, investment, and finance can move across borders.
+
+60
+00:05:48,602 --> 00:05:52,100
+A pipeline may begin in one state and end in another.
+
+61
+00:05:52,100 --> 00:05:57,446
+A shared reservoir can be damaged by decisions made on either side of a boundary.
+
+62
+00:05:57,446 --> 00:06:01,076
+A shipping route may pass through international waters.
+
+63
+00:06:01,076 --> 00:06:07,743
+Pollution and greenhouse-gas emissions can produce effects far beyond the place where they originate.
+
+64
+00:06:07,743 --> 00:06:13,287
+International rules also matter because states have made commitments to one another.
+
+65
+00:06:13,287 --> 00:06:21,471
+They may agree on trade, investment protection, environmental cooperation, maritime rights, human rights, or climate action.
+
+66
+00:06:21,471 --> 00:06:26,487
+Regional arrangements can coordinate electricity markets and infrastructure.
+
+67
+00:06:26,487 --> 00:06:33,946
+Commercial contracts can connect a project to investors, suppliers, lenders, and buyers in several jurisdictions.
+
+68
+00:06:33,946 --> 00:06:37,378
+But international law does not replace domestic law.
+
+69
+00:06:37,378 --> 00:06:44,836
+A government still issues permits, enforces safety rules, taxes projects, and decides many questions of land use.
+
+70
+00:06:44,836 --> 00:06:52,559
+International law sits alongside national and regional law, sometimes reinforcing it and sometimes creating tensions.
+
+71
+00:06:52,559 --> 00:07:01,007
+The task is not to choose between “national” and “international.” It is to map how the different rules meet in one real project.
+
+72
+00:07:01,007 --> 00:07:06,947
+International law is also concerned with how states exercise power beyond their territory.
+
+73
+00:07:06,947 --> 00:07:17,772
+A state may regulate its companies, control a port, or set conditions for a project in its jurisdiction, while remaining constrained by commitments it has accepted.
+
+74
+00:07:17,772 --> 00:07:21,864
+The precise reach of a rule depends on its source and context.
+
+75
+00:07:21,864 --> 00:07:30,379
+We therefore avoid the shortcut that anything involving two countries is automatically governed by one single international rule.
+
+76
+00:07:30,379 --> 00:07:37,815
+The field developed through changing ideas about control, markets, development, and environmental responsibility.
+
+77
+00:07:37,815 --> 00:07:47,422
+In the twentieth century, decolonisation and demands for economic independence brought resource sovereignty to the centre of international debate.
+
+78
+00:07:47,422 --> 00:07:57,293
+States sought greater control over minerals and hydrocarbons within their territories and over the terms on which foreign companies could participate.
+
+79
+00:07:57,293 --> 00:08:05,979
+The United Nations General Assembly’s 1962 resolution on permanent sovereignty over natural resources is one landmark in that story.
+
+80
+00:08:05,979 --> 00:08:12,888
+Energy trade and price shocks later showed how strongly industrial economies depend on reliable supplies.
+
+81
+00:08:12,888 --> 00:08:22,957
+Investment treaties and commercial agreements grew in importance as states, companies, and lenders sought predictable conditions for long-lived projects.
+
+82
+00:08:22,957 --> 00:08:35,328
+At the same time, environmental law, human-rights practice, and public scrutiny drew attention to pollution, land impacts, worker safety, revenue distribution, and community participation.
+
+83
+00:08:35,328 --> 00:08:40,790
+Today the field is also being reshaped by climate change and the energy transition.
+
+84
+00:08:40,790 --> 00:08:47,699
+The move toward low-carbon energy creates new demand for minerals, transmission, storage, and technology.
+
+85
+00:08:47,699 --> 00:08:52,634
+It does not erase older questions about oil, gas, coal, and nuclear energy.
+
+86
+00:08:52,634 --> 00:08:58,820
+Instead, old and new systems operate together, while legal regimes evolve at different speeds.
+
+87
+00:08:58,820 --> 00:09:08,427
+This history is not a straight line from one settled model to another; it is a continuing contest over authority, risk, value, and responsibility.
+
+88
+00:09:08,427 --> 00:09:17,443
+Resolution 1803 affirmed permanent sovereignty over natural resources as a principle tied to self-determination and national development.
+
+89
+00:09:17,443 --> 00:09:27,248
+It did not make resource governance a law-free zone; later treaties, custom, contracts, and domestic constitutions all matter to particular disputes.
+
+90
+00:09:27,248 --> 00:09:41,067
+The historical debate continues in modern forms: how much policy space should a state retain, what treatment is owed to investors, and how should environmental and human-rights duties shape development choices?
+
+91
+00:09:41,067 --> 00:09:48,512
+Energy and natural resources can generate public revenue, jobs, infrastructure, and access to essential services.
+
+92
+00:09:48,512 --> 00:09:56,221
+They can also concentrate wealth, displace people, damage ecosystems, or leave future generations with cleanup costs.
+
+93
+00:09:56,221 --> 00:10:05,116
+Law helps determine who receives the benefits, who carries the risks, and who has a voice before decisions become difficult to reverse.
+
+94
+00:10:05,116 --> 00:10:09,530
+That distributional question is sometimes called political economy.
+
+95
+00:10:09,530 --> 00:10:14,340
+It asks how power and economic incentives shape legal rules and outcomes.
+
+96
+00:10:14,340 --> 00:10:20,006
+For example, a royalty may raise public revenue but affect whether a project proceeds.
+
+97
+00:10:20,006 --> 00:10:26,595
+A local-content rule may build domestic capacity but raise costs or conflict with other obligations.
+
+98
+00:10:26,595 --> 00:10:36,083
+A stabilisation clause may help an investor assess long-term risk, while a government may need flexibility to protect health or the environment.
+
+99
+00:10:36,083 --> 00:10:44,583
+A consultation process can be formally available yet practically inaccessible to people who lack information, time, or resources.
+
+100
+00:10:44,583 --> 00:10:47,745
+These examples do not have one automatic answer.
+
+101
+00:10:47,745 --> 00:10:53,873
+They tell us to examine evidence, institutions, bargaining power, and long-term consequences.
+
+102
+00:10:53,873 --> 00:11:01,911
+When a legal claim sounds neutral—efficiency, security, development, stability—ask what it means in practice and for whom.
+
+103
+00:11:01,911 --> 00:11:10,872
+A strong analysis can recognise legitimate public interests and legitimate investment interests without pretending they always coincide.
+
+104
+00:11:10,872 --> 00:11:25,828
+The phrase resource curse describes patterns that can occur where resource dependence coincides with weak institutions, volatile revenues, conflict, or unequal distribution; it is not an inevitable fate of resource-rich states.
+
+105
+00:11:25,828 --> 00:11:33,933
+Choices about revenue rules, public disclosure, savings funds, local investment, and accountability can influence outcomes.
+
+106
+00:11:33,933 --> 00:11:42,366
+Legal analysis should avoid simplistic claims that extraction automatically brings prosperity or that it inevitably brings harm.
+
+107
+00:11:42,366 --> 00:11:47,703
+Instead, examine institutions, evidence, and the distribution of gains and costs.
+
+108
+00:11:47,703 --> 00:11:49,818
+Let us apply the lifecycle lens.
+
+109
+00:11:49,818 --> 00:11:56,889
+At the assessment stage, ask who owns or controls geological data and whether exploration needs permission.
+
+110
+00:11:56,889 --> 00:12:04,356
+At the authorisation stage, examine the licence, the regulator’s powers, and any land, water, or maritime rights.
+
+111
+00:12:04,356 --> 00:12:14,005
+During financing and construction, look at project agreements, investment protections, safety requirements, procurement, and environmental review.
+
+112
+00:12:14,005 --> 00:12:22,794
+During production and transport, consider taxation, market rules, emissions, worker protections, pipeline access, trade, and transit.
+
+113
+00:12:22,794 --> 00:12:30,922
+At closure, the questions change again: who must remove the equipment, restore the site, manage waste, and fund monitoring?
+
+114
+00:12:30,922 --> 00:12:36,473
+What if the company has dissolved or the responsible entity has insufficient assets?
+
+115
+00:12:36,473 --> 00:12:46,782
+A legal promise to restore is more effective when it is backed by a credible financial mechanism, clear standards, and an authority capable of enforcing it.
+
+116
+00:12:46,782 --> 00:12:51,540
+Now compare a conventional oil field with a wind farm or a lithium mine.
+
+117
+00:12:51,540 --> 00:12:56,166
+Their technical footprints differ, but the analytical questions rhyme.
+
+118
+00:12:56,166 --> 00:12:58,016
+Who authorises the activity?
+
+119
+00:12:58,016 --> 00:12:59,735
+What rights are allocated?
+
+120
+00:12:59,735 --> 00:13:01,188
+Which standards apply?
+
+121
+00:13:01,188 --> 00:13:03,039
+Who bears the residual risk?
+
+122
+00:13:03,039 --> 00:13:05,021
+How are affected people heard?
+
+123
+00:13:05,021 --> 00:13:11,233
+A lifecycle map lets us compare very different projects without flattening their unique facts.
+
+124
+00:13:11,233 --> 00:13:14,273
+Lifecycle thinking also exposes time horizons.
+
+125
+00:13:14,273 --> 00:13:21,476
+Exploration may last years before revenue arrives, while a pipeline or power station can operate for decades.
+
+126
+00:13:21,476 --> 00:13:26,895
+The officials who approve a project may not be in office when closure costs arise.
+
+127
+00:13:26,895 --> 00:13:38,592
+Financial security, monitoring, transfer of licences, and clear standards can help keep long-term duties from disappearing when ownership changes or a company becomes insolvent.
+
+128
+00:13:58,592 --> 00:14:04,123
+International lawyers begin by identifying the source of the rule they are applying.
+
+129
+00:14:04,123 --> 00:14:13,868
+Treaties are written agreements between states, or between states and international organisations, that bind their parties according to their terms.
+
+130
+00:14:13,868 --> 00:14:19,399
+Customary international law develops through general state practice accepted as law.
+
+131
+00:14:19,399 --> 00:14:28,881
+General principles and decisions of courts and tribunals also help legal reasoning, though their precise role depends on the question and forum.
+
+132
+00:14:28,881 --> 00:14:32,832
+There are also rules that are not treaties but still matter.
+
+133
+00:14:32,832 --> 00:14:42,248
+Declarations, guidelines, industry standards, lender policies, and corporate commitments may be described as soft law or non-binding standards.
+
+134
+00:14:42,248 --> 00:14:53,705
+They can shape expectations, contracts, regulatory practice, and evidence of responsible conduct even when they are not independently enforceable in the same way as a treaty.
+
+135
+00:14:53,705 --> 00:14:57,195
+And international rules are only part of the picture.
+
+136
+00:14:57,195 --> 00:15:06,150
+Domestic statutes, regulations, licences, court decisions, and administrative conditions are often decisive for a project on the ground.
+
+137
+00:15:06,150 --> 00:15:19,385
+Private agreements—such as concession contracts, production-sharing agreements, joint operating agreements, power-purchase agreements, and financing documents—allocate rights and risks between parties.
+
+138
+00:15:19,385 --> 00:15:29,196
+The first discipline is therefore simple: do not say “the law says” until you can identify which law, binding on whom, and through which institution.
+
+139
+00:15:29,196 --> 00:15:38,282
+There is not one universal ranking that places every treaty, statute, contract, and standard neatly in a single hierarchy for every issue.
+
+140
+00:15:38,282 --> 00:15:45,986
+Their force depends on who adopted them, who accepted them, their subject matter, and the legal system applying them.
+
+141
+00:15:45,986 --> 00:15:53,427
+One instrument may bind a state internationally, while a domestic statute supplies the procedure for enforcement.
+
+142
+00:15:53,427 --> 00:15:58,629
+Source analysis is therefore a practical skill, not a formal footnote exercise.
+
+143
+00:15:58,629 --> 00:16:06,878
+Imagine a project with a foreign investor, an offshore licence, a pipeline crossing a border, and a nearby fishing community.
+
+144
+00:16:06,878 --> 00:16:14,665
+Domestic law may determine who grants the licence, what safety rules apply, and how land or coastal access is handled.
+
+145
+00:16:14,665 --> 00:16:19,416
+The law of the sea may define which state has rights in a maritime area.
+
+146
+00:16:19,416 --> 00:16:24,432
+A regional agreement may govern cross-border transit or electricity trading.
+
+147
+00:16:24,432 --> 00:16:29,447
+A treaty may protect certain investors or require environmental cooperation.
+
+148
+00:16:29,447 --> 00:16:32,945
+A financing agreement may contain its own safeguards.
+
+149
+00:16:32,945 --> 00:16:37,498
+The company’s contracts may distribute construction and supply risks.
+
+150
+00:16:37,498 --> 00:16:41,590
+These layers are not necessarily arranged in one neat pyramid.
+
+151
+00:16:41,590 --> 00:16:49,113
+Different rules answer different questions, apply to different actors, and may be interpreted by different bodies.
+
+152
+00:16:49,113 --> 00:16:53,733
+A permit does not automatically settle every international obligation.
+
+153
+00:16:53,733 --> 00:16:59,408
+An investment protection does not automatically erase a state’s authority to regulate.
+
+154
+00:16:59,408 --> 00:17:04,226
+A private contract cannot, by itself, bind people who never agreed to it.
+
+155
+00:17:04,226 --> 00:17:14,058
+When rules appear to conflict, lawyers examine scope, parties, dates, specialised provisions, interpretive principles, and the forum asked to decide.
+
+156
+00:17:14,058 --> 00:17:18,612
+They also distinguish a true legal conflict from a practical tension.
+
+157
+00:17:18,612 --> 00:17:27,191
+For introductory purposes, remember the method: map the layers first; then ask how each applies to the specific conduct and actor.
+
+158
+00:17:27,191 --> 00:17:35,770
+Sometimes these rules reinforce one another: a permit implements a treaty commitment, while a financing standard helps monitor it.
+
+159
+00:17:35,770 --> 00:17:44,349
+Sometimes the rules pull in different directions, such as when a long-term supply contract meets a new public-interest regulation.
+
+160
+00:17:44,349 --> 00:17:49,628
+Lawyers do not resolve that tension by assuming one document cancels the others.
+
+161
+00:17:49,628 --> 00:17:58,274
+They read the relevant texts, identify the parties and dates, and test how each rule applies to the specific decision under review.
+
+162
+00:17:58,274 --> 00:18:05,666
+Public international law traditionally concerns the rights and duties of states and international organisations.
+
+163
+00:18:05,666 --> 00:18:13,586
+It includes questions about jurisdiction, maritime zones, treaties, environmental obligations, and state responsibility.
+
+164
+00:18:13,586 --> 00:18:25,202
+Private international law helps courts determine which jurisdiction’s law applies to a cross-border private dispute and whether a judgment or award can be recognised elsewhere.
+
+165
+00:18:25,202 --> 00:18:28,172
+Energy projects sit between these categories.
+
+166
+00:18:28,172 --> 00:18:35,036
+A state may sign a contract with a company, but the contract is still interpreted within a legal system.
+
+167
+00:18:35,036 --> 00:18:44,144
+A foreign investor may bring a treaty claim under a dispute clause, while a supplier brings a commercial claim under a different contract.
+
+168
+00:18:44,144 --> 00:18:50,348
+A community may seek a remedy in domestic court or through a non-judicial grievance mechanism.
+
+169
+00:18:50,348 --> 00:18:58,466
+One event can therefore produce several cases, each with a different claimant, legal basis, procedure, and possible remedy.
+
+170
+00:18:58,466 --> 00:19:07,904
+Do not treat all dispute resolution as “international arbitration,” and do not treat every company-state disagreement as the same kind of case.
+
+171
+00:19:07,904 --> 00:19:09,554
+Ask: who are the parties?
+
+172
+00:19:09,554 --> 00:19:11,798
+What instrument creates the claim?
+
+173
+00:19:11,798 --> 00:19:13,712
+Which forum has jurisdiction?
+
+174
+00:19:13,712 --> 00:19:14,834
+What law applies?
+
+175
+00:19:14,834 --> 00:19:17,012
+What relief can that forum grant?
+
+176
+00:19:17,012 --> 00:19:25,988
+Those questions will matter throughout our later discussions of investment treaties, commercial agreements, and state-to-state disputes.
+
+177
+00:19:25,988 --> 00:19:30,410
+Jurisdiction is a threshold question, not a technical afterthought.
+
+178
+00:19:30,410 --> 00:19:39,519
+A tribunal may only hear a claim if the relevant parties consented to its authority and the claim fits the instrument that gives it power.
+
+179
+00:19:39,519 --> 00:19:47,175
+Two proceedings concerning the same project may therefore reach different questions without being legally identical.
+
+180
+00:19:47,175 --> 00:19:56,481
+This is why a reliable case summary starts with the claimant, respondent, legal basis, forum, and relief sought before turning to the merits.
+
+181
+00:19:56,481 --> 00:20:01,099
+No single institution governs every energy decision across the planet.
+
+182
+00:20:01,099 --> 00:20:05,784
+Instead, institutions have specialised and sometimes overlapping roles.
+
+183
+00:20:05,784 --> 00:20:14,164
+The United Nations provides venues and instruments for cooperation across areas such as development, human rights, and climate.
+
+184
+00:20:14,164 --> 00:20:19,310
+The International Energy Agency supports energy cooperation among its members.
+
+185
+00:20:19,310 --> 00:20:22,741
+OPEC coordinates policy among oil-exporting members.
+
+186
+00:20:22,741 --> 00:20:25,842
+IRENA promotes cooperation on renewable energy.
+
+187
+00:20:25,842 --> 00:20:31,913
+The International Atomic Energy Agency works on nuclear cooperation, safeguards, and safety.
+
+188
+00:20:31,913 --> 00:20:35,410
+The WTO provides a framework for international trade.
+
+189
+00:20:35,410 --> 00:20:44,317
+The International Seabed Authority administers aspects of mineral activities in the international seabed Area under the law of the sea.
+
+190
+00:20:44,317 --> 00:20:46,561
+Regional bodies add another layer.
+
+191
+00:20:46,561 --> 00:20:53,225
+They may harmonise technical standards, coordinate power markets, or negotiate shared infrastructure.
+
+192
+00:20:53,225 --> 00:20:59,955
+International financial institutions can influence projects through funding conditions and safeguards.
+
+193
+00:20:59,955 --> 00:21:07,345
+Courts, arbitral tribunals, and domestic regulators interpret and apply rules in particular disputes or sectors.
+
+194
+00:21:07,345 --> 00:21:13,877
+The key lesson is institutional pluralism: each body has a mandate, membership, powers, and limits.
+
+195
+00:21:13,877 --> 00:21:20,805
+A statement from one organisation does not automatically settle the question for every other institution.
+
+196
+00:21:20,805 --> 00:21:31,890
+When researching a legal issue, identify the institution’s mandate, the source of its authority, and whether its decisions are binding, advisory, or practical guidance.
+
+197
+00:21:31,890 --> 00:21:35,849
+This networked structure can create gaps as well as overlap.
+
+198
+00:21:35,849 --> 00:21:47,131
+A body may publish important standards but lack power to compel compliance; another may have binding authority over a narrow subject but no mandate over community impacts.
+
+199
+00:21:47,131 --> 00:21:55,445
+Coordination depends on treaties, domestic implementation, information-sharing, funding conditions, and political cooperation.
+
+200
+00:21:55,445 --> 00:22:05,012
+When a rule appears to be missing, ask whether the gap is genuinely legal, institutional, or instead a problem of implementation and enforcement.
+
+201
+00:22:05,012 --> 00:22:12,333
+States are central because they legislate, license, tax, negotiate treaties, and represent the public interest.
+
+202
+00:22:12,333 --> 00:22:14,576
+But “the state” is not one person.
+
+203
+00:22:14,576 --> 00:22:23,546
+Ministries, regulators, courts, local governments, state-owned companies, and security agencies can have different roles and incentives.
+
+204
+00:22:23,546 --> 00:22:32,384
+A home state may regulate companies based there; a host state may authorise the project; a transit state may control a pipeline route.
+
+205
+00:22:32,384 --> 00:22:37,265
+Companies operate projects, negotiate contracts, and manage supply chains.
+
+206
+00:22:37,265 --> 00:22:40,167
+Investors and lenders assess financial risk.
+
+207
+00:22:40,167 --> 00:22:46,828
+Engineers, workers, contractors, traders, insurers, and consumers each shape how a project functions.
+
+208
+00:22:46,828 --> 00:22:51,181
+Communities may live beside a mine, port, power line, or pipeline.
+
+209
+00:22:51,181 --> 00:22:57,117
+Indigenous peoples may have distinct rights connected to land, culture, and participation.
+
+210
+00:22:57,117 --> 00:23:07,208
+Civil-society organisations, journalists, scientists, and environmental groups can expose impacts and provide information that formal processes overlook.
+
+211
+00:23:07,208 --> 00:23:11,759
+A legal map is incomplete if it lists only governments and companies.
+
+212
+00:23:11,759 --> 00:23:18,487
+Ask who can speak, who controls information, who can afford to participate, and who can seek a remedy.
+
+213
+00:23:18,487 --> 00:23:22,972
+Representation on paper does not always equal influence in practice.
+
+214
+00:23:22,972 --> 00:23:32,931
+This is not a reason to abandon legal analysis; it is a reason to test legal procedures against the people and ecosystems they are supposed to protect.
+
+215
+00:23:32,931 --> 00:23:36,624
+Accountability may be distributed across several places.
+
+216
+00:23:36,624 --> 00:23:50,079
+A host state can regulate an operation; a company's home state may impose disclosure or due-diligence duties; a lender may monitor agreed safeguards; and a court or tribunal may review a particular claim.
+
+217
+00:23:50,079 --> 00:23:54,168
+None of those routes automatically substitutes for the others.
+
+218
+00:23:54,168 --> 00:24:04,853
+Students should notice both formal legal rights and practical barriers such as distance, language, retaliation risk, limited evidence, or the cost of proceedings.
+
+219
+00:24:04,853 --> 00:24:07,966
+Consider a fictional project called Blue Coast.
+
+220
+00:24:07,966 --> 00:24:13,794
+A company from State A receives a licence from State B to develop an offshore gas field.
+
+221
+00:24:13,794 --> 00:24:16,974
+The field may extend toward a maritime boundary.
+
+222
+00:24:16,974 --> 00:24:21,941
+A new pipeline will cross State B’s coast and connect to a regional market.
+
+223
+00:24:21,941 --> 00:24:27,637
+Local fishers say the exclusion zone will affect access to a traditional fishing area.
+
+224
+00:24:27,637 --> 00:24:31,214
+The project’s lenders require an environmental review.
+
+225
+00:24:31,214 --> 00:24:35,187
+State B is also reviewing its long-term climate commitments.
+
+226
+00:24:35,187 --> 00:24:37,770
+There is no single legal question here.
+
+227
+00:24:37,770 --> 00:24:43,268
+We would first locate the resource and establish which states have relevant rights.
+
+228
+00:24:43,268 --> 00:24:47,242
+We would identify the licence and the regulator’s authority.
+
+229
+00:24:47,242 --> 00:24:52,275
+We would check whether State A and State B are parties to relevant treaties.
+
+230
+00:24:52,275 --> 00:25:04,859
+We would examine boundary arrangements, pipeline and transit rules, environmental assessment, consultation, worker safety, contract terms, financing conditions, and available dispute forums.
+
+231
+00:25:04,859 --> 00:25:07,906
+Then we would separate facts from assumptions.
+
+232
+00:25:07,906 --> 00:25:10,886
+Does the deposit actually cross the boundary?
+
+233
+00:25:10,886 --> 00:25:12,609
+What does the licence say?
+
+234
+00:25:12,609 --> 00:25:15,655
+What evidence exists about the fishing impact?
+
+235
+00:25:15,655 --> 00:25:18,238
+Which commitments apply to which actor?
+
+236
+00:25:18,238 --> 00:25:20,888
+What decisions are still open to change?
+
+237
+00:25:20,888 --> 00:25:29,564
+The scenario is fictional, but the method is real: break a complex project into actors, places, rules, decisions, and consequences.
+
+238
+00:25:29,564 --> 00:25:31,683
+We can make the method concrete.
+
+239
+00:25:31,683 --> 00:25:36,849
+The place question leads us to the maritime boundary and coastal jurisdiction.
+
+240
+00:25:36,849 --> 00:25:41,221
+The authority question leads us to the licence and its conditions.
+
+241
+00:25:41,221 --> 00:25:46,983
+The actors include two states, the operator, lenders, workers, fishers, and regulators.
+
+242
+00:25:46,983 --> 00:25:53,739
+The rules may include domestic law, maritime law, treaty commitments, contracts, and lender standards.
+
+243
+00:25:53,739 --> 00:26:01,819
+The lifecycle stage tells us which decisions remain open; the forum question tells us where a claim can actually be heard.
+
+244
+00:26:01,819 --> 00:26:06,242
+Here is a practical checklist you can carry into every later topic.
+
+245
+00:26:06,242 --> 00:26:10,929
+First: where is the resource, and what is its physical or legal status?
+
+246
+00:26:10,929 --> 00:26:14,956
+Second: who claims authority or ownership, and on what basis?
+
+247
+00:26:14,956 --> 00:26:21,359
+Third: which public bodies, companies, investors, workers, and affected communities are involved?
+
+248
+00:26:21,359 --> 00:26:28,159
+Fourth: what rules govern the decision—treaty, custom, domestic law, regulation, contract, or standard?
+
+249
+00:26:28,159 --> 00:26:33,440
+Fifth: what is the point in the project lifecycle, and what evidence is missing?
+
+250
+00:26:33,440 --> 00:26:39,249
+Sixth: which forum can hear the issue, what remedy is available, and who can enforce it?
+
+251
+00:26:39,249 --> 00:26:43,871
+Use the questions in order, but do not force every issue into one box.
+
+252
+00:26:43,871 --> 00:26:53,707
+For example, a pipeline dispute may involve state jurisdiction, a transit treaty, a commercial contract, and environmental evidence at the same time.
+
+253
+00:26:53,707 --> 00:26:58,460
+The checklist is a map, not a machine that produces an automatic answer.
+
+254
+00:26:58,460 --> 00:27:02,619
+When you read a case, mark the facts that answer each question.
+
+255
+00:27:02,619 --> 00:27:06,448
+When you research, record the source and its legal status.
+
+256
+00:27:06,448 --> 00:27:12,521
+When you discuss policy, identify who benefits, who bears risk, and what alternatives exist.
+
+257
+00:27:12,521 --> 00:27:21,565
+That combination—doctrinal clarity, factual discipline, and awareness of distribution—is the foundation of strong analysis in this field.
+
+258
+00:27:21,565 --> 00:27:26,252
+A final habit is to distinguish what is known from what must be proved.
+
+259
+00:27:26,252 --> 00:27:33,250
+A map may suggest a deposit crosses a boundary, but geological evidence and agreed coordinates are needed.
+
+260
+00:27:33,250 --> 00:27:39,983
+A community may report reduced access, but the cause, scale, and timing require careful investigation.
+
+261
+00:27:39,983 --> 00:27:51,074
+Good legal reasoning does not diminish lived experience; it identifies the evidence and procedures needed to turn a concern into a decision-maker's actionable question.
+
+262
+00:27:51,074 --> 00:27:53,054
+Let us bring the map together.
+
+263
+00:27:53,054 --> 00:28:08,497
+International Energy and Natural Resources Law studies how authority over resources is allocated, how projects and markets are organised, and how their effects are governed across local, national, regional, and international settings.
+
+264
+00:28:08,497 --> 00:28:11,269
+Follow the resource through its lifecycle.
+
+265
+00:28:11,269 --> 00:28:14,173
+Identify the source and status of each rule.
+
+266
+00:28:14,173 --> 00:28:16,351
+Name the actors and institutions.
+
+267
+00:28:16,351 --> 00:28:22,026
+Separate public obligations from private agreements, while noticing how they interact.
+
+268
+00:28:22,026 --> 00:28:27,042
+And keep distribution in view: benefits, risks, participation, and remedies.
+
+269
+00:28:27,042 --> 00:28:30,210
+Before moving on, pause on the Blue Coast scene.
+
+270
+00:28:30,210 --> 00:28:38,064
+Write down one question about authority, one about environmental or community impact, and one about dispute resolution.
+
+271
+00:28:38,064 --> 00:28:40,505
+You do not need the final answer yet.
+
+272
+00:28:40,505 --> 00:28:46,511
+The purpose is to see how many legal layers become visible once we ask the right questions.
+
+273
+00:28:46,511 --> 00:28:53,903
+Our next lecture turns to a foundational issue: sovereignty, jurisdiction, and entitlement to natural resources.
+
+274
+00:28:53,903 --> 00:29:04,462
+We will examine what it means for a state to exercise authority, how that authority is limited, and why “ownership” is not always the same as unlimited control.
+
+275
+00:29:04,462 --> 00:29:11,986
+For now, remember the course’s central question: who decides, under which rules, and who carries the consequences?
+
+276
+00:29:11,986 --> 00:29:15,616
+Keep this map beside you as we move through the course.
+
+277
+00:29:15,616 --> 00:29:24,987
+Later topics will add technical rules about sovereignty, the law of the sea, investment, trade, climate, human rights, and dispute settlement.
+
+278
+00:29:24,987 --> 00:29:30,927
+The introductory task is to see how those fields connect without collapsing them into one.
+
+279
+00:29:30,927 --> 00:29:41,882
+If you can identify the resource, the decision, the relevant actors, and the applicable legal sources, you already have a disciplined starting point for the analysis.
+
+280
+00:29:41,882 --> 00:29:50,000
+- United Nations General Assembly Resolution 1803 (XVII), 14 December 1962, “Permanent Sovereignty over Natural Resources.”
