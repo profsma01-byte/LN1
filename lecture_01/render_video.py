@@ -34,6 +34,8 @@ TITLE_SECONDS = 8
 REFLECTION_SECONDS = 20
 END_SECONDS = 10
 NARRATION_SECONDS = TARGET_SECONDS - TITLE_SECONDS - REFLECTION_SECONDS - END_SECONDS
+# Target about 45 MB for headroom; every exported lecture must stay below 95 MB.
+MAX_OUTPUT_BYTES = 95_000_000
 
 SCENES = [
     "scene_01_energy_horizon.jpg",
@@ -345,12 +347,15 @@ def render_full(sections: list[dict], slides: list[Path]) -> None:
         command.extend(["-loop", "1", "-framerate", str(FPS), "-t", f"{duration:.6f}", "-i", str(slide)])
     command.extend(["-i", str(speech), "-filter_complex", filter_complex,
                     "-map", "[vout]", "-map", "[aout]",
-                    "-c:v", "libx264", "-preset", "fast", "-b:v", "350k", "-maxrate", "550k",
-                    "-bufsize", "1100k", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                    "-c:a", "aac", "-b:a", "96k", "-ar", "48000", "-t", str(TARGET_SECONDS),
+                    "-c:v", "libx264", "-preset", "fast", "-b:v", "150k", "-maxrate", "170k",
+                    "-bufsize", "340k", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:a", "aac", "-b:a", "40k", "-ac", "1", "-ar", "48000", "-t", str(TARGET_SECONDS),
                     "-movflags", "+faststart", str(OUTPUT)])
     run_checked(command)
-    print(f"Finished: {OUTPUT} ({OUTPUT.stat().st_size / (1024 * 1024):.1f} MiB)")
+    size = OUTPUT.stat().st_size
+    if size > MAX_OUTPUT_BYTES:
+        raise RuntimeError(f"Export exceeded the 95 MB video cap: {size} bytes; reduce the bitrate before delivery.")
+    print(f"Finished: {OUTPUT} ({size / 1_000_000:.1f} MB; below the 95 MB cap)")
 
 
 def main() -> None:
