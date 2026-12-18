@@ -1,0 +1,97 @@
+[
+  {
+    "index": 1,
+    "chars": 1461,
+    "file": "chunk_01.txt"
+  },
+  {
+    "index": 2,
+    "chars": 1437,
+    "file": "chunk_02.txt"
+  },
+  {
+    "index": 3,
+    "chars": 1355,
+    "file": "chunk_03.txt"
+  },
+  {
+    "index": 4,
+    "chars": 1463,
+    "file": "chunk_04.txt"
+  },
+  {
+    "index": 5,
+    "chars": 1465,
+    "file": "chunk_05.txt"
+  },
+  {
+    "index": 6,
+    "chars": 1377,
+    "file": "chunk_06.txt"
+  },
+  {
+    "index": 7,
+    "chars": 1449,
+    "file": "chunk_07.txt"
+  },
+  {
+    "index": 8,
+    "chars": 1444,
+    "file": "chunk_08.txt"
+  },
+  {
+    "index": 9,
+    "chars": 1416,
+    "file": "chunk_09.txt"
+  },
+  {
+    "index": 10,
+    "chars": 1373,
+    "file": "chunk_10.txt"
+  },
+  {
+    "index": 11,
+    "chars": 1356,
+    "file": "chunk_11.txt"
+  },
+  {
+    "index": 12,
+    "chars": 1394,
+    "file": "chunk_12.txt"
+  },
+  {
+    "index": 13,
+    "chars": 1433,
+    "file": "chunk_13.txt"
+  },
+  {
+    "index": 14,
+    "chars": 1423,
+    "file": "chunk_14.txt"
+  },
+  {
+    "index": 15,
+    "chars": 1403,
+    "file": "chunk_15.txt"
+  },
+  {
+    "index": 16,
+    "chars": 1468,
+    "file": "chunk_16.txt"
+  },
+  {
+    "index": 17,
+    "chars": 1397,
+    "file": "chunk_17.txt"
+  },
+  {
+    "index": 18,
+    "chars": 1415,
+    "file": "chunk_18.txt"
+  },
+  {
+    "index": 19,
+    "chars": 1308,
+    "file": "chunk_19.txt"
+  }
+]
