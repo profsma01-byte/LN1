@@ -1170,6 +1170,20 @@ Exercise nine: the viva's thirty questions and the fifteen-minute presentation. 
 
 Assemble the nine into a portfolio, and add a one-page statement of what the dissertation will contribute, written as if the work were complete. That statement is the document you will return to at every milestone, and it will change as the work does, and the changes are the record of your thinking.
 
+REAL-LIFE PRACTICAL: THE EXAMINER WHO ASKED FOR THE FIGURE
+
+In a viva that I observed, the external examiner asked for the thesis's key figure to be drawn on the whiteboard, from memory, without the thesis.
+
+The candidate drew the axes, the two curves, the crossing and the uncertainty's bars, and then explained why the curves cross where they do. The examiner nodded and moved on, and the thesis passed without corrections.
+
+A second candidate, in another viva, was asked the same and could not draw the figure without the thesis, because the figure had been produced by the supervisor's analysis and the candidate had only reported it.
+
+The lesson: the figure that you cannot draw from memory is the figure that you do not own. Before the viva, draw every figure of your thesis on a blank page and explain it aloud. The ones you cannot draw are the chapters that need the work.
+
+HANDS-ON ACTIVITY: THE FIGURE FROM MEMORY
+
+Take your three most important figures and redraw each from memory on a blank page, with the axes, the units, the conditions and the uncertainty. Then compare with the originals and write down what you forgot. The gaps are the examiner's questions.
+
 SELF-CHECK FOR MODULE TEN
 
 Why was the transfer's failure the thesis's best material? Answer: because it identified a mechanism that the laboratory's tests had not reproduced, and the explanation of that mechanism, with the adaptation that overcame it, was the contribution that the field's application needed.

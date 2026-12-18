@@ -751,6 +751,20 @@ Exercise eight: review the compliance's readiness and the margins. (Module Eight
 
 Exercise nine: review the testability and list the measurements that the layout forbids. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE EYE THAT OPENED WHEN THE BENCH WAS CLEANED
+
+A link failed the eye's mask on one test bench and passed on the same board in another laboratory.
+
+The difference was the fixture: the failing bench's cables were two metres longer, and the loss at the Nyquist's frequency was one point two decibels higher, which the de-embedding did not remove because the cables were outside the calibrated plane.
+
+The remedy was the calibration to the cable's end and the de-embedding of the cables' loss, and the two benches agreed.
+
+The lesson: the reference plane is a decision about where the measurement stops, and the loss between the plane and the device is the fixture's. The report must state the plane, or two laboratories will disagree about a board that has not changed.
+
+HANDS-ON ACTIVITY: THE REFERENCE PLANE'S AUDIT
+
+For a measurement you make, draw the path from the analyser's port to the device and mark the calibration's plane. Then list the elements inside the plane and the elements outside it, and compute the loss of the outside elements at the highest frequency of interest.
+
 SELF-CHECK FOR MODULE TEN
 
 Why did the reflectometry localise the fault when the S-parameters could not? Answer: because the reflectometry resolves the reflection in time and hence in distance, so each discontinuity appears at its position, whereas the S-parameters measure the total response of the channel and combine all the discontinuities into one number.

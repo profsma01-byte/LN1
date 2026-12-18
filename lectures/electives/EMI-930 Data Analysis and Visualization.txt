@@ -749,6 +749,20 @@ Exercise eight: the six charts for the six questions. (Module Eight.)
 
 Exercise nine: the regeneration's test of a published figure. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE OUTLIER THAT WAS THE CALIBRATION
+
+An analysis of a year's viscosity's measurements removed eleven values as outliers, by the rule of the three standard deviations, and the paper reported the remaining data's trend.
+
+The eleven values were the measurements taken immediately after each calibration, and the cause was the instrument's settling time, which the procedure had not allowed for.
+
+The outliers were the instrument's behaviour, and their removal hid a fault in the procedure that the production's laboratory repeated every month.
+
+The lesson: the outlier's diagnosis is the physical question before the statistical one, and the pattern of the outliers by the time, the operator or the maintenance is the diagnostic. A rule that removes the points without the examination of the pattern removes the evidence of the mechanism.
+
+HANDS-ON ACTIVITY: THE OUTLIER'S PATTERN
+
+For a dataset with outliers, plot the outliers' positions against the time, the operator, the shift and the maintenance's log. Then state the mechanism that the pattern suggests, and whether the point should be excluded, corrected or investigated.
+
 SELF-CHECK FOR MODULE TEN
 
 Why did the missing data require the exclusion and the report rather than the deletion? Answer: because the missingness was related to the maintenance and the load, so the deletion would have biased the sample toward the periods without the maintenance, and the exclusion with the record preserved the analysis's transparency.

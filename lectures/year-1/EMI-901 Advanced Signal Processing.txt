@@ -18,7 +18,7 @@ How should you use these lectures? Each module is written to be listened to once
 
 A word about the language of the course. Signal processing has a reputation for being difficult because it borrows words from mathematics that sound intimidating: convolution, correlation, transform, spectrum, aliasing. I promise you that every one of these words describes something you have already experienced with your own senses. Convolution is what a room does to your voice. Correlation is what your ear does when you pick out one voice in a crowded market. Aliasing is what happens when a car wheel looks as if it is turning backwards in a film. By the end of the course, the mathematics will feel like shorthand for experience rather than a wall in front of it.
 
-COURSE DESCRIPTION AND AIMS
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
 
 Advanced Signal Processing builds on the basic treatment of signals and systems and takes you to the level where you can design, justify and defend a processing chain for a real measurement problem. The course covers the representation of signals in time, frequency and time-frequency domains; sampling and reconstruction; linear systems and convolution; the design and use of digital filters; spectral estimation; correlation and averaging techniques; adaptive and statistical processing; wavelet and multiresolution ideas; and the engineering discipline of building a complete processing chain that is verifiable and reproducible.
 

@@ -18,7 +18,9 @@ Let me also say what the course is not. It is not a catalogue of devices to be m
 
 How to use these lectures. Ten modules. Each one teaches a family of sensors through a physical principle, then shows a real application, then gives you a hands-on activity, then a self-check. The activities are chosen so that they can be done with cheap or borrowed equipment. Do them. A person who has built a Wheatstone bridge and watched it drift with temperature will never again read a strain gauge datasheet carelessly.
 
-COURSE AIMS AND LEARNING OUTCOMES
+COURSE DESCRIPTION, AIMS AND LEARNING OUTCOMES
+
+This course develops the selection, the application and the evaluation of sensors in measurement systems. It covers the transduction principles of the resistive, the capacitive, the inductive, the piezoelectric, the thermoelectric, the optical and the chemical sensors; the signal conditioning, the bridge circuits, the excitation and the noise; the static and the dynamic characteristics, the linearity, the hysteresis, the drift and the frequency response; the installation, the protection and the environmental effects; and the calibration and the uncertainty of the sensor in its application. The treatment is practical: each family is presented through the measurement it serves and the failure it produces when it is misapplied.
 
 The aims of the course are to give you a firm grasp of the physical principles underlying the main families of sensors; the ability to read, interpret and criticise a sensor specification; competence in the circuits that condition common sensor outputs, especially bridges, charge amplifiers and four-wire resistance measurement; understanding of the environmental and installation factors that dominate field accuracy; and the judgement to select, integrate and validate a sensor system for a research or industrial measurement problem.
 

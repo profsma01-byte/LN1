@@ -789,6 +789,20 @@ Exercise eight: write a station's validation's rules. (Module Eight.)
 
 Exercise nine: build the decision's table for three rules. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE STATION THAT MEASURED ITS OWN AIR
+
+A station's carbon monoxide's analyser read a small but persistent value at night, when the traffic was minimal, and zero during the day.
+
+The investigation found that the analyser's zero's air was supplied by a generator that drew its air from the enclosure, and at night the enclosure's ventilation stopped, so the zero's air contained the analyser's own exhaust and the instrument's zero was elevated.
+
+The remedy was the zero's air from a cylinder and the re-routing of the vent, and the night's values fell to the true level.
+
+The lesson: the zero's air is a part of the measurement, and a contaminated zero produces a bias that looks like a phenomenon with a diurnal pattern. The blanks and the zero's source belong in the audit.
+
+HANDS-ON ACTIVITY: THE ZERO'S AUDIT
+
+For a station you know, trace the zero's air and the span's gas from the source to the analyser and mark every point where the ambient's air or the instrument's own exhaust could enter. Then state the measurement's bias that each would produce.
+
 SELF-CHECK FOR MODULE TEN
 
 Why was the incident caught by the annual's audit rather than the monthly's calibration? Answer: because the monthly's check used the total's span and did not exercise the converter, so the failure of the conversion was invisible to it, and only the audit's species-specific test revealed it.

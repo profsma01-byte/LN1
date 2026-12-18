@@ -1191,6 +1191,20 @@ Exercise nine: the methods's section, tested on a colleague for reproducibility.
 
 Assemble the nine into a portfolio with a one-page introduction and a two-page reflection on which of the nine changed your plan the most and why. That reflection is the most valuable document you will write this year, because it is the evidence that you have become a researcher rather than a performer of research.
 
+REAL-LIFE PRACTICAL: THE GRANT THAT WAS WRITTEN BEFORE THE QUESTION
+
+A colleague asked me to review a proposal for a small grant, and the aims' section listed four objectives that had been written by the department's research's office from a template: to review the literature, to develop a methodology, to collect the data and to disseminate the findings.
+
+Every one of those is an activity that every project performs, and none of them states what would be found. The reviewer's response was to ask one question: if the study were completed and every objective were met, what sentence would the abstract contain that is not known today?
+
+The applicant rewrote the aims around that sentence, and the proposal was funded.
+
+The lesson: the template is a description of the activity, and the contribution is a statement about the world. Write the abstract first, in the past tense, as though the work were done and the result were in front of you. If the abstract is empty, the proposal is empty.
+
+HANDS-ON ACTIVITY: THE ABSTRACT'S DRAFT
+
+Write the abstract of your study in the past tense, as though the work were complete, in no more than two hundred words, with the number, the interval and the condition. Then read it back and mark every sentence that you could not support if a reviewer asked for the evidence today. That list is your plan.
+
 SELF-CHECK FOR MODULE TEN
 
 Why was the comparison with the field's data the strongest validation in the case study? Answer: because the field's data were independent of the model's fitting and of the laboratory's tests, so the agreement demonstrated the model's predictive validity rather than its fit.

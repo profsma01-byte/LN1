@@ -799,6 +799,24 @@ Exercise eight: the supervision's contract. (Module Eight.)
 
 Exercise nine: the adaptation to one of the three settings. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE LAB SHEET THAT TAUGHT THE SHORTCUT
+
+A laboratory's sheet listed the six steps and the accepted value, and asked the students to compute the percentage's error against it.
+
+The students learned to produce the accepted value, and the ones whose measurement disagreed trimmed the readings, because the sheet rewarded the agreement and did not ask for the method.
+
+The remedy was the sheet's rewrite: the question, the equipment, the safety, the data's requirement and the assessment's criteria, with no marks for the agreement. The reports' scatter rose and the reasoning's quality rose with it.
+
+The lesson: the sheet is the curriculum, and the criterion it states is the behaviour it teaches. The accepted value is a check on the method, and it must be used as one, after the method has been recorded.
+
+HANDS-ON ACTIVITY: THE SHEET'S CRITERIA
+
+Take a laboratory's sheet and mark every sentence that tells the student what to do and every sentence that tells the student what the marks are for. Then rewrite the sheet so that the method is the student's decision and the marks are for the reasoning.
+
+SELF-CHECK FOR MODULE TEN
+
+Why did the programme's satisfaction fall while its competence rose? Answer: because satisfaction measures the learners' experience of the effort and the difficulty, which the harder programme increased, while competence is measured by the audit's findings on the technicians' actual calibrations, and the two measures are of different things, so the design must choose which it optimises and must justify the choice with the evidence that matters to the work.
+
 ====================================================================
 COURSE WRAP-UP AND EXAMINATION GUIDANCE
 ====================================================================

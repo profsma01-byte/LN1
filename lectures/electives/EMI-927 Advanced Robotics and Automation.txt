@@ -773,6 +773,22 @@ Exercise eight: perform a risk's assessment and specify a safety's function. (Mo
 
 Exercise nine: draw the cell's sequence and redesign the weakest handshake. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE PART THAT WAS IN TOLERANCE IN THE WRONG FRAME
+
+A robot's cell inspected the position of a hole in a casting and rejected two per cent of the parts, and the coordinate measuring machine accepted every one of them.
+
+The investigation found that the cell established the part's frame from three pads, and one of the pads was a rough surface that had been used as a datum by mistake: the drawing's datum was the machined pad on the opposite side.
+
+The cell was measuring the hole's position correctly relative to a frame that was not the drawing's frame, and the coordinate measuring machine used the correct one.
+
+The remedy was the correction of the datum in the program, and the reject's rate fell to nought point two per cent.
+
+The lesson: the frame is the measurement's foundation, and the wrong datum produces the precise and wrong result. The drawing's datums and the cell's reference features must be checked against each other, in writing, before the program is written.
+
+HANDS-ON ACTIVITY: THE DATUM'S CHECK
+
+For an inspection you know, list the drawing's datums and the reference features that the program uses, and write the correspondence between them. Then state the measurement's error that a wrong correspondence would produce, and in which direction.
+
 SELF-CHECK FOR MODULE TEN
 
 Why did the relative's strategy make the robot's accuracy irrelevant? Answer: because the part's frame was established by the touch probing on each part, so the robot's global systematic error affected the reference's probing and the feature's probing equally and cancelled in the difference.

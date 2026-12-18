@@ -775,6 +775,22 @@ Exercise eight: review the interface and the alarm's actionability. (Module Eigh
 
 Exercise nine: write the validation's plan for a virtual instrument or a spreadsheet. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE BUTTON THAT WROTE THE WRONG FILE
+
+A test station's operator pressed the button labelled save as reference instead of the one labelled save result, and the station overwrote the reference's file with a measured value.
+
+The station continued to run for three weeks, comparing every result with a reference that was itself a result, and the acceptance's rate was perfect.
+
+The discovery came from the annual's review, and the three weeks' results were re-tested.
+
+The remedy was the separate dialog with the typed confirmation for the reference's change, the protection of the reference's file at the operating system's level, and the check that the reference's value was within its expected band at the start of each shift.
+
+The lesson: the destructive action must be difficult to perform by accident, and the reference must be protected and checked, because a corrupted reference corrupts every comparison that follows it.
+
+HANDS-ON ACTIVITY: THE DESTRUCTIVE ACTION'S AUDIT
+
+List every action in a system you know that destroys or overwrites the data. For each, state the confirmation, the protection and the check that would detect the mistake within one shift. Then rank them by the damage that a single occurrence would cause.
+
 SELF-CHECK FOR MODULE TEN
 
 Why did the driver's update escape the validation? Answer: because the validation's tests covered the functions and the parameters that were documented as significant, and the driver's default for the resolution was not among them, so the change produced a real effect that no test was designed to detect.

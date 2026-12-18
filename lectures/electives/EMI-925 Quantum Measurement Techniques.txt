@@ -741,6 +741,20 @@ Exercise eight: write the infrastructure's specification. (Module Eight.)
 
 Exercise nine: write the adoption's case. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE SPECIFICATION THAT OMITTED THE BANDWIDTH
+
+A commercial's magnetometer's data sheet quoted a sensitivity of three femtoteslas per root hertz, and the laboratory that bought it measured a noise ten times worse.
+
+The data sheet's figure was for the bandwidth from nought point one to ten hertz, and the laboratory's measurement used the bandwidth to one kilohertz, where the sensor's noise rose and where the one-over-f's region that the quoted figure included was absent.
+
+The remedy was the reading of the measurement's conditions and the specification's renegotiation, and the instrument was adequate for the application once the bandwidth was understood.
+
+The lesson: a noise's specification without the bandwidth and the frequency's range is a number without a meaning, and it is the commonest of the ambiguities in the sensors' data sheets. Read the conditions before the figure.
+
+HANDS-ON ACTIVITY: THE SPECIFICATION'S CONDITIONS
+
+Take a low-noise or a quantum sensor's data sheet and extract the sensitivity's figure, the bandwidth, the integration's time, the temperature and the shielding that the figure assumed. Then write the sentence that states what the instrument would achieve in your laboratory, and the difference.
+
 SELF-CHECK FOR MODULE TEN
 
 Why did the intercomparison of the twelve references fail to detect the temperature's incident? Answer: because all twelve shared the enclosure's temperature, so their common drift cancelled in the comparison, and only the comparison with the independent standard could reveal it.

@@ -789,6 +789,20 @@ Exercise eight: write the timing's test plan. (Module Eight.)
 
 Exercise nine: write the failure modes' table and the watchdog's window. (Module Nine.)
 
+REAL-LIFE PRACTICAL: THE INTERRUPT THAT ARRIVED ONCE A DAY
+
+A measurement's system lost one sample per day, always at about the same hour, and the engineering team could not reproduce it.
+
+The trace showed a delay of eight milliseconds at the sampling's interrupt, and the cause was the operating system's daily index's rebuild, which consumed the processor for the duration of the scan.
+
+The remedy was the exclusion of the file's index from the acquisition's machine, which is a configuration's decision and not a software's one.
+
+The lesson: the worst case is produced by the event that recurs rarely, and the operating system's own maintenance is a source of delay that no timing's test of one hour will reveal. The timing's test must run for longer than the longest period of the system's background activity.
+
+HANDS-ON ACTIVITY: THE LONGEST TEST
+
+For a system you know, list the background activities whose period exceeds one hour: the index's rebuild, the backup, the update's check, the log's rotation. Then state the duration that the timing's test must have to include them, and the configuration that would exclude them from the measurement's machine.
+
 SELF-CHECK FOR MODULE TEN
 
 Why was the large margin the design's most important feature? Answer: because the requirement was met three times over, so the additions and the variations of the later stages did not consume the margin, and the system remained within the deadline without a redesign.

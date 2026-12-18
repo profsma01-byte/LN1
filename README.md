@@ -32,46 +32,46 @@ electives run to 10,000–12,500 words).
 
 ## Delivery status
 
-**Year 1 complete:** EMI 901–908, all eight courses delivered (125,580 words).
-**Year 2 complete:** EMI 909–916, all eight courses delivered (132,810 words).
-**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,420 words).
-**Electives complete:** EMI 924–931, all eight delivered (89,190 words).
-**Programme complete: 32 of 32 courses delivered — 481,000 words.**
+**Year 1 complete:** EMI 901–908, all eight courses delivered (126,372 words).
+**Year 2 complete:** EMI 909–916, all eight courses delivered (133,237 words).
+**Year 3 complete:** EMI 917–923 and EMI 970 delivered (133,866 words).
+**Electives complete:** EMI 924–931, all eight delivered (90,800 words).
+**Programme complete: 32 of 32 courses delivered — 484,275 words.**
 
 | Code | Course title | Year | Words | Status |
 |------|--------------|------|-------|--------|
-| EMI 901 | Advanced Signal Processing | 1 | 15,292 | complete |
-| EMI 902 | Digital Signal Processing Techniques | 1 | 14,019 | complete |
-| EMI 903 | Sensor Technology and Applications | 1 | 16,160 | complete |
-| EMI 904 | Instrumentation Systems Design | 1 | 15,527 | complete |
-| EMI 905 | Measurement Theory and Techniques | 1 | 16,043 | complete |
-| EMI 906 | Advanced Control Systems | 1 | 16,931 | complete |
-| EMI 907 | Wireless Sensor Networks | 1 | 15,904 | complete |
-| EMI 908 | Microelectromechanical Systems (MEMS) | 1 | 15,704 | complete |
-| EMI 909 | Data Acquisition Systems | 2 | 14,825 | complete |
-| EMI 910 | Optical Measurement Techniques | 2 | 15,774 | complete |
-| EMI 911 | Advanced Electronics and Circuit Design | 2 | 15,979 | complete |
-| EMI 912 | Embedded Systems for Measurement | 2 | 14,980 | complete |
-| EMI 913 | Calibration and Standards in Measurement | 2 | 17,728 | complete |
-| EMI 914 | Statistical Methods for Measurement | 2 | 18,735 | complete |
-| EMI 915 | Biomedical Instrumentation | 2 | 17,422 | complete |
-| EMI 916 | Smart Sensors and the Internet of Things | 2 | 17,367 | complete |
-| EMI 917 | Machine Learning in Instrumentation | 3 | 16,611 | complete |
-| EMI 918 | Metrology and Measurement Uncertainty | 3 | 16,159 | complete |
-| EMI 919 | Non-Destructive Testing Techniques | 3 | 15,770 | complete |
-| EMI 920 | High-Performance Measurement Systems | 3 | 14,764 | complete |
-| EMI 921 | Electromagnetic Compatibility | 3 | 14,521 | complete |
-| EMI 922 | Advanced Imaging Techniques | 3 | 15,107 | complete |
-| EMI 923 | Advanced Research Methodology | 3 | 22,126 | complete |
-| EMI 970 | Dissertation | 3 | 18,362 | complete |
-| EMI 924 | Real-Time Systems in Measurement | Elective | 12,515 | complete |
-| EMI 925 | Quantum Measurement Techniques | Elective | 11,380 | complete |
-| EMI 926 | Signal Integrity and Testing | Elective | 11,344 | complete |
-| EMI 927 | Advanced Robotics and Automation | Elective | 11,079 | complete |
-| EMI 928 | Environmental Measurement Techniques | Elective | 10,619 | complete |
-| EMI 929 | Virtual Instrumentation | Elective | 10,688 | complete |
-| EMI 930 | Data Analysis and Visualization | Elective | 10,162 | complete |
-| EMI 931 | Advanced Pedagogy | Elective | 11,403 | complete |
+| EMI 901 | Advanced Signal Processing | 1 | 15,297 | complete |
+| EMI 902 | Digital Signal Processing Techniques | 1 | 14,140 | complete |
+| EMI 903 | Sensor Technology and Applications | 1 | 16,270 | complete |
+| EMI 904 | Instrumentation Systems Design | 1 | 15,635 | complete |
+| EMI 905 | Measurement Theory and Techniques | 1 | 16,166 | complete |
+| EMI 906 | Advanced Control Systems | 1 | 17,042 | complete |
+| EMI 907 | Wireless Sensor Networks | 1 | 16,012 | complete |
+| EMI 908 | Microelectromechanical Systems (MEMS) | 1 | 15,810 | complete |
+| EMI 909 | Data Acquisition Systems | 2 | 14,934 | complete |
+| EMI 910 | Optical Measurement Techniques | 2 | 15,879 | complete |
+| EMI 911 | Advanced Electronics and Circuit Design | 2 | 16,087 | complete |
+| EMI 912 | Embedded Systems for Measurement | 2 | 15,081 | complete |
+| EMI 913 | Calibration and Standards in Measurement | 2 | 17,729 | complete |
+| EMI 914 | Statistical Methods for Measurement | 2 | 18,736 | complete |
+| EMI 915 | Biomedical Instrumentation | 2 | 17,423 | complete |
+| EMI 916 | Smart Sensors and the Internet of Things | 2 | 17,368 | complete |
+| EMI 917 | Machine Learning in Instrumentation | 3 | 16,612 | complete |
+| EMI 918 | Metrology and Measurement Uncertainty | 3 | 16,160 | complete |
+| EMI 919 | Non-Destructive Testing Techniques | 3 | 15,771 | complete |
+| EMI 920 | High-Performance Measurement Systems | 3 | 14,766 | complete |
+| EMI 921 | Electromagnetic Compatibility | 3 | 14,522 | complete |
+| EMI 922 | Advanced Imaging Techniques | 3 | 15,108 | complete |
+| EMI 923 | Advanced Research Methodology | 3 | 22,359 | complete |
+| EMI 970 | Dissertation | 3 | 18,568 | complete |
+| EMI 924 | Real-Time Systems in Measurement | Elective | 12,704 | complete |
+| EMI 925 | Quantum Measurement Techniques | Elective | 11,569 | complete |
+| EMI 926 | Signal Integrity and Testing | Elective | 11,530 | complete |
+| EMI 927 | Advanced Robotics and Automation | Elective | 11,306 | complete |
+| EMI 928 | Environmental Measurement Techniques | Elective | 10,802 | complete |
+| EMI 929 | Virtual Instrumentation | Elective | 10,888 | complete |
+| EMI 930 | Data Analysis and Visualization | Elective | 10,337 | complete |
+| EMI 931 | Advanced Pedagogy | Elective | 11,664 | complete |
 
 ## Study rhythm
 
