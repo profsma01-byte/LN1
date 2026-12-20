@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151b">
+  <meta name="description" content="IENRL.901 — a cinematic doctoral lecture in International Energy and Natural Resources Law.">
+  <title>IENRL.901 — Advanced International Energy & Natural Resources Law</title>
+  <link rel="preload" href="publisher/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="publisher/fonts/Lora_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/ienrl-901/images/scene-01.jpg" as="image">
+  <link rel="stylesheet" href="assets/ienrl-901/deck.css">
+  <script defer src="assets/ienrl-901/lecture-data.js"></script>
+  <script defer src="assets/ienrl-901/deck.js"></script>
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="stage" id="stage" aria-label="Lecture presentation" tabindex="-1">
+      <div class="visuals" id="visuals" aria-hidden="true">
+        <img class="visual is-active" id="visual-a" alt="" decoding="async">
+        <img class="visual" id="visual-b" alt="" decoding="async">
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="frame" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="course"><span class="course-code">IENRL<span>.</span>901</span><span class="course-divider"></span><span class="course-label">DOCTORAL LECTURE</span></div>
+        <div class="masthead-right"><span class="live-dot"></span><span>GLOBAL &amp; COMPARATIVE</span><span class="quality">4K UHD</span></div>
+      </header>
+
+      <div class="content" id="content" aria-live="polite" aria-atomic="true"></div>
+      <aside class="diagram" id="diagram" aria-label="Scene diagram"></aside>
+      <div class="scene-marker" aria-hidden="true"><span id="scene-marker">01</span><i></i><span>16</span></div>
+      <div class="caption" id="caption" hidden aria-live="polite"></div>
+
+      <footer class="institutional-footer" id="institutional-footer"><span>TRIUNE BIBLICAL UNIVERSITY GLOBAL EXTENSION, USA</span><span class="footer-right">IENRL.901 <i></i> INTERNATIONAL ENERGY &amp; NATURAL RESOURCES LAW</span></footer>
+    </section>
+
+    <nav class="controls" aria-label="Lecture controls">
+      <div class="control-left">
+        <button class="icon-button" id="previous" title="Previous scene (←)" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="play-button" id="play" title="Play lecture (Space)" aria-label="Play lecture"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span id="play-label">Play lecture</span></button>
+        <button class="icon-button" id="next" title="Next scene (→)" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="scene-info"><strong id="scene-position">01 / 16</strong><span id="scene-name">Opening</span></div>
+      </div>
+      <div class="timeline"><div class="timeline-top"><span id="elapsed">0:00</span><span id="duration">1:00</span></div><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek within scene"></div>
+      <div class="control-right">
+        <button class="text-button" id="narration" aria-pressed="true" title="Toggle spoken narration (N)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8c2 2 2 6 0 8M18 5c4 4 4 10 0 14"/></svg><span>Narration</span></button>
+        <button class="icon-button" id="captions" aria-pressed="false" title="Toggle captions (C)" aria-label="Toggle captions"><span class="cc">CC</span></button>
+        <button class="text-button" id="scenes" title="Open scene list (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Scenes</span></button>
+        <button class="text-button" id="notes" title="Open transcript and production notes (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><span>Notes</span></button>
+        <button class="icon-button" id="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+      </div>
+    </nav>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <aside class="drawer" id="drawer" hidden aria-label="Lecture panel">
+    <div class="drawer-header"><div><span class="eyebrow">IENRL.901 / LECTURE COMPANION</span><h2 id="drawer-title">Scenes</h2></div><button class="icon-button" id="close-drawer" aria-label="Close panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-tabs" id="drawer-tabs" hidden><button data-tab="transcript" class="active">Transcript</button><button data-tab="production">Production</button><button data-tab="sources">Sources</button></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <noscript><div class="noscript">JavaScript is required to play the lecture. The complete script is available in <a href="markdown-files/IENRL.901-Advanced-International-Energy-and-Natural-Resources-Law-Lecture.md">the lecture manuscript</a>.</div></noscript>
+</body>
+</html>

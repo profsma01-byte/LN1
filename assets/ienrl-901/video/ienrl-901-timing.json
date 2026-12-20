@@ -1,0 +1,151 @@
+{
+  "voice": "Piper / Lessac (en_US, medium)",
+  "model_sha256": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f",
+  "total_seconds": 8161,
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Advanced International Energy and Natural Resources Law",
+      "duration": 59,
+      "raw_speech_seconds": 56.79673469387755,
+      "tempo_factor": 0.9826424687522068,
+      "words": 137,
+      "global_start": 0
+    },
+    {
+      "id": 2,
+      "title": "Learning objectives & the legal lens",
+      "duration": 527,
+      "raw_speech_seconds": 502.44712018140547,
+      "tempo_factor": 0.9555860026272451,
+      "words": 1230,
+      "global_start": 59
+    },
+    {
+      "id": 3,
+      "title": "Foundations: law, energy and natural resources",
+      "duration": 523,
+      "raw_speech_seconds": 532.694013605442,
+      "tempo_factor": 1.0208777570054466,
+      "words": 1221,
+      "global_start": 586
+    },
+    {
+      "id": 4,
+      "title": "Sources of international law",
+      "duration": 560,
+      "raw_speech_seconds": 535.2129705215419,
+      "tempo_factor": 0.9577898541903042,
+      "words": 1307,
+      "global_start": 1109
+    },
+    {
+      "id": 5,
+      "title": "Sovereignty, territory & resource governance",
+      "duration": 546,
+      "raw_speech_seconds": 542.7565532879818,
+      "tempo_factor": 0.9962491800440195,
+      "words": 1273,
+      "global_start": 1669
+    },
+    {
+      "id": 6,
+      "title": "Investment, contracts & risk allocation",
+      "duration": 562,
+      "raw_speech_seconds": 575.4817687074831,
+      "tempo_factor": 1.0261800440575661,
+      "words": 1311,
+      "global_start": 2215
+    },
+    {
+      "id": 7,
+      "title": "Energy trade, maritime space & security",
+      "duration": 555,
+      "raw_speech_seconds": 551.3192290249432,
+      "tempo_factor": 0.995520456888666,
+      "words": 1296,
+      "global_start": 2777
+    },
+    {
+      "id": 8,
+      "title": "Climate, environmental duties & transition",
+      "duration": 521,
+      "raw_speech_seconds": 542.9270748299318,
+      "tempo_factor": 1.0444922563099883,
+      "words": 1215,
+      "global_start": 3332
+    },
+    {
+      "id": 9,
+      "title": "Human rights, Indigenous peoples & communities",
+      "duration": 566,
+      "raw_speech_seconds": 575.1675736961449,
+      "tempo_factor": 1.0183561857226362,
+      "words": 1321,
+      "global_start": 3853
+    },
+    {
+      "id": 10,
+      "title": "Dispute resolution & enforcement",
+      "duration": 554,
+      "raw_speech_seconds": 547.5510657596371,
+      "tempo_factor": 0.9905048222858849,
+      "words": 1292,
+      "global_start": 4419
+    },
+    {
+      "id": 11,
+      "title": "Comparative jurisdictions & global perspectives",
+      "duration": 531,
+      "raw_speech_seconds": 541.2533786848069,
+      "tempo_factor": 1.0216183063133388,
+      "words": 1240,
+      "global_start": 4973
+    },
+    {
+      "id": 12,
+      "title": "Case study: Arctic Sunrise",
+      "duration": 542,
+      "raw_speech_seconds": 510.3298866213148,
+      "tempo_factor": 0.9436573347287627,
+      "words": 1264,
+      "global_start": 5504
+    },
+    {
+      "id": 13,
+      "title": "Critical minerals & emerging frontiers",
+      "duration": 526,
+      "raw_speech_seconds": 544.0767800453509,
+      "tempo_factor": 1.0367316692937327,
+      "words": 1228,
+      "global_start": 6046
+    },
+    {
+      "id": 14,
+      "title": "Research methods, evidence & legal reasoning",
+      "duration": 526,
+      "raw_speech_seconds": 511.6406802721084,
+      "tempo_factor": 0.9749250767380115,
+      "words": 1227,
+      "global_start": 6572
+    },
+    {
+      "id": 15,
+      "title": "Revision & applied problem",
+      "duration": 525,
+      "raw_speech_seconds": 519.3148752834461,
+      "tempo_factor": 0.9914373334926425,
+      "words": 1226,
+      "global_start": 7098
+    },
+    {
+      "id": 16,
+      "title": "Conclusion & next steps",
+      "duration": 538,
+      "raw_speech_seconds": 518.799682539682,
+      "tempo_factor": 0.9664673668772019,
+      "words": 1255,
+      "global_start": 7623
+    }
+  ]
+}

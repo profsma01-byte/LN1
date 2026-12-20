@@ -1,0 +1,18 @@
+[
+  {"id":"icj","title":"Statute of the International Court of Justice (1945), art 38(1)","url":"https://legal.un.org/avl/pdf/ha/sicj/icj_statute_e.pdf"},
+  {"id":"vclt","title":"Vienna Convention on the Law of Treaties (1969), arts 26, 31–33","url":"https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf"},
+  {"id":"unclos","title":"United Nations Convention on the Law of the Sea (1982), arts 56, 58, 60, 77, 87, 111, 192–194","url":"https://www.un.org/depts/los/convention_agreements/texts/unclos/UNCLOS-TOC.htm"},
+  {"id":"sovereignty","title":"UNGA Res 1803 (XVII), Permanent Sovereignty over Natural Resources (14 December 1962)","url":"https://legal.un.org/avl/ha/ga_1803/ga_1803.html"},
+  {"id":"paris","title":"Paris Agreement (2015), arts 2, 4 and 6","url":"https://unfccc.int/sites/default/files/resource/parisagreement_publication.pdf"},
+  {"id":"icsid","title":"Convention on the Settlement of Investment Disputes between States and Nationals of Other States (1965), arts 25, 53–55","url":"https://icsid.worldbank.org/sites/default/files/documents/ICSID_Convention.pdf"},
+  {"id":"newyork","title":"Convention on the Recognition and Enforcement of Foreign Arbitral Awards (New York, 1958), arts III–V","url":"https://www.newyorkconvention.org/english"},
+  {"id":"wto","title":"WTO, GATT Article XX: General Exceptions","url":"https://www.wto.org/english/res_e/publications_e/ai17_e/gatt1994_art20_gatt47.pdf"},
+  {"id":"ilo","title":"ILO Convention 169 (1989), arts 6, 7 and 15","url":"https://www.ohchr.org/en/instruments-mechanisms/instruments/indigenous-and-tribal-peoples-convention-1989-no-169"},
+  {"id":"undrip","title":"UNGA Res 61/295, United Nations Declaration on the Rights of Indigenous Peoples (2007), arts 19 and 32","url":"https://www.un.org/esa/socdev/unpfii/documents/DRIPS_en.pdf"},
+  {"id":"ohchr","title":"OHCHR, Consultation and Free, Prior and Informed Consent (FPIC)","url":"https://www.ohchr.org/en/indigenous-peoples/consultation-and-free-prior-and-informed-consent-fpic"},
+  {"id":"arctic","title":"Arctic Sunrise Arbitration (Netherlands v Russia), PCA Case No 2014-02, Award on the Merits (14 August 2015)","url":"https://pcacases.com/web/sendAttach/1444"},
+  {"id":"itlos","title":"Arctic Sunrise (Netherlands v Russia), ITLOS Case No 22, Provisional Measures (22 November 2013)","url":"https://www.itlos.org/en/main/cases/list-of-cases/case-no-22/"},
+  {"id":"coss","title":"ITLOS, Request for an Advisory Opinion submitted by the Commission of Small Island States on Climate Change and International Law (2024)","url":"https://www.itlos.org/en/main/cases/list-of-cases/case-no-31/"},
+  {"id":"oecd","title":"OECD, Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas (3rd edn, 2016)","url":"https://www.oecd.org/en/publications/2016/04/oecd-due-diligence-guidance-for-responsible-supply-chains-of-minerals-from-conflict-affected-and-high-risk-areas_g1g65996.html"},
+  {"id":"oscola","title":"OSCOLA: Oxford University Standard for Citation of Legal Authorities (4th edn, 2012)","url":"https://www.law.ox.ac.uk/oscola"}
+]

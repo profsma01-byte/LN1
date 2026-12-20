@@ -1,0 +1,142 @@
+{
+  "course": "IENRL.901",
+  "scene_count": 16,
+  "instructional_scene_count": 15,
+  "cover_words": 137,
+  "instructional_words": 18906,
+  "total_words": 19043,
+  "minimum_instructional_words_per_scene": 1200,
+  "minimum_instructional_words_total": 18000,
+  "word_count_method": "Unicode word tokens; hyphenated and apostrophised words count as one; headings and production notes excluded",
+  "estimated_duration_seconds": 8161,
+  "estimated_duration": "136:01",
+  "pace_wpm": 140,
+  "image_resolution": [
+    3840,
+    2160
+  ],
+  "all_scene_images_present": true,
+  "all_scene_images_4k": true,
+  "all_scene_stills_present": true,
+  "all_scene_stills_4k": true,
+  "video_present": true,
+  "video_size_bytes": 94725930,
+  "captions_present": true,
+  "chapters_present": true,
+  "all_scene_prompts_present": true,
+  "footer": "TRIUNE BIBLICAL UNIVERSITY GLOBAL EXTENSION, USA",
+  "scene_word_counts": [
+    {
+      "scene": 1,
+      "title": "Advanced International Energy and Natural Resources Law",
+      "words": 137,
+      "minimum_met": true,
+      "duration": "0:59"
+    },
+    {
+      "scene": 2,
+      "title": "Learning objectives & the legal lens",
+      "words": 1230,
+      "minimum_met": true,
+      "duration": "8:47"
+    },
+    {
+      "scene": 3,
+      "title": "Foundations: law, energy and natural resources",
+      "words": 1221,
+      "minimum_met": true,
+      "duration": "8:43"
+    },
+    {
+      "scene": 4,
+      "title": "Sources of international law",
+      "words": 1307,
+      "minimum_met": true,
+      "duration": "9:20"
+    },
+    {
+      "scene": 5,
+      "title": "Sovereignty, territory & resource governance",
+      "words": 1273,
+      "minimum_met": true,
+      "duration": "9:06"
+    },
+    {
+      "scene": 6,
+      "title": "Investment, contracts & risk allocation",
+      "words": 1311,
+      "minimum_met": true,
+      "duration": "9:22"
+    },
+    {
+      "scene": 7,
+      "title": "Energy trade, maritime space & security",
+      "words": 1296,
+      "minimum_met": true,
+      "duration": "9:15"
+    },
+    {
+      "scene": 8,
+      "title": "Climate, environmental duties & transition",
+      "words": 1215,
+      "minimum_met": true,
+      "duration": "8:41"
+    },
+    {
+      "scene": 9,
+      "title": "Human rights, Indigenous peoples & communities",
+      "words": 1321,
+      "minimum_met": true,
+      "duration": "9:26"
+    },
+    {
+      "scene": 10,
+      "title": "Dispute resolution & enforcement",
+      "words": 1292,
+      "minimum_met": true,
+      "duration": "9:14"
+    },
+    {
+      "scene": 11,
+      "title": "Comparative jurisdictions & global perspectives",
+      "words": 1240,
+      "minimum_met": true,
+      "duration": "8:51"
+    },
+    {
+      "scene": 12,
+      "title": "Case study: Arctic Sunrise",
+      "words": 1264,
+      "minimum_met": true,
+      "duration": "9:02"
+    },
+    {
+      "scene": 13,
+      "title": "Critical minerals & emerging frontiers",
+      "words": 1228,
+      "minimum_met": true,
+      "duration": "8:46"
+    },
+    {
+      "scene": 14,
+      "title": "Research methods, evidence & legal reasoning",
+      "words": 1227,
+      "minimum_met": true,
+      "duration": "8:46"
+    },
+    {
+      "scene": 15,
+      "title": "Revision & applied problem",
+      "words": 1226,
+      "minimum_met": true,
+      "duration": "8:45"
+    },
+    {
+      "scene": 16,
+      "title": "Conclusion & next steps",
+      "words": 1255,
+      "minimum_met": true,
+      "duration": "8:58"
+    }
+  ]
+}
