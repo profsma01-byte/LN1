@@ -1,0 +1,101 @@
+;FFMETADATA1
+title=IENRL.901 — Advanced International Energy and Natural Resources Law
+artist=TRIUNE BIBLICAL UNIVERSITY GLOBAL EXTENSION, USA
+comment=16 scenes; 18,906 instructional narration words; synthetic English narration.
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=59000
+title=01 — Advanced International Energy and Natural Resources Law
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=59000
+END=586000
+title=02 — Learning objectives & the legal lens
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=586000
+END=1109000
+title=03 — Foundations: law, energy and natural resources
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1109000
+END=1669000
+title=04 — Sources of international law
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1669000
+END=2215000
+title=05 — Sovereignty, territory & resource governance
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2215000
+END=2777000
+title=06 — Investment, contracts & risk allocation
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2777000
+END=3332000
+title=07 — Energy trade, maritime space & security
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3332000
+END=3853000
+title=08 — Climate, environmental duties & transition
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3853000
+END=4419000
+title=09 — Human rights, Indigenous peoples & communities
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4419000
+END=4973000
+title=10 — Dispute resolution & enforcement
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4973000
+END=5504000
+title=11 — Comparative jurisdictions & global perspectives
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=5504000
+END=6046000
+title=12 — Case study: Arctic Sunrise
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=6046000
+END=6572000
+title=13 — Critical minerals & emerging frontiers
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=6572000
+END=7098000
+title=14 — Research methods, evidence & legal reasoning
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=7098000
+END=7623000
+title=15 — Revision & applied problem
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=7623000
+END=8161000
+title=16 — Conclusion & next steps
+
