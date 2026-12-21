@@ -15,6 +15,10 @@ lectures/
   electives/   EMI 924 – 931
 ```
 
+A navigational index of every course and every module — 32 courses, 320 modules — is in
+**`lectures/SYLLABUS.md`**, which lists the ten module titles of each course for finding a
+topic or following a theme across the programme.
+
 Each file is one complete lecture course of **at least 8,000 spoken words**
 (core courses run to 14,000–22,000 words each, roughly 10–15 hours of narration;
 electives run to 10,000–12,500 words).
