@@ -9,7 +9,7 @@
 
 ## Production status
 
-The 30-minute lecture MP4 and companion SRT are complete. The narration uses the automatically assigned English voice because the audition was skipped; it was not a user-selected voice.
+The 30-minute lecture MP4 (43.69 MB) and companion SRT are complete. The narration uses the automatically assigned English voice because the audition was skipped; it was not a user-selected voice.
 
 To rebuild the video, install the dependencies and run:
 
@@ -18,4 +18,4 @@ python -m pip install -r lecture_01/requirements.txt
 python lecture_01/render_video.py
 ```
 
-The renderer fits the narration to a 30:00 timeline, creates slow camera movement over the stills, inserts the reflection pause, and writes the MP4 plus a companion SRT subtitle file. It targets roughly 45 MB and fails rather than delivering an MP4 over 95,000,000 bytes. The visuals are illustrative generated stills—not live-action footage.
+The renderer fits the narration to a 30:00 timeline, creates slow camera movement over the stills, inserts the reflection pause, and writes the MP4 plus a companion SRT subtitle file. It targets roughly 45 MB and removes any export exceeding 95,000,000 bytes. The visuals are illustrative generated stills—not live-action footage.

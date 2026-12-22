@@ -204,6 +204,8 @@ def parse_sections() -> list[dict]:
         spoken_lines = []
         for line in lines[1:]:
             line = line.strip()
+            if line.startswith("###"):
+                break
             if not line or line.startswith("**") or line.startswith("#"):
                 continue
             spoken_lines.append(line)
@@ -354,7 +356,8 @@ def render_full(sections: list[dict], slides: list[Path]) -> None:
     run_checked(command)
     size = OUTPUT.stat().st_size
     if size > MAX_OUTPUT_BYTES:
-        raise RuntimeError(f"Export exceeded the 95 MB video cap: {size} bytes; reduce the bitrate before delivery.")
+        OUTPUT.unlink(missing_ok=True)
+        raise RuntimeError(f"Export exceeded the 95 MB video cap: {size} bytes; oversized output was removed.")
     print(f"Finished: {OUTPUT} ({size / 1_000_000:.1f} MB; below the 95 MB cap)")
 
 

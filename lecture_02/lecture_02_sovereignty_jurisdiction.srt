@@ -1,0 +1,995 @@
+1
+00:00:08,000 --> 00:00:11,620
+Imagine an offshore field close to a maritime boundary.
+
+2
+00:00:11,620 --> 00:00:15,306
+A government announces that it will license development.
+
+3
+00:00:15,306 --> 00:00:19,715
+A neighbouring state says the reservoir may extend into its waters.
+
+4
+00:00:19,715 --> 00:00:23,467
+A coastal community depends on the same area for fishing.
+
+5
+00:00:23,467 --> 00:00:25,902
+A foreign company is ready to invest.
+
+6
+00:00:25,902 --> 00:00:29,193
+Who has the authority to decide what happens next?
+
+7
+00:00:29,193 --> 00:00:32,023
+The word we often reach for is sovereignty.
+
+8
+00:00:32,023 --> 00:00:44,396
+But saying “the state is sovereign” does not yet answer where the state’s authority begins, what right it holds over a particular resource, or which international duties shape its choices.
+
+9
+00:00:44,396 --> 00:00:51,702
+This lecture separates three ideas that are often blended together: sovereignty, jurisdiction, and entitlement.
+
+10
+00:00:51,702 --> 00:00:57,691
+Sovereignty describes a state’s independent authority within the international legal order.
+
+11
+00:00:57,691 --> 00:01:03,483
+Jurisdiction concerns the legal power to prescribe rules, decide cases, or enforce them.
+
+12
+00:01:03,483 --> 00:01:11,051
+Entitlement asks which state or other rights-holder has a particular legal right in a resource, place, or activity.
+
+13
+00:01:11,051 --> 00:01:18,028
+A state may be sovereign over its territory while domestic law gives a private party a licence to extract.
+
+14
+00:01:18,028 --> 00:01:25,070
+A state may have sovereign rights over offshore resources without owning every part of the surrounding sea.
+
+15
+00:01:25,070 --> 00:01:29,611
+Our goal is not to find one universal formula for resource ownership.
+
+16
+00:01:29,611 --> 00:01:36,522
+It is to identify the right question, the relevant legal source, and the limits on the authority claimed.
+
+17
+00:01:36,522 --> 00:01:47,974
+By the end, you should be able to distinguish title from regulatory power, explain permanent sovereignty over natural resources, and map basic land and maritime entitlements.
+
+18
+00:01:47,974 --> 00:01:53,700
+Keep one question in view: who may decide, over what, and subject to which obligations?
+
+19
+00:01:53,700 --> 00:02:04,889
+Notice how the facts arrive in different forms: a chart shows a location, a licence shows what one agency permitted, and a community report describes experienced effects.
+
+20
+00:02:04,889 --> 00:02:06,995
+None alone resolves entitlement.
+
+21
+00:02:06,995 --> 00:02:15,551
+A lawyer first treats each as evidence of a different proposition, then asks which rule gives that proposition legal significance.
+
+22
+00:02:15,551 --> 00:02:17,064
+Begin with sovereignty.
+
+23
+00:02:17,064 --> 00:02:27,326
+In international law, a state’s sovereignty is associated with independence and territorial authority, but sovereignty is not a synonym for unlimited power.
+
+24
+00:02:27,326 --> 00:02:36,272
+International obligations, treaty commitments, customary rules, and the rights of other states can constrain how authority is exercised.
+
+25
+00:02:36,272 --> 00:02:42,982
+Sovereignty identifies a foundational status; it does not decide every operational question by itself.
+
+26
+00:02:42,982 --> 00:02:44,956
+Jurisdiction is more specific.
+
+27
+00:02:44,956 --> 00:02:52,850
+Lawyers commonly distinguish the power to prescribe law, the power to adjudicate disputes, and the power to enforce law.
+
+28
+00:02:52,850 --> 00:02:55,941
+A legislature may prescribe a licensing regime.
+
+29
+00:02:55,941 --> 00:02:59,757
+A court may decide whether a licence was lawfully granted.
+
+30
+00:02:59,757 --> 00:03:05,480
+Inspectors or police may enforce applicable rules within the limits of their authority.
+
+31
+00:03:05,480 --> 00:03:11,466
+These powers may belong to different institutions and may have different territorial reach.
+
+32
+00:03:11,466 --> 00:03:19,952
+The ability to prescribe a rule does not automatically give a state permission to enforce that rule on another state’s territory.
+
+33
+00:03:19,952 --> 00:03:21,991
+Entitlement is different again.
+
+34
+00:03:21,991 --> 00:03:31,793
+It can refer to a state’s sovereign rights over seabed resources, a community’s recognised land rights, or a company’s contractual or licence rights.
+
+35
+00:03:31,793 --> 00:03:34,556
+Each entitlement has a source and a scope.
+
+36
+00:03:34,556 --> 00:03:45,147
+The word “ownership” can obscure these differences because domestic legal systems allocate surface land, minerals, water, and public resources in different ways.
+
+37
+00:03:45,147 --> 00:03:55,738
+Always ask what is claimed: sovereignty over territory, jurisdiction over conduct, public authority to license, or a particular property or contractual interest?
+
+38
+00:03:55,738 --> 00:04:00,079
+In domestic practice, the same word can carry a different meaning.
+
+39
+00:04:00,079 --> 00:04:12,709
+A statute may define jurisdiction as the authority of a regulator, while public international law asks whether a state may exercise a particular power consistently with another state's rights.
+
+40
+00:04:12,709 --> 00:04:16,262
+Keep the setting explicit every time you use the term.
+
+41
+00:04:16,262 --> 00:04:28,462
+Permanent sovereignty over natural resources developed through the decolonisation era and debates about political independence, economic self-determination, and control over development.
+
+42
+00:04:28,462 --> 00:04:39,875
+Newly independent states challenged inherited arrangements in which decisions over minerals, oil, and other resources were often made by external powers or private companies.
+
+43
+00:04:39,875 --> 00:04:49,779
+The principle expressed the idea that peoples and states should be able to shape how their resources are used and how the benefits support development.
+
+44
+00:04:49,779 --> 00:04:58,765
+A central reference is United Nations General Assembly Resolution 1803, adopted in 1962, on permanent sovereignty over natural resources.
+
+45
+00:04:58,765 --> 00:05:06,833
+The 1974 Charter of Economic Rights and Duties of States also speaks to the economic rights and responsibilities of states.
+
+46
+00:05:06,833 --> 00:05:10,244
+These General Assembly resolutions are not treaties.
+
+47
+00:05:10,244 --> 00:05:21,198
+Their legal significance must be assessed in context, alongside treaty obligations, customary international law, state practice, and the facts of a particular dispute.
+
+48
+00:05:21,198 --> 00:05:26,183
+They are nevertheless influential landmarks in the history of the principle.
+
+49
+00:05:26,183 --> 00:05:32,611
+Permanent sovereignty is not a magic phrase that settles every question in favour of a government.
+
+50
+00:05:32,611 --> 00:05:41,662
+It helps explain why a state may regulate resource development, choose a development model, and negotiate terms for foreign participation.
+
+51
+00:05:41,662 --> 00:05:52,288
+It does not erase the rights of other states, the procedures in an investment treaty, or obligations relating to the environment and people affected by a project.
+
+52
+00:05:52,288 --> 00:05:59,700
+The principle is better understood as a framework for public authority and responsibility than as a blank cheque.
+
+53
+00:05:59,700 --> 00:06:08,096
+Historical context matters because the principle responds to a particular distribution of power, not merely technical ownership.
+
+54
+00:06:08,096 --> 00:06:20,099
+In modern disputes, arguments about resource sovereignty can support development policy, but they also coexist with cross-border rules and the rights of people affected by extraction.
+
+55
+00:06:20,099 --> 00:06:23,316
+The principle is connected to self-determination.
+
+56
+00:06:23,316 --> 00:06:32,966
+The United Nations Charter identifies respect for the principle of equal rights and self-determination of peoples as a purpose of the organisation.
+
+57
+00:06:32,966 --> 00:06:40,055
+In resource governance, that connection raises a question: whose choices count when a resource is developed?
+
+58
+00:06:40,055 --> 00:06:54,497
+A national government may make decisions on behalf of the state, but the effects of extraction can be concentrated in particular regions, Indigenous territories, or communities whose livelihoods depend on land and water.
+
+59
+00:06:54,497 --> 00:07:04,607
+International law does not turn every resource dispute into a simple referendum, nor does it assign every community the same legal power in every project.
+
+60
+00:07:04,607 --> 00:07:11,171
+Relevant rights depend on treaties, domestic law, the status of the people concerned, and the facts.
+
+61
+00:07:11,171 --> 00:07:19,114
+Human rights, Indigenous peoples’ rights, consultation duties, and participation rules can affect how decisions are made.
+
+62
+00:07:19,114 --> 00:07:27,714
+A sound analysis distinguishes the state’s international entitlement from the procedures it owes to people within its jurisdiction.
+
+63
+00:07:27,714 --> 00:07:31,127
+This is also why revenue and benefit-sharing matter.
+
+64
+00:07:31,127 --> 00:07:41,893
+A state may have legal authority to license a resource, yet still face questions about transparency, fair distribution, public participation, and remedies for harm.
+
+65
+00:07:41,893 --> 00:07:46,816
+Formal sovereignty and democratic legitimacy are related but not identical.
+
+66
+00:07:46,816 --> 00:07:57,910
+Ask which institutions made the decision, who could participate, what information was available, and whether those affected can challenge or seek review of the decision.
+
+67
+00:07:57,910 --> 00:08:01,324
+Participation is not just a communications exercise.
+
+68
+00:08:01,324 --> 00:08:12,352
+Meaningful participation usually requires timely information, understandable procedures, and a genuine opportunity to influence choices before they become irreversible.
+
+69
+00:08:12,352 --> 00:08:19,507
+The legal basis and remedy vary, so identify the specific right instead of assuming one uniform consent rule.
+
+70
+00:08:19,507 --> 00:08:27,916
+On land, territorial sovereignty generally gives a state authority to govern within its territory, subject to international law.
+
+71
+00:08:27,916 --> 00:08:33,566
+But it does not tell us automatically who owns the minerals below a particular parcel.
+
+72
+00:08:33,566 --> 00:08:48,807
+Domestic constitutions and statutes may vest resources in the state, recognise private mineral rights, reserve particular resources to the public, or create a licensing system that separates surface ownership from extraction rights.
+
+73
+00:08:48,807 --> 00:08:51,631
+The details differ by country and resource.
+
+74
+00:08:51,631 --> 00:08:56,296
+A licence or concession is therefore not the same thing as sovereignty.
+
+75
+00:08:56,296 --> 00:08:59,712
+It is an authorisation created under a legal system.
+
+76
+00:08:59,712 --> 00:09:11,077
+It may grant an exclusive right to explore, allow extraction only after additional approvals, impose royalties, and require environmental monitoring or eventual restoration.
+
+77
+00:09:11,077 --> 00:09:20,537
+The licence holder’s rights remain limited by its terms, applicable regulation, and any higher legal obligations that bind the state or company.
+
+78
+00:09:20,537 --> 00:09:25,398
+The distinction becomes especially important when a project changes hands.
+
+79
+00:09:25,398 --> 00:09:33,675
+A state may transfer a licence, a company may assign contractual interests, or a lender may take security over project assets.
+
+80
+00:09:33,675 --> 00:09:41,953
+None of those private transactions necessarily transfers the state’s international sovereignty or changes a maritime boundary.
+
+81
+00:09:41,953 --> 00:09:50,887
+When reading a resource contract, separate the public act of authorisation from the private allocation of commercial risks and benefits.
+
+82
+00:09:50,887 --> 00:09:52,595
+Take a mine as an example.
+
+83
+00:09:52,595 --> 00:10:03,960
+One person may own the surface, the state may own or control the minerals, a company may hold an exploration licence, and a contractor may operate under a service agreement.
+
+84
+00:10:03,960 --> 00:10:08,427
+Their rights can coexist, but each has different scope and duration.
+
+85
+00:10:08,427 --> 00:10:12,108
+The three jurisdictional functions are a practical tool.
+
+86
+00:10:12,108 --> 00:10:17,958
+Prescriptive jurisdiction is the authority to make rules for persons, conduct, or events.
+
+87
+00:10:17,958 --> 00:10:24,860
+A state may regulate licensing, safety, taxation, and environmental review for projects in its territory.
+
+88
+00:10:24,860 --> 00:10:36,429
+In some circumstances, international law also accepts rules linked to nationality or other recognised connections, but the basis and reach must be examined rather than assumed.
+
+89
+00:10:36,429 --> 00:10:41,885
+Adjudicative jurisdiction concerns a court or tribunal’s competence to hear a case.
+
+90
+00:10:41,885 --> 00:10:45,237
+A domestic court may review a regulator’s decision.
+
+91
+00:10:45,237 --> 00:10:51,416
+A commercial arbitral tribunal may hear a contract claim if the parties agreed to arbitration.
+
+92
+00:10:51,416 --> 00:11:00,027
+An investment tribunal may hear a treaty claim only if the relevant state consented and the claimant meets the treaty’s conditions.
+
+93
+00:11:00,027 --> 00:11:05,549
+Jurisdiction of one forum does not automatically settle the jurisdiction of another.
+
+94
+00:11:05,549 --> 00:11:12,385
+Enforcement is the coercive implementation of law, such as inspections, penalties, or seizure of assets.
+
+95
+00:11:12,385 --> 00:11:14,291
+It is especially territorial.
+
+96
+00:11:14,291 --> 00:11:22,771
+A state generally cannot simply send enforcement officials onto another state’s territory without consent or another legal basis.
+
+97
+00:11:22,771 --> 00:11:31,250
+This distinction matters for cross-border pipelines, offshore installations, and corporate groups operating in several countries.
+
+98
+00:11:31,250 --> 00:11:42,030
+A state may have a strong policy interest in an activity but still need a recognised jurisdictional connection and lawful process to regulate or enforce against it.
+
+99
+00:11:42,030 --> 00:11:46,697
+These distinctions become practical when a regulator orders a shutdown.
+
+100
+00:11:46,697 --> 00:11:58,332
+A court's ability to review that order is adjudicative jurisdiction; the authority to issue the underlying safety rule is prescriptive; carrying out the shutdown is enforcement.
+
+101
+00:11:58,332 --> 00:12:04,708
+The same institution may perform more than one function, but the legal questions remain separate.
+
+102
+00:12:04,708 --> 00:12:09,173
+Territorial jurisdiction is a starting point, not a complete answer.
+
+103
+00:12:09,173 --> 00:12:12,259
+Resource projects generate effects that travel.
+
+104
+00:12:12,259 --> 00:12:22,174
+Water flows downstream; pollutants cross boundaries; pipeline decisions affect transit states; greenhouse-gas emissions contribute to a global problem.
+
+105
+00:12:22,174 --> 00:12:29,528
+International law responds through different treaty regimes, customary principles, and cooperative arrangements.
+
+106
+00:12:29,528 --> 00:12:38,655
+The specific obligation depends on the resource and the states involved; there is no single rule that resolves every transboundary problem.
+
+107
+00:12:38,655 --> 00:12:53,428
+A state can sometimes regulate its nationals or companies for conduct abroad, but the existence of a connection does not automatically settle whether a particular law is internationally permissible or practically enforceable.
+
+108
+00:12:53,428 --> 00:13:00,454
+The state must identify its legal basis, respect other states’ rights, and consider any treaty commitments.
+
+109
+00:13:00,454 --> 00:13:12,076
+It may also use domestic disclosure, due-diligence, or reporting laws that govern a company incorporated within its jurisdiction, even when that company has overseas operations.
+
+110
+00:13:12,076 --> 00:13:20,349
+At the same time, a state cannot avoid responsibility merely by acting through a state-owned company or another public entity.
+
+111
+00:13:20,349 --> 00:13:26,849
+Whether conduct is attributable to the state depends on the applicable rules and the entity’s role.
+
+112
+00:13:26,849 --> 00:13:29,935
+These questions require careful legal analysis.
+
+113
+00:13:29,935 --> 00:13:40,178
+For now, remember the method: identify the actor, the place, the conduct, the jurisdictional link, the source of the rule, and any impact beyond the border.
+
+114
+00:13:40,178 --> 00:13:43,658
+Cooperation is not always a single treaty obligation.
+
+115
+00:13:43,658 --> 00:13:51,209
+It may be expressed through notice, consultation, data exchange, joint monitoring, or a negotiated management body.
+
+116
+00:13:51,209 --> 00:14:00,598
+Evidence of what was known, what was shared, and when a state responded can matter when a tribunal assesses whether the state acted diligently.
+
+117
+00:14:20,598 --> 00:14:25,406
+A resource licence translates public authority into a defined permission.
+
+118
+00:14:25,406 --> 00:14:31,793
+It should identify the area, resource, activity, duration, conditions, and responsible regulator.
+
+119
+00:14:31,793 --> 00:14:35,283
+Exploration rights may differ from production rights.
+
+120
+00:14:35,283 --> 00:14:43,449
+A permit to drill does not necessarily authorise a pipeline, export terminal, water abstraction, or the acquisition of land.
+
+121
+00:14:43,449 --> 00:14:49,836
+Each approval may arise under a different statute and may be reviewed by a different public body.
+
+122
+00:14:49,836 --> 00:14:58,726
+This layered system helps governments control development, collect revenue, protect health and the environment, and monitor compliance.
+
+123
+00:14:58,726 --> 00:15:05,838
+It also creates risks of uncertainty when rules are unclear, regulators lack capacity, or approvals overlap.
+
+124
+00:15:05,838 --> 00:15:12,620
+A licence should not be treated as a guarantee that every future public decision will remain unchanged.
+
+125
+00:15:12,620 --> 00:15:25,330
+Nor should a state treat an issued authorisation as meaningless: the legal consequences of changing or cancelling it depend on the terms, applicable law, and any treaty or contract protections.
+
+126
+00:15:25,330 --> 00:15:31,190
+In a real problem, ask who issued the licence and whether that institution had authority.
+
+127
+00:15:31,190 --> 00:15:32,837
+Then read the conditions.
+
+128
+00:15:32,837 --> 00:15:35,537
+Was an environmental assessment required?
+
+129
+00:15:35,537 --> 00:15:38,763
+Were consultation and disclosure duties followed?
+
+130
+00:15:38,763 --> 00:15:41,661
+Does the licence cover only a limited phase?
+
+131
+00:15:41,661 --> 00:15:43,570
+What happens when it expires?
+
+132
+00:15:43,570 --> 00:15:52,131
+These questions reveal the difference between the state’s general sovereignty and the specific entitlement granted to an operator.
+
+133
+00:15:52,131 --> 00:15:55,884
+Predictability does not mean freezing regulation forever.
+
+134
+00:15:55,884 --> 00:16:02,996
+Good licensing systems set clear criteria, communicate decisions, provide reasons, and make review possible.
+
+135
+00:16:02,996 --> 00:16:07,277
+That supports public accountability as well as investor planning.
+
+136
+00:16:07,277 --> 00:16:15,837
+The balance is between legitimate expectations based on law and the government's continuing duty to govern in the public interest.
+
+137
+00:16:15,837 --> 00:16:22,461
+The law of the sea makes the distinction between sovereignty and sovereign rights especially visible.
+
+138
+00:16:22,461 --> 00:16:35,774
+Under the United Nations Convention on the Law of the Sea, a coastal state exercises sovereignty over its territorial sea, subject to the Convention and other rules such as the right of innocent passage.
+
+139
+00:16:35,774 --> 00:16:41,217
+A territorial sea may extend up to 12 nautical miles from the applicable baselines.
+
+140
+00:16:41,217 --> 00:16:48,037
+The water column, seabed, and airspace in that zone are treated differently from areas farther offshore.
+
+141
+00:16:48,037 --> 00:16:57,546
+In an exclusive economic zone, which may extend up to 200 nautical miles, the coastal state does not have full sovereignty over the water column.
+
+142
+00:16:57,546 --> 00:17:13,286
+It has specified sovereign rights to explore, exploit, conserve, and manage natural resources, along with jurisdiction over certain activities such as artificial islands, marine scientific research, and protection of the marine environment.
+
+143
+00:17:13,286 --> 00:17:22,664
+Other states retain freedoms recognised by the Convention, including navigation and overflight, subject to due regard for coastal-state rights.
+
+144
+00:17:22,664 --> 00:17:31,845
+On the continental shelf, the coastal state has sovereign rights over the seabed and subsoil for exploring and exploiting natural resources.
+
+145
+00:17:31,845 --> 00:17:42,994
+Those rights are exclusive and do not depend on occupation or proclamation, but the legal extent of the shelf and any overlap with another state can require delimitation.
+
+146
+00:17:42,994 --> 00:17:52,306
+The essential lesson is not to use the word “sovereignty” loosely: identify the zone, the resource, and the exact rights the treaty allocates.
+
+147
+00:17:52,306 --> 00:17:59,651
+A nautical mile is about 1.852 kilometres, but do not mistake a distance measurement for a resolved entitlement.
+
+148
+00:17:59,651 --> 00:18:04,176
+Baselines, geography, islands, coasts, and delimitation rules matter.
+
+149
+00:18:04,176 --> 00:18:13,161
+The legal analysis should use official charts, the applicable treaty text, and any agreements or judgments governing the particular area.
+
+150
+00:18:13,161 --> 00:18:18,484
+Maritime entitlement and maritime boundary delimitation are related but distinct.
+
+151
+00:18:18,484 --> 00:18:27,423
+A state may be entitled to maritime zones under the law of the sea, yet the exact line between neighbouring states may remain unsettled.
+
+152
+00:18:27,423 --> 00:18:35,771
+Where entitlements overlap, the states must address the boundary through agreement or an applicable dispute-settlement process.
+
+153
+00:18:35,771 --> 00:18:40,372
+A map drawn by one party does not itself resolve a contested boundary.
+
+154
+00:18:40,372 --> 00:18:52,400
+The United Nations Convention on the Law of the Sea includes provisions calling for states to seek equitable solutions in delimiting the exclusive economic zone and continental shelf.
+
+155
+00:18:52,400 --> 00:19:06,071
+Pending agreement, the relevant provisions encourage states to make every effort to enter into provisional arrangements of a practical nature and not to jeopardise or hamper the reaching of a final agreement.
+
+156
+00:19:06,071 --> 00:19:09,686
+These arrangements do not prejudice the final boundary.
+
+157
+00:19:09,686 --> 00:19:18,231
+In practice, states may share data, establish joint development zones, or agree how to manage a field while negotiations continue.
+
+158
+00:19:18,231 --> 00:19:20,334
+Why does this matter for energy?
+
+159
+00:19:20,334 --> 00:19:24,212
+A hydrocarbon reservoir does not stop at a line on a chart.
+
+160
+00:19:24,212 --> 00:19:29,470
+Uncoordinated drilling can drain a shared deposit or trigger political conflict.
+
+161
+00:19:29,470 --> 00:19:38,475
+Unitisation and joint-development arrangements can coordinate operations and allocate production without deciding sovereignty in advance.
+
+162
+00:19:38,475 --> 00:19:48,137
+The exact legal duties depend on the facts and instruments, but cooperation can preserve options while the states work toward a durable settlement.
+
+163
+00:19:48,137 --> 00:19:53,132
+Provisional cooperation can be designed without conceding the ultimate line.
+
+164
+00:19:53,132 --> 00:20:00,691
+Parties can agree to notify one another, coordinate safety zones, share production data, or park disputed revenues.
+
+165
+00:20:00,691 --> 00:20:06,540
+A practical arrangement may lower the risk of escalation while leaving legal claims open.
+
+166
+00:20:06,540 --> 00:20:10,484
+Its terms should state clearly that it is without prejudice.
+
+167
+00:20:10,484 --> 00:20:21,116
+Where international law gives a state exclusive rights over a resource, “exclusive” means that other states cannot simply claim the same entitlement in that zone.
+
+168
+00:20:21,116 --> 00:20:25,251
+It does not mean the coastal state is free of every obligation.
+
+169
+00:20:25,251 --> 00:20:37,196
+A state must exercise its rights consistently with the governing treaty, respect other states’ lawful freedoms, and comply with applicable environmental and human-rights commitments.
+
+170
+00:20:37,196 --> 00:20:50,520
+For shared rivers and other transboundary resources, legal frameworks often emphasise equitable and reasonable use, cooperation, exchange of information, and prevention or management of significant harm.
+
+171
+00:20:50,520 --> 00:20:53,867
+The exact formulation varies by treaty and context.
+
+172
+00:20:53,867 --> 00:21:01,808
+No downstream state owns every drop that reaches it, and no upstream state has unlimited freedom to alter a shared river.
+
+173
+00:21:01,808 --> 00:21:10,144
+The task is to examine the relevant basin agreement, customary rules, and evidence about the proposed activity and its effects.
+
+174
+00:21:10,144 --> 00:21:23,795
+Due diligence is a recurring idea: a state may need to take appropriate steps to prevent or reduce foreseeable harm, including regulation, monitoring, cooperation, and environmental assessment where required.
+
+175
+00:21:23,795 --> 00:21:29,571
+Due diligence is an obligation of conduct, not a guarantee that no harm will ever occur.
+
+176
+00:21:29,571 --> 00:21:34,296
+This helps explain why resource sovereignty comes with responsibilities.
+
+177
+00:21:34,296 --> 00:21:42,107
+The stronger the potential cross-border risk, the more important transparent information and timely cooperation become.
+
+178
+00:21:42,107 --> 00:21:50,442
+Environmental assessment can help identify risks before an activity begins, but it does not decide every legal issue by itself.
+
+179
+00:21:50,442 --> 00:21:58,974
+The scope, timing, disclosure, and transboundary dimension of an assessment depend on governing obligations and the project facts.
+
+180
+00:21:58,974 --> 00:22:04,159
+A completed report is evidence of a process, not automatic proof of compliance.
+
+181
+00:22:04,159 --> 00:22:07,508
+Not every resource is allocated to a coastal state.
+
+182
+00:22:07,508 --> 00:22:15,913
+The seabed and ocean floor beyond the limits of national jurisdiction are known under the Law of the Sea Convention as the Area.
+
+183
+00:22:15,913 --> 00:22:29,965
+The Convention describes the Area and its resources as the common heritage of mankind and establishes an international framework for activities in the Area, including the role of the International Seabed Authority.
+
+184
+00:22:29,965 --> 00:22:32,066
+This is a distinct legal regime.
+
+185
+00:22:32,066 --> 00:22:41,127
+It does not mean that every high-seas activity or every resource beyond a national boundary is governed by the same common-heritage rules.
+
+186
+00:22:41,127 --> 00:22:51,173
+The high seas water column, living resources, deep seabed minerals, and genetic resources may be subject to different legal instruments and institutions.
+
+187
+00:22:51,173 --> 00:22:55,835
+Always identify the precise place and resource before applying a label.
+
+188
+00:22:55,835 --> 00:23:06,079
+The common-heritage concept raises questions about benefit-sharing, environmental protection, scientific knowledge, and the interests of future generations.
+
+189
+00:23:06,079 --> 00:23:13,302
+It also demonstrates that international law can organise a resource regime beyond any one state’s sovereignty.
+
+190
+00:23:13,302 --> 00:23:22,626
+By contrast, resources within national jurisdiction are generally governed through the coastal state’s domestic and international obligations.
+
+191
+00:23:22,626 --> 00:23:30,834
+The boundary between regimes is not only a line on a map; it determines which institutions and allocation rules are relevant.
+
+192
+00:23:30,834 --> 00:23:40,749
+Institutions for areas beyond national jurisdiction are also evolving as states address marine biodiversity, scientific knowledge, and benefit-sharing.
+
+193
+00:23:40,749 --> 00:23:46,921
+A newer agreement may apply only to states that become parties and after its entry into force.
+
+194
+00:23:46,921 --> 00:23:51,320
+Always check participation and temporal scope before relying on it.
+
+195
+00:23:51,320 --> 00:23:58,214
+A state may decide to restructure a resource sector, increase public ownership, or nationalise a project.
+
+196
+00:23:58,214 --> 00:24:04,516
+Permanent sovereignty helps explain why states claim the authority to choose development models.
+
+197
+00:24:04,516 --> 00:24:14,693
+But a nationalisation or other measure can also engage domestic constitutional rules, state contracts, investment treaties, or customary international law.
+
+198
+00:24:14,693 --> 00:24:23,753
+The legal analysis depends on the instrument, the investor’s nationality, the measure’s effect, and any applicable exceptions or defences.
+
+199
+00:24:23,753 --> 00:24:33,994
+Do not assume that every regulation is an expropriation, or that every nationalisation is automatically lawful merely because the state invokes sovereignty.
+
+200
+00:24:33,994 --> 00:24:41,873
+Investment agreements may protect against certain forms of expropriation and set conditions for compensation or process.
+
+201
+00:24:41,873 --> 00:24:50,014
+The precise standard and amount of compensation can be contested and must be read in the relevant treaty or legal framework.
+
+202
+00:24:50,014 --> 00:25:00,978
+General Assembly resolutions discuss compensation in particular language, but a resolution is not a substitute for analysing the rules that bind the parties in a case.
+
+203
+00:25:00,978 --> 00:25:11,219
+At the same time, states retain policy space to regulate for public purposes, including health, safety, environmental protection, and resource conservation.
+
+204
+00:25:11,219 --> 00:25:17,063
+Whether a particular measure breaches a commitment cannot be answered by its label alone.
+
+205
+00:25:17,063 --> 00:25:26,976
+Ask whether it is discriminatory, procedurally fair, proportionate under the relevant legal test, and consistent with the state’s specific obligations.
+
+206
+00:25:26,976 --> 00:25:33,870
+Sovereignty and investor protection must be analysed together, not used as slogans to end the discussion.
+
+207
+00:25:33,870 --> 00:25:37,612
+Contract stabilization language should be read carefully.
+
+208
+00:25:37,612 --> 00:25:45,490
+It might allocate certain change-in-law risks, but it does not necessarily remove legislative power or bind non-parties.
+
+209
+00:25:45,490 --> 00:25:51,661
+The legal effect depends on the drafting, governing law, and public international obligations.
+
+210
+00:25:51,661 --> 00:25:57,308
+Do not infer a treaty breach from a clause heading or commercial disappointment alone.
+
+211
+00:25:57,308 --> 00:26:00,998
+Consider a fictional offshore field called Silver Coast.
+
+212
+00:26:00,998 --> 00:26:04,490
+State A and State B have overlapping maritime claims.
+
+213
+00:26:04,490 --> 00:26:09,563
+A company licensed by State A reports that the reservoir may extend eastward.
+
+214
+00:26:09,563 --> 00:26:12,594
+State B says it has not agreed to the licence.
+
+215
+00:26:12,594 --> 00:26:19,908
+Fishers on both coasts ask how drilling and a proposed pipeline may affect their access and marine environment.
+
+216
+00:26:19,908 --> 00:26:23,730
+The company points to its permit and investment agreement.
+
+217
+00:26:23,730 --> 00:26:26,761
+Each statement raises a different legal issue.
+
+218
+00:26:26,761 --> 00:26:31,044
+First, locate the field and identify the relevant maritime zones.
+
+219
+00:26:31,044 --> 00:26:38,292
+Second, separate entitlement from delimitation: which state may have rights, and has the boundary been agreed?
+
+220
+00:26:38,292 --> 00:26:39,873
+Third, read the licence.
+
+221
+00:26:39,873 --> 00:26:42,773
+Which area and activities does it authorise?
+
+222
+00:26:42,773 --> 00:26:47,121
+Fourth, identify applicable treaties and provisional arrangements.
+
+223
+00:26:47,121 --> 00:26:52,327
+Fifth, examine environmental assessment, cooperation, and community procedures.
+
+224
+00:26:52,327 --> 00:27:01,749
+Sixth, identify possible forums: domestic review, state-to-state negotiation, arbitration under a contract, or another forum with jurisdiction.
+
+225
+00:27:01,749 --> 00:27:09,986
+A licence from State A may be valid under State A’s domestic law yet still leave unresolved questions about State B’s rights.
+
+226
+00:27:09,986 --> 00:27:16,575
+An investment treaty may protect a covered investor but does not draw a maritime boundary by itself.
+
+227
+00:27:16,575 --> 00:27:23,428
+A report from local fishers is relevant evidence and should be considered through accessible procedures.
+
+228
+00:27:23,428 --> 00:27:29,358
+The scenario shows why sovereignty is a starting point for analysis, not the final answer.
+
+229
+00:27:29,358 --> 00:27:40,823
+If the field's location is uncertain, the answer may depend on technical and legal evidence: coordinates, bathymetry, seismic data, treaty boundaries, and prior arrangements.
+
+230
+00:27:40,823 --> 00:27:45,831
+Decision-makers may need interim safeguards even before all facts are final.
+
+231
+00:27:45,831 --> 00:27:52,090
+A good legal opinion identifies what is known, what is contested, and what should be preserved.
+
+232
+00:27:52,090 --> 00:27:56,628
+Use this six-step method whenever a resource entitlement is disputed.
+
+233
+00:27:56,628 --> 00:28:00,179
+One: locate the resource and define the physical area.
+
+234
+00:28:00,179 --> 00:28:02,941
+Two: identify the legal zone or territory.
+
+235
+00:28:02,941 --> 00:28:08,991
+Three: distinguish sovereignty, jurisdiction, public licensing authority, and private title.
+
+236
+00:28:08,991 --> 00:28:16,488
+Four: find the source of the claimed entitlement—treaty, custom, domestic law, licence, contract, or another rule.
+
+237
+00:28:16,488 --> 00:28:26,615
+Five: identify the limits and obligations that apply, including boundaries, environmental duties, consultation, and the rights of other states or peoples.
+
+238
+00:28:26,615 --> 00:28:32,928
+Six: choose a forum that has authority to decide the issue and identify the remedy it can grant.
+
+239
+00:28:32,928 --> 00:28:35,624
+The method helps prevent category errors.
+
+240
+00:28:35,624 --> 00:28:40,359
+An operator’s licence does not prove the state’s international boundary.
+
+241
+00:28:40,359 --> 00:28:46,804
+A state’s sovereign rights over seabed resources do not give it sovereignty over the entire ocean.
+
+242
+00:28:46,804 --> 00:28:54,235
+A government’s authority to regulate does not automatically determine whether a treaty promise has been breached.
+
+243
+00:28:54,235 --> 00:28:58,312
+Each claim must be linked to its own source, facts, and forum.
+
+244
+00:28:58,312 --> 00:29:13,437
+We have seen that resource sovereignty is permanent but not unlimited; jurisdiction has distinct functions; domestic title varies; maritime rights differ by zone; and shared or international resources require special arrangements.
+
+245
+00:29:13,437 --> 00:29:21,394
+In our next lecture, we will examine the institutions that coordinate these rules and the cooperation they make possible.
+
+246
+00:29:21,394 --> 00:29:28,956
+For now, keep asking: who decides, over which resource, under what legal authority, and with what responsibilities?
+
+247
+00:29:28,956 --> 00:29:33,428
+Write your answer in layers rather than beginning with a conclusion.
+
+248
+00:29:33,428 --> 00:29:42,240
+State the governing rule, connect it to the place and actor, distinguish any competing rights, then evaluate obligations and remedies.
+
+249
+00:29:42,240 --> 00:29:50,000
+This structure is useful in an exam, a regulatory memo, or a real project review because it makes assumptions visible.
