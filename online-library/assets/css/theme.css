@@ -1,0 +1,172 @@
+/* ============================================================
+   BookHaven theme — layered on top of Bootstrap 5.3
+   ============================================================ */
+:root {
+  --bh-ink: #111827;
+  --bh-navy: #0f172a;
+  --bh-violet: #4f46e5;
+  --bh-violet-dark: #4338ca;
+  --bh-amber: #f59e0b;
+  --bh-paper: #f8fafc;
+  --bh-radius: 14px;
+  --bh-shadow: 0 10px 30px -12px rgba(15, 23, 42, .18);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bh-paper);
+  color: var(--bh-ink);
+}
+
+a { text-decoration: none; }
+a:hover { text-decoration: none; }
+
+/* ---------------------------------------------------- branding ---------- */
+.bh-brand { font-weight: 800; letter-spacing: .3px; }
+.bh-brand .bi { color: var(--bh-amber); }
+
+.navbar-bh {
+  background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 100%);
+}
+.navbar-bh .navbar-brand { color: #fff; }
+.navbar-bh .nav-link { color: rgba(255,255,255,.82); font-weight: 500; }
+.navbar-bh .nav-link:hover, .navbar-bh .nav-link.active { color: #fff; }
+.navbar-bh .btn-navbar-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bh-amber); color: #1f2937;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: .8rem;
+}
+
+/* ---------------------------------------------------- hero -------------- */
+.bh-hero {
+  background:
+    radial-gradient(1000px 400px at 85% -10%, rgba(245,158,11,.25), transparent 60%),
+    radial-gradient(800px 500px at 10% 110%, rgba(79,70,229,.35), transparent 60%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+  color: #fff;
+  border-radius: 0 0 32px 32px;
+}
+.bh-hero h1 { font-weight: 800; letter-spacing: -.5px; }
+.bh-hero .lead { color: rgba(255,255,255,.8); }
+.bh-hero-glyph { font-size: clamp(4rem, 12vw, 8rem); opacity: .9; filter: drop-shadow(0 20px 30px rgba(0,0,0,.35)); }
+
+/* ---------------------------------------------------- cards ------------- */
+.bh-card {
+  background: #fff;
+  border: 1px solid rgba(15,23,42,.07);
+  border-radius: var(--bh-radius);
+  box-shadow: var(--bh-shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.bh-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -14px rgba(15,23,42,.25); }
+.bh-card-static:hover { transform: none; box-shadow: var(--bh-shadow); }
+
+.bh-book-cover {
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(160deg, #312e81, #4f46e5 60%, #6366f1);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.9); font-size: 2.6rem;
+}
+.bh-book-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px 10px 0 0; }
+
+.bh-genre-chip {
+  display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .4px;
+  text-transform: uppercase; color: var(--bh-violet);
+  background: rgba(79,70,229,.09); padding: 3px 9px; border-radius: 999px;
+}
+
+/* ---------------------------------------------------- pricing ----------- */
+.bh-price { font-size: 2.2rem; font-weight: 800; }
+.bh-price small { font-size: .9rem; font-weight: 600; color: #6b7280; }
+.bh-plan-featured { border: 2px solid var(--bh-amber); position: relative; }
+.bh-plan-featured .bh-plan-flag {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--bh-amber); color: #1f2937; font-size: .72rem; font-weight: 800;
+  padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: .6px;
+}
+.bh-feature-list { list-style: none; padding: 0; margin: 0; }
+.bh-feature-list li { padding: .45rem 0; border-bottom: 1px dashed rgba(15,23,42,.08); font-size: .93rem; }
+.bh-feature-list li:last-child { border-bottom: 0; }
+.bh-feature-list .bi-check2-circle { color: #16a34a; margin-right: .5rem; }
+
+/* ---------------------------------------------------- stats ------------- */
+.bh-stat { text-align: center; padding: 1.2rem 1rem; }
+.bh-stat .num { font-size: 1.9rem; font-weight: 800; color: var(--bh-violet); }
+.bh-stat .lbl { color: #6b7280; font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+
+/* ---------------------------------------------------- flash ------------- */
+.bh-flash .alert { border: 0; border-radius: 12px; box-shadow: var(--bh-shadow); }
+
+/* ---------------------------------------------------- member sidebar ---- */
+.bh-side-link {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .62rem .85rem; border-radius: 10px; color: #374151; font-weight: 500; font-size: .95rem;
+}
+.bh-side-link:hover { background: rgba(79,70,229,.08); color: var(--bh-violet-dark); }
+.bh-side-link.active { background: var(--bh-violet); color: #fff; box-shadow: 0 8px 18px -8px rgba(79,70,229,.6); }
+.bh-side-link .bi { font-size: 1.05rem; }
+
+/* ---------------------------------------------------- chat -------------- */
+.bh-chat { display: flex; flex-direction: column; gap: .7rem; }
+.bh-msg { max-width: 85%; padding: .7rem .95rem; border-radius: 16px; font-size: .95rem; line-height: 1.5; }
+.bh-msg-user { align-self: flex-end; background: var(--bh-violet); color: #fff; border-bottom-right-radius: 4px; }
+.bh-msg-ai { align-self: flex-start; background: #fff; border: 1px solid rgba(15,23,42,.08); border-bottom-left-radius: 4px; }
+.bh-msg-ai strong { color: var(--bh-violet-dark); }
+
+/* ---------------------------------------------------- misc -------------- */
+.bh-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--bh-violet), #7c3aed);
+  color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.bh-page-title { font-weight: 800; letter-spacing: -.3px; }
+.bh-muted { color: #6b7280; }
+.bh-empty {
+  text-align: center; padding: 3rem 1rem; color: #6b7280;
+  background: #fff; border: 1px dashed rgba(15,23,42,.15); border-radius: var(--bh-radius);
+}
+.bh-empty .bi { font-size: 2.6rem; color: #c7d2fe; display: block; margin-bottom: .6rem; }
+.table-bh thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; }
+.bh-footer { background: var(--bh-navy); color: rgba(255,255,255,.75); }
+.bh-footer a { color: rgba(255,255,255,.85); }
+.bh-footer a:hover { color: var(--bh-amber); }
+
+/* ---------------------------------------------------- admin ------------- */
+.bh-admin { background: #f1f5f9; min-height: 100vh; }
+.bh-admin-side {
+  width: 250px; min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.bh-admin-side .bh-side-link { color: rgba(255,255,255,.78); }
+.bh-admin-side .bh-side-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.bh-admin-side .bh-side-link.active { background: var(--bh-amber); color: #1f2937; box-shadow: none; }
+.bh-admin-side .side-section {
+  font-size: .7rem; text-transform: uppercase; letter-spacing: .8px;
+  color: rgba(255,255,255,.4); padding: 1rem .85rem .35rem;
+}
+.bh-kpi { border: 0; border-radius: var(--bh-radius); box-shadow: var(--bh-shadow); }
+.bh-kpi .kpi-ic {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem;
+}
+.bh-bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+.bh-bars .bar {
+  flex: 1; background: linear-gradient(180deg, #6366f1, #4f46e5);
+  border-radius: 6px 6px 2px 2px; min-height: 4px; position: relative;
+}
+.bh-bars .bar:hover::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%); background: #0f172a; color: #fff; font-size: .7rem;
+  padding: 3px 7px; border-radius: 6px; white-space: nowrap; z-index: 5;
+}
+.bh-bars-x { display: flex; gap: 6px; margin-top: 6px; }
+.bh-bars-x span { flex: 1; text-align: center; font-size: .65rem; color: #94a3b8; }
+
+/* ---------------------------------------------------- responsive -------- */
+@media (max-width: 991.98px) {
+  .bh-admin-side { width: 100%; min-height: auto; height: auto; position: static; }
+}

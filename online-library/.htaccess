@@ -1,0 +1,18 @@
+# BookHaven - Apache configuration for cPanel hosts
+Options -Indexes
+
+# Block direct access to application internals
+<FilesMatch "\.(sql|md|log|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Force UTF-8
+AddDefaultCharset UTF-8
+
+# Pretty error pages (optional)
+ErrorDocument 404 /404.html
+
+# Uncomment to force HTTPS (after installing an SSL certificate in cPanel)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

@@ -1,0 +1,2 @@
+# Application internals are never web-accessible
+Require all denied

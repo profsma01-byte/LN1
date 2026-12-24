@@ -1,0 +1,7 @@
+includes/config.php
+install/.htaccess
+install/.last.json
+uploads/topups/*
+uploads/covers/*
+!uploads/topups/.gitkeep
+!uploads/covers/.gitkeep
