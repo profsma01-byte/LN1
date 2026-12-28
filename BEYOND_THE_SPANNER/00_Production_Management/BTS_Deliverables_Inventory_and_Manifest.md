@@ -37,8 +37,8 @@ Status vocabulary: `NOT_STARTED` · `IN_PRODUCTION` · `DRAFT_FOR_REVIEW` · `UN
 | BTS-TB-04 | Textbook Chapter 4 — Computerized Vehicle Diagnostics and OBD-II | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-05 | Textbook Chapter 5 — Fuel Injection Systems and Engine Performance | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-06 | Textbook Chapter 6 — Modern Transmission Systems and Maintenance | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
-| BTS-TB-07 | Textbook Chapter 7 — Braking, Steering and Suspension Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
-| BTS-TB-08 | Textbook Chapter 8 — Hybrid and Electric Vehicle Technology | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure; HV safety boundaries | 04 | NOT_STARTED |
+| BTS-TB-07 | Textbook Chapter 7 — Braking, Steering and Suspension Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
+| BTS-TB-08 | Textbook Chapter 8 — Hybrid and Electric Vehicle Technology | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure; HV safety boundaries | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-09 | Textbook Chapter 9 — Sensors, Actuators and ECU Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
 | BTS-TB-10 | Textbook Chapter 10 — AI and Digital Tools in Automotive Repairs | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
 | BTS-TB-11 | Textbook Chapter 11 — Workshop Safety, Health and Environment | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |

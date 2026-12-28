@@ -548,7 +548,166 @@ def gear_ratios():
     save(img, "CH06_gear_ratios.png")
 
 
+ORANGE = (214, 96, 24)
+
+
+def brake_system():
+    W, H = 2400, 1600
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Brake hydraulics — generic layout (not to scale)", font("xbold", 50))
+    _box(d, 60, 300, 340, 220, "BRAKE PEDAL", "driver effort")
+    _box(d, 480, 270, 560, 280, "BOOSTER + MASTER CYLINDER", "pressurizes the circuits", tsize=31)
+    _box(d, 560, 140, 380, 95, "FLUID RESERVOIR", tsize=32)
+    d.text((970, 168), "hygroscopic fluid: keep sealed, level per manual", font=font("reg", 30), fill=GREY)
+    arrow(d, (400, 410), (475, 410), GOLD_D)
+    _box(d, 1160, 320, 420, 200, "ABS MODULATOR", "wheel pressure control")
+    arrow(d, (1040, 410), (1155, 410), GOLD_D)
+    arrow(d, (1580, 410), (1810, 410), GOLD_D)
+    d.line([(1700, 230), (1700, 1210)], fill=NAVY, width=8)
+    for i, (t1, t2) in enumerate([("FRONT LEFT", "disc brake caliper"),
+                                   ("FRONT RIGHT", "disc brake caliper"),
+                                   ("REAR LEFT", "disc or drum brake"),
+                                   ("REAR RIGHT", "disc or drum brake")]):
+        y = 250 + i * 270
+        arrow(d, (1700, y + 75), (1825, y + 75), GOLD_D)
+        d.rounded_rectangle([1830, y, 2310, y + 150], 30, fill="white", outline=NAVY, width=7)
+        centre(d, (2070, y + 28), t1, font("bold", 38))
+        centre(d, (2070, y + 82), t2, font("reg", 32), GREY)
+    centre(d, (1200, 1416), "Split hydraulic circuits (diagonal or front/rear splits vary) preserve braking if one circuit fails.", font("reg", 36), GREY)
+    centre(d, (1200, 1474), "ABS, brake-force distribution and stability systems modulate pressure — generic schematic only.", font("reg", 36), GREY)
+    save(img, "CH07_brake_system.png")
+
+
+def strut_suspension():
+    W, H = 2400, 1600
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "MacPherson strut suspension and rack steering — generic schematic (side view)", font("xbold", 48))
+    # ground
+    d.line([(260, 1380), (2340, 1380)], fill=NAVY, width=10)
+    d.text((2080, 1400), "road surface", font=font("reg", 32), fill=GREY)
+    # wheel
+    d.ellipse([1420, 720, 2080, 1380], fill="white", outline=NAVY, width=10)
+    d.ellipse([1580, 880, 1920, 1220], fill=LIGHT, outline=NAVY, width=7)
+    d.ellipse([1715, 1015, 1785, 1085], fill=NAVY)
+    # strut + damper
+    d.line([(1750, 300), (1750, 1000)], fill=NAVY, width=26)
+    d.line([(1750, 300), (1750, 470)], fill=GREY, width=12)
+    _box(d, 1610, 215, 280, 85, "TOP MOUNT", tsize=30)
+    # coil spring zigzag
+    pts = []
+    y = 490
+    x_left, x_right = 1570, 1930
+    pts.append((x_left, y))
+    while y < 900:
+        pts.append((x_right, y + 21)); pts.append((x_left, y + 42))
+        y += 42
+    d.line(pts, fill=GOLD_D, width=7)
+    # lower control arm + chassis pivot
+    d.line([(1720, 1140), (1180, 1180)], fill=NAVY, width=22)
+    d.ellipse([1680, 1005, 1760, 1085], fill=GL, outline=NAVY, width=7)
+    _box(d, 940, 1115, 240, 130, "CHASSIS", tsize=32)
+    d.text((1020, 1262), "to vehicle body", font=font("reg", 30), fill=GREY)
+    # steering rack + tie rod
+    _box(d, 660, 860, 440, 150, "STEERING RACK", "pinion from column")
+    d.line([(1100, 935), (1700, 1060)], fill=BLUE, width=14)
+    d.text((1330, 900), "tie rod", font=font("bold", 34), fill=BLUE)
+    d.text((760, 780), "steering column to driver", font=font("reg", 32), fill=GREY)
+    # labels
+    def lab(x, y, text, tx, ty):
+        centre(d, (x, y), text, font("bold", 36), NAVY)
+        d.line([(x + 190, y + 30), (tx, ty)], fill=GREY, width=5)
+    lab(1240, 600, "coil spring", 1600, 640)
+    lab(1220, 740, "damper in strut", 1660, 780)
+    centre(d, (1400, 1320), "lower control arm", font("bold", 36), NAVY)
+    d.line([(1460, 1290), (1500, 1190)], fill=GREY, width=5)
+    centre(d, (1200, 1492), "Generic MacPherson layout; wishbone, multi-link and solid-axle systems differ — use vehicle information.", font("reg", 36), GREY)
+    save(img, "CH07_strut_suspension.png")
+
+
+def powertrain_topology():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Hybrid and electric powertrain topologies — generic block diagrams", font("xbold", 48))
+    panels = [(60, "SERIES HYBRID"), (830, "PARALLEL HYBRID"), (1600, "BATTERY ELECTRIC")]
+    for x, t in panels:
+        d.rounded_rectangle([x, 170, x + 740, 1245], 36, outline=NAVY, width=7)
+        centre(d, (x + 370, 215), t, font("bold", 42))
+    # Panel A: series
+    cx = 430
+    for y, t1, t2 in [(330, "ENGINE", "fuel only"), (530, "GENERATOR", "makes electricity"),
+                      (730, "BATTERY + INVERTER", "buffers energy"), (930, "MOTOR + WHEELS", "electric drive only")]:
+        _box(d, cx - 260, y, 520, 120, t1, t2, tsize=34, ssize=28)
+    for y in (450, 650, 850):
+        arrow(d, (cx, y), (cx, y + 78), GOLD_D)
+    centre(d, (cx, 1085), "no mechanical engine-to-wheel path", font("reg", 30), GREY)
+    # Panel B: parallel
+    bx = 830
+    _box(d, bx + 45, 330, 310, 120, "ENGINE", "fuel", tsize=32, ssize=26)
+    _box(d, bx + 385, 330, 310, 120, "MOTOR", "electric", tsize=32, ssize=26)
+    arrow(d, (bx + 200, 450), (bx + 290, 548), GOLD_D)
+    arrow(d, (bx + 540, 450), (bx + 450, 548), GOLD_D)
+    _box(d, bx + 130, 555, 480, 120, "GEARBOX", "shares output", tsize=34, ssize=28)
+    arrow(d, (bx + 370, 675), (bx + 370, 728), GOLD_D)
+    _box(d, bx + 130, 735, 480, 120, "WHEELS", None, tsize=34)
+    _box(d, bx + 375, 960, 320, 120, "BATTERY", "feeds motor", tsize=32, ssize=26)
+    _dash(d, (bx + 635, 960), (bx + 635, 452))
+    centre(d, (bx + 370, 1085), "engine and motor can both drive", font("reg", 30), GREY)
+    # Panel C: BEV
+    cx = 1970
+    for y, t1, t2, edge in [(330, "CHARGE PORT", "from grid supply", NAVY),
+                            (520, "HV BATTERY", "traction energy store", ORANGE),
+                            (710, "INVERTER", "DC to AC", NAVY),
+                            (900, "MOTOR + REDUCTION", "fixed single-speed gear", NAVY),
+                            (1090, "WHEELS", None, NAVY)]:
+        d.rounded_rectangle([cx - 270, y, cx + 270, y + 105], 28, fill="white", outline=edge, width=10 if edge is ORANGE else 7)
+        centre(d, (cx, y + 14), t1, font("bold", 34))
+        if t2:
+            centre(d, (cx, y + 62), t2, font("reg", 28), GREY)
+    for y in (435, 625, 815, 1005):
+        arrow(d, (cx, y), (cx, y + 78), GOLD_D)
+    # captions
+    centre(d, (1200, 1312), "Generic teaching diagrams — real systems blend modes (power-split hubs, plug-in operating strategies).", font("reg", 34), GREY)
+    centre(d, (1200, 1370), "Exact architecture and voltages are manufacturer-specific. HV work: trained, authorized personnel only.", font("reg", 34), GREY)
+    save(img, "CH08_powertrain_topology.png")
+
+
+def ev_energy_flow():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Battery-electric energy flow — generic diagram (not a service procedure)", font("xbold", 48))
+    # HV boundary
+    d.rounded_rectangle([470, 175, 2380, 905], 36, outline=RED, width=6)
+    d.text((520, 205), "HIGH-VOLTAGE ZONE (generic term): hundreds of volts — potentially lethal", font=font("bold", 30), fill=RED)
+    centre(d, (1450, 295), "high-voltage cables (orange identification, generic convention)", font("bold", 32), ORANGE)
+    boxes = [(60, 360, "CHARGE PORT", "grid charging", NAVY, 7),
+             (520, 360, "HV BATTERY", "traction store", ORANGE, 10),
+             (980, 360, "INVERTER", "DC to AC", NAVY, 7),
+             (1440, 360, "MOTOR", "drives wheels", NAVY, 7),
+             (1900, 340, "REDUCTION GEAR", "single-speed + wheels", NAVY, 7)]
+    for x, w, t1, t2, edge, wd in boxes:
+        d.rounded_rectangle([x, 395, x + w, 565], 30, fill="white", outline=edge, width=wd)
+        centre(d, (x + w // 2, 438), t1, font("bold", 34))
+        centre(d, (x + w // 2, 490), t2, font("reg", 28), GREY)
+    arrow(d, (420, 480), (515, 480), GOLD_D)
+    arrow(d, (880, 480), (975, 480), GOLD_D)
+    arrow(d, (1340, 480), (1435, 480), GOLD_D)
+    arrow(d, (1800, 480), (1895, 480), GOLD_D)
+    # regenerative braking return path
+    _dash(d, (1620, 570), (1620, 815), BLUE, 6)
+    _dash(d, (1620, 815), (700, 815), BLUE, 6)
+    _dash(d, (700, 815), (700, 575), BLUE, 6)
+    arrow(d, (760, 815), (705, 815), BLUE, 5)
+    centre(d, (1160, 852), "regenerative braking returns energy to the battery", font("bold", 32), BLUE)
+    # 12V auxiliary
+    _box(d, 60, 950, 520, 170, "12 V AUXILIARY BATTERY", "powers contactors & controls", tsize=33)
+    _dash(d, (320, 950), (320, 660)); d.line([(320, 660), (518, 660)], fill=GREY, width=5)
+    centre(d, (1200, 1342), "Orange cable identification is a teaching convention — always confirm identification on the exact vehicle.", font("reg", 34), GREY)
+    centre(d, (1200, 1400), "Regenerative braking blends with friction brakes (Chapter 7); this diagram shows energy flow, never service steps.", font("reg", 34), GREY)
+    save(img, "CH08_ev_energy_flow.png")
+
+
 if __name__ == "__main__":
     vehicle_layouts(); vin_structure(); four_stroke(); lubrication()
     circuit_ohms(); wiring_symbols(); diagnostic_workflow(); scanner_screen()
     fuel_system(); injector_pulse(); gearbox_schematic(); gear_ratios()
+    brake_system(); strut_suspension(); powertrain_topology(); ev_energy_flow()
