@@ -819,9 +819,205 @@ def digital_workflow():
     save(img, "CH10_digital_workflow.png")
 
 
+def workshop_zones():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Workshop zones — task, pedestrian and hazard separation (generic)", font("xbold", 46))
+    d.rectangle([80, 170, 2320, 1260], outline=NAVY, width=8)
+    # central work bay with vehicle
+    d.rounded_rectangle([810, 400, 1590, 1000], 30, outline=BLUE, width=7, fill=LIGHT)
+    d.rounded_rectangle([1010, 520, 1390, 880], 24, outline=NAVY, width=5)
+    centre(d, (1200, 580), "VEHICLE", font("bold", 36))
+    centre(d, (1200, 640), "on lift", font("reg", 32), GREY)
+    centre(d, (1200, 330), "WORK BAY — task zone only", font("bold", 36))
+    centre(d, (1200, 925), "exclusion while lifted / energized", font("reg", 32), GREY)
+    # left column
+    d.rectangle([140, 240, 620, 520], outline=NAVY, width=5)
+    centre(d, (380, 320), "TOOL STORAGE", font("bold", 34))
+    centre(d, (380, 380), "shadow boards, signed out", font("reg", 30), GREY)
+    d.rectangle([140, 600, 620, 990], outline=NAVY, width=5)
+    centre(d, (380, 690), "PPE POINT", font("bold", 36))
+    centre(d, (380, 750), "eye protection + first aid", font("reg", 30), GREY)
+    centre(d, (380, 800), "washing facilities", font("reg", 30), GREY)
+    # right column
+    d.rectangle([1780, 240, 2260, 520], outline=RED, width=6)
+    centre(d, (2020, 320), "FLUID STORE", font("bold", 36), RED)
+    centre(d, (2020, 380), "contained, labelled, ventilated", font("reg", 30), GREY)
+    d.rectangle([1780, 600, 2260, 990], outline=NAVY, width=5)
+    centre(d, (2020, 690), "CUSTOMER AREA", font("bold", 34))
+    centre(d, (2020, 750), "separated from task zones", font("reg", 30), GREY)
+    # pedestrian walkway
+    d.rectangle([140, 1080, 2260, 1200], fill=(232, 240, 247), outline=NAVY, width=5)
+    centre(d, (1200, 1115), "PEDESTRIAN WALKWAY — marked route, no storage, no vehicle movement", font("bold", 34))
+    centre(d, (1200, 1345), "Generic zone layout — actual arrangements follow risk assessment, fire routes and local regulation.", font("reg", 34), GREY)
+    save(img, "CH11_workshop_zones.png")
+
+
+def energy_isolation():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Energy isolation concept — isolate, lock, tag, verify (generic)", font("xbold", 48))
+    boxes = [(60, "ISOLATE", "disconnect the energy source"),
+             (640, "LOCK", "fit personal lock / restraint"),
+             (1220, "TAG", "tag + notice: do not operate"),
+             (1800, "VERIFY", "test: zero energy present")]
+    for x, t1, t2 in boxes:
+        _box(d, x, 330, 480, 200, t1, t2, tsize=36, ssize=27)
+    for x in (540, 1120, 1700):
+        arrow(d, (x, 430), (x + 95, 430), GOLD_D)
+    _dash(d, (2040, 535), (2040, 765), GREY, 6)
+    _dash(d, (2040, 765), (300, 765), GREY, 6)
+    _dash(d, (300, 765), (300, 540), GREY, 6)
+    arrow(d, (300, 585), (300, 540), GREY, 5)
+    centre(d, (1200, 808), "any interruption — re-isolate and re-verify before resuming", font("bold", 34), GREY)
+    d.rounded_rectangle([340, 950, 2060, 1120], 36, fill=GL, outline=NAVY, width=7)
+    centre(d, (1200, 985), "CONTROL STORED ENERGY TOO", font("bold", 38))
+    centre(d, (1200, 1045), "Elevated loads, springs, pressure, heat and batteries need task-specific controls.", font("reg", 30), GREY)
+    centre(d, (1200, 1252), "Concept figure only — isolation methods are defined by risk assessment and manufacturer/local procedure.", font("reg", 34), GREY)
+    save(img, "CH11_energy_isolation.png")
+
+
+def service_workflow():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Customer service workflow — from greeting to follow-up (generic)", font("xbold", 46))
+    boxes = [(40, "GREET + LISTEN", "customer's words"),
+             (430, "ASSESS", "inspect + record"),
+             (820, "ESTIMATE", "options + prices"),
+             (1210, "AUTHORIZE", "written approval"),
+             (1600, "REPAIR + VERIFY", "verify by test"),
+             (1990, "HANDOVER", "explain + follow up")]
+    for x, t1, t2 in boxes:
+        _box(d, x, 380, 350, 220, t1, t2, tsize=27, ssize=24)
+    for x in (390, 780, 1170, 1560, 1950):
+        arrow(d, (x, 490), (x + 40, 490), GOLD_D, 6)
+    d.rounded_rectangle([300, 820, 2100, 1010], 36, fill=GL, outline=NAVY, width=7)
+    centre(d, (1200, 855), "CONSENT RULE", font("bold", 38))
+    centre(d, (1200, 915), "No further chargeable work beyond the authorized estimate without customer consent — recorded.", font("reg", 31), GREY)
+    centre(d, (1200, 1180), "Generic workflow — workshop terms, pricing and communication channels vary; duties of honesty and consent do not.", font("reg", 33), GREY)
+    save(img, "CH12_service_workflow.png")
+
+
+def job_card_estimate():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Repair estimate and authorization record (generic layout)", font("xbold", 48))
+    d.rounded_rectangle([460, 170, 1940, 1260], 24, outline=NAVY, width=8, fill=(252, 252, 250))
+    rows = [(250, "CUSTOMER + CONTACT"), (370, "VEHICLE + ODOMETER"),
+            (490, "CUSTOMER'S CONCERN — in their words"), (650, "FINDINGS — measured evidence"),
+            (810, "RECOMMENDED WORK + ESTIMATE")]
+    for y, lab in rows:
+        d.text((540, y), lab, font=font("bold", 34), fill=NAVY)
+        d.line([540, y + 58, 1860, y + 58], fill=GREY, width=3)
+    d.text((540, 950), "PARTS", font=font("bold", 32), fill=NAVY); d.line([540, 1000, 1060, 1000], fill=GREY, width=3)
+    d.text((1160, 950), "LABOUR", font=font("bold", 32), fill=NAVY); d.line([1160, 1000, 1600, 1000], fill=GREY, width=3)
+    d.text((1660, 950), "TOTAL", font=font("bold", 32), fill=NAVY); d.line([1660, 1000, 1860, 1000], fill=GREY, width=3)
+    d.text((540, 1090), "AUTHORIZATION — customer signature + date:", font=font("bold", 32), fill=NAVY)
+    d.line([540, 1150, 1860, 1150], fill=NAVY, width=4)
+    centre(d, (1200, 1345), "One record carries concern, evidence, options, prices and consent — the audit trail of trust.", font("reg", 34), GREY)
+    save(img, "CH12_job_card_estimate.png")
+
+
+def break_even_chart():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Break-even concept — revenue, costs and workshop volume (generic)", font("xbold", 46))
+    x0, y0, x1, y1 = 300, 300, 2150, 1150
+    d.line([x0, y1, x0, y0], fill=NAVY, width=6)
+    d.line([x0, y1, x1, y1], fill=NAVY, width=6)
+    for gx in range(x0 + 370, x1, 370):
+        d.line([gx, y0, gx, y1], fill=(220, 228, 236), width=3)
+    for gy in range(y0 + 212, y1, 212):
+        d.line([x0, gy, x1, gy], fill=(220, 228, 236), width=3)
+    _dash(d, (x0, 850), (x1, 850), GREY, 5)                       # fixed costs
+    d.line([x0, 850, 2100, 605], fill=NAVY, width=7)              # total cost
+    d.line([x0, y1, 2100, 304], fill=(35, 92, 168), width=7)      # revenue
+    bx, by = 1198, 728
+    d.ellipse([bx - 16, by - 16, bx + 16, by + 16], fill=RED)
+    _dash(d, (bx, by), (bx, y1), RED, 4)
+    _dash(d, (x0, by), (bx, by), RED, 4)
+    centre(d, (1230, 640), "BREAK-EVEN POINT", font("bold", 34), RED)
+    d.text((1690, 245), "REVENUE", font=font("bold", 36), fill=(35, 92, 168))
+    d.text((1760, 685), "TOTAL COST", font=font("bold", 34), fill=NAVY)
+    d.text((1500, 795), "FIXED COSTS", font=font("bold", 32), fill=GREY)
+    centre(d, (1225, 1200), "JOBS COMPLETED PER MONTH (generic units) →", font("bold", 34))
+    d.text((x0, 200), "REVENUE / COST PER MONTH (generic units)", font=font("bold", 32), fill=NAVY)
+    centre(d, (1200, 1345), "Generic teaching diagram — real break-even uses the workshop's own recorded figures.", font("reg", 34), GREY)
+    save(img, "CH13_break_even.png")
+
+
+def business_functions():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "The five workshop business functions (generic)", font("xbold", 50))
+    _box(d, 950, 640, 500, 190, "THE WORKSHOP", "one business, five functions", tsize=36, ssize=28)
+    _box(d, 150, 280, 430, 180, "OPERATIONS", "workflow, quality, capacity", tsize=32, ssize=27)
+    _box(d, 1820, 280, 430, 180, "PEOPLE", "hiring, training, retention", tsize=32, ssize=27)
+    _box(d, 120, 780, 430, 180, "MARKETING", "customers found + kept", tsize=32, ssize=27)
+    _box(d, 1850, 780, 430, 180, "FINANCE", "costs, pricing, cash flow", tsize=32, ssize=27)
+    _box(d, 985, 1100, 430, 180, "QUALITY", "standards + customer trust", tsize=32, ssize=27)
+    arrow(d, (580, 380), (950, 660), GOLD_D, 6)
+    arrow(d, (1820, 380), (1450, 660), GOLD_D, 6)
+    arrow(d, (550, 860), (950, 740), GOLD_D, 6)
+    arrow(d, (1850, 860), (1450, 740), GOLD_D, 6)
+    arrow(d, (1200, 1100), (1200, 835), GOLD_D, 6)
+    centre(d, (1200, 1380), "Weakness in any one function taxes all the others — growth plans must cover the set.", font("reg", 34), GREY)
+    save(img, "CH13_business_functions.png")
+
+
+def case_study_flow():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Case-study method — scenario to reviewed outcome (generic)", font("xbold", 46))
+    boxes = [(50, "SCENARIO", "vehicle, customer, symptom"),
+             (490, "EVIDENCE", "measurements + records"),
+             (930, "ANALYSIS", "families, tests, eliminating"),
+             (1370, "DECISION", "repair / refer / defer"),
+             (1810, "OUTCOME + REVIEW", "verified result, lessons")]
+    for x, t1, t2 in boxes:
+        _box(d, x, 360, 400, 210, t1, t2, tsize=29, ssize=25)
+    for x in (450, 890, 1330, 1770):
+        arrow(d, (x, 465), (x + 40, 465), GOLD_D, 6)
+    _dash(d, (2010, 575), (2010, 780), GREY, 6)
+    _dash(d, (2010, 780), (250, 780), GREY, 6)
+    _dash(d, (250, 780), (250, 580), GREY, 6)
+    arrow(d, (250, 625), (250, 580), GREY, 5)
+    centre(d, (1200, 825), "review lessons enter the next case — and the training record", font("bold", 34), GREY)
+    centre(d, (1200, 1030), "A case study is evidence organized for learning — not an anecdote.", font("bold", 36))
+    centre(d, (1200, 1200), "Generic method — case content, data and outcomes are simulated or anonymized teaching material.", font("reg", 33), GREY)
+    save(img, "CH14_case_study_flow.png")
+
+
+def cpd_cycle():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Continuing professional development cycle (generic)", font("xbold", 50))
+    boxes = [(50, "IDENTIFY GAP", "skills audit vs current work"),
+             (490, "PLAN LEARNING", "goals, resources, timeline"),
+             (930, "LEARN + PRACTISE", "courses, supervised practice"),
+             (1370, "APPLY AT WORK", "real tasks, measured outcomes"),
+             (1810, "REFLECT + RECORD", "evidence filed, next gap")]
+    for x, t1, t2 in boxes:
+        _box(d, x, 360, 400, 210, t1, t2, tsize=29, ssize=25)
+    for x in (450, 890, 1330, 1770):
+        arrow(d, (x, 465), (x + 40, 465), GOLD_D, 6)
+    _dash(d, (2010, 575), (2010, 780), GREY, 6)
+    _dash(d, (2010, 780), (250, 780), GREY, 6)
+    _dash(d, (250, 780), (250, 580), GREY, 6)
+    arrow(d, (250, 625), (250, 580), GREY, 5)
+    centre(d, (1200, 825), "repeat — competence is maintained, never achieved once and for all", font("bold", 34), GREY)
+    d.rounded_rectangle([340, 950, 2060, 1110], 36, fill=GL, outline=NAVY, width=7)
+    centre(d, (1200, 985), "EVIDENCE MAKES DEVELOPMENT AUDITABLE", font("bold", 36))
+    centre(d, (1200, 1045), "Certificates, work samples, assessments and reflections — filed, not remembered.", font("reg", 30), GREY)
+    centre(d, (1200, 1245), "Generic cycle — schemes, requirements and records follow professional-body and employer rules.", font("reg", 33), GREY)
+    save(img, "CH14_cpd_cycle.png")
+
+
 if __name__ == "__main__":
     vehicle_layouts(); vin_structure(); four_stroke(); lubrication()
     circuit_ohms(); wiring_symbols(); diagnostic_workflow(); scanner_screen()
     fuel_system(); injector_pulse(); gearbox_schematic(); gear_ratios()
     brake_system(); strut_suspension(); powertrain_topology(); ev_energy_flow()
     sensor_ecu_loop(); can_network(); adas_sensors(); digital_workflow()
+    workshop_zones(); energy_isolation(); service_workflow(); job_card_estimate()
+    break_even_chart(); business_functions(); case_study_flow(); cpd_cycle()
