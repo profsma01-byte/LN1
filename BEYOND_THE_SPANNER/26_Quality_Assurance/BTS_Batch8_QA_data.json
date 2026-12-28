@@ -1,0 +1,104 @@
+{
+  "checkpoint": "CP-008",
+  "phase": "04 Textbook (complete) \u2014 TB-00 + whole-book EPUB",
+  "qa_report_md_words": 1369,
+  "qa_report_docx_words": 1378,
+  "qa_report_pages": 6,
+  "deliverables": [
+    {
+      "id": "BTS-TB-00",
+      "file": "03_Comprehensive_Textbook/BTS_Textbook_Front_Back_Matter",
+      "formats": [
+        "MD",
+        "PDF",
+        "DOCX"
+      ],
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 29,
+      "md_words": 7138,
+      "docx_words": 7363,
+      "tables": 6,
+      "placeholders": 0,
+      "components": "preface, contents (309 headings), conventions, safety/status notices, consolidated glossary (187 terms), tables list (49), formula/method sheets (42), answer-guide index (14 keys verbatim), bibliography (10 classes), index (187 term locators)",
+      "epub_member": "front matter + back matter of BTS_Textbook.epub (16 spine sections incl. CH01-14)"
+    },
+    {
+      "id": "BTS_Textbook.epub",
+      "file": "03_Comprehensive_Textbook/BTS_Textbook.epub",
+      "size_kib": 3509,
+      "spine_sections": 16,
+      "embedded_figures": 28,
+      "zip_entries": 50,
+      "status": "DRAFT_FOR_REVIEW (draft edition v0.1)",
+      "verification": "mimetype first; ebooklib read-back parse clean; TB00-SPLIT front/back ordering; ch09 XHTML spot-check (3 tables, 2 images, no PAGEBREAK residue)"
+    }
+  ],
+  "extraction_counts": {
+    "unique_terms": 187,
+    "terminology_entries_incl_ch10_glossary": 193,
+    "tables_identified": 49,
+    "captioned_tables_ch10_14": 19,
+    "worked_examples": 42,
+    "mcq_keys": 14,
+    "contents_headings": 309,
+    "per_chapter_terms": {
+      "CH01": 14,
+      "CH02": 15,
+      "CH03": 16,
+      "CH04": 15,
+      "CH05": 14,
+      "CH06": 14,
+      "CH07": 14,
+      "CH08": 14,
+      "CH09": 14,
+      "CH10": 7,
+      "CH11": 14,
+      "CH12": 14,
+      "CH13": 14,
+      "CH14": 14
+    },
+    "per_chapter_headings": {
+      "CH01": 23,
+      "CH02": 19,
+      "CH03": 23,
+      "CH04": 20,
+      "CH05": 23,
+      "CH06": 23,
+      "CH07": 22,
+      "CH08": 21,
+      "CH09": 22,
+      "CH10": 25,
+      "CH11": 22,
+      "CH12": 22,
+      "CH13": 23,
+      "CH14": 21
+    }
+  },
+  "builder_fix": "build_document.py column-weight guard order (bounds check before rows[0][c] indexing); logic-equivalent; TB-00 (29pp) and manifest (10pp) rebuilt clean; formula row 14.2 reworded to avoid escaped pipes",
+  "spot_checks": [
+    "Ex 5.2: 100x270=27000 g/h=27 kg/h; /0.74=36.5 L/h=608 cm3/min; /4=152; /0.80=190 - sheet sharpened to match",
+    "Ex 6.3: 0.35x3500x0.105x2=257 N m; SF 257/200=1.3 - sheet relation matches",
+    "Ex 5.3 (erratum basis): 2.0x0.85x1500=2550 L/min=42.5 L/s - consistent with sheet halving note"
+  ],
+  "manifest": "BTS-TB-00 NOT_STARTED -> DRAFT_FOR_REVIEW (MD + CSV); NOT_STARTED count 39; manifest PDF rebuilt 10pp (name on 10pp)",
+  "phase_04_exit": "met at DRAFT_FOR_REVIEW standard (PM-001 s3): 14 chapters >=6000 verified words (both counters), structure checklist complete, EPUB compiled",
+  "verifier_raw_qa008": {
+    "source": "BTS_Batch8_QA_Report.md",
+    "md_words_body": 1369,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 0,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 6,
+    "pdf_bytes": 86918,
+    "pdf_words_extracted": 1505,
+    "pdf_pages_with_institution_name": 6,
+    "pdf_metadata_title": "Batch 8 QA Report",
+    "docx_paragraphs": 49,
+    "docx_tables": 2,
+    "docx_words": 1378,
+    "docx_bytes": 43139
+  },
+  "next": "Phase 05 workbooks BTS-WB-01 (100-150pp, no answers) / BTS-WB-02 (100-150pp, answers+guidance); voice audition before audio phases; phases 06-23 per PM-001 (\u00a73 holds unchanged)",
+  "correction_note": "28 Dec 2026 (Batch 9): per_chapter_terms corrected \u2014 extraction-v1 chapter attribution was wrong. Verified against chapter terminology tables: entries per chapter sum to 193 (14,15,16,15,14,14,14,14,14,7,14,14,14,14). The TB-00 glossary data itself (term->chapter locators in tb00 extraction) was verified correct; only this JSON field was wrong."
+}

@@ -1,0 +1,125 @@
+{
+  "checkpoint": "CP-011",
+  "phase": "07 Presentations + 08 Slide Images (complete) \u2014 BTS-PR-01 / BTS-PR-02",
+  "qa_report_md_words": 993,
+  "qa_report_docx_words": 1039,
+  "qa_report_pages": 5,
+  "deliverables": [
+    {
+      "id": "BTS-PR-01",
+      "file": "06_Lecture_Presentations/BTS_DAYxx_Presentation.pptx",
+      "status": "DRAFT_FOR_REVIEW",
+      "decks": [
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY01_Presentation.pptx",
+          "slides": 24,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY02_Presentation.pptx",
+          "slides": 21,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY03_Presentation.pptx",
+          "slides": 24,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY04_Presentation.pptx",
+          "slides": 21,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY05_Presentation.pptx",
+          "slides": 24,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY06_Presentation.pptx",
+          "slides": 24,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY07_Presentation.pptx",
+          "slides": 23,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY08_Presentation.pptx",
+          "slides": 22,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY09_Presentation.pptx",
+          "slides": 23,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY10_Presentation.pptx",
+          "slides": 22,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY11_Presentation.pptx",
+          "slides": 23,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY12_Presentation.pptx",
+          "slides": 23,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY13_Presentation.pptx",
+          "slides": 24,
+          "width_in": 13.333,
+          "height_in": 7.5
+        },
+        {
+          "file": "06_Lecture_Presentations/BTS_DAY14_Presentation.pptx",
+          "slides": 22,
+          "width_in": 13.333,
+          "height_in": 7.5
+        }
+      ],
+      "total_slides": 320,
+      "spec": "min 20 slides/module; 280+ total; 16:9; institutional footer; no logo: PASS (min deck 21; AR 1.778 all decks)"
+    },
+    {
+      "id": "BTS-PR-02",
+      "file": "06_Lecture_Presentations/slide_images/BTS_DAYxx_Slide_***_4K.png",
+      "status": "DRAFT_FOR_REVIEW",
+      "png_count": 320,
+      "all_3840x2160": true,
+      "total_mb_approx": 25,
+      "spec": "one 3840x2160 PNG per slide; min 280 files; no collages: PASS (320 files)"
+    }
+  ],
+  "renderer": "tools/generate_presentations.py \u2014 shared slide-data model -> PPTX (python-pptx, speaker notes) + PNG (Pillow ADAPTIVE palette)",
+  "defects_corrected": [
+    "Day 02 assembled at 19 slides (<20 minimum): roadmap slide added to every deck + terminology-continuation guarantee + section-split safeguard; min deck now 21",
+    "terminology parser set-superset bug (set(term) > set('-: ')) emptied key-terms slides: fixed to not-subset; CH02 terms 0 -> 15; all decks regenerated; terms slides visually verified",
+    "first full run (305 slides incl. faulty terms/minimum) discarded; verified set is the regenerated 320"
+  ],
+  "checks": [
+    "PPTX read-back: slide counts + 13.333x7.5in all decks",
+    "PNG: all 320 measured 3840x2160, zero wrong-size",
+    "visual: Day01 title + figure slides; Day01/Day02 terminology slides (quantisation legible)"
+  ],
+  "manifest": "BTS-PR-01, BTS-PR-02 NOT_STARTED -> DRAFT_FOR_REVIEW (MD + CSV); NOT_STARTED count 28; manifest PDF rebuilt 10pp",
+  "voice_note": "voice-00 (CP-010) is the production voice for NR-02 narration in Phase 09/10; no audio produced yet",
+  "next": "Phase 09 video scripts (BTS-NR-01: 14 modules, 20+ scenes, 17,000-20,000 words/module) + narration (BTS-NR-02, voice-00); then Phases 10-23 (R1/R2 holds unchanged)"
+}

@@ -1,0 +1,58 @@
+{
+  "checkpoint": "CP-012",
+  "batch": 12,
+  "date": "2026-12-28",
+  "qa_report": "BTS-QA-012",
+  "phase_scope": ["09 Video Scripts and Narration (partial)", "10 Spoken Narration Audio (pilot)"],
+  "deliverables": {
+    "BTS-NR-01": {
+      "status": "IN_PRODUCTION",
+      "modules_completed": 4,
+      "modules_total": 14,
+      "modules": [
+        {"day": 1, "chapter": "CH01", "scenes": 24, "narration_words": 17900, "est_runtime_min_at_130wpm": 138, "script_pdf_pages": 35},
+        {"day": 2, "chapter": "CH02", "scenes": 22, "narration_words": 18314, "est_runtime_min_at_130wpm": 141, "script_pdf_pages": 36},
+        {"day": 3, "chapter": "CH03", "scenes": 24, "narration_words": 17915, "est_runtime_min_at_130wpm": 138, "script_pdf_pages": 35},
+        {"day": 4, "chapter": "CH04", "scenes": 22, "narration_words": 17789, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36}
+      ],
+      "narration_txt_files": 92,
+      "spec": "14 modules; 20+ scenes each; full Section 11 scene template; 17,000-20,000 words per module",
+      "spec_met_for_completed_modules": true,
+      "outstanding": "Modules 5-14 not yet generated"
+    },
+    "BTS-NR-02": {
+      "status": "IN_PRODUCTION",
+      "stage": "pilot",
+      "voice": "voice-00",
+      "scope_recorded": "Module 1 Scenes 1-3 complete (of 92 scenes for Modules 1-4; Modules 5-14 scripts outstanding)",
+      "clips": [
+        {"file": "BTS_DAY01_Scene_001_Narration.mp3", "seconds": 88.3},
+        {"file": "BTS_DAY01_Scene_001_Narration_Part2.mp3", "seconds": 93.3},
+        {"file": "BTS_DAY01_Scene_001_Narration_Part3.mp3", "seconds": 89.1},
+        {"file": "BTS_DAY01_Scene_001_Narration_Part4.mp3", "seconds": 36.7},
+        {"file": "BTS_DAY01_Scene_002_Narration.mp3", "seconds": 92.4},
+        {"file": "BTS_DAY01_Scene_002_Narration_Part2.mp3", "seconds": 94.0},
+        {"file": "BTS_DAY01_Scene_002_Narration_Part3.mp3", "seconds": 94.8},
+        {"file": "BTS_DAY01_Scene_003_Narration.mp3", "seconds": 102.4},
+        {"file": "BTS_DAY01_Scene_003_Narration_Part2.mp3", "seconds": 97.6},
+        {"file": "BTS_DAY01_Scene_003_Narration_Part3.mp3", "seconds": 108.2}
+      ],
+      "clips_total": 10,
+      "duration_total_seconds": 896.5,
+      "duration_total_minutes": 14.9,
+      "format": "MP3 128 kbps mono (transcoded from WAV intermediates; durations verified unchanged)",
+      "size_total_mb": 13.7
+    }
+  },
+  "defects_corrected": [
+    "First generator run below word band and Day 02 at 19 scenes: fixed with spoken table-row conversion, iterative per-module word-target scaling, terminology-in-speech scene, and scene-split guarantee (min 22 scenes/module).",
+    "Verbatim 'In other words:' restatement padding in narration expansion: rewritten with topical presenter framing, chapter-term self-tests and spoken previews; zero restatements on read-back.",
+    "WAV intermediate bulk (75 MB / 10 clips): retained MP3 only (13.7 MB), durations verified unchanged."
+  ],
+  "verification": {
+    "scripts": "verify_documents.py placeholders 0 on all four masters; narration TXT markup-leak scan 0 hits across 92 files",
+    "audio": "mutagen read-back of all 10 MP3s; durations sum 896.5 s matching WAV intermediates",
+    "samples_read": ["Day01 Scene001", "Day01 Scene002", "Day01 Scene003", "Day04 Scene012"]
+  },
+  "manifest_note": "BTS-NR-01 and BTS-NR-02 recorded IN_PRODUCTION (partial); NOT_STARTED count unchanged at 26 (28 minus NR-01/NR-02 now in production) - see BTS-PM-002."
+}

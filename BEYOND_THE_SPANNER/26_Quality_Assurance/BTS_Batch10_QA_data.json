@@ -1,0 +1,189 @@
+{
+  "checkpoint": "CP-010",
+  "phase": "06 Reference Handbooks (complete) \u2014 BTS-HB-01..07; voice audition completed (voice-00)",
+  "qa_report_md_words": 1440,
+  "qa_report_docx_words": 1395,
+  "qa_report_pages": 6,
+  "voice": {
+    "battle": "00",
+    "selected_voice_id": "voice-00",
+    "use_case": "educational narration",
+    "audition_text": "programme introduction (Beyond the Spanner welcome, 14 chapters, safety/step-by-step)",
+    "production": "none yet \u2014 gated to Phases 09-10 (NR-02)"
+  },
+  "deliverables": [
+    {
+      "id": "BTS-HB-01",
+      "file": "05_Reference_Handbooks/BTS_Handbook_VolI",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 47,
+      "md_words": 19693,
+      "docx_words": 19654,
+      "tables": 33,
+      "chapters": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "spec": "15,000+ words; glossary; references; checklists: PASS"
+    },
+    {
+      "id": "BTS-HB-02",
+      "file": "05_Reference_Handbooks/BTS_Handbook_VolII",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 49,
+      "md_words": 19809,
+      "docx_words": 19656,
+      "tables": 33,
+      "chapters": [
+        4,
+        10,
+        3,
+        5
+      ],
+      "spec": "15,000+ words; glossary; references: PASS (+workflow, symptom index)"
+    },
+    {
+      "id": "BTS-HB-03",
+      "file": "05_Reference_Handbooks/BTS_Handbook_VolIII",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 48,
+      "md_words": 19214,
+      "docx_words": 19085,
+      "tables": 31,
+      "chapters": [
+        3,
+        4,
+        5,
+        10
+      ],
+      "spec": "15,000+ words; glossary; references: PASS"
+    },
+    {
+      "id": "BTS-HB-04",
+      "file": "05_Reference_Handbooks/BTS_Handbook_VolIV",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 37,
+      "md_words": 15592,
+      "docx_words": 15532,
+      "tables": 24,
+      "chapters": [
+        1,
+        6,
+        8
+      ],
+      "spec": "15,000+ words; glossary; references; HV safety: PASS within boundary scope; gate EV specialist review"
+    },
+    {
+      "id": "BTS-HB-05",
+      "file": "05_Reference_Handbooks/BTS_Handbook_VolV",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 51,
+      "md_words": 19009,
+      "docx_words": 18970,
+      "tables": 14,
+      "chapters": [
+        12,
+        13,
+        11,
+        14
+      ],
+      "spec": "15,000+ words; glossary; references: PASS"
+    },
+    {
+      "id": "BTS-HB-06",
+      "file": "05_Reference_Handbooks/BTS_Pocket_Troubleshooting_Guide",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 16,
+      "md_words": 5022,
+      "docx_words": 5059,
+      "tables": 14,
+      "spec": "searchable one-concept quick-reference: PASS (no minimum stated)"
+    },
+    {
+      "id": "BTS-HB-07",
+      "file": "05_Reference_Handbooks/BTS_OBDII_Reference_Guide",
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 11,
+      "md_words": 2958,
+      "docx_words": 2996,
+      "tables": 8,
+      "spec": "generic code/data guidance, no manufacturer data: PASS (no minimum stated)",
+      "generic_codes_listed": 39,
+      "codes": [
+        "P0101",
+        "P0102",
+        "P0103",
+        "P0115",
+        "P0117",
+        "P0118",
+        "P0128",
+        "P0130",
+        "P0135",
+        "P0171",
+        "P0172",
+        "P0174",
+        "P0175",
+        "P0200",
+        "P0300",
+        "P0301",
+        "P0302",
+        "P0303",
+        "P0304",
+        "P0325",
+        "P0335",
+        "P0340",
+        "P0351",
+        "P0401",
+        "P0420",
+        "P0430",
+        "P0440",
+        "P0455",
+        "P0460",
+        "P0500",
+        "P0505",
+        "P0560",
+        "P0700",
+        "P0715",
+        "P0730",
+        "P0740",
+        "C0035",
+        "U0001",
+        "U0100"
+      ]
+    }
+  ],
+  "boundary_audits": [
+    "Vol IV: sources CH01+CH06(framed context)+CH08(verified boundaries chapter) + authored principles-only apparatus; no HV voltages/torques/sequences/procedures stated; charter p.3 visually verified",
+    "HB-07: 39 generic codes only (36 P0xxx + C0035 + U0001 + U0100); manufacturer ranges excluded; no limits/thresholds stated",
+    "holds unchanged: CH08 HV, CH09 s9.12 restraint, CH10 ADAS calibration, CH11 numeric limits (R1/R2 OPEN)"
+  ],
+  "defects_corrected": [
+    "first-generation shortfalls (Vol IV ~11.3k raw; Vols II/III ~15.4k raw) -> widened chapter maps with framed part intros + Vol IV zoning apparatus; all volumes >15,000 both counters",
+    "fault-table detector broadened (2 -> 10 tables harvested)",
+    "HB-07 expanded 9pp/1,992w -> 11pp/2,958w with generic-only authored content (anatomy, params, monitors, scenarios, pitfalls)",
+    "cosmetic 'Chapter 1: Chapter 1' title duplication fixed (disp_title), volumes rebuilt",
+    "PM-005 patch regex failure left file verified-unchanged; exact-text reapply (CP-010, 13pp)",
+    "stray README.pdf/docx from stub build removed"
+  ],
+  "manifest": "BTS-HB-01..07 NOT_STARTED -> DRAFT_FOR_REVIEW (MD + CSV); NOT_STARTED count 30; manifest PDF rebuilt 10pp",
+  "verifier_raw_qa010": {
+    "source": "BTS_Batch10_QA_Report.md",
+    "md_words_body": 1440,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 0,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 6,
+    "pdf_bytes": 86982,
+    "pdf_words_extracted": 1513,
+    "pdf_pages_with_institution_name": 6,
+    "pdf_metadata_title": "Batch 10 QA Report",
+    "docx_paragraphs": 48,
+    "docx_tables": 2,
+    "docx_words": 1395,
+    "docx_bytes": 43372
+  },
+  "next": "Phase 07 Lecture Presentations BTS-PR-01 (14 PPTX decks >=20 slides 16:9) + BTS-PR-02 (4K PNG/slide); python-pptx tooling needed; Phases 08-23 thereafter (R1/R2 holds unchanged)"
+}

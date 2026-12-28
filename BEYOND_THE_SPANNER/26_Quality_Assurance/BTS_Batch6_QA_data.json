@@ -1,0 +1,53 @@
+[
+  {
+    "source": "BTS_Textbook_CH09.md",
+    "md_words_body": 6063,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 0,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 18,
+    "pdf_bytes": 354956,
+    "pdf_words_extracted": 7343,
+    "pdf_pages_with_institution_name": 18,
+    "pdf_metadata_title": "Modern Automotive Technology and Mechanical Excellence",
+    "docx_paragraphs": 144,
+    "docx_tables": 5,
+    "docx_words": 6045,
+    "docx_bytes": 248316
+  },
+  {
+    "source": "BTS_Textbook_CH10.md",
+    "md_words_body": 6592,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 1,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 20,
+    "pdf_bytes": 313377,
+    "pdf_words_extracted": 7957,
+    "pdf_pages_with_institution_name": 20,
+    "pdf_metadata_title": "Modern Automotive Technology and Mechanical Excellence",
+    "docx_paragraphs": 185,
+    "docx_tables": 2,
+    "docx_words": 6515,
+    "docx_bytes": 206341
+  },
+  {
+    "source": "BTS_Textbook_CH05.md",
+    "md_words_body": 6276,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 0,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 17,
+    "pdf_bytes": 392745,
+    "pdf_words_extracted": 7576,
+    "pdf_pages_with_institution_name": 17,
+    "pdf_metadata_title": "Modern Automotive Technology and Mechanical Excellence",
+    "docx_paragraphs": 153,
+    "docx_tables": 8,
+    "docx_words": 6248,
+    "docx_bytes": 261393
+  }
+]
