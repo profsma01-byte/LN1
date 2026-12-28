@@ -706,8 +706,122 @@ def ev_energy_flow():
     save(img, "CH08_ev_energy_flow.png")
 
 
+def sensor_ecu_loop():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Closed-loop engine control — sensors, ECU and actuators (generic)", font("xbold", 48))
+    sensors = ["COOLANT TEMP (NTC)", "MANIFOLD PRESSURE", "CRANK SPEED (Hall)", "THROTTLE POSITION"]
+    actuators = ["INJECTORS", "IGNITION COILS", "ELECTRONIC THROTTLE", "COOLING FAN / RELAYS"]
+    for i, t in enumerate(sensors):
+        y = 300 + i * 170
+        _box(d, 60, y, 430, 130, t, None, tsize=32)
+        arrow(d, (490, y + 65), (755, y + 65), GOLD_D)
+    for i, t in enumerate(actuators):
+        y = 300 + i * 170
+        _box(d, 1830, y, 510, 130, t, None, tsize=32)
+        arrow(d, (1645, y + 65), (1825, y + 65), GOLD_D)
+    d.rounded_rectangle([760, 300, 1640, 940], 40, fill=LIGHT, outline=NAVY, width=10)
+    centre(d, (1200, 350), "ECU", font("xbold", 64))
+    centre(d, (1200, 480), "signal conditioning", font("bold", 38))
+    centre(d, (1200, 540), "divider / filtering / analog-to-digital", font("reg", 34), GREY)
+    centre(d, (1200, 650), "microcontroller + memory", font("bold", 38))
+    centre(d, (1200, 710), "strategies, fuel & spark calculations", font("reg", 34), GREY)
+    centre(d, (1200, 820), "output drivers", font("bold", 38))
+    centre(d, (1200, 880), "PWM / switched stages to actuators", font("reg", 34), GREY)
+    _dash(d, (2085, 945), (2085, 1150), GREY, 6)
+    _dash(d, (2085, 1150), (275, 1150), GREY, 6)
+    _dash(d, (275, 1150), (275, 945), GREY, 6)
+    arrow(d, (275, 990), (275, 945), GREY, 5)
+    centre(d, (1200, 1198), "engine responds — sensors report the result (feedback)", font("bold", 34), GREY)
+    centre(d, (1200, 1340), "Generic architecture — exact sensors, references and strategies are manufacturer-specific.", font("reg", 36), GREY)
+    save(img, "CH09_sensor_ecu_loop.png")
+
+
+def can_network():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "CAN bus — generic network topology (broadcast messages)", font("xbold", 48))
+    nodes = [(420, "ENGINE ECU", "engine control"), (860, "ABS / ESC", "brakes & stability"),
+             (1300, "INSTRUMENT CLUSTER", "driver information"), (1740, "DIAGNOSTIC LINK", "scan tool access")]
+    for x, t1, t2 in nodes:
+        w = 380 if t1 == "DIAGNOSTIC LINK" else 340
+        _box(d, x, 180, w, 170, t1, t2, tsize=(26 if len(t1) > 16 else 32), ssize=27)
+        d.line([(x + w // 2, 350), (x + w // 2, 520)], fill=NAVY, width=8)
+        d.ellipse([x + w // 2 - 14, 506, x + w // 2 + 14, 534], fill=NAVY)
+    _box(d, 120, 470, 240, 175, "TERMINATION", "120 ohm", tsize=30, ssize=27)
+    _box(d, 2040, 470, 240, 175, "TERMINATION", "120 ohm", tsize=30, ssize=27)
+    d.line([(360, 520), (2040, 520)], fill=BLUE, width=9)
+    d.line([(360, 580), (2040, 580)], fill=NAVY, width=9)
+    d.text((640, 472), "CAN_H", font=font("bold", 34), fill=BLUE)
+    d.text((640, 594), "CAN_L", font=font("bold", 34), fill=NAVY)
+    centre(d, (1200, 800), "Every node broadcasts identified messages; all others listen and accept only theirs.", font("reg", 36), GREY)
+    centre(d, (1200, 860), "A damaged pair or missing termination corrupts the whole segment (generic concept).", font("reg", 36), GREY)
+    centre(d, (1200, 1240), "Exact topology, speeds and termination are vehicle-specific — diagnose by manufacturer network tests.", font("reg", 36), GREY)
+    save(img, "CH09_can_network.png")
+
+
+def adas_sensors():
+    W, H = 2400, 1720
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "ADAS sensor coverage — generic top view (not to scale)", font("xbold", 50))
+    LB = (215, 230, 250); LG = (255, 240, 200)
+    d.polygon([(700, 128), (1700, 128), (1250, 360), (1150, 360)], fill=LG, outline=GOLD_D, width=4)
+    d.polygon([(950, 118), (1450, 118), (1230, 345), (1170, 345)], fill=LB, outline=BLUE, width=4)
+    d.polygon([(660, 170), (1085, 360), (1040, 400)], fill=LG, outline=GOLD_D, width=4)
+    d.polygon([(1740, 170), (1315, 360), (1360, 400)], fill=LG, outline=GOLD_D, width=4)
+    d.polygon([(950, 1540), (1450, 1540), (1230, 1255), (1170, 1255)], fill=LB, outline=BLUE, width=4)
+    d.rounded_rectangle([1050, 300, 1350, 1300], 70, fill=LIGHT, outline=NAVY, width=9)
+    for wx, wy in [(975, 380), (1355, 380), (975, 1020), (1355, 1020)]:
+        d.rounded_rectangle([wx, wy, wx + 70, wy + 210], 18, fill=INK)
+    d.ellipse([1000, 500, 1400, 900], outline=GREY, width=5)
+    for sx, sy, col in [(1200, 325, BLUE), (1200, 365, GOLD_D), (1075, 365, GOLD_D), (1325, 365, GOLD_D),
+                        (1200, 1275, BLUE), (1200, 700, GREY), (1085, 315, NAVY), (1315, 315, NAVY),
+                        (1085, 1285, NAVY), (1315, 1285, NAVY)]:
+        d.ellipse([sx - 17, sy - 17, sx + 17, sy + 17], fill=col)
+    def lab(x, y, text, tx, ty, col=NAVY):
+        centre(d, (x, y), text, font("bold", 36), col)
+        d.line([(x + (200 if tx > x else -200), y + 24), (tx, ty)], fill=GREY, width=5)
+    lab(430, 130, "front camera", 1150, 300, BLUE)
+    lab(430, 240, "front radar", 1170, 360, GOLD_D)
+    centre(d, (1970, 300), "corner radars", font("bold", 36), GOLD_D)
+    d.line([(1780, 330), (1345, 365)], fill=GREY, width=5)
+    centre(d, (1970, 1250), "rear camera / radar", font("bold", 36), BLUE)
+    d.line([(1780, 1270), (1330, 1275)], fill=GREY, width=5)
+    lab(430, 1250, "ultrasonic sensors", 1070, 1280)
+    lab(430, 700, "lidar (where fitted)", 1020, 700, GREY)
+    centre(d, (1970, 1010), "blind-spot zones", font("bold", 36), GOLD_D)
+    d.line([(1760, 1030), (1430, 1060)], fill=GREY, width=5)
+    centre(d, (1200, 1640), "Generic coverage illustration — sensor types, positions and ranges vary by vehicle and options.", font("reg", 36), GREY)
+    save(img, "CH10_adas_sensors.png")
+
+
+def digital_workflow():
+    W, H = 2400, 1400
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Digital diagnostic workflow — vehicle data to verified repair (generic)", font("xbold", 48))
+    boxes = [(60, "VEHICLE + INTERFACE", "scan tool / telematics data"),
+             (640, "TECHNICIAN + GUIDED DATA", "tests, service information"),
+             (1220, "AI-ASSISTED SEARCH", "summaries, pattern prompts"),
+             (1800, "VERIFIED REPAIR + RECORD", "road test, documentation")]
+    for x, t1, t2 in boxes:
+        _box(d, x, 330, 480, 200, t1, t2, tsize=31, ssize=27)
+    for x in (540, 1120, 1700):
+        arrow(d, (x, 430), (x + 95, 430), GOLD_D)
+    _dash(d, (2040, 535), (2040, 765), GREY, 6)
+    _dash(d, (2040, 765), (300, 765), GREY, 6)
+    _dash(d, (300, 765), (300, 540), GREY, 6)
+    arrow(d, (300, 585), (300, 540), GREY, 5)
+    centre(d, (1200, 808), "repair verified against live data — evidence loop closed", font("bold", 34), GREY)
+    d.rounded_rectangle([340, 950, 2060, 1120], 36, fill=GL, outline=NAVY, width=7)
+    centre(d, (1200, 985), "HUMAN VERIFICATION RULE", font("bold", 38))
+    centre(d, (1200, 1045), "AI output is information to be tested, not a diagnosis — verify everything (Chapter 4 discipline).", font("reg", 30), GREY)
+    centre(d, (1200, 1252), "Generic workflow — tool capabilities, subscriptions and remote-support arrangements vary by workshop and manufacturer.", font("reg", 34), GREY)
+    save(img, "CH10_digital_workflow.png")
+
+
 if __name__ == "__main__":
     vehicle_layouts(); vin_structure(); four_stroke(); lubrication()
     circuit_ohms(); wiring_symbols(); diagnostic_workflow(); scanner_screen()
     fuel_system(); injector_pulse(); gearbox_schematic(); gear_ratios()
     brake_system(); strut_suspension(); powertrain_topology(); ev_energy_flow()
+    sensor_ecu_loop(); can_network(); adas_sensors(); digital_workflow()
