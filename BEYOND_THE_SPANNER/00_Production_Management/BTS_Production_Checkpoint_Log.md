@@ -8,7 +8,7 @@ mode: 100% Online
 duration: Two Weeks (14 Days)
 website: www.tbuglobalextensionusa.com
 president: Prof. Adeleke Daniel Durojaiye (PhD)
-status_line: CHECKPOINT LOG v1.1 — CP-010 VERIFIED — 28 December 2026
+status_line: CHECKPOINT LOG v1.2 — CP-011 VERIFIED — 28 December 2026
 short_title: BTS Production Checkpoint Log
 ---
 # 1. How this log works
@@ -145,13 +145,24 @@ QA evidence: `26_Quality_Assurance/BTS_Batch9_QA_Report` (+ JSON). Manifest upda
 
 QA evidence: `26_Quality_Assurance/BTS_Batch10_QA_Report` (+ JSON). Manifest updated: BTS-HB-01 to BTS-HB-07 now DRAFT_FOR_REVIEW (MD + CSV; 30 items remain NOT_STARTED). Register unchanged (A1–A13, R1–R2 OPEN). Next in order: Phase 07 Lecture Presentations (BTS-PR-01 fourteen 16:9 PPTX decks, minimum 20 slides each; BTS-PR-02 individual 4K slide PNGs), then Phases 08–23 per BTS-PM-001.
 
+# Checkpoint CP-011 — Batch 11, 28 December 2026 — VERIFIED
+
+**Phase scope completed:** Phases 07 (Presentations) and 08 (Slide Images) COMPLETE — BTS-PR-01 (fourteen 16:9 PPTX decks, BTS_DAY01…DAY14_Presentation.pptx) and BTS-PR-02 (320 individual 3840 × 2160 slide PNGs in `06_Lecture_Presentations/slide_images/`), dual-rendered from a single slide-data model extracted from the verified chapters by the new `tools/generate_presentations.py`. Every deck has 21–24 slides (320 total ≥ 280), institutional footer on every slide, no logo, speaker notes citing source sections, both chapter schematic figures embedded, and no answers (separation preserved). Two defects were caught and fixed pre-issue: Day 02 assembled at 19 slides (below the 20-slide minimum — cured structurally with a roadmap slide in every deck plus a terminology-continuation guarantee), and a set-logic bug in the presentations terminology parser that had emptied key-terms slides (fixed; all decks regenerated; BTS-QA-011 §5).
+
+| ID | File | Verified size |
+|---|---|---|
+| BTS-PR-01 | BTS_DAY01…DAY14_Presentation.pptx (06_Lecture_Presentations) | 14 decks; 320 slides total (21–24/deck); 13.333 × 7.5 in (16:9 verified by read-back) |
+| BTS-PR-02 | slide_images/BTS_DAYxx_Slide_***_4K.png | 320 PNGs, each exactly 3840 × 2160 px (all measured) |
+
+QA evidence: `26_Quality_Assurance/BTS_Batch11_QA_Report` (+ JSON). Manifest updated: BTS-PR-01 and BTS-PR-02 now DRAFT_FOR_REVIEW (MD + CSV; 28 items remain NOT_STARTED). Register unchanged (A1–A13, R1–R2 OPEN). Next in order: Phase 09 video scripts and narration (BTS-NR-01: 14 modules, 20+ scenes each, 17,000–20,000 words per module) with spoken narration by the selected production voice voice-00 (Phase 10, BTS-NR-02), then Phases 10–23.
+
 # 3. Next outstanding tasks (in order)
 
 1. **Institutional review of Batch 1** (this log, BTS-PM-001 to 004, prospectus, handbook). Record decisions against Section 4 register items; supply confirmed values for placeholders or confirm they remain placeholders at publication.
-2. **Phase 07 Lecture Presentations (BTS-PR-01/PR-02)** per BTS-PM-001 §3: fourteen 16:9 PPTX decks (minimum 20 slides each, institutional footer, no logo) built from the verified chapters, then individual 4K slide PNGs (3840 × 2160) per slide. Specialist reviews (R1) remain outstanding and gate publication, not presentation drafting. (Voice audition completed at CP-010: user selected voice-00 for programme narration, Phases 09–10.)
-3. Phases 08–23 in order per BTS-PM-001 Section 3 (Phase 07 assigned at task 2 above), each ending at a new verified checkpoint appended here.
+2. **Phase 09 Video Scripts and Narration (BTS-NR-01, then BTS-NR-02 audio)** per BTS-PM-001 §3: scene-by-scene scripts and storyboards for 14 modules (20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module) generated from the verified chapters and Phase 07 slide imagery, with spoken narration recorded in the selected production voice voice-00 (CP-010). Specialist reviews (R1) remain outstanding and gate publication, not script drafting; Chapter 8/10 boundary content stays recognition/referral-only in scripts and narration.
+3. Phases 10–23 in order per BTS-PM-001 Section 3 (Phase 09 assigned at task 2 above), each ending at a new verified checkpoint appended here.
 
-**Exact resume instruction for the next session:** open this log at CP-010, confirm no checkpoint supersedes it, then begin task 2 (Phase 07 Lecture Presentations production, BTS-PR-01/BTS-PR-02) unless institutional feedback recorded in Section 5 redirects the order. Do not re-open verified batches for cosmetic changes unless the Section 4 register records a decision requiring them.
+**Exact resume instruction for the next session:** open this log at CP-010, confirm no checkpoint supersedes it, then begin task 2 (Phase 09 video script production, BTS-NR-01, with voice-00 narration) unless institutional feedback recorded in Section 5 redirects the order. Do not re-open verified batches for cosmetic changes unless the Section 4 register records a decision requiring them.
 
 # 4. Outstanding Approvals and Issues Register
 
@@ -190,6 +201,7 @@ No register item may be closed by assumption. Closure requires the confirmed val
 | 28 Dec 2026 | CP-007 | Textbook Chapters 11–14 produced and verified as DRAFT_FOR_REVIEW — chapter sequence complete (BTS-TB-01 to -14 drafted). 6,000+ words each on both counters; 2 embedded figures each; all calculations independently re-derived with no defects found; boundary audits passed (safety values, service terms, generic money units, A6–A8 openness); BTS-QA-007. Manifest TB-11–TB-14 → DRAFT_FOR_REVIEW; Chapter 11 safety-specialist hold recorded before dependent media. Next: BTS-TB-00, then workbook Units 01–14. |
 | 28 Dec 2026 | CP-009 | Phase 05 COMPLETE: BTS-WB-01 (104 pp., answers marker-verified absent) and BTS-WB-02 (101 pp., keys/model points/assessor guidance) generated as a separated pair from verified chapters (tools/generate_workbooks.py); Chapter 10 Expected-span leak caught pre-issue and fixed; page spec 100–150 met both editions (BTS-QA-009). Manifest WB-01/WB-02 → DRAFT_FOR_REVIEW (37 NOT_STARTED). Next: voice audition before audio phases. |
 | 28 Dec 2026 | CP-010 | Phase 06 COMPLETE: HB-01…05 (15,000+ words each; Vol IV boundary-scoped to CH08 recognition/referral), HB-06 pocket guide, HB-07 generic-only OBD-II guide — generated from verified chapters (tools/generate_handbooks.py; BTS-QA-010). Voice audition completed: user selected voice-00 (educational narration) for Phases 09–10. Manifest HB-01…07 → DRAFT_FOR_REVIEW (30 NOT_STARTED). Next: Phase 07 presentations. |
+| 28 Dec 2026 | CP-011 | Phases 07+08 COMPLETE: BTS-PR-01 fourteen 16:9 PPTX decks (320 slides, 21–24/deck, footer, no logo) + BTS-PR-02 320 individual 3840×2160 PNGs, dual-rendered from verified chapters (tools/generate_presentations.py; BTS-QA-011). Day-02 slide-count and terms-parser defects fixed pre-issue; all decks regenerated and verified. Manifest PR-01/PR-02 → DRAFT_FOR_REVIEW (28 NOT_STARTED). Next: Phase 09 scripts/narration (voice-00). |
 | 28 Dec 2026 | CP-008 | Phase 04 COMPLETE: BTS-TB-00 front/back matter produced (29 pp.; glossary/tables/formula/answer apparatus extracted programmatically from verified chapters, counts reconciled) and whole-textbook EPUB compiled (16 spine sections, 28 figures, structural verification passed; BTS-QA-008). Builder guard-order defect fixed in passing. Manifest TB-00 → DRAFT_FOR_REVIEW. Next: Phase 05 workbooks WB-01/WB-02. |
 
 # 6. Standing production rules (carry into every future checkpoint)

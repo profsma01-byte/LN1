@@ -30,8 +30,8 @@ BTS-HB-04,9,Reference Handbook Vol IV — Hybrid and Electric Vehicle Technology
 BTS-HB-05,9,"Reference Handbook Vol V — Workshop Management, Entrepreneurship and Professional Excellence","PDF, DOCX","15,000+ words; covers; glossary; references",06,DRAFT_FOR_REVIEW,Specialist review,BTS_Handbook_VolV
 BTS-HB-06,9,"Troubleshooting Pocket Guide (mobile-friendly, condensed)","PDF, DOCX",Searchable; one-concept quick-reference format,06,DRAFT_FOR_REVIEW,Specialist review,BTS_Pocket_Troubleshooting_Guide
 BTS-HB-07,9,OBD-II Reference Guide (searchable),"PDF, DOCX",Generic code and data guidance; no fabricated manufacturer data,06,DRAFT_FOR_REVIEW,Specialist review,BTS_OBDII_Reference_Guide
-BTS-PR-01,10,Lecture Presentations — 14 modules,"PPTX, PDF",Minimum 20 slides per module; 280+ total; 16:9; institutional footer; no logo,07,NOT_STARTED,Technical review,BTS_DAYxx_Presentation
-BTS-PR-02,10,Individual 4K Slide Images,PNG,One 3840 x 2160 PNG per slide; minimum 280 files; no collages,08,NOT_STARTED,Dimension verification,BTS_DAYxx_Slide_001_4K
+BTS-PR-01,10,Lecture Presentations — 14 modules,"PPTX, PDF",Minimum 20 slides per module; 280+ total; 16:9; institutional footer; no logo,07,DRAFT_FOR_REVIEW,Technical review,BTS_DAYxx_Presentation
+BTS-PR-02,10,Individual 4K Slide Images,PNG,One 3840 x 2160 PNG per slide; minimum 280 files; no collages,08,DRAFT_FOR_REVIEW,Dimension verification,BTS_DAYxx_Slide_001_4K
 BTS-NR-01,11,Video Lecture Scripts and Storyboards,"TXT, DOCX","14 modules; 20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module",09,NOT_STARTED,Technical review; voice selection precedes audio,BTS_DAYxx_Scene_001_Script
 BTS-NR-02,11,Spoken Narration Audio,"WAV, MP3",Single auditioned production voice; durations reported from actual counts,10,NOT_STARTED,User voice selection at audition,BTS_DAYxx_Narration
 BTS-NR-03,11,Subtitles,"SRT, VTT",Synchronised to final narration per module,10,NOT_STARTED,Sync check,BTS_DAYxx_Subtitles

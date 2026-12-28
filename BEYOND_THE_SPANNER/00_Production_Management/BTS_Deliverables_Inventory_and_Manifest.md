@@ -54,8 +54,8 @@ Status vocabulary: `NOT_STARTED` · `IN_PRODUCTION` · `DRAFT_FOR_REVIEW` · `UN
 | BTS-HB-05 | Reference Handbook Vol V — Workshop Management, Entrepreneurship and Professional Excellence | PDF, DOCX | 15,000+ words; covers; glossary; references | 06 | DRAFT_FOR_REVIEW |
 | BTS-HB-06 | Troubleshooting Pocket Guide (mobile-friendly, condensed) | PDF, DOCX | Searchable; one-concept quick-reference format | 06 | DRAFT_FOR_REVIEW |
 | BTS-HB-07 | OBD-II Reference Guide (searchable) | PDF, DOCX | Generic code and data guidance; no fabricated manufacturer data | 06 | DRAFT_FOR_REVIEW |
-| BTS-PR-01 | Lecture Presentations — 14 modules | PPTX, PDF | Minimum 20 slides per module; 280+ total; 16:9; institutional footer; no logo | 07 | NOT_STARTED |
-| BTS-PR-02 | Individual 4K Slide Images | PNG | One 3840 x 2160 PNG per slide; minimum 280 files; no collages | 08 | NOT_STARTED |
+| BTS-PR-01 | Lecture Presentations — 14 modules | PPTX, PDF | Minimum 20 slides per module; 280+ total; 16:9; institutional footer; no logo | 07 | DRAFT_FOR_REVIEW |
+| BTS-PR-02 | Individual 4K Slide Images | PNG | One 3840 x 2160 PNG per slide; minimum 280 files; no collages | 08 | DRAFT_FOR_REVIEW |
 | BTS-NR-01 | Video Lecture Scripts and Storyboards | TXT, DOCX | 14 modules; 20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module | 09 | NOT_STARTED |
 | BTS-NR-02 | Spoken Narration Audio | WAV, MP3 | Single auditioned production voice; durations reported from actual counts | 10 | NOT_STARTED |
 | BTS-NR-03 | Subtitles | SRT, VTT | Synchronised to final narration per module | 10 | NOT_STARTED |
