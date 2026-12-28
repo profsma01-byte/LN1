@@ -366,8 +366,189 @@ def scanner_screen():
            "Example values only — not a specification. Interpret with service information for the exact vehicle.", font("reg", 38), GREY)
     save(img, "CH04_scanner_screen.png")
 
-# --- appended generators require explicit calls in main guard below ---
+def _box(d, x, y, w, h, title, sub=None, tsize=40, ssize=32):
+    d.rounded_rectangle([x, y, x + w, y + h], 36, fill="white", outline=NAVY, width=7)
+    if sub:
+        centre(d, (x + w // 2, y + h // 2 - 52), title, font("bold", tsize))
+        centre(d, (x + w // 2, y + h // 2 + 12), sub, font("reg", ssize), GREY)
+    else:
+        centre(d, (x + w // 2, y + h // 2 - 24), title, font("bold", tsize))
+
+
+def _dash(d, p1, p2, colour=GREY, width=5, step=26, gap=18):
+    import math
+    x1, y1 = p1; x2, y2 = p2
+    L = math.hypot(x2 - x1, y2 - y1)
+    if L == 0:
+        return
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    t = 0
+    while t < L:
+        t2 = min(t + step, L)
+        d.line([(x1 + ux * t, y1 + uy * t), (x1 + ux * t2, y1 + uy * t2)], fill=colour, width=width)
+        t = t2 + gap
+
+
+GL = (255, 240, 200)  # light gold fill
+
+
+def fuel_system():
+    W, H = 2400, 1700
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Electronic fuel injection — generic port-injection layout (not to scale)", font("xbold", 50))
+    # fuel lane
+    _box(d, 60, 245, 400, 170, "FUEL TANK", "in-tank pump (typical)")
+    _box(d, 580, 245, 340, 170, "FUEL FILTER")
+    d.rounded_rectangle([1040, 285, 2260, 375], 30, fill=GL, outline=NAVY, width=7)
+    centre(d, (1650, 306), "FUEL RAIL — pressurized fuel to every injector", font("bold", 36))
+    arrow(d, (460, 330), (575, 330), GOLD_D)
+    arrow(d, (920, 330), (1035, 330), GOLD_D)
+    # regulator symbol on rail end + dashed return line
+    d.ellipse([2135, 285, 2225, 375], fill="white", outline=NAVY, width=7)
+    centre(d, (2180, 218), "pressure regulator", font("bold", 34))
+    _dash(d, (2180, 375), (2180, 760))
+    _dash(d, (2180, 760), (150, 760))
+    _dash(d, (150, 760), (150, 418))
+    centre(d, (1000, 706), "return to tank — return-type systems only", font("reg", 32), GREY)
+    # injectors + spray cones
+    for cx in (1200, 1480, 1760, 2040):
+        d.rounded_rectangle([cx - 85, 415, cx + 85, 555], 24, fill="white", outline=NAVY, width=6)
+        centre(d, (cx, 438), "FUEL", font("bold", 30))
+        centre(d, (cx, 476), "INJECTOR", font("bold", 28))
+        d.polygon([(cx - 95, 690), (cx + 95, 690), (cx, 555)], fill=GL, outline=GOLD_D, width=4)
+    # air lane
+    _box(d, 60, 860, 400, 170, "AIR FILTER")
+    _box(d, 580, 860, 340, 170, "MAF SENSOR", "measures air mass")
+    _box(d, 1040, 860, 400, 170, "THROTTLE BODY", "controls air flow")
+    d.rounded_rectangle([1560, 860, 2340, 1030], 36, fill="white", outline=NAVY, width=7)
+    centre(d, (1950, 908), "INTAKE MANIFOLD", font("bold", 40))
+    centre(d, (1950, 972), "injectors spray here, upstream of intake valves", font("reg", 28), GREY)
+    arrow(d, (460, 945), (575, 945), BLUE)
+    arrow(d, (920, 945), (1035, 945), BLUE)
+    arrow(d, (1440, 945), (1555, 945), BLUE)
+    arrow(d, (1950, 1035), (1950, 1155), BLUE)
+    _box(d, 1560, 1160, 780, 200, "CYLINDERS", "air + fuel + spark burn here")
+    # ECU + dashed control lines
+    _dash(d, (1060, 1310), (1150, 1310)); _dash(d, (1150, 1310), (1150, 1033))
+    _dash(d, (900, 1420), (900, 1482)); _dash(d, (900, 1482), (1500, 1482)); _dash(d, (1500, 1482), (1500, 560))
+    d.rounded_rectangle([60, 1200, 1060, 1420], 36, fill="white", outline=NAVY, width=7)
+    centre(d, (560, 1252), "ECU — ENGINE COMPUTER", font("bold", 40))
+    centre(d, (560, 1324), "calculates injector pulse width from air measurement", font("reg", 32), GREY)
+    centre(d, (560, 1376), "drives throttle actuator and pump relay (types vary)", font("reg", 32), GREY)
+    centre(d, (1200, 1552),
+           "Generic port-injection layout. Direct-injection systems differ (injectors in the cylinder, much higher pressure).",
+           font("reg", 36), GREY)
+    save(img, "CH05_fuel_system.png")
+
+
+def injector_pulse():
+    W, H = 2400, 1450
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Injector pulse width — fuel is metered by opening time", font("xbold", 50))
+
+    def wave(base_y, top_y, width):
+        pts = [(500, base_y)]
+        for sx in (560, 1180, 1800):
+            pts += [(sx, base_y), (sx, top_y), (sx + width, top_y), (sx + width, base_y)]
+        pts.append((2320, base_y))
+        d.line(pts, fill=NAVY, width=8)
+
+    def bracket(x1, x2, y, label_y, text):
+        d.line([(x1, y), (x2, y)], fill=GOLD_D, width=6)
+        d.line([(x1, y - 18), (x1, y + 18)], fill=GOLD_D, width=6)
+        d.line([(x2, y - 18), (x2, y + 18)], fill=GOLD_D, width=6)
+        centre(d, ((x1 + x2) // 2, label_y), text, font("bold", 38), GOLD_D)
+
+    d.text((60, 300), "IDLE / LIGHT LOAD", font=font("bold", 40), fill=NAVY)
+    d.text((60, 356), "(example pulse: a few ms)", font=font("reg", 34), fill=GREY)
+    wave(560, 300, 160)
+    bracket(560, 720, 215, 140, "short pulse — small fuel quantity")
+    d.text((60, 830), "HIGH LOAD / FULL POWER", font=font("bold", 40), fill=NAVY)
+    d.text((60, 886), "(example pulse: many ms)", font=font("reg", 34), fill=GREY)
+    wave(1090, 830, 440)
+    bracket(560, 1000, 715, 640, "long pulse — large fuel quantity")
+    d.text((60, 1240), "Pulse width (opening time) sets the fuel quantity per cycle. Duty cycle = pulse time / cycle time (Worked Example 5.1).", font=font("reg", 36), fill=GREY)
+    d.text((60, 1310), "Pulse times shown are teaching examples only — actual values are engine- and condition-specific.", font=font("reg", 36), fill=GREY)
+    save(img, "CH05_injector_pulse.png")
+
+
+def gearbox_schematic():
+    W, H = 2400, 1680
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Manual gearbox principle — generic constant-mesh schematic (not to scale)", font("xbold", 50))
+    d.line([(380, 470), (2230, 470)], fill=NAVY, width=8)      # input shaft
+    d.line([(560, 890), (2230, 890)], fill=NAVY, width=8)      # countershaft
+    _box(d, 60, 330, 320, 280, "ENGINE")
+    d.rounded_rectangle([430, 390, 500, 550], 24, fill=GL, outline=NAVY, width=7)
+    centre(d, (465, 318), "CLUTCH", font("bold", 36))
+    pairs = [(850, 90, 330, True, "1st gear pair", "small to large: torque multiplied"),
+             (1450, 160, 260, False, "2nd gear pair", "medium pair"),
+             (1980, 210, 210, False, "3rd gear pair", "equal gears: direct drive")]
+    for cx, rt, rb, sel, lab, sub in pairs:
+        col = GOLD_D if sel else NAVY
+        fill = GL if sel else "white"
+        wd = 10 if sel else 7
+        d.ellipse([cx - rt, 470 - rt, cx + rt, 470 + rt], fill=fill, outline=col, width=wd)
+        d.ellipse([cx - rb, 890 - rb, cx + rb, 890 + rb], fill=fill, outline=col, width=wd)
+        d.ellipse([cx - 18, 452, cx + 18, 488], fill=col)
+        d.ellipse([cx - 18, 872, cx + 18, 908], fill=col)
+    for cx, rt, rb, sel, lab, sub in pairs:
+        centre(d, (cx, 150 if sel else 190), lab, font("bold", 40), GOLD_D if sel else NAVY)
+    centre(d, (850, 1252), "small to large: torque multiplied", font("reg", 34), GREY)
+    centre(d, (1450, 1192), "medium pair", font("reg", 34), GREY)
+    centre(d, (1980, 1142), "equal gears: direct drive", font("reg", 34), GREY)
+    d.line([(500, 470), (850, 470)], fill=GOLD_D, width=10)
+    arrow(d, (850, 470), (850, 884), GOLD_D, 9)
+    d.line([(850, 890), (1980, 890)], fill=GOLD_D, width=9)
+    d.text((900, 640), "power flow", font=font("bold", 34), fill=GOLD_D)
+    centre(d, (1200, 1352), "Input shaft (top) is driven by the engine through the clutch; the countershaft (below) carries the larger gears.", font("reg", 36), GREY)
+    centre(d, (1200, 1410), "One pair at a time drives the output shaft, which is coaxial with the input shaft and leaves to the right.", font("reg", 36), GREY)
+    centre(d, (1200, 1468), "Reverse uses an extra idler gear (omitted). Layouts differ: FWD transaxles combine gearbox and final drive.", font("reg", 36), GREY)
+    save(img, "CH06_gearbox_schematic.png")
+
+
+def gear_ratios():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Gear ratios — torque multiplication by gear (illustrative example ratios)", font("xbold", 48))
+    X0, SCALE = 460, 416.7
+    _dash(d, (877, 265), (877, 1085))
+    centre(d, (877, 192), "1.00 : 1", font("bold", 36), GREY)
+    rows = [("1st gear", 3.60, NAVY, "white", "starting gear — greatest torque multiplication, lowest road speed"),
+            ("2nd gear", 2.10, NAVY, "white", "acceleration gear"),
+            ("3rd gear", 1.40, NAVY, "white", "mid-range gear"),
+            ("4th gear", 1.00, GOLD, NAVY, "direct drive"),
+            ("5th gear", 0.80, BLUE, None, "overdrive — output faster than input"),
+            ("Reverse", 3.20, (110, 122, 140), "white", "reverse — opposite direction (idler gears)")]
+    y = 300
+    for name, ratio, colr, tcol, desc in rows:
+        w = int(ratio * SCALE)
+        d.rounded_rectangle([X0, y, X0 + w, y + 74], 18, fill=colr)
+        f = font("bold", 40)
+        d.text((400 - d.textlength(name, font=f), y + 14), name, font=f, fill=NAVY)
+        d.text((X0 + w + 24, y + 14), f"{ratio:.2f} : 1", font=f, fill=NAVY)
+        fd = font("reg", 34)
+        if tcol is not None:
+            d.text((X0 + w - 24 - d.textlength(desc, font=fd), y + 20), desc, font=fd, fill=tcol)
+        else:
+            d.text((X0 + w + 24 + d.textlength(f"{ratio:.2f} : 1", font=f) + 56, y + 18), desc, font=fd, fill=GREY)
+        y += 130
+    d.line([(60, y + 10), (2340, y + 10)], fill=GREY, width=4)
+    y += 55
+    w = int(3.90 * SCALE)
+    d.rounded_rectangle([X0, y, X0 + w, y + 74], 18, fill=(150, 162, 178))
+    f = font("bold", 40)
+    d.text((400 - d.textlength("Final drive", font=f), y + 14), "Final drive", font=f, fill=NAVY)
+    d.text((X0 + w + 24, y + 14), "3.90 : 1", font=f, fill=NAVY)
+    fd = font("reg", 34)
+    desc = "applies in every forward gear"
+    d.text((X0 + w - 24 - d.textlength(desc, font=fd), y + 20), desc, font=fd, fill="white")
+    d.text((60, y + 135), "Overall ratio = gear ratio x final-drive ratio (1st gear: 3.60 x 3.90 = approx. 14.0 : 1 — see Worked Example 6.1).", font=font("reg", 36), fill=GREY)
+    d.text((60, y + 200), "Example ratios for teaching only — every transmission differs. Never use these values for service.", font=font("reg", 36), fill=GREY)
+    save(img, "CH06_gear_ratios.png")
+
 
 if __name__ == "__main__":
     vehicle_layouts(); vin_structure(); four_stroke(); lubrication()
     circuit_ohms(); wiring_symbols(); diagnostic_workflow(); scanner_screen()
+    fuel_system(); injector_pulse(); gearbox_schematic(); gear_ratios()
