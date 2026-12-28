@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP-013",
+  "batch": 13,
+  "date": "2026-12-28",
+  "qa_report": "BTS-QA-013",
+  "phase_scope": ["09 Video Scripts and Narration (COMPLETE)"],
+  "deliverables": {
+    "BTS-NR-01": {
+      "status": "DRAFT_FOR_REVIEW",
+      "modules_completed": 14,
+      "modules_total": 14,
+      "modules_this_batch": [
+        {"day": 5, "chapter": "CH05", "scenes": 24, "narration_words": 17858, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 35},
+        {"day": 6, "chapter": "CH06", "scenes": 24, "narration_words": 17940, "est_runtime_min_at_130wpm": 138, "script_pdf_pages": 35},
+        {"day": 7, "chapter": "CH07", "scenes": 23, "narration_words": 17925, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 35},
+        {"day": 8, "chapter": "CH08", "scenes": 22, "narration_words": 17830, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 35},
+        {"day": 9, "chapter": "CH09", "scenes": 23, "narration_words": 17868, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36},
+        {"day": 10, "chapter": "CH10", "scenes": 22, "narration_words": 18127, "est_runtime_min_at_130wpm": 139, "script_pdf_pages": 36},
+        {"day": 11, "chapter": "CH11", "scenes": 23, "narration_words": 17933, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36},
+        {"day": 12, "chapter": "CH12", "scenes": 23, "narration_words": 17860, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36},
+        {"day": 13, "chapter": "CH13", "scenes": 24, "narration_words": 17910, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36},
+        {"day": 14, "chapter": "CH14", "scenes": 22, "narration_words": 17905, "est_runtime_min_at_130wpm": 137, "script_pdf_pages": 36}
+      ],
+      "totals_all_14_modules": {"scenes": 322, "narration_words": 251074, "est_runtime_min_at_130wpm": 1932, "narration_txt_files": 322},
+      "spec": "14 modules; 20+ scenes each; full Section 11 scene template; 17,000-20,000 words per module",
+      "spec_met_all_modules": true,
+      "min_scenes_margin": "22 scenes minimum (spec 20)",
+      "min_words_margin": "Day04 +789 above 17,000 floor"
+    },
+    "BTS-NR-02": {
+      "status": "IN_PRODUCTION",
+      "note": "Unchanged this batch: voice-00 pilot = Module 1 Scenes 1-3 (10 MP3s, 896.5 s) from CP-012. Bulk recording is Phase 10 work."
+    }
+  },
+  "boundary_audit": {
+    "Day08_CH08_HV": "recognition/referral only; traction-circuit work referral territory (Section 8.11); no procedures/values",
+    "Day09_CH09_restraints": "Section 9.12 referral only; no restraint service authorized",
+    "Day10_CH10_ADAS": "documentation/referral only; calibration manufacturer-procedure-bound; no procedure/dimensions",
+    "Day11_CH11_safety": "safety principles only; no numeric limits"
+  },
+  "verification": {
+    "scripts": "verify_documents.py placeholders 0 on all 14 masters; MD 19,172-19,598 / DOCX 19,045-19,532 words",
+    "narration_txt": "322 files; markup-leak and restatement scan 0 hits; every module 22-24 scenes and 17,789-18,314 words",
+    "samples_read": ["Day08 Scene008/009 (HV boundary)", "Day09 Scene018 (restraint referral)", "Day10 calibration contexts Scenes 002/007/013/018/019", "Day11 Scene019 (safety principles)"],
+    "rebuild_hygiene": "Day01-04 rebuilt binaries reverted (counts identical to CP-012); no churn committed"
+  },
+  "manifest_note": "BTS-NR-01 -> DRAFT_FOR_REVIEW at CP-013 (Phase 09 complete). BTS-NR-02 remains IN_PRODUCTION. NOT_STARTED count unchanged at 26 (NR-01 leaves IN_PRODUCTION)."
+}
