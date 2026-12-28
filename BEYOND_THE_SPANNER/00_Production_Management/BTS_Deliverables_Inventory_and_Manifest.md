@@ -33,8 +33,8 @@ Status vocabulary: `NOT_STARTED` · `IN_PRODUCTION` · `DRAFT_FOR_REVIEW` · `UN
 | BTS-TB-00 | Textbook front and back matter | PDF, DOCX, EPUB, MD | Cover to index per Section 7 lists; glossary, tables, formula sheets, answer guide, bibliography, index | 04 | NOT_STARTED |
 | BTS-TB-01 | Textbook Chapter 1 — Foundations of Modern Automotive Technology | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure; 20 MCQ, 10 short-answer, 5 practical | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-02 | Textbook Chapter 2 — Advanced Engine Systems and Troubleshooting | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
-| BTS-TB-03 | Textbook Chapter 3 — Automotive Electrical and Electronic Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
-| BTS-TB-04 | Textbook Chapter 4 — Computerized Vehicle Diagnostics and OBD-II | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
+| BTS-TB-03 | Textbook Chapter 3 — Automotive Electrical and Electronic Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
+| BTS-TB-04 | Textbook Chapter 4 — Computerized Vehicle Diagnostics and OBD-II | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-05 | Textbook Chapter 5 — Fuel Injection Systems and Engine Performance | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
 | BTS-TB-06 | Textbook Chapter 6 — Modern Transmission Systems and Maintenance | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |
 | BTS-TB-07 | Textbook Chapter 7 — Braking, Steering and Suspension Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | NOT_STARTED |

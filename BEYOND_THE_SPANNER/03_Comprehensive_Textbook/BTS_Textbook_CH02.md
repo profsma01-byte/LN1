@@ -220,26 +220,26 @@ Petrol engines ignite a prepared mixture by spark; diesels ignite injected fuel 
 
 ### Multiple-choice questions (choose the best answer)
 
-1. In a diesel engine, combustion begins when: A. spark fires  B. fuel meets compressed hot air  C. throttle opens  D. glow plug only.
-2. The power stroke is characterised by: A. inlet open, piston down  B. both valves closed, piston driven down  C. exhaust open, piston up  D. both valves open.
-3. Displacement per cylinder depends on: A. bore only  B. stroke only  C. bore, stroke and π/4  D. compression ratio.
-4. Compression ratio = : A. Vs ÷ Vc  B. (Vs + Vc) ÷ Vc  C. Vc ÷ Vs  D. Vs × Vc.
-5. A wet compression test mainly discriminates: A. fan faults  B. rings vs valves/head sealing  C. thermostat  D. oil grade.
-6. Leak-down air heard at the oil filler indicates: A. inlet valve  B. exhaust valve  C. ring/bore leakage  D. head gasket only.
-7. SAE 5W-30: the “30” describes: A. cold cranking  B. hot viscosity grade  C. pressure  D. drain interval.
-8. The pressure cap's functions include: A. pumping coolant  B. raising boiling point and sealing system  C. opening thermostat  D. filtering oil.
-9. Overheating only in traffic most directly suggests: A. stuck thermostat  B. airflow/fan-side restriction  C. burnt valve  D. low oil pressure.
-10. Blue puff mainly at start-up after rest suggests: A. ring wear only  B. valve stem seals  C. fan failure  D. wrong fuel.
-11. A deep knock rising with load demands: A. drive on for a month  B. stop and measure oil pressure  C. thicker oil guess  D. ignore if lamp off.
-12. Interference-engine belt failure can cause: A. nothing ever  B. piston–valve contact  C. fan stop only  D. oil dilution.
-13. Thermostat stuck open typically causes: A. overheating  B. chronic cold running  C. knock  D. oil burning.
-14. Timing marks should be verified after timing work through: A. quarter turn  B. two crankshaft revolutions  C. one piston stroke  D. road test only.
-15. P = 180 × 5,000 ÷ 9,549 ≈: A. 9.4 kW  B. 18 kW  C. 94.2 kW  D. 942 kW.
-16. Milky residue under oil filler alone proves: A. head-gasket failure  B. nothing conclusive  C. overfilled oil  D. diesel fuel.
-17. PCV valve stuck abnormally can cause: A. overheating  B. excess oil consumption  C. knock  D. brake fade.
-18. Cooling pressure tests are performed: A. hot at full pressure  B. cold within cap rating  C. with cap removed  D. during road test.
-19. Exhaust restriction presents as: A. revs freely, suffocates under load  B. overheats only in traffic  C. blue smoke at start  D. cold rattle timed 2 s.
-20. Compression results are interpreted primarily by: A. universal psi number  B. manufacturer range + balance + conditions  C. loudest cylinder  D. oil grade.
+1. In a diesel engine, combustion begins when:  A. throttle opens  B. glow plug only.  C. fuel meets compressed hot air  D. spark fires
+2. The power stroke is characterised by:  A. both valves open.  B. both valves closed, piston driven down  C. exhaust open, piston up  D. inlet open, piston down
+3. Displacement per cylinder depends on:  A. stroke only  B. compression ratio.  C. bore, stroke and π/4  D. bore only
+4. Compression ratio = :  A. (Vs + Vc) ÷ Vc  B. Vs × Vc.  C. Vc ÷ Vs  D. Vs ÷ Vc
+5. A wet compression test mainly discriminates:  A. rings vs valves/head sealing  B. thermostat  C. fan faults  D. oil grade.
+6. Leak-down air heard at the oil filler indicates:  A. exhaust valve  B. ring/bore leakage  C. inlet valve  D. head gasket only.
+7. SAE 5W-30: the “30” describes:  A. drain interval.  B. cold cranking  C. pressure  D. hot viscosity grade
+8. The pressure cap's functions include:  A. pumping coolant  B. filtering oil.  C. opening thermostat  D. raising boiling point and sealing system
+9. Overheating only in traffic most directly suggests:  A. airflow/fan-side restriction  B. stuck thermostat  C. low oil pressure.  D. burnt valve
+10. Blue puff mainly at start-up after rest suggests:  A. ring wear only  B. fan failure  C. wrong fuel.  D. valve stem seals
+11. A deep knock rising with load demands:  A. thicker oil guess  B. drive on for a month  C. ignore if lamp off.  D. stop and measure oil pressure
+12. Interference-engine belt failure can cause:  A. oil dilution.  B. fan stop only  C. piston–valve contact  D. nothing ever
+13. Thermostat stuck open typically causes:  A. knock  B. chronic cold running  C. overheating  D. oil burning.
+14. Timing marks should be verified after timing work through:  A. quarter turn  B. two crankshaft revolutions  C. road test only.  D. one piston stroke
+15. P = 180 × 5,000 ÷ 9,549 ≈:  A. 18 kW  B. 942 kW.  C. 94.2 kW  D. 9.4 kW
+16. Milky residue under oil filler alone proves:  A. head-gasket failure  B. nothing conclusive  C. overfilled oil  D. diesel fuel.
+17. PCV valve stuck abnormally can cause:  A. overheating  B. knock  C. brake fade.  D. excess oil consumption
+18. Cooling pressure tests are performed:  A. with cap removed  B. during road test.  C. hot at full pressure  D. cold within cap rating
+19. Exhaust restriction presents as:  A. blue smoke at start  B. cold rattle timed 2 s.  C. revs freely, suffocates under load  D. overheats only in traffic
+20. Compression results are interpreted primarily by:  A. universal psi number  B. oil grade.  C. loudest cylinder  D. manufacturer range + balance + conditions
 
 ### Short-answer questions
 
@@ -264,7 +264,7 @@ Petrol engines ignite a prepared mixture by spark; diesels ignite injected fuel 
 
 ## 2.18 Answer guide (Chapter 2)
 
-**MCQ:** 1-B, 2-B, 3-C, 4-B, 5-B, 6-C, 7-B, 8-B, 9-B, 10-B, 11-B, 12-B, 13-B, 14-B, 15-C, 16-B, 17-B, 18-B, 19-A, 20-B.
+**MCQ:** 1-C, 2-B, 3-C, 4-A, 5-A, 6-B, 7-D, 8-D, 9-A, 10-D, 11-D, 12-C, 13-B, 14-B, 15-C, 16-B, 17-D, 18-D, 19-C, 20-D.
 **Short answers (model points):** 1 Petrol: premixed charge spark-ignited near TDC on compression. Diesel: air compressed until ignition temperature, fuel injected to ignite. 2 Per cyl 0.7854×8.0²×9.0 ≈ 452.4 cm³; ×3 ≈ 1,357 cm³. 3 Weak cranking speed lowers dynamic compression and masks sealing. 4 Oil temporarily seals rings; response implicates rings, non-response valves/head — but oil can also mask valve leakage briefly and flooded oil distorts results. 5 Film separation, cooling, cleaning/suspension, sealing, corrosion protection (any four). 6 Engine runs cold: wear, dilution, deposits, poor emissions control and heating. 7 Cold level/cap/hose inspection → cold pressure test → fan/airflow checks → thermostat/flow tests → gas/leak-down for gasket, in evidence order. 8 Rattle: seconds, cold-start timed, fades, pressure healthy. Knock: follows rpm under load, pressure/debris evidence, persists hot. 9 Inhibitor chemistry matched to metals/elastomers; boiling/freezing protection by concentration. 10 Cap: cold engine only, manufacturer release method, eye protection. Leak-down: TDC compression each cylinder, regulated pressure, secure crank from rotation.
 **Practical/analytical:** Exercise 2 expected: Cylinder 3 ring/bore path; others healthy in the exercise data; next steps consumption quantification, PCV and stem-seal corroboration before repair advice. Exercise 4: CR=(410+48)/48≈9.54:1; total 2,460 cm³.
 

@@ -214,26 +214,26 @@ Vehicles are classified by body, energy, drive arrangement and market; their arc
 
 ### Multiple-choice questions (choose the best answer)
 
-1. Torque is calculated as: A. force ÷ distance  B. force × lever length  C. force × speed  D. work ÷ time.
-2. The SI unit of power is: A. newton  B. joule  C. watt  D. pascal.
-3. 1 inch equals: A. 10 mm  B. 20 mm  C. 25.4 mm  D. 30 mm.
-4. A VIN contains how many characters in the ISO structure? A. 11  B. 14  C. 17  D. 20.
-5. Positions 1–3 of a VIN identify: A. model year  B. manufacturer (WMI)  C. plant  D. serial.
-6. 90 lbf·ft is approximately: A. 66 N·m  B. 90 N·m  C. 122 N·m  D. 1,220 N·m.
-7. Misreading 12 lbf·in as 12 lbf·ft over-torques by: A. 2×  B. 6×  C. 12×  D. 25.4×.
-8. Power from torque uses: A. P = T ÷ ω  B. P = T × ω  C. P = F × d  D. P = T × F.
-9. A transaxle combines: A. engine and gearbox  B. gearbox and final drive  C. clutch and differential only  D. steering and suspension.
-10. Resolution describes: A. accuracy  B. smallest indicated increment  C. calibration date  D. range.
-11. Before ordering parts you should primarily rely on: A. model badge  B. VIN and engine code  C. colour  D. seller advice.
-12. A vehicle supported only by a jack must: A. be worked under quickly  B. never be worked under  C. be rocked to test  D. have wheels chocked only.
-13. 32 psi is approximately: A. 32 kPa  B. 221 kPa  C. 320 kPa  D. 32 bar.
-14. Body-on-frame means: A. engine carries body  B. separate chassis carries body  C. welded monocoque  D. no chassis.
-15. Efficiency is: A. input ÷ output  B. output ÷ input × 100  C. output × input  D. losses only.
-16. A torque wrench should be stored: A. fully wound  B. at bottom of range  C. as breaker bar  D. dropped in tool tray.
-17. The model-year character of a VIN: A. is unique forever  B. repeats on a cycle  C. encodes colour  D. encodes engine size always.
-18. An Imperial gallon differs from a US gallon because: A. both are 3.785 L  B. Imperial = 4.546 L, US = 3.785 L  C. Imperial is smaller  D. no difference.
-19. FWD transverse engine packaging typically gives: A. propshaft tunnel  B. short driveshafts, compact cabin  C. rear differential  D. mid placement.
-20. A measurement record is incomplete without: A. colour  B. value, unit and instrument  C. date only  D. customer name.
+1. Torque is calculated as:  A. force × lever length  B. force × speed  C. work ÷ time.  D. force ÷ distance
+2. The SI unit of power is:  A. joule  B. watt  C. newton  D. pascal.
+3. 1 inch equals:  A. 10 mm  B. 20 mm  C. 25.4 mm  D. 30 mm.
+4. A VIN contains how many characters in the ISO structure?  A. 14  B. 17  C. 11  D. 20.
+5. Positions 1–3 of a VIN identify:  A. model year  B. plant  C. manufacturer (WMI)  D. serial.
+6. 90 lbf·ft is approximately:  A. 90 N·m  B. 1,220 N·m.  C. 66 N·m  D. 122 N·m
+7. Misreading 12 lbf·in as 12 lbf·ft over-torques by:  A. 6×  B. 25.4×.  C. 12×  D. 2×
+8. Power from torque uses:  A. P = F × d  B. P = T ÷ ω  C. P = T × ω  D. P = T × F.
+9. A transaxle combines:  A. clutch and differential only  B. steering and suspension.  C. engine and gearbox  D. gearbox and final drive
+10. Resolution describes:  A. range.  B. accuracy  C. calibration date  D. smallest indicated increment
+11. Before ordering parts you should primarily rely on:  A. seller advice.  B. model badge  C. VIN and engine code  D. colour
+12. A vehicle supported only by a jack must:  A. never be worked under  B. have wheels chocked only.  C. be worked under quickly  D. be rocked to test
+13. 32 psi is approximately:  A. 320 kPa  B. 32 kPa  C. 221 kPa  D. 32 bar.
+14. Body-on-frame means:  A. welded monocoque  B. separate chassis carries body  C. no chassis.  D. engine carries body
+15. Efficiency is:  A. losses only.  B. output × input  C. output ÷ input × 100  D. input ÷ output
+16. A torque wrench should be stored:  A. fully wound  B. at bottom of range  C. dropped in tool tray.  D. as breaker bar
+17. The model-year character of a VIN:  A. is unique forever  B. repeats on a cycle  C. encodes colour  D. encodes engine size always.
+18. An Imperial gallon differs from a US gallon because:  A. both are 3.785 L  B. Imperial = 4.546 L, US = 3.785 L  C. Imperial is smaller  D. no difference.
+19. FWD transverse engine packaging typically gives:  A. rear differential  B. mid placement.  C. short driveshafts, compact cabin  D. propshaft tunnel
+20. A measurement record is incomplete without:  A. date only  B. value, unit and instrument  C. customer name.  D. colour
 
 ### Short-answer questions
 
@@ -258,7 +258,7 @@ Vehicles are classified by body, energy, drive arrangement and market; their arc
 
 ## 1.22 Answer guide (Chapter 1)
 
-**MCQ:** 1-B, 2-C, 3-C, 4-C, 5-B, 6-C, 7-C, 8-B, 9-B, 10-B, 11-B, 12-B, 13-B, 14-B, 15-B, 16-B, 17-B, 18-B, 19-B, 20-B. (The key position varies deliberately across printed editions; here each correct option is identified by letter for instructor use — participants receive questions without this guide in the compiled textbook's question sections, with answers consolidated in the back-matter Answer Guide.)
+**MCQ:** 1-A, 2-B, 3-C, 4-B, 5-C, 6-D, 7-C, 8-C, 9-D, 10-D, 11-C, 12-A, 13-C, 14-B, 15-C, 16-B, 17-B, 18-B, 19-C, 20-B. (The key position varies deliberately across printed editions; here each correct option is identified by letter for instructor use — participants receive questions without this guide in the compiled textbook's question sections, with answers consolidated in the back-matter Answer Guide.)
 **Short answers (model points):** 1 Torque includes lever length, so the same force tightens differently on different handles. 2 65 ÷ 1.35582 ≈ 48.0 lbf·ft. 3 Variant engines/gearboxes share badges; specifications and parts differ; comebacks and wrong-fit risk. 4 Resolution = step size; accuracy = closeness to truth; a fine display can still be wrongly zeroed. 5 Over-range strain destroys calibration; storage load fatigues mechanism. 6 (100−32)×5/9 ≈ 37.8 °C; 0.750 × 25.4 = 19.05 mm. 7 Front (service access, propshaft or transaxle), mid (balance), rear (traction/cooling compromises) — any coherent four with consequences. 8 Engine/gearbox codes, weights, pressures, paint/trim for exact specification. 9 Different litres per gallon by market; confirm which gallon documents mean. 10 Clean contacts, close/zero instrument, check against reference, then measure.
 **Practical/analytical:** marked against workbook evidence and the reasoning standards of Sections 1.18–1.19; Exercise 2 expected answer: 18 lbf·ft = 216 lbf·in, twelvefold over-torque, likely thread/flange damage.
 

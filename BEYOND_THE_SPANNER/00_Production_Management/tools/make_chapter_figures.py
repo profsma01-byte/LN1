@@ -205,5 +205,169 @@ def lubrication():
            "Pressure feed to bearings; return by gravity. Oil grade and change interval: manufacturer specification only.", font("reg", 40), INK)
     save(img, "CH02_lubrication_circuit.png")
 
+
+
+# ------------------------------------------------------------- CH03 circuit --
+def circuit_ohms():
+    W, H = 2400, 1300
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Simple series circuit and Ohm's law (generic schematic)", font("xbold", 50))
+    x0, y0, x1, y1 = 420, 320, 1980, 1020
+    # wires
+    d.rectangle([x0, y0, x1, y0], fill=NAVY); d.rectangle([x0, y1, x1, y1], fill=NAVY)
+    d.rectangle([x0, y0, x0, y1], fill=NAVY); d.rectangle([x1, y0, x1, y1], fill=NAVY)
+    # battery on left side
+    d.rectangle([x0 - 26, y0 + 250, x0 + 26, y0 + 330], fill=GOLD)
+    d.rectangle([x0 - 60, y0 + 330, x0 + 60, y0 + 380], fill=NAVY)
+    centre(d, (x0 - 190, y0 + 270), "BATTERY", font("bold", 40))
+    centre(d, (x0 - 190, y0 + 320), "12 V source", font("reg", 36), GREY)
+    centre(d, (x0 - 190, y0 + 385), "+        −", font("bold", 44))
+    # switch top
+    sx, sy = 980, y0
+    d.ellipse([sx - 26, sy - 26, sx + 26, sy + 26], fill="white", outline=NAVY, width=7)
+    d.line([sx, sy, sx + 190, sy - 120], fill=NAVY, width=9)
+    centre(d, (sx + 95, sy - 210), "SWITCH", font("bold", 40))
+    # load (lamp) top right
+    lx, ly = 1620, y0
+    d.ellipse([lx - 95, ly - 95, lx + 95, ly + 95], outline=NAVY, width=8)
+    d.line([lx - 62, ly - 62, lx + 62, ly + 62], fill=GOLD_D, width=9)
+    d.line([lx - 62, ly + 62, lx + 62, ly - 62], fill=GOLD_D, width=9)
+    centre(d, (lx, ly - 205), "LOAD", font("bold", 40))
+    centre(d, (x1 + 150, y0 + 300), "GROUND", font("bold", 40))
+    centre(d, (x1 + 150, y0 + 355), "return path", font("reg", 36), GREY)
+    # current arrows
+    arrow(d, (760, y0), (900, y0), BLUE)
+    arrow(d, (1200, y0), (1470, y0), BLUE)
+    arrow(d, (x1, 700), (x1, 860), BLUE)
+    centre(d, (830, y0 - 95), "current I", font("bold", 38), BLUE)
+    # ohm triangle bottom centre
+    tx, ty = 1200, 760
+    d.polygon([(tx, ty - 130), (tx - 180, ty + 180), (tx + 180, ty + 180)], outline=NAVY, width=8)
+    d.line([tx - 180, ty + 25, tx + 180, ty + 25], fill=NAVY, width=7)
+    centre(d, (tx, ty - 95), "V", font("xbold", 64))
+    centre(d, (tx - 88, ty + 75), "I", font("xbold", 58), BLUE)
+    centre(d, (tx + 88, ty + 75), "R", font("xbold", 58), GOLD_D)
+    centre(d, (tx, y1 + 78), "V = I × R        P = V × I", font("bold", 44))
+    save(img, "CH03_circuit_ohms.png")
+
+
+def wiring_symbols():
+    W, H = 2400, 1350
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Wiring diagram symbols — generic (always confirm to manufacturer legend)", font("xbold", 46))
+    syms = ["battery", "fuse", "relay coil", "relay contacts", "switch", "lamp",
+            "motor", "ground", "connector", "resistor", "diode", "spliced joint"]
+    cols, cw, rh = 4, 560, 330
+    for i, name in enumerate(syms):
+        x = 80 + (i % cols) * (cw + 20); y = 180 + (i // cols) * (rh + 30)
+        d.rounded_rectangle([x, y, x + cw, y + rh], 22, outline=NAVY, width=5, fill=(250, 251, 252))
+        cx, cy = x + cw // 2, y + 120
+        if name == "battery":
+            d.rectangle([cx - 90, cy - 12, cx + 90, cy + 12], fill=NAVY)
+            d.rectangle([cx - 30, cy + 22, cx + 30, cy + 52], fill=GOLD)
+            centre(d, (cx, cy - 78), "+", font("xbold", 44)); centre(d, (cx, cy + 62), "−", font("xbold", 44))
+        elif name == "fuse":
+            d.rectangle([cx - 110, cy - 42, cx + 110, cy + 42], outline=NAVY, width=7)
+            d.line([cx - 160, cy, cx - 110, cy], fill=NAVY, width=7); d.line([cx + 110, cy, cx + 160, cy], fill=NAVY, width=7)
+            centre(d, (cx, cy - 16), "FUSE", font("bold", 36))
+        elif name == "relay coil":
+            d.ellipse([cx - 70, cy - 70, cx + 70, cy + 70], outline=NAVY, width=7)
+            d.line([cx, cy - 115, cx, cy - 70], fill=NAVY, width=6); d.line([cx, cy + 70, cx, cy + 115], fill=NAVY, width=6)
+            centre(d, (cx, cy - 26), "COIL", font("bold", 36))
+        elif name == "relay contacts":
+            d.line([cx - 150, cy + 30, cx - 30, cy + 30], fill=NAVY, width=8)
+            d.line([cx - 30, cy + 30, cx + 120, cy - 60], fill=NAVY, width=8)
+            d.ellipse([cx + 140, cy - 52, cx + 176, cy - 16], fill=NAVY)
+            d.line([cx + 158, cy - 52, cx + 158, cy - 110], fill=NAVY, width=6)
+        elif name == "switch":
+            d.ellipse([cx - 130, cy, cx - 104, cy + 26], fill=NAVY)
+            d.line([cx - 117, cy + 8, cx + 110, cy - 80], fill=NAVY, width=9)
+            d.ellipse([cx + 104, cy - 76, cx + 130, cy - 50], outline=NAVY, width=6)
+        elif name == "lamp":
+            d.ellipse([cx - 75, cy - 75, cx + 75, cy + 75], outline=NAVY, width=7)
+            d.line([cx - 48, cy - 48, cx + 48, cy + 48], fill=GOLD_D, width=8)
+            d.line([cx - 48, cy + 48, cx + 48, cy - 48], fill=GOLD_D, width=8)
+        elif name == "motor":
+            d.ellipse([cx - 80, cy - 80, cx + 80, cy + 80], outline=NAVY, width=7)
+            centre(d, (cx, cy - 28), "M", font("xbold", 64))
+        elif name == "ground":
+            d.line([cx, cy - 90, cx, cy + 30], fill=NAVY, width=7)
+            for k, wd in enumerate((180, 120, 60)):
+                d.line([cx - wd // 2, cy + 30 + k * 32, cx + wd // 2, cy + 30 + k * 32], fill=NAVY, width=7)
+        elif name == "connector":
+            d.rectangle([cx - 150, cy - 45, cx + 150, cy + 45], outline=NAVY, width=7)
+            for k in range(-1, 2):
+                d.line([cx + k * 80, cy - 45, cx + k * 80, cy + 45], fill=NAVY, width=5)
+        elif name == "resistor":
+            d.line([cx - 170, cy, cx - 110, cy], fill=NAVY, width=7); d.line([cx + 110, cy, cx + 170, cy], fill=NAVY, width=7)
+            pts = [(cx - 110, cy), (cx - 70, cy - 45), (cx - 25, cy + 45), (cx + 20, cy - 45), (cx + 65, cy + 45), (cx + 110, cy)]
+            d.line(pts, fill=GOLD_D, width=8)
+        elif name == "diode":
+            d.line([cx - 170, cy, cx - 40, cy], fill=NAVY, width=7); d.line([cx + 40, cy, cx + 170, cy], fill=NAVY, width=7)
+            d.polygon([(cx - 40, cy - 70), (cx - 40, cy + 70), (cx + 55, cy)], outline=NAVY, width=7)
+            d.line([cx + 55, cy - 70, cx + 55, cy + 70], fill=NAVY, width=8)
+        else:
+            d.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill=NAVY)
+            d.line([cx - 170, cy, cx - 42, cy], fill=NAVY, width=7); d.line([cx + 42, cy, cx + 170, cy], fill=NAVY, width=7)
+            centre(d, (cx, cy + 78), "splice", font("bold", 34), GREY)
+        centre(d, (cx, y + rh - 62), name.title(), font("bold", 40))
+    save(img, "CH03_wiring_symbols.png")
+
+
+# ------------------------------------------------------- CH04 workflow ------
+def diagnostic_workflow():
+    W, H = 1700, 2350
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Systematic diagnostic workflow (generic)", font("xbold", 50))
+    steps = [
+        ("1  RECORD the complaint", "customer words + conditions (speed, load, hot/cold)"),
+        ("2  IDENTIFY the vehicle", "VIN, engine code, service history"),
+        ("3  INSPECT before testing", "visual, fluids, damage, previous work evidence"),
+        ("4  RETRIEVE codes + freeze frame", "record everything BEFORE clearing anything"),
+        ("5  FORM hypotheses from data", "live data, trims, counters — rank causes"),
+        ("6  TEST to discriminate", "one measured test per hypothesis, in safe conditions"),
+        ("7  REPAIR or REFER", "authorised work only; specified parts and procedures"),
+        ("8  VERIFY the repair", "reproduce original conditions; recheck codes and monitors"),
+    ]
+    x, w, h, gap, y = 250, 1200, 190, 70, 170
+    for i, (t1, t2) in enumerate(steps):
+        fill = (250, 247, 239) if i in (3, 4) else LIGHT
+        d.rounded_rectangle([x, y, x + w, y + h], 26, fill=fill, outline=NAVY, width=6)
+        centre(d, (x + w // 2, y + 30), t1, font("bold", 44))
+        centre(d, (x + w // 2, y + 100), t2, font("reg", 36), GREY)
+        if i < len(steps) - 1:
+            arrow(d, (x + w // 2, y + h + 4), (x + w // 2, y + h + gap - 8))
+        y += h + gap
+    centre(d, (W // 2, y + 16), "Never clear codes before recording. Never replace a part the data has not indicted.", font("bold", 38), RED)
+    save(img, "CH04_diagnostic_workflow.png")
+
+
+def scanner_screen():
+    W, H = 2400, 1500
+    img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
+    centre(d, (W // 2, 36), "Example scan-tool screen — SIMULATED data for training", font("xbold", 48))
+    x, y, w, h = 420, 190, 1560, 1060
+    d.rounded_rectangle([x, y, x + w, y + h], 40, fill=(16, 24, 38), outline=NAVY, width=8)
+    centre(d, (x + w // 2, y + 34), "DIAGNOSTIC SESSION — EXAMPLE VEHICLE (SIMULATED)", font("bold", 40), (199, 206, 218))
+    rows = [
+        ("Stored DTC", "P0171  System Too Lean (Bank 1)", GOLD),
+        ("Freeze frame", "RPM 2,100 · Load 28% · ECT 87 °C · Vehicle speed 64 km/h", "white"),
+        ("Live data", "MAF 18.2 g/s · MAP 58 kPa · STFT +14% · LTFT +9%", "white"),
+        ("Fuel trim total", "+23%  (ECU adding fuel beyond base calculation)", (255, 190, 120)),
+        ("Readiness", "MISFIRE ✓   FUEL SYS ✓   CATALYST —   EVAP —   O2 SENS ✓", "white"),
+        ("Pending codes", "none recorded in this example", "white"),
+    ]
+    ry = y + 150
+    for lab, val, col in rows:
+        d.text((x + 60, ry), lab, font=font("bold", 38), fill=(160, 175, 196))
+        d.text((x + 60, ry + 52), val, font=font("med", 42), fill=col)
+        ry += 140
+    centre(d, (W // 2, y + h + 46),
+           "Example values only — not a specification. Interpret with service information for the exact vehicle.", font("reg", 38), GREY)
+    save(img, "CH04_scanner_screen.png")
+
+# --- appended generators require explicit calls in main guard below ---
+
 if __name__ == "__main__":
     vehicle_layouts(); vin_structure(); four_stroke(); lubrication()
+    circuit_ohms(); wiring_symbols(); diagnostic_workflow(); scanner_screen()
