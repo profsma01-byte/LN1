@@ -303,7 +303,7 @@ def build_pdf(meta, blks, out_path, src_dir='.'):
             for c in range(ncols):
                 mx = max(len(strip_md(r[c])) if c < len(r) else 4 for r in rows)
                 wgt = max(6.0, min(46.0, mx ** 0.62))
-                if rows and strip_md(rows[0][c]).upper() == "ID" and c < len(rows[0]):
+                if rows and c < len(rows[0]) and strip_md(rows[0][c]).upper() == "ID":
                     wgt *= 2.3  # keep identifiers such as BTS-PM-001 unbroken
                 weights.append(wgt)
             tot = sum(weights)

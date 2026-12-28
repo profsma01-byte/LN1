@@ -1,0 +1,19 @@
+[
+  {
+    "source": "BTS_Batch8_QA_Report.md",
+    "md_words_body": 1369,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 0,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 6,
+    "pdf_bytes": 86918,
+    "pdf_words_extracted": 1505,
+    "pdf_pages_with_institution_name": 6,
+    "pdf_metadata_title": "Batch 8 QA Report",
+    "docx_paragraphs": 49,
+    "docx_tables": 2,
+    "docx_words": 1378,
+    "docx_bytes": 43139
+  }
+]

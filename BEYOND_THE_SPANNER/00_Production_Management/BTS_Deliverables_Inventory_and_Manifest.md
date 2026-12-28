@@ -30,7 +30,7 @@ Status vocabulary: `NOT_STARTED` · `IN_PRODUCTION` · `DRAFT_FOR_REVIEW` · `UN
 | BTS-PM-005 | Production Checkpoint Log and Outstanding Approvals Register | MD, DOCX, PDF | Checkpoint history, resume instructions, placeholder register | 01 | DRAFT_FOR_REVIEW |
 | BTS-PRO-01 | Official Programme Prospectus | DOCX, PDF | 30–50 pages; cover, welcome, proposed President address, curriculum, timetable, FAQ, back cover | 03 | DRAFT_FOR_REVIEW |
 | BTS-OR-01 | Participant Orientation Handbook | DOCX, PDF | 30–50 pages; schedule, technology, guidelines, checklist, learning agreement | 03 | DRAFT_FOR_REVIEW |
-| BTS-TB-00 | Textbook front and back matter | PDF, DOCX, EPUB, MD | Cover to index per Section 7 lists; glossary, tables, formula sheets, answer guide, bibliography, index | 04 | NOT_STARTED |
+| BTS-TB-00 | Textbook front and back matter | PDF, DOCX, EPUB, MD | Cover to index per Section 7 lists; glossary, tables, formula sheets, answer guide, bibliography, index | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-01 | Textbook Chapter 1 — Foundations of Modern Automotive Technology | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure; 20 MCQ, 10 short-answer, 5 practical | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-02 | Textbook Chapter 2 — Advanced Engine Systems and Troubleshooting | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-03 | Textbook Chapter 3 — Automotive Electrical and Electronic Systems | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
