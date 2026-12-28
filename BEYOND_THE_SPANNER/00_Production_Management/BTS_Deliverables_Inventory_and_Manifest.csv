@@ -32,8 +32,8 @@ BTS-HB-06,9,"Troubleshooting Pocket Guide (mobile-friendly, condensed)","PDF, DO
 BTS-HB-07,9,OBD-II Reference Guide (searchable),"PDF, DOCX",Generic code and data guidance; no fabricated manufacturer data,06,DRAFT_FOR_REVIEW,Specialist review,BTS_OBDII_Reference_Guide
 BTS-PR-01,10,Lecture Presentations — 14 modules,"PPTX, PDF",Minimum 20 slides per module; 280+ total; 16:9; institutional footer; no logo,07,DRAFT_FOR_REVIEW,Technical review,BTS_DAYxx_Presentation
 BTS-PR-02,10,Individual 4K Slide Images,PNG,One 3840 x 2160 PNG per slide; minimum 280 files; no collages,08,DRAFT_FOR_REVIEW,Dimension verification,BTS_DAYxx_Slide_001_4K
-BTS-NR-01,11,Video Lecture Scripts and Storyboards,"TXT, DOCX","14 modules; 20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module",09,NOT_STARTED,Technical review; voice selection precedes audio,BTS_DAYxx_Scene_001_Script
-BTS-NR-02,11,Spoken Narration Audio,"WAV, MP3",Single auditioned production voice; durations reported from actual counts,10,NOT_STARTED,User voice selection at audition,BTS_DAYxx_Narration
+BTS-NR-01,11,Video Lecture Scripts and Storyboards,"TXT, DOCX","14 modules; 20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module",09,IN_PRODUCTION,Technical review; voice selection precedes audio,BTS_DAYxx_Scene_001_Script
+BTS-NR-02,11,Spoken Narration Audio,"WAV, MP3",Single auditioned production voice; durations reported from actual counts,10,IN_PRODUCTION,User voice selection at audition,BTS_DAYxx_Narration
 BTS-NR-03,11,Subtitles,"SRT, VTT",Synchronised to final narration per module,10,NOT_STARTED,Sync check,BTS_DAYxx_Subtitles
 BTS-VL-01,11,Cinematic Video Lectures,"MP4 where renderable, otherwise labelled unrendered asset packages",14 modules; approximately 2 hours each; 28 hours total target,10,NOT_STARTED,Honest rendered/unrendered labelling,BTS_DAYxx_Video_Lecture
 BTS-DEM-01,12,Practical Demonstration Video Packages (50),Scripts TXT/DOCX + visual prompts; MP4 where renderable,"50 topics per Section 12 list; objectives, tools, precautions, mistakes, summary each",11,NOT_STARTED,Safety review per script,BTS_Demo_001

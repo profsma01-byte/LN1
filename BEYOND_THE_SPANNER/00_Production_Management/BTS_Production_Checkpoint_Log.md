@@ -8,7 +8,7 @@ mode: 100% Online
 duration: Two Weeks (14 Days)
 website: www.tbuglobalextensionusa.com
 president: Prof. Adeleke Daniel Durojaiye (PhD)
-status_line: CHECKPOINT LOG v1.2 — CP-011 VERIFIED — 28 December 2026
+status_line: CHECKPOINT LOG v1.3 — CP-012 VERIFIED — 28 December 2026
 short_title: BTS Production Checkpoint Log
 ---
 # 1. How this log works
@@ -156,13 +156,24 @@ QA evidence: `26_Quality_Assurance/BTS_Batch10_QA_Report` (+ JSON). Manifest upd
 
 QA evidence: `26_Quality_Assurance/BTS_Batch11_QA_Report` (+ JSON). Manifest updated: BTS-PR-01 and BTS-PR-02 now DRAFT_FOR_REVIEW (MD + CSV; 28 items remain NOT_STARTED). Register unchanged (A1–A13, R1–R2 OPEN). Next in order: Phase 09 video scripts and narration (BTS-NR-01: 14 modules, 20+ scenes each, 17,000–20,000 words per module) with spoken narration by the selected production voice voice-00 (Phase 10, BTS-NR-02), then Phases 10–23.
 
+# Checkpoint CP-012 — Batch 12, 28 December 2026 — VERIFIED
+
+**Phase scope completed (partial):** Phase 09 (Video Scripts and Narration, BTS-NR-01) begun — script/storyboard masters for Modules 1–4 (BTS_VideoScript_Day01…04, MD + PDF + DOCX) plus 92 per-scene narration TXTs in `08_Spoken_Narrations/`, generated from the verified chapters by the new `tools/generate_video_scripts.py`. Each module carries 22–24 scenes (spec ≥20) and 17,789–18,314 narration words (spec 17,000–20,000), estimated ≈137–141 min at 130 wpm. Phase 10 (BTS-NR-02) piloted: Module 1 Scenes 1–3 synthesised in production voice voice-00 (10 MP3 clips, 128 kbps mono, measured 896.5 s total) in `09_Audio_Lectures/`. **Neither deliverable is complete** — NR-01 stands at 4 of 14 modules (Modules 5–14 outstanding) and NR-02 at a 3-scene pilot — so both are recorded IN_PRODUCTION, not DRAFT_FOR_REVIEW. Two generator defects were caught and fixed pre-issue: a below-band first run (tables collapsed to one sentence; thin sections starved expansion) cured with spoken table-row conversion, iterative word-target scaling, a terminology-in-speech scene and a scene-split guarantee; and verbatim "In other words:" restatement padding in expansion, rewritten to topical presenter framing with zero restatements on read-back (BTS-QA-012 §4).
+
+| ID | File | Verified size |
+|---|---|---|
+| BTS-NR-01 (partial) | BTS_VideoScript_Day01…04.md/.pdf/.docx + BTS_DAYxx_Scene_NNN_Script.txt (08_Spoken_Narrations) | 4 modules; 92 scenes; 17,789–18,314 narration words/module; script PDFs 35–36 pp. |
+| BTS-NR-02 (pilot) | BTS_DAY01_Scene_001…003_Narration(_PartN).mp3 (09_Audio_Lectures) | 10 MP3s; measured total 896.5 s (≈14.9 min); 13.7 MB; voice-00 |
+
+QA evidence: `26_Quality_Assurance/BTS_Batch12_QA_Report` (BTS-QA-012) + JSON. Manifest updated: BTS-NR-01 and BTS-NR-02 now IN_PRODUCTION (MD + CSV; 26 items remain NOT_STARTED). Register unchanged (A1–A13, R1–R2 OPEN). Next in order: complete NR-01 scripts for Modules 5–14, then bulk NR-02 audio/subtitles/video (Phase 10), then Phases 11–23.
+
 # 3. Next outstanding tasks (in order)
 
 1. **Institutional review of Batch 1** (this log, BTS-PM-001 to 004, prospectus, handbook). Record decisions against Section 4 register items; supply confirmed values for placeholders or confirm they remain placeholders at publication.
-2. **Phase 09 Video Scripts and Narration (BTS-NR-01, then BTS-NR-02 audio)** per BTS-PM-001 §3: scene-by-scene scripts and storyboards for 14 modules (20+ scenes each; full Section 11 scene template; 17,000–20,000 words per module) generated from the verified chapters and Phase 07 slide imagery, with spoken narration recorded in the selected production voice voice-00 (CP-010). Specialist reviews (R1) remain outstanding and gate publication, not script drafting; Chapter 8/10 boundary content stays recognition/referral-only in scripts and narration.
+2. **Phase 09 completion — BTS-NR-01 Modules 5–14, then Phase 10 BTS-NR-02/NR-03/VL-01** per BTS-PM-001 §3: Modules 1–4 scripts are verified (CP-012; 92 scenes, narration in band); generate Modules 5–14 to the same standard (22–24 scenes, 17,000–20,000 words each), then record full narration in voice-00 (pilot = Module 1 Scenes 1–3, measured 896.5 s), synchronise subtitles, and produce labelled video lectures. Specialist reviews (R1/R2) remain outstanding and gate publication and dependent video production, not script drafting; Chapter 8/10 boundary content stays recognition/referral-only in scripts and narration.
 3. Phases 10–23 in order per BTS-PM-001 Section 3 (Phase 09 assigned at task 2 above), each ending at a new verified checkpoint appended here.
 
-**Exact resume instruction for the next session:** open this log at CP-010, confirm no checkpoint supersedes it, then begin task 2 (Phase 09 video script production, BTS-NR-01, with voice-00 narration) unless institutional feedback recorded in Section 5 redirects the order. Do not re-open verified batches for cosmetic changes unless the Section 4 register records a decision requiring them.
+**Exact resume instruction for the next session:** open this log at CP-012, confirm no checkpoint supersedes it, then begin task 2 (generate BTS-NR-01 scripts for Modules 5–14, then Phase 10 audio in voice-00) unless institutional feedback recorded in Section 5 redirects the order. Do not re-open verified batches for cosmetic changes unless the Section 4 register records a decision requiring them.
 
 # 4. Outstanding Approvals and Issues Register
 
@@ -202,6 +213,7 @@ No register item may be closed by assumption. Closure requires the confirmed val
 | 28 Dec 2026 | CP-009 | Phase 05 COMPLETE: BTS-WB-01 (104 pp., answers marker-verified absent) and BTS-WB-02 (101 pp., keys/model points/assessor guidance) generated as a separated pair from verified chapters (tools/generate_workbooks.py); Chapter 10 Expected-span leak caught pre-issue and fixed; page spec 100–150 met both editions (BTS-QA-009). Manifest WB-01/WB-02 → DRAFT_FOR_REVIEW (37 NOT_STARTED). Next: voice audition before audio phases. |
 | 28 Dec 2026 | CP-010 | Phase 06 COMPLETE: HB-01…05 (15,000+ words each; Vol IV boundary-scoped to CH08 recognition/referral), HB-06 pocket guide, HB-07 generic-only OBD-II guide — generated from verified chapters (tools/generate_handbooks.py; BTS-QA-010). Voice audition completed: user selected voice-00 (educational narration) for Phases 09–10. Manifest HB-01…07 → DRAFT_FOR_REVIEW (30 NOT_STARTED). Next: Phase 07 presentations. |
 | 28 Dec 2026 | CP-011 | Phases 07+08 COMPLETE: BTS-PR-01 fourteen 16:9 PPTX decks (320 slides, 21–24/deck, footer, no logo) + BTS-PR-02 320 individual 3840×2160 PNGs, dual-rendered from verified chapters (tools/generate_presentations.py; BTS-QA-011). Day-02 slide-count and terms-parser defects fixed pre-issue; all decks regenerated and verified. Manifest PR-01/PR-02 → DRAFT_FOR_REVIEW (28 NOT_STARTED). Next: Phase 09 scripts/narration (voice-00). |
+| 28 Dec 2026 | CP-012 | Phase 09 BEGUN: BTS-NR-01 scripts/storyboards for Modules 1–4 verified (92 scenes; 17,789–18,314 narration words/module; ≈137–141 min at 130 wpm) + BTS-NR-02 voice-00 audio pilot (Module 1 Scenes 1–3; 10 MP3s, measured 896.5 s) generated by tools/generate_video_scripts.py (BTS-QA-012). Below-band first run and verbatim-restatement padding fixed pre-issue. Manifest NR-01/NR-02 → IN_PRODUCTION (26 NOT_STARTED) — neither complete. Next: NR-01 Modules 5–14, then Phase 10. |
 | 28 Dec 2026 | CP-008 | Phase 04 COMPLETE: BTS-TB-00 front/back matter produced (29 pp.; glossary/tables/formula/answer apparatus extracted programmatically from verified chapters, counts reconciled) and whole-textbook EPUB compiled (16 spine sections, 28 figures, structural verification passed; BTS-QA-008). Builder guard-order defect fixed in passing. Manifest TB-00 → DRAFT_FOR_REVIEW. Next: Phase 05 workbooks WB-01/WB-02. |
 
 # 6. Standing production rules (carry into every future checkpoint)
