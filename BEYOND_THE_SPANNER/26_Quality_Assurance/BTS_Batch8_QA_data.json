@@ -42,20 +42,20 @@
     "mcq_keys": 14,
     "contents_headings": 309,
     "per_chapter_terms": {
-      "CH01": 28,
-      "CH02": 12,
-      "CH03": 14,
-      "CH04": 13,
-      "CH05": 19,
-      "CH06": 11,
-      "CH07": 13,
-      "CH08": 15,
-      "CH09": 12,
+      "CH01": 14,
+      "CH02": 15,
+      "CH03": 16,
+      "CH04": 15,
+      "CH05": 14,
+      "CH06": 14,
+      "CH07": 14,
+      "CH08": 14,
+      "CH09": 14,
       "CH10": 7,
-      "CH11": 5,
-      "CH12": 12,
-      "CH13": 10,
-      "CH14": 12
+      "CH11": 14,
+      "CH12": 14,
+      "CH13": 14,
+      "CH14": 14
     },
     "per_chapter_headings": {
       "CH01": 23,
@@ -99,5 +99,6 @@
     "docx_words": 1378,
     "docx_bytes": 43139
   },
-  "next": "Phase 05 workbooks BTS-WB-01 (100-150pp, no answers) / BTS-WB-02 (100-150pp, answers+guidance); voice audition before audio phases; phases 06-23 per PM-001 (\u00a73 holds unchanged)"
+  "next": "Phase 05 workbooks BTS-WB-01 (100-150pp, no answers) / BTS-WB-02 (100-150pp, answers+guidance); voice audition before audio phases; phases 06-23 per PM-001 (\u00a73 holds unchanged)",
+  "correction_note": "28 Dec 2026 (Batch 9): per_chapter_terms corrected \u2014 extraction-v1 chapter attribution was wrong. Verified against chapter terminology tables: entries per chapter sum to 193 (14,15,16,15,14,14,14,14,14,7,14,14,14,14). The TB-00 glossary data itself (term->chapter locators in tb00 extraction) was verified correct; only this JSON field was wrong."
 }

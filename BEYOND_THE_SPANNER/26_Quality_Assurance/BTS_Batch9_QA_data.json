@@ -1,0 +1,82 @@
+{
+  "checkpoint": "CP-009",
+  "phase": "05 Practical Workbooks (complete) \u2014 BTS-WB-01 / BTS-WB-02",
+  "qa_report_md_words": 1388,
+  "qa_report_docx_words": 1324,
+  "qa_report_pages": 6,
+  "deliverables": [
+    {
+      "id": "BTS-WB-01",
+      "file": "04_Practical_Workbook/BTS_Workbook_Participant",
+      "formats": [
+        "MD",
+        "PDF",
+        "DOCX"
+      ],
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 104,
+      "md_words": 22685,
+      "docx_words": 22522,
+      "tables": 202,
+      "placeholders": 0,
+      "spec": "100-150 pages; 14 units; no answers included (BTS-PM-002): PASS",
+      "answer_absence_markers": {
+        "Expected:": 0,
+        "**MCQ:**": 0,
+        "Exercise answers": 0,
+        "model points):": 0
+      }
+    },
+    {
+      "id": "BTS-WB-02",
+      "file": "04_Practical_Workbook/BTS_Workbook_Instructor",
+      "formats": [
+        "MD",
+        "PDF",
+        "DOCX"
+      ],
+      "status": "DRAFT_FOR_REVIEW",
+      "pdf_pages": 101,
+      "md_words": 29712,
+      "docx_words": 28716,
+      "tables": 135,
+      "placeholders": 0,
+      "spec": "100-150 pages; includes assessment answers and guidance (BTS-PM-002): PASS",
+      "mcq_key_sections": 14,
+      "keys_starting_1-D,2-C": 11
+    }
+  ],
+  "generator": "tools/generate_workbooks.py (extraction diagnostics: objectives 10-12/ch; tasks 5/ch (CH10 3 warm-ups + 7 tasks); SA questions 10/10; MCQ keys 14/14; mistakes 6-8/ch; terms 193 validated vs chapter tables; worked-example titles 42)",
+  "defects_corrected": [
+    "CRITICAL: CH10 '*(Expected: ...)*' spans leaked into first WB-01 draft; caught by separation grep (3 hits); splitter generalised to both span formats; regenerated; markers re-verified 0",
+    "CH10 warm-up believed/true direction in editor guidance corrected to chapter span (believes 2,000 m; true 2,040 m; 2.0% under-read)",
+    "Exercise-answer segment guard: short items (CH11 '2: ~88 dB.') initially failed split; threshold corrected; CH11-14 exercise answers extracted verbatim",
+    "Page spec: first builds 62/59 pp -> substantive enrichment only (record/session furniture, evidence plans/maps, case records, authored unit briefings + assessor workflow) -> 104/101 pp",
+    "BTS_Batch8_QA_data.json per_chapter_terms corrected to verified table counts (193); TB-00 glossary locators verified correct, no textbook change"
+  ],
+  "checks": [
+    "independent re-derivation: 1000x2.00=2000 m believed vs 1000x2.04=2040 m true; 25x4x1200=120,000 values",
+    "visual: WB-01 p55 Unit 8 boundary page clean; WB-02 p68 Unit 10 key+warm-ups clean",
+    "separation: WB-01 markers all 0; WB-02 14 key sections; SA models paired CH01-09, exercise answers CH10-14"
+  ],
+  "manifest": "BTS-WB-01, BTS-WB-02 NOT_STARTED -> DRAFT_FOR_REVIEW (MD + CSV); NOT_STARTED count 37; manifest PDF rebuilt 10pp",
+  "residual": "WB-01 fillable-PDF variant deferred to publication phase (print PDF + DOCX issued); editorial rubric guidance (CH04 T4-5, CH10 T4-10, CH14 T3-5) pending R1; holds unchanged (U8 HV, U9 restraint, U10 calibration, U11 limits)",
+  "verifier_raw_qa009": {
+    "source": "BTS_Production_Checkpoint_Log.md",
+    "md_words_body": 4170,
+    "placeholders_to_be_confirmed": 0,
+    "proposed_markers": 3,
+    "pdf_exists": true,
+    "docx_exists": true,
+    "pdf_pages": 12,
+    "pdf_bytes": 119802,
+    "pdf_words_extracted": 4012,
+    "pdf_pages_with_institution_name": 12,
+    "pdf_metadata_title": "Production Checkpoint Log",
+    "docx_paragraphs": 79,
+    "docx_tables": 11,
+    "docx_words": 3677,
+    "docx_bytes": 49035
+  },
+  "next": "voice audition scheduling before audio phases (Phases 07/08); then Phases 06-23 per PM-001 (R1/R2 holds unchanged)"
+}

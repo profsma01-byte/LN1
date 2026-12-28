@@ -45,8 +45,8 @@ Status vocabulary: `NOT_STARTED` · `IN_PRODUCTION` · `DRAFT_FOR_REVIEW` · `UN
 | BTS-TB-12 | Textbook Chapter 12 — Customer Relations, Ethics and Service Excellence | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-13 | Textbook Chapter 13 — Automotive Entrepreneurship and Workshop Business Growth | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
 | BTS-TB-14 | Textbook Chapter 14 — Case Studies, Assessment and Professional Development | PDF, DOCX, EPUB, MD | 6,000+ words; full mandatory chapter structure | 04 | DRAFT_FOR_REVIEW |
-| BTS-WB-01 | Practical Workbook — Participant Edition | Print PDF, fillable PDF, DOCX | 100–150 pages; 14 units; no answers included | 05 | NOT_STARTED |
-| BTS-WB-02 | Practical Workbook — Instructor Edition | PDF, DOCX | 100–150 pages; includes assessment answers and guidance | 05 | NOT_STARTED |
+| BTS-WB-01 | Practical Workbook — Participant Edition | Print PDF, fillable PDF, DOCX | 100–150 pages; 14 units; no answers included | 05 | DRAFT_FOR_REVIEW |
+| BTS-WB-02 | Practical Workbook — Instructor Edition | PDF, DOCX | 100–150 pages; includes assessment answers and guidance | 05 | DRAFT_FOR_REVIEW |
 | BTS-HB-01 | Reference Handbook Vol I — Modern Automotive Technology and Advanced Vehicle Maintenance | PDF, DOCX | 15,000+ words; covers; glossary; references; checklists | 06 | NOT_STARTED |
 | BTS-HB-02 | Reference Handbook Vol II — Computerized Diagnostics and Troubleshooting | PDF, DOCX | 15,000+ words; covers; glossary; references | 06 | NOT_STARTED |
 | BTS-HB-03 | Reference Handbook Vol III — Electrical, Electronic and Engine Management | PDF, DOCX | 15,000+ words; covers; glossary; references | 06 | NOT_STARTED |

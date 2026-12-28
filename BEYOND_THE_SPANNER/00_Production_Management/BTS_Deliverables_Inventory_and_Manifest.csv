@@ -21,8 +21,8 @@ BTS-TB-11,7,"Textbook Chapter 11 — Workshop Safety, Health and Environment","P
 BTS-TB-12,7,"Textbook Chapter 12 — Customer Relations, Ethics and Service Excellence","PDF, DOCX, EPUB, MD","6,000+ words; full mandatory chapter structure",04,DRAFT_FOR_REVIEW,Specialist review,BTS_Textbook_CH12
 BTS-TB-13,7,Textbook Chapter 13 — Automotive Entrepreneurship and Workshop Business Growth,"PDF, DOCX, EPUB, MD","6,000+ words; full mandatory chapter structure",04,DRAFT_FOR_REVIEW,Specialist review,BTS_Textbook_CH13
 BTS-TB-14,7,"Textbook Chapter 14 — Case Studies, Assessment and Professional Development","PDF, DOCX, EPUB, MD","6,000+ words; full mandatory chapter structure",04,DRAFT_FOR_REVIEW,Specialist review,BTS_Textbook_CH14
-BTS-WB-01,8,Practical Workbook — Participant Edition,"Print PDF, fillable PDF, DOCX",100–150 pages; 14 units; no answers included,05,NOT_STARTED,Answer-absence verification,BTS_Workbook_Participant
-BTS-WB-02,8,Practical Workbook — Instructor Edition,"PDF, DOCX",100–150 pages; includes assessment answers and guidance,05,NOT_STARTED,Separation verification,BTS_Workbook_Instructor
+BTS-WB-01,8,Practical Workbook — Participant Edition,"Print PDF, fillable PDF, DOCX",100–150 pages; 14 units; no answers included,05,DRAFT_FOR_REVIEW,Answer-absence verification,BTS_Workbook_Participant
+BTS-WB-02,8,Practical Workbook — Instructor Edition,"PDF, DOCX",100–150 pages; includes assessment answers and guidance,05,DRAFT_FOR_REVIEW,Separation verification,BTS_Workbook_Instructor
 BTS-HB-01,9,Reference Handbook Vol I — Modern Automotive Technology and Advanced Vehicle Maintenance,"PDF, DOCX","15,000+ words; covers; glossary; references; checklists",06,NOT_STARTED,Specialist review,BTS_Handbook_VolI
 BTS-HB-02,9,Reference Handbook Vol II — Computerized Diagnostics and Troubleshooting,"PDF, DOCX","15,000+ words; covers; glossary; references",06,NOT_STARTED,Specialist review,BTS_Handbook_VolII
 BTS-HB-03,9,"Reference Handbook Vol III — Electrical, Electronic and Engine Management","PDF, DOCX","15,000+ words; covers; glossary; references",06,NOT_STARTED,Specialist review,BTS_Handbook_VolIII
